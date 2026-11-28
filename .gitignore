@@ -1,0 +1,26 @@
+# Logs
+logs
+*.log
+
+node_modules
+dist
+design_raw
+_archive
+*.local
+.obsidian
+distZipped
+
+# Editor directories and files
+.vscode/*
+.DS_Store
+*.db
+*.webm
+*.mp4
+
+# 実行時に生成される server のデータ
+server/streams/
+server/bingo-patterns/
+server/game-configs/
+server/userStats.json
+server/omikujiData.js
+server/ai-settings.json

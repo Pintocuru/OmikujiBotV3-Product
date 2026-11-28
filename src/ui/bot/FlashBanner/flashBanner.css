@@ -1,0 +1,100 @@
+/* src/ui/bot/FlashBanner/flashBanner.css */
+
+/* 往復スクロール(長文のときだけ。loop: 端で即戻る) */
+.fb-scroll-loop {
+  animation: fb-scroll var(--scroll-duration, 14s) linear infinite;
+}
+
+/* 往復スクロール(fade: フェードアウトして先頭へ戻る) */
+.fb-scroll-fade {
+  animation: fb-scroll-fade var(--scroll-duration, 14s) linear infinite;
+}
+
+@keyframes fb-scroll {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  80%,
+  90% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fb-scroll-fade {
+  0%,
+  5% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-60%);
+  }
+  80% {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+  85% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  95%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 流しっぱなしのスクロール(scroll / ticker) */
+.fb-ticker-loop {
+  will-change: transform;
+  animation: fb-ticker var(--ticker-duration, 10s) linear infinite;
+}
+
+@keyframes fb-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(var(--ticker-shift, -50%));
+  }
+}
+
+.fb-fade-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+/* メッセージ切り替え時のラベル点滅 */
+.fb-blink {
+  animation: fb-blink-kf 0.25s ease-in-out 3;
+}
+
+@keyframes fb-blink-kf {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* アーケードのラベル */
+.fb-cursor-blink {
+  animation: fb-cursor-blink-kf 4s step-end infinite;
+}
+
+@keyframes fb-cursor-blink-kf {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
