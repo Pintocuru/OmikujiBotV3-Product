@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/alchemyTypes.ts
+// products/src/console/game/WordAlchemy/ai/alchemyTypes.ts
 // 完成品の判定で使う型
 
 /** 分類: A 生物 / B 食物 / C 道具 / D ガラクタ (完成物の性質で判断) */

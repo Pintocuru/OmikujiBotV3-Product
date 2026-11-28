@@ -1,4 +1,4 @@
-// src/ui/counter/SnipeTimer/SnipeTimerRegistry.ts
+// products/src/ui/counter/SnipeTimer/SnipeTimerRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

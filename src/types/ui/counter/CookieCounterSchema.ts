@@ -1,4 +1,4 @@
-// src/types/ui/counter/CookieCounterSchema.ts
+// products/src/types/ui/counter/CookieCounterSchema.ts
 import { z } from 'zod'
 
 import { idSchema } from '@/types/core'

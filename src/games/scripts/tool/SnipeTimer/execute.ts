@@ -1,4 +1,4 @@
-// src/games/scripts/tool/SnipeTimer/execute.ts
+// products/src/games/scripts/tool/SnipeTimer/execute.ts
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepMessageSchema } from '@/types/OmikujiData'
 import { SnipeTimerSlotMap } from '@product/types/generator'

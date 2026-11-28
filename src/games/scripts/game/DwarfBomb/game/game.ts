@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/game/game.ts
+// products/src/games/scripts/game/DwarfBomb/game/game.ts
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData/'
 import { GameResult, GAME_CONFIG, RewardType } from './gameConfigs'
 import { createDwarfs, getTotalGold, createMessage } from './dwarfUtils'

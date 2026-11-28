@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/hero.ts
+// products/src/console/game/OshikuraChain/render/draw/hero.ts
 // 主人公
 import { CELL_PX } from '../../scripts/oshikuraChainConstants'
 

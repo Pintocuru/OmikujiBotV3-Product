@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/composables/useLadderRungs.ts
+// products/src/console/control/Amidakuji/composables/useLadderRungs.ts
 // 横線 (手動・自動) の状態。人数や行数が変わったら、範囲外の横線を自動で除く
 import { computed, ref, watch, type Ref } from 'vue'
 import { DEFAULT_RUNG_DENSITY } from '../scripts/amidakujiConstants'

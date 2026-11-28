@@ -1,4 +1,4 @@
-// src/i18n/editor/maps/ScenarioMapMessages.ts
+// products/src/i18n/editor/maps/ScenarioMapMessages.ts
 export const scenarioMapMessages = {
   ja: {
     mapText: {

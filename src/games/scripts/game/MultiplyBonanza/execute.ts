@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/execute.ts
+// products/src/games/scripts/game/MultiplyBonanza/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult } from '@/games/types'

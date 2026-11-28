@@ -1,4 +1,4 @@
-<!-- src/ui/bot/ToastWidgets/editor/ToastWidgetsMessagePreview.vue -->
+<!-- products/src/ui/bot/ToastWidgets/editor/ToastWidgetsMessagePreview.vue -->
 <template>
   <HudPreview>
     <div class="flex flex-col">

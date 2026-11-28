@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/types.ts
+// products/src/games/scripts/game/GoogolClover/sub/types.ts
 import type { BotMessageRankingType } from '@product/types/generator'
 
 /**

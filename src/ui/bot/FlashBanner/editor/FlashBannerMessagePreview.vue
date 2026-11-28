@@ -1,4 +1,4 @@
-<!-- src/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue -->
+<!-- products/src/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue -->
 <template>
   <HudPreview>
     <div :class="[fontFamily]">

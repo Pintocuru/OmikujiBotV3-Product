@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/rungs.ts
+// products/src/console/control/Amidakuji/scripts/rungs.ts
 // 横線の掃除 (人数や行数が変わったあとの、範囲外の横線の除去)
 import type { Rung } from './ladder'
 

@@ -1,4 +1,4 @@
-<!-- src/console/game/OshikuraChain/components/OshikuraChainTopBar.vue -->
+<!-- products/src/console/game/OshikuraChain/components/OshikuraChainTopBar.vue -->
 <!-- 上部バー。待機中はクリックでメニューを開く。ゲーム中は、アイコンで 残り時間・ヒート倍率・連鎖・経過時間・アイコン数 を表示し、「やめる」ボタン (2 回押し) を出す -->
 <template>
   <ToolTopBar :class="phase === 'idle' ? 'cursor-pointer hover:bg-base-200' : ''" @click="emit('toggle')">

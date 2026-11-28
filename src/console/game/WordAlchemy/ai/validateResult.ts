@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/validateResult.ts
+// products/src/console/game/WordAlchemy/ai/validateResult.ts
 // AI の出力の検証 (純粋関数)。通ったものだけをゲームが使う。
 // 名前の文字は検証しない (錬金術は不安定なので、材料にない文字が出てもよい)。長さもスタイルとしては検証しないが、長すぎる部分は切り落とす (保存・表示の保険)
 import { ALCHEMY_NAME_MAX } from '../scripts/wordAlchemyConstants'

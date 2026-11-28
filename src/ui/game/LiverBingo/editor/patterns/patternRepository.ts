@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/editor/patterns/patternRepository.ts
+// products/src/ui/game/LiverBingo/editor/patterns/patternRepository.ts
 import { bingoApi } from '@product/manager/services/bingoApi'
 import {
   LiverBingoPatternSchema,

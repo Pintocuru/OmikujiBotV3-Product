@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyTopBar.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyTopBar.vue -->
 <!-- 上部バー。ゲーム名、鍋 (ゲーム中も変えられる)、オートの表示、コメント接続の状態、やめる (誤操作防止に 2 回押し) -->
 <template>
   <ToolTopBar :title="wordAlchemyMessages.title">

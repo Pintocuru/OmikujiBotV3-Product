@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/params.ts
+// products/src/games/scripts/game/GoogolClover/params.ts
 import { z } from 'zod'
 
 /**

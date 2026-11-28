@@ -1,4 +1,4 @@
-<!-- src/ui/bot/FlashBanner/components/standard/Arcade.vue -->
+<!-- products/src/ui/bot/FlashBanner/components/standard/Arcade.vue -->
 <template>
   <div
     class="flex min-h-18 items-center gap-4 overflow-hidden px-4"

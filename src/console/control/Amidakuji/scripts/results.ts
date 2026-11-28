@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/results.ts
+// products/src/console/control/Amidakuji/scripts/results.ts
 // 発表の結果一覧 (参加者 → ゴール) を組み立てる
 import type { GoalItem } from './goals'
 import type { TracePath } from './ladder'

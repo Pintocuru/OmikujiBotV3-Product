@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/trace.ts
+// products/src/console/control/Amidakuji/scripts/trace.ts
 // 経路の進み具合 (高さ y) から、描画する折れ線と先端の位置を求める純関数
 // y は 0 (上端) 〜 rowCount (下端) の行数。全員が同じ y で進めば、全員が同時に着く
 import { RUNG_CROSS_ROWS } from './amidakujiConstants'

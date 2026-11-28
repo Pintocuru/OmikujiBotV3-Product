@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/composables/useRevealAnimation.ts
+// products/src/console/control/Amidakuji/composables/useRevealAnimation.ts
 // 発表のアニメーション。requestAnimationFrame で、全員(または一人)の高さ y を同じ速さで進める
 import { computed, onBeforeUnmount, ref, shallowRef, type Ref } from 'vue'
 import { FOLLOW_DURATION_SEC, type FollowSpeed } from '../scripts/amidakujiConstants'

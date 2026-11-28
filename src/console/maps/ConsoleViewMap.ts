@@ -1,3 +1,4 @@
+// products/src/console/maps/ConsoleViewMap.ts
 import type { ConsoleViewMeta } from '@/console/types'
 
 export const privateConsoleViewMap: Record<string, ConsoleViewMeta> = {

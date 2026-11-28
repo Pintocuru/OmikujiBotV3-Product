@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/board.ts
+// products/src/console/game/OshikuraChain/render/draw/board.ts
 // 盤面の背景とマス目
 import { CELL_PX } from '../../scripts/oshikuraChainConstants'
 import type { GridSize } from '../../scripts/oshikuraChainEngine'

@@ -1,4 +1,4 @@
-// src/ui/counter/LifeHourglass/composables/useSandAccumulator.ts
+// products/src/ui/counter/LifeHourglass/composables/useSandAccumulator.ts
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useStreamCounters } from '@/ui/common/useStreamCounters'
 import { useAppStore } from '@/generator/stores/useAppStore'

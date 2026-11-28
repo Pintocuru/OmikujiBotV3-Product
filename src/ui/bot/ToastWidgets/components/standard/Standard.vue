@@ -1,4 +1,4 @@
-<!-- src/ui/bot/ToastWidgets/components/standard/Standard.vue -->
+<!-- products/src/ui/bot/ToastWidgets/components/standard/Standard.vue -->
 <template>
   <div class="my-1 flex items-end gap-2" :class="showToastsOnRight ? 'flex-row-reverse' : 'flex-row'">
     <!-- アイコン -->

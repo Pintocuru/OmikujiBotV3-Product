@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/payoutCalculator.ts
+// products/src/games/scripts/game/MultiplyBonanza/payoutCalculator.ts
 import { GAME_CONFIG, SYMBOLS, GameResult } from './gameConfig'
 
 /**

@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/meta.ts
+// products/src/games/scripts/game/GoogolClover/meta.ts
 import type { GameOutputVariable, GameScriptMeta } from '@/games/types'
 
 export const OUTPUT_SCORE: GameOutputVariable = { name: 'googolclover_score', perUser: true }

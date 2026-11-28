@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/composables/useMessageTransition.ts
+// products/src/ui/bot/FlashBanner/composables/useMessageTransition.ts
 import { ref, watch } from 'vue'
 import { useMotion } from '@vueuse/motion'
 

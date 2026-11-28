@@ -1,4 +1,4 @@
-// packages/2026-Q4/LifeHourglass/main.ts
+// products/packages/2026-Q4/LifeHourglass/main.ts
 import App from '@/generator/App.vue'
 import { createAppOneSDK } from '@/common/EntryCore/core'
 import '@assets/styles/DaisyUiObs.css'

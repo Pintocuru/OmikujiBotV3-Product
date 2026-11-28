@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/codex.ts
+// products/src/console/game/WordAlchemy/scripts/codex.ts
 // 図鑑のデータと更新 (純粋関数)。図鑑は鍋ごとに持ち、キーは「鍋 + 変わらないアイテム ID」(名前ではない)。
 // 1 つの枠には、名前・素材元 (材料のことばと、出した視聴者名)・発見日時だけを持つ (回数・履歴は持たない)
 import { z } from 'zod'

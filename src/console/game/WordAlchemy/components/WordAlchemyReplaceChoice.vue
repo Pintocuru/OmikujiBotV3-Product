@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyReplaceChoice.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyReplaceChoice.vue -->
 <!-- すでに図鑑にある枠へ、また同じアイテムが出たときの、新旧の選択。盤面の上に出す (盤面は止まらない)。
      選ばずに閉じる (×・Esc) と、古いほうが残る。煮込みの確認 (盤面の下) が出ているときは、Esc は確認が使うので受けない -->
 <template>

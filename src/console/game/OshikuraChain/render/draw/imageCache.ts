@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/imageCache.ts
+// products/src/console/game/OshikuraChain/render/draw/imageCache.ts
 // アイコン画像の読み込みと保持 (読み込み中・失敗は null)
 
 /** URL ごとに、画像を 1 回だけ読み込んで持つ */

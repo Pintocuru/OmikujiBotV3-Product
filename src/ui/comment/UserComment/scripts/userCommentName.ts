@@ -1,4 +1,4 @@
-// src/ui/comment/UserComment/scripts/userCommentName.ts
+// products/src/ui/comment/UserComment/scripts/userCommentName.ts
 import type { UserCommentNameMode } from '@product/types/ui'
 
 export const ANONYMOUS_NAME = '名無しさん'

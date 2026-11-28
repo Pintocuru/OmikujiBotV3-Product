@@ -1,4 +1,4 @@
-// src/ui/user/LuckyDraw/LuckyDrawRegistry.ts
+// products/src/ui/user/LuckyDraw/LuckyDrawRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

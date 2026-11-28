@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/participantIcon.ts
+// products/src/console/game/OshikuraChain/render/draw/participantIcon.ts
 import { CELL_PX, MAX_FOOTPRINT } from '../../scripts/oshikuraChainConstants'
 import { footprintOf, sizeScaleOf, type ParticipantIcon } from '../../scripts/oshikuraChainEngine'
 import type { ParticipantIconKind } from '../../scripts/participantIconTraits'

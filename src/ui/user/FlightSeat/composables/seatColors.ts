@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/composables/seatColors.ts
+// products/src/ui/user/FlightSeat/composables/seatColors.ts
 import type { CharacterColorType } from '@/types/OmikujiData/'
 
 /**

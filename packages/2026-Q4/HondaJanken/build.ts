@@ -1,4 +1,4 @@
-// packages/2026-Q4/HondaJanken/build.ts
+// products/packages/2026-Q4/HondaJanken/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

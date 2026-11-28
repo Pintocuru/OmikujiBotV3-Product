@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/stage/popupLayer.ts
+// products/src/console/game/WordAlchemy/render/stage/popupLayer.ts
 // 浮かぶ文字 (演出)。出す (add) と進める (sync) だけ。何を出すかは effectPresets.ts が決め、Stage が渡す
 import { Actor, Canvas, vec } from 'excalibur'
 import type { Engine } from 'excalibur'

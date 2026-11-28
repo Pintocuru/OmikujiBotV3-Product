@@ -1,4 +1,4 @@
-<!-- src/console/game/OshikuraChain/components/OshikuraChainTitle.vue -->
+<!-- products/src/console/game/OshikuraChain/components/OshikuraChainTitle.vue -->
 <!-- タイトル画面。星間旅行の背景にタイトル画像を重ね、クリックでメニューを開く -->
 <template>
   <button

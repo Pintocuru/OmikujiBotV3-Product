@@ -1,4 +1,4 @@
-<!-- src/ui/game/LiverBingo/components/LiverBingoBoard.vue -->
+<!-- products/src/ui/game/LiverBingo/components/LiverBingoBoard.vue -->
 <template>
   <div class="lb-root" :style="rootStyle">
     <LiverBingoGrid

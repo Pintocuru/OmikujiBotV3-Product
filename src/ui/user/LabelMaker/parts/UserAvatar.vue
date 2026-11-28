@@ -1,4 +1,4 @@
-<!-- src/ui/user/LabelMaker/parts/UserAvatar.vue -->
+<!-- products/src/ui/user/LabelMaker/parts/UserAvatar.vue -->
 <template>
   <img
     :src="src"

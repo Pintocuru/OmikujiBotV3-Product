@@ -1,4 +1,4 @@
-// src/games/scripts/game/HugEmAll/params.ts
+// products/src/games/scripts/game/HugEmAll/params.ts
 import { z } from 'zod'
 
 /**

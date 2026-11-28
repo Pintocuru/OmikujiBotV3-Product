@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/editor/CookieCounterEditor.vue -->
+<!-- products/src/ui/counter/CookieCounter/editor/CookieCounterEditor.vue -->
 <template>
   <!-- プレビュー -->
   <CookieCounterPreview :cookieCounter="cookieCounter" :variable-labels="variableInput" />

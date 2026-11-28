@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/composables/useTickerLoop.ts
+// products/src/ui/bot/FlashBanner/composables/useTickerLoop.ts
 import { computed, type CSSProperties } from 'vue'
 import { FLASH_BANNER_SCROLL_SPEED } from '@product/types/ui'
 

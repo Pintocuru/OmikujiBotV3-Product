@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/FlightSeatRegistry.ts
+// products/src/ui/user/FlightSeat/FlightSeatRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

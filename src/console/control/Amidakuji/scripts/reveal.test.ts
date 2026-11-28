@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/reveal.test.ts
+// products/src/console/control/Amidakuji/scripts/reveal.test.ts
 import { describe, expect, it } from 'vitest'
 import { traceLadder, type Rung } from './ladder'
 import { crossingsOf, pointAt, polylineUpTo } from './trace'

@@ -1,4 +1,4 @@
-// src/types/OmikujiData/ui/schemas/game.ts
+// products/src/types/OmikujiData/ui/schemas/game.ts
 import { DeadAirSchema, LiverBingoSchema } from '@product/types/ui/game'
 import { GameRankingSchema } from '@/types/ui/game'
 

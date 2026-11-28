@@ -1,4 +1,4 @@
-<!-- src/ui/counter/SnipeTimer/editor/SnipeTimerEditor.vue -->
+<!-- products/src/ui/counter/SnipeTimer/editor/SnipeTimerEditor.vue -->
 <template>
   <!-- プレビュー(クリックで実際に操作できる) -->
   <HudPreview>

@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/editor/packs/useLiverBingoPacks.ts
+// products/src/ui/game/LiverBingo/editor/packs/useLiverBingoPacks.ts
 import { ref } from 'vue'
 import axios from 'axios'
 import {

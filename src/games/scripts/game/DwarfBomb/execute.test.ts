@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/execute.test.ts
+// products/src/games/scripts/game/DwarfBomb/execute.test.ts
 import { describe, expect, it } from 'vitest'
 import { ExecuteScript } from './execute'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'

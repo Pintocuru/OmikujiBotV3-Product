@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/alchemy.test.ts
+// products/src/console/game/WordAlchemy/ai/alchemy.test.ts
 import { describe, expect, it } from 'vitest'
 import { POT_KEYS, potMap } from '../maps/WordAlchemyPotMap'
 import { ALCHEMY_NAME_MAX, PRESSURE_POT_NAME_LENGTH } from '../scripts/wordAlchemyConstants'

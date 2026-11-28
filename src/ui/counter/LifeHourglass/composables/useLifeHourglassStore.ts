@@ -1,4 +1,4 @@
-// src/ui/counter/LifeHourglass/composables/useLifeHourglassStore.ts
+// products/src/ui/counter/LifeHourglass/composables/useLifeHourglassStore.ts
 import { defineStore } from 'pinia'
 
 /**

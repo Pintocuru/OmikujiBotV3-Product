@@ -1,4 +1,4 @@
-<!-- src/ui/user/LuckyDraw/components/standard/TopStars.vue -->
+<!-- products/src/ui/user/LuckyDraw/components/standard/TopStars.vue -->
 <!-- 当選者を 1 位(王冠つき・大きく)と 2 位以降(横並び)で表示する(旧 WinnerGroup の topStars) -->
 <template>
   <div class="relative p-4">

@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyTitle.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyTitle.vue -->
 <!-- タイトル。盤面に重ねて表示し、スタートで消える -->
 <template>
   <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-black/70 text-center">

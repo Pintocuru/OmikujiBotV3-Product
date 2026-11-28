@@ -1,4 +1,4 @@
-<!-- src/ui/counter/SnipeTimer/SnipeTimer.vue -->
+<!-- products/src/ui/counter/SnipeTimer/SnipeTimer.vue -->
 <template>
   <SnipeTimerSelector
     :settings="settings"

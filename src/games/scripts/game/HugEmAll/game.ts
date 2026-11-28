@@ -1,4 +1,4 @@
-// src/games/scripts/game/HugEmAll/game.ts
+// products/src/games/scripts/game/HugEmAll/game.ts
 import {
   MAX_WIN,
   ATTACKS_PER_TURN,

@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/composables/useFlightSeatLayout.ts
+// products/src/ui/user/FlightSeat/composables/useFlightSeatLayout.ts
 import { computed, type Ref } from 'vue'
 import type { FlightSeatType } from '@product/types/ui'
 import { getFlightSeatComponent } from '../FlightSeatRegistry'

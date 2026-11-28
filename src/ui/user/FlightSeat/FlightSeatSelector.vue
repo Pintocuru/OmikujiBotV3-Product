@@ -1,4 +1,4 @@
-<!-- src/ui/user/FlightSeat/FlightSeatSelector.vue -->
+<!-- products/src/ui/user/FlightSeat/FlightSeatSelector.vue -->
 <template>
   <div
     class="flex"

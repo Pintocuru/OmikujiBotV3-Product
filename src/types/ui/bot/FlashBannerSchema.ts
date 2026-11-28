@@ -1,4 +1,4 @@
-// src/types/ui/bot/FlashBannerSchema.ts
+// products/src/types/ui/bot/FlashBannerSchema.ts
 import { z } from 'zod'
 import { normalizedObject } from '@/types/core'
 import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'

@@ -1,4 +1,4 @@
-// src/ui/counter/LifeHourglass/LifeHourglassRegistry.ts
+// products/src/ui/counter/LifeHourglass/LifeHourglassRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

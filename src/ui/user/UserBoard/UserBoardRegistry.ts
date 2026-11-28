@@ -1,4 +1,4 @@
-// src/ui/user/UserBoard/UserBoardRegistry.ts
+// products/src/ui/user/UserBoard/UserBoardRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

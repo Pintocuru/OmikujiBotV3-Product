@@ -1,4 +1,4 @@
-<!-- src/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue -->
+<!-- products/src/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue -->
 <template>
   <HudPreview maxHeightClass="">
     <div class="flex justify-center" :class="[fontFamily]">

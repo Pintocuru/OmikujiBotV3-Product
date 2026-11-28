@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/parts/LabelText.vue -->
+<!-- products/src/ui/counter/CookieCounter/parts/LabelText.vue -->
 <template>
   <!-- アイコン -->
   <component :is="label" v-if="isComponent" class="w-8 h-8" />

@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/composables/bingoItems.ts
+// products/src/ui/game/LiverBingo/composables/bingoItems.ts
 import type { LiverBingoItemType, LiverBingoSeedType } from '@product/types/ui'
 
 /** お題が 1 件も無いときのマス */

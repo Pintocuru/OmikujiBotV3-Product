@@ -1,4 +1,4 @@
-// server/core/handlers/bingoPatternHandler.ts
+// products/server/core/handlers/bingoPatternHandler.ts
 // ライバービンゴの保存パターン (1 パターン = 1 ファイル: bingo-patterns/<id>.json)
 import { ApiResult } from '@server/types'
 import * as fileSystem from '@server/core/services/fileSystemService'

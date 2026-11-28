@@ -1,4 +1,4 @@
-// src/ui/user/LabelMaker/components/standard/register.ts
+// products/src/ui/user/LabelMaker/components/standard/register.ts
 import type { LabelMakerComponentOf } from '@product/types/ui'
 import { registerLabelMakerComponents, type LabelMakerUiComponent } from '../../LabelMakerRegistry'
 

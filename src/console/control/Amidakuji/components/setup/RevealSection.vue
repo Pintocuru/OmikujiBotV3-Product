@@ -1,4 +1,4 @@
-<!-- src/console/control/Amidakuji/components/setup/RevealSection.vue -->
+<!-- products/src/console/control/Amidakuji/components/setup/RevealSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
     <div class="font-bold text-sm">発表設定</div>

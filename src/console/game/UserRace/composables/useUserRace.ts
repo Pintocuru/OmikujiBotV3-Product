@@ -1,4 +1,4 @@
-// src/console/game/UserRace/composables/useUserRace.ts
+// products/src/console/game/UserRace/composables/useUserRace.ts
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { gameStateApi } from '@/manager/services/gameStateApi'

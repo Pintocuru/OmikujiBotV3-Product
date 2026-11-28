@@ -1,4 +1,4 @@
-// src/ui/bot/LiveClock/notifyLiveClockComponentIssue.ts
+// products/src/ui/bot/LiveClock/notifyLiveClockComponentIssue.ts
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 
 const notifiedIds = new Set<string>()

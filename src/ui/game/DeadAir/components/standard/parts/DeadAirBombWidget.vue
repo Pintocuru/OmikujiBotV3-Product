@@ -1,4 +1,4 @@
-<!-- src/ui/game/DeadAir/components/standard/parts/DeadAirBombWidget.vue -->
+<!-- products/src/ui/game/DeadAir/components/standard/parts/DeadAirBombWidget.vue -->
 <template>
   <div
     class="relative flex items-center justify-center w-[400px] h-[400px]"

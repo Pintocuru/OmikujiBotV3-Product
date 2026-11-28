@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/stepBuilder.ts
+// products/src/games/scripts/game/GoogolClover/sub/stepBuilder.ts
 import { ScenarioStepType, ScenarioStepMessageSchema } from '@/types/OmikujiData'
 
 /**

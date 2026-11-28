@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/ladder.test.ts
+// products/src/console/control/Amidakuji/scripts/ladder.test.ts
 import { describe, expect, it } from 'vitest'
 import { canPlaceRung, generateAutoRungs, toggleRung, traceAll, traceLadder, type Rung } from './ladder'
 import { generateShuffledGoals, type PrizeInput } from './goals'

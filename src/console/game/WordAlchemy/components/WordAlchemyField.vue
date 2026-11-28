@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyField.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyField.vue -->
 <!-- 盤面の表示。Excalibur の起動と破棄だけを担当する (進行・描画は ../render/WordAlchemyStage.ts)。画面の大きさに合わせて縮尺が変わる -->
 <template>
   <div class="h-full w-full">

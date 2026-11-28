@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/DeadAirRegistry.ts
+// products/src/ui/game/DeadAir/DeadAirRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

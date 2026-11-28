@@ -1,4 +1,4 @@
-<!-- src/console/game/UserRace/UserRace.vue -->
+<!-- products/src/console/game/UserRace/UserRace.vue -->
 <!-- ユーザーレース: ユーザーリストから最大8人が走り、結果をゲームログに記録する。別ウィンドウで開き、OBS でキャプチャする -->
 <!-- 画面の部品: RaceTrack / RaceResult / RaceControls。ここは組み立てと状態の受け渡しだけ -->
 <template>

@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/effectPresets.test.ts
+// products/src/console/game/WordAlchemy/render/effectPresets.test.ts
 import { describe, expect, it } from 'vitest'
 import {
   playBrewDone,

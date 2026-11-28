@@ -1,4 +1,4 @@
-<!-- src/ui/user/UserBoard/components/standard/TeamBar.vue -->
+<!-- products/src/ui/user/UserBoard/components/standard/TeamBar.vue -->
 <!-- チームの得点 (チーム色ごとのバー) -->
 <template>
   <div v-if="bars.length > 0" class="flex flex-col gap-2 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">

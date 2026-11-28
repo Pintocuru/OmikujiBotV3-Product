@@ -1,4 +1,4 @@
-<!-- src/console/control/Amidakuji/components/LadderBoard.vue -->
+<!-- products/src/console/control/Amidakuji/components/LadderBoard.vue -->
 <template>
   <div
     ref="containerRef"

@@ -1,4 +1,4 @@
-<!-- src/ui/bot/LiveClock/editor/LiveClockEditor.vue -->
+<!-- products/src/ui/bot/LiveClock/editor/LiveClockEditor.vue -->
 <template>
   <!-- プレビュー -->
   <LiveClockPreview :settings="liveClock" />

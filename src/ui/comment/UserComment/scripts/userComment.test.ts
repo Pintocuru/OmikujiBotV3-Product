@@ -1,4 +1,4 @@
-// src/ui/comment/UserComment/scripts/userComment.test.ts
+// products/src/ui/comment/UserComment/scripts/userComment.test.ts
 import { describe, expect, it } from 'vitest'
 import type { BotMessageBubbleType } from '@product/types/generator'
 import { ANONYMOUS_NAME, anonymousId, resolveCommentName } from './userCommentName'

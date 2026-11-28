@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/components/standard/register.ts
+// products/src/ui/user/FlightSeat/components/standard/register.ts
 import type { FlightSeatComponentOf } from '@product/types/ui'
 import {
   registerFlightSeatComponents,

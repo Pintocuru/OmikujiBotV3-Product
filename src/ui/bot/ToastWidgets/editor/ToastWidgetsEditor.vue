@@ -1,4 +1,4 @@
-<!-- src/ui/bot/ToastWidgets/editor/ToastWidgetsEditor.vue -->
+<!-- products/src/ui/bot/ToastWidgets/editor/ToastWidgetsEditor.vue -->
 <template>
   <!-- サンプル表示 -->
   <HudPreview>

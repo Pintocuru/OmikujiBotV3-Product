@@ -1,4 +1,4 @@
-<!-- src/ui/user/LuckyDraw/parts/HistoryButton.vue -->
+<!-- products/src/ui/user/LuckyDraw/parts/HistoryButton.vue -->
 <template>
   <div class="absolute top-0 right-0 z-50" @mouseenter="isHovered = true" @mouseleave="isHovered = false" @click.stop>
     <!-- 履歴ボタン -->

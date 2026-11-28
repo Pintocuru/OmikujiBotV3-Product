@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/word.ts
+// products/src/console/game/OshikuraChain/render/draw/word.ts
 // ことば (白い札と、消えるまでの円グラフ)
 import { CELL_PX } from '../../scripts/oshikuraChainConstants'
 import type { Word } from '../../scripts/oshikuraChainEngine'

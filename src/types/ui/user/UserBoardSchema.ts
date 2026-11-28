@@ -1,4 +1,4 @@
-// src/types/ui/user/UserBoardSchema.ts
+// products/src/types/ui/user/UserBoardSchema.ts
 import { normalizedObject } from '@/types/core'
 import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'
 import { z } from 'zod'

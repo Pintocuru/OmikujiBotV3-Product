@@ -1,4 +1,4 @@
-<!-- src/ui/counter/LifeHourglass/editor/LifeHourglassEditor.vue -->
+<!-- products/src/ui/counter/LifeHourglass/editor/LifeHourglassEditor.vue -->
 <template>
   <!-- プレビュー -->
   <HudPreview>

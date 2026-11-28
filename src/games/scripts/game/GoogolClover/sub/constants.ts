@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/constants.ts
+// products/src/games/scripts/game/GoogolClover/sub/constants.ts
 
 /** 目標桁数 */
 export const GOAL_EXPONENT = 100

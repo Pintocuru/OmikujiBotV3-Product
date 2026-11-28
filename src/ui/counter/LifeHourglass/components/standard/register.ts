@@ -1,4 +1,4 @@
-// src/ui/counter/LifeHourglass/components/standard/register.ts
+// products/src/ui/counter/LifeHourglass/components/standard/register.ts
 import type { LifeHourglassComponentOf } from '@product/types/ui'
 import { registerLifeHourglassComponents, type LifeHourglassUiComponent } from '../../LifeHourglassRegistry'
 

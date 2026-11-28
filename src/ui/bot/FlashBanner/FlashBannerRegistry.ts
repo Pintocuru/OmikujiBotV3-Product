@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/FlashBannerRegistry.ts
+// products/src/ui/bot/FlashBanner/FlashBannerRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

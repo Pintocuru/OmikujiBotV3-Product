@@ -1,4 +1,4 @@
-// src/games/scripts/tool/FortuneRanking/execute.ts
+// products/src/games/scripts/tool/FortuneRanking/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepVariableSchema } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult } from '@/games/types'

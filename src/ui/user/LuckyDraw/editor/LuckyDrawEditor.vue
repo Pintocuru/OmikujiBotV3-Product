@@ -1,4 +1,4 @@
-<!-- src/ui/user/LuckyDraw/editor/LuckyDrawEditor.vue -->
+<!-- products/src/ui/user/LuckyDraw/editor/LuckyDrawEditor.vue -->
 <template>
   <!-- プレビュー(クリックで抽選できる。参加者はダミー) -->
   <HudPreview>

@@ -1,4 +1,4 @@
-// src/ui/user/UserBoard/components/standard/register.ts
+// products/src/ui/user/UserBoard/components/standard/register.ts
 import type { BoardComponentOf } from '@product/types/ui'
 import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
 

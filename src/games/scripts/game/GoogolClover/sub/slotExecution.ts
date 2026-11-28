@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/slotExecution.ts
+// products/src/games/scripts/game/GoogolClover/sub/slotExecution.ts
 import { SPINS, REWARD_TABLE, FAILURE_RATE } from './constants'
 import type { SlotExecutionResult, UserState } from './types'
 

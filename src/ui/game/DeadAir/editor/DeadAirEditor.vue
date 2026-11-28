@@ -1,4 +1,4 @@
-<!-- src/ui/game/DeadAir/editor/DeadAirEditor.vue -->
+<!-- products/src/ui/game/DeadAir/editor/DeadAirEditor.vue -->
 <template>
   <!-- プレビュー -->
   <HudPreview>

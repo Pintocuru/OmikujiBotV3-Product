@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/composables/DefaultLabels.ts
+// products/src/ui/counter/CookieCounter/composables/DefaultLabels.ts
 import type { Component } from 'vue'
 import { StreamDefaultKey } from '@product/types/ui'
 import {

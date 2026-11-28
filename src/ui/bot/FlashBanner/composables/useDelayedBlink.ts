@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/composables/useDelayedBlink.ts
+// products/src/ui/bot/FlashBanner/composables/useDelayedBlink.ts
 import { ref } from 'vue'
 
 export interface UseDelayedBlinkOptions {

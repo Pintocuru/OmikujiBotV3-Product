@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/stage/stageTypes.ts
+// products/src/console/game/WordAlchemy/render/stage/stageTypes.ts
 // 盤面の契約 (外から使う型) と、中の「ことば」の型。WordAlchemyStage.ts から分離した (import 元は WordAlchemyStage.ts でもこのファイルでもよい)
 import type { Actor } from 'excalibur'
 import type { PotLook } from '../../maps/WordAlchemyPotMap'

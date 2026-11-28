@@ -1,4 +1,4 @@
-// src/console/game/UserRace/scripts/raceEngine.ts
+// products/src/console/game/UserRace/scripts/raceEngine.ts
 // ユーザーレースの進行を決める純粋関数 (画面・通信・時計に依存しない。乱数だけを外から渡す)
 import type { GameLogType, UserListItemType } from '@/types/api'
 

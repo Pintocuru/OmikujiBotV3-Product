@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/scripts/oshikuraChainGift.ts
+// products/src/console/game/OshikuraChain/scripts/oshikuraChainGift.ts
 // ギフト効果の純粋関数 (金額 → 保護時間・冷却量・表示色)
 import { GIFT_COOL_PRICE_UNIT, GIFT_PROTECT_TIERS } from './oshikuraChainConstants'
 

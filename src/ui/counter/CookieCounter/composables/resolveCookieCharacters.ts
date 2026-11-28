@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/composables/resolveCookieCharacters.ts
+// products/src/ui/counter/CookieCounter/composables/resolveCookieCharacters.ts
 import type { useCharacters } from '@/common/characters/useCharacters'
 import type { CookieCounterType, ShownCharacter } from '@product/types/ui'
 

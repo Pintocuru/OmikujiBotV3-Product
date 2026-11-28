@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/params.ts
+// products/src/games/scripts/game/DwarfBomb/params.ts
 import { z } from 'zod'
 
 /**

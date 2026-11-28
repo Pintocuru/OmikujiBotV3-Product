@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/WordAlchemyStage.ts
+// products/src/console/game/WordAlchemy/render/WordAlchemyStage.ts
 // 盤面。Excalibur のアクターがそのままゲームの状態になる (進行と、外とのやりとりを、ここ 1 か所で持つ)。
 // 外との契約 (型)・寸法と座標の補助・演出の層 (浮かぶ文字・完成のカード) は、stage/ に分離した。
 // 非表示の間は rAF が止まり、再表示の最初のフレームも Excalibur が丸める (200ms 超は 1ms) ので、ゲームも止まる

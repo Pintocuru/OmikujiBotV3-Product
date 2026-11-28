@@ -1,4 +1,4 @@
-// src/games/scripts/game/HugEmAll/gameConfig.ts
+// products/src/games/scripts/game/HugEmAll/gameConfig.ts
 
 // ゲーム設定
 export const MAX_WIN = 20000

@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/itemIcon.ts
+// products/src/console/game/WordAlchemy/scripts/itemIcon.ts
 // アイテムのアイコン (DiceBear の HTTP API の URL)。分類でスタイルを変え、名前を種にして、完成品の色 (k) を当てはめる。
 // 生物: Initial Face / 食物: Slice / 道具: Icons / ガラクタ: Identicon (ライセンスは CREDITS.md)
 import { getDiceBearUrl } from '@/common/DiceBear/getDiceBearUrl'

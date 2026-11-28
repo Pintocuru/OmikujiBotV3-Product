@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/utils.ts
+// products/src/games/scripts/game/GoogolClover/sub/utils.ts
 import { DECIMAL_PLACES } from './constants'
 
 /**

@@ -1,4 +1,4 @@
-// src/ui/bot/ToastWidgets/ToastWidgetsRegistry.ts
+// products/src/ui/bot/ToastWidgets/ToastWidgetsRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

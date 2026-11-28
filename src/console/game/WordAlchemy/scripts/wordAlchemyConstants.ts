@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/wordAlchemyConstants.ts
+// products/src/console/game/WordAlchemy/scripts/wordAlchemyConstants.ts
 // 言葉の錬金術の定数。マス目・鍋の位置・時間は、ここだけを変える
 
 // ---- マス目 (横 12 × 縦 8。どちらも偶数なので、2 × 2 の鍋がちょうど中央に置ける) ----

@@ -1,4 +1,4 @@
-// src/manager/services/bingoApi.ts
+// products/src/manager/services/bingoApi.ts
 import { API_ACTION } from '@server/api/actions'
 import {
   ListBingoPatternsResponseSchema,

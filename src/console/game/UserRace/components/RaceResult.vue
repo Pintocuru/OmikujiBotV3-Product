@@ -1,4 +1,4 @@
-<!-- src/console/game/UserRace/components/RaceResult.vue -->
+<!-- products/src/console/game/UserRace/components/RaceResult.vue -->
 <!-- レース結果 (1〜3位) -->
 <template>
   <div class="rounded-box bg-base-100 p-6 text-base-content shadow-2xl">

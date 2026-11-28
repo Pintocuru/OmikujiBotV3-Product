@@ -1,4 +1,4 @@
-// src/ui/user/UserBoard/parts/boardStyle.ts
+// products/src/ui/user/UserBoard/parts/boardStyle.ts
 import type { DaisyUIColorType } from '@/types/core'
 import type { UserBoardType } from '@product/types/ui'
 

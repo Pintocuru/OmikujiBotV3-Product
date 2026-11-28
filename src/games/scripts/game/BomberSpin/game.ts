@@ -1,4 +1,4 @@
-// src/games/scripts/game/BomberSpin/game.ts
+// products/src/games/scripts/game/BomberSpin/game.ts
 
 // ゲーム結果のインターフェース定義
 interface GameResult {

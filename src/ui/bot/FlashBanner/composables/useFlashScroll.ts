@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/composables/useFlashScroll.ts
+// products/src/ui/bot/FlashBanner/composables/useFlashScroll.ts
 import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import type { FlashBannerType } from '@product/types/ui'
 import { FLASH_BANNER_SCROLL_SPEED } from '@product/types/ui'

@@ -1,4 +1,4 @@
-<!-- src/ui/bot/ToastWidgets/components/standard/Card.vue -->
+<!-- products/src/ui/bot/ToastWidgets/components/standard/Card.vue -->
 <template>
   <div class="flex items-center gap-3 my-1">
     <div

@@ -1,4 +1,4 @@
-// src/games/scripts/game/HugEmAll/meta.ts
+// products/src/games/scripts/game/HugEmAll/meta.ts
 import type { GameOutputVariable, GameScriptMeta } from '@/games/types'
 import { gameModes } from './params'
 

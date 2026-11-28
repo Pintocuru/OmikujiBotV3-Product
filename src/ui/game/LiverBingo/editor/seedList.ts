@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/editor/seedList.ts
+// products/src/ui/game/LiverBingo/editor/seedList.ts
 import {
   LiverBingoItemSchema,
   LiverBingoSeedSchema,

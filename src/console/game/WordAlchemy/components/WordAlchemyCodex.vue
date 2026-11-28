@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyCodex.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyCodex.vue -->
 <!-- 図鑑 (鍋ごとのタブ)。分類順 (行) × 色のパレット順 (列) に並べる。未発見は「？」、発見済みは DiceBear のアイコンと名前。
      ホバー (DaisyUI の tooltip) で、名前と素材元 (材料のことばと、出した視聴者) を見られる -->
 <template>

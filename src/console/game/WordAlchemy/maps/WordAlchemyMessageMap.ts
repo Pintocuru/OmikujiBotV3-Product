@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/maps/WordAlchemyMessageMap.ts
+// products/src/console/game/WordAlchemy/maps/WordAlchemyMessageMap.ts
 // 画面に出す文言
 export const wordAlchemyMessages = {
   title: '言葉の錬金術',

@@ -1,4 +1,4 @@
-// src/ui/user/LuckyDraw/composables/pickRandom.ts
+// products/src/ui/user/LuckyDraw/composables/pickRandom.ts
 
 type Random = () => number
 

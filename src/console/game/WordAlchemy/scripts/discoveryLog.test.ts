@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/discoveryLog.test.ts
+// products/src/console/game/WordAlchemy/scripts/discoveryLog.test.ts
 import { describe, expect, it } from 'vitest'
 import { buildDiscoveryLogs, DISCOVERY_SCORE } from './discoveryLog'
 

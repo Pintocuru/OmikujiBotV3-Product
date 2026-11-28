@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/maps/WordAlchemyColorMap.ts
+// products/src/console/game/WordAlchemy/maps/WordAlchemyColorMap.ts
 // 色の名前 → 表示用の色 (画像のないアイテムを、色の四角で代用するときに使う)
 import type { AlchemyColor } from '../ai/alchemyTypes'
 

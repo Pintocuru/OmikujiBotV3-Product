@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/editor/CookieCounterPreview.vue -->
+<!-- products/src/ui/counter/CookieCounter/editor/CookieCounterPreview.vue -->
 <template>
   <HudPreview :defaultScale="0.8">
     <div :class="[fontFamily]">

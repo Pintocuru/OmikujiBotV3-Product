@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/wordPartySelector.ts
+// products/src/games/scripts/game/MultiplyBonanza/wordPartySelector.ts
 import { GameResult } from './gameConfig'
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData'
 

@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/resultBuilder.ts
+// products/src/games/scripts/game/GoogolClover/sub/resultBuilder.ts
 import { CURRENCY_SYMBOL, GOAL_EXPONENT } from './constants'
 import { BotMessageRankingType } from '@product/types/generator'
 import type { UserState, SlotExecutionResult, GameExecutionResult } from './types'

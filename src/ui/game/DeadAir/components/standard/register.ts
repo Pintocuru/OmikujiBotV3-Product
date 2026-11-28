@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/components/standard/register.ts
+// products/src/ui/game/DeadAir/components/standard/register.ts
 import type { DeadAirComponentOf } from '@product/types/ui'
 import { registerDeadAirComponents, type DeadAirUiComponent } from '../../DeadAirRegistry'
 

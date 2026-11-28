@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/composables/useOshikuraChainConfig.ts
+// products/src/console/game/OshikuraChain/composables/useOshikuraChainConfig.ts
 // コンフィグの読み込み・編集・保存 (サーバーの game-configs/oshikuraChain.json)
 import { reactive, ref } from 'vue'
 import { gameConfigApi } from '@/manager/services/gameConfigApi'

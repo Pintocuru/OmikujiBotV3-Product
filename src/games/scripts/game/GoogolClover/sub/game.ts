@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/sub/game.ts
+// products/src/games/scripts/game/GoogolClover/sub/game.ts
 import type { UserState, GameExecutionResult } from './types'
 import { executeSlotSpins } from './slotExecution'
 import { buildGameResult } from './resultBuilder'

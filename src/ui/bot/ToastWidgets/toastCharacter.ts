@@ -1,4 +1,4 @@
-// src/ui/bot/ToastWidgets/toastCharacter.ts
+// products/src/ui/bot/ToastWidgets/toastCharacter.ts
 import type { CharacterType } from '@/types/OmikujiData'
 
 const hasSrc = (src?: string[]) => (src ?? []).some((p) => p && p.trim() !== '')

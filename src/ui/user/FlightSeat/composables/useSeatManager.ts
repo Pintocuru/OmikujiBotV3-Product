@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/composables/useSeatManager.ts
+// products/src/ui/user/FlightSeat/composables/useSeatManager.ts
 import { ref, computed, type Ref } from 'vue'
 import type { UserNameType } from '@/types/OmikenComment'
 import type { UserStatsRecord } from '@/types/api'

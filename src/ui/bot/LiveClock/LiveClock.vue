@@ -1,4 +1,4 @@
-<!-- src/ui/bot/LiveClock/LiveClock.vue -->
+<!-- products/src/ui/bot/LiveClock/LiveClock.vue -->
 <template>
   <LiveClockSelector
     :settings="settings"

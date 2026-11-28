@@ -1,4 +1,4 @@
-// src/i18n/ui/UiSettingsCoreMessages.ts
+// products/src/i18n/ui/UiSettingsCoreMessages.ts
 // UI 設定の翻訳: common / characterStage / lifeHourglass / slots
 export const uiSettingsCore = {
   ja: {

@@ -1,4 +1,4 @@
-// src/games/scripts/game/BomberSpin/meta.ts
+// products/src/games/scripts/game/BomberSpin/meta.ts
 import type { GameOutputVariable, GameScriptMeta } from '@/games/types'
 import { symbol } from './params'
 

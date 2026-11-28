@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/meta.ts
+// products/src/games/scripts/game/MultiplyBonanza/meta.ts
 import type { GameOutputVariable, GameScriptMeta } from '@/games/types'
 import { suika } from './params'
 

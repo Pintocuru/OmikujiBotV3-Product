@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/goals.ts
+// products/src/console/control/Amidakuji/scripts/goals.ts
 // ゴール(当たり・はずれ)の生成・シャッフル・検証
 
 import { DEFAULT_LOSE_LABEL } from './amidakujiConstants'

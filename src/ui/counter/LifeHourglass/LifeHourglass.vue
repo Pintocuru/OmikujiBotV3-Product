@@ -1,4 +1,4 @@
-<!-- src/ui/counter/LifeHourglass/LifeHourglass.vue -->
+<!-- products/src/ui/counter/LifeHourglass/LifeHourglass.vue -->
 <template>
   <LifeHourglassSelector
     :settings="settings"

@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/composables/useLiverBingoSync.ts
+// products/src/ui/game/LiverBingo/composables/useLiverBingoSync.ts
 import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { bingoApi } from '@product/manager/services/bingoApi'
 import type { LiverBingoCommandType, LiverBingoSnapshotType } from '@product/types/api'

@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/stageSounds.ts
+// products/src/console/game/OshikuraChain/render/stageSounds.ts
 // 効果音の一覧。素材は assets/sounds/core/ か assets/sounds/core_more/ のものだけを使う (配布後は sounds/core/ ・ sounds/core_more/)。
 // ファイル名を変えるときは、ここだけを変える。ファイルがなくても、その音が鳴らないだけでゲームは動く
 export type SoundKey =

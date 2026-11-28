@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/codex.test.ts
+// products/src/console/game/WordAlchemy/scripts/codex.test.ts
 import { describe, expect, it } from 'vitest'
 import { itemList } from '../maps/WordAlchemyItemMap'
 import {

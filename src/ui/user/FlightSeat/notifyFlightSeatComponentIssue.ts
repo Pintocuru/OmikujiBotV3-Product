@@ -1,4 +1,4 @@
-// src/ui/user/FlightSeat/notifyFlightSeatComponentIssue.ts
+// products/src/ui/user/FlightSeat/notifyFlightSeatComponentIssue.ts
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 
 const notifiedIds = new Set<string>()

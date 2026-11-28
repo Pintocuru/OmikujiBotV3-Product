@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/game.ts
+// products/src/games/scripts/game/MultiplyBonanza/game.ts
 import { GAME_CONFIG, GameResult, TOTAL_WEIGHT } from './gameConfig'
 import { ReelGenerator } from './reelGenerator'
 import { PayoutCalculator } from './payoutCalculator'

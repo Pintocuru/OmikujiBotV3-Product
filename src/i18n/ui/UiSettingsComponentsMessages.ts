@@ -1,4 +1,4 @@
-// src/i18n/ui/UiSettingsComponentsMessages.ts
+// products/src/i18n/ui/UiSettingsComponentsMessages.ts
 // UI 設定の翻訳: kujibikiPanel / gameRanking / cookieCounter / fontFamily / layout / unused / editorSections
 export const uiSettingsComponents = {
   ja: {

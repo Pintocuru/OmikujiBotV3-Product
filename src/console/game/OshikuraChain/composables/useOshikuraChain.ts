@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/composables/useOshikuraChain.ts
+// products/src/console/game/OshikuraChain/composables/useOshikuraChain.ts
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'

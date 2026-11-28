@@ -1,4 +1,4 @@
-// src/i18n/ui/UiSettingsDisplayMessages.ts
+// products/src/i18n/ui/UiSettingsDisplayMessages.ts
 // UI 設定の翻訳: userBoard / toastWidgets / commentBubble / counterSelector / liveClock
 export const uiSettingsDisplay = {
   ja: {

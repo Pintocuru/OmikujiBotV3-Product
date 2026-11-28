@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/CookieCounterSelector.vue -->
+<!-- products/src/ui/counter/CookieCounter/CookieCounterSelector.vue -->
 <template>
   <div class="w-full bg-base-100 transparent-bg">
     <div v-if="allKeys.length === 0" class="flex flex-col items-center">

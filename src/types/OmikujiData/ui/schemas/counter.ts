@@ -1,4 +1,4 @@
-// src/types/OmikujiData/ui/schemas/counter.ts
+// products/src/types/OmikujiData/ui/schemas/counter.ts
 import { CookieCounterSchema, LifeHourglassSchema, SnipeTimerSchema } from '@product/types/ui/counter'
 
 /** counter カテゴリの UI スキーマ */

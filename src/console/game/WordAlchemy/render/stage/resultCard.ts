@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/stage/resultCard.ts
+// products/src/console/game/WordAlchemy/render/stage/resultCard.ts
 // 完成品のカード (名前と、新種・既発見の表示) を出して、しばらくして消す。名前が長いときは、折り返す
 import { Actor, Canvas, vec } from 'excalibur'
 import type { Engine } from 'excalibur'

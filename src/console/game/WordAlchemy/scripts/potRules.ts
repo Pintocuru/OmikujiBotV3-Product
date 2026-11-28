@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/potRules.ts
+// products/src/console/game/WordAlchemy/scripts/potRules.ts
 // 鍋の規則 (純粋関数): 煮込みに使う鍋の決定
 import { POT_KEYS, potMap, type PotKey } from '../maps/WordAlchemyPotMap'
 

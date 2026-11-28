@@ -1,3 +1,4 @@
+// products/src/maps/OmikujiData/ui/UiKindMap.ts
 import type { UiKind } from '@/types/OmikujiData'
 import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 

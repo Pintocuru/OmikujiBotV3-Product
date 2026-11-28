@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/stage/stageGeometry.ts
+// products/src/console/game/WordAlchemy/render/stage/stageGeometry.ts
 // 盤面の寸法・鍋の位置の定数と、座標まわりの補助 (純粋関数)。WordAlchemyStage.ts から分離した
 import { CELL_PX, GRID_COLS, GRID_ROWS, POT_COL, POT_ROW, POT_SIZE } from '../../scripts/wordAlchemyConstants'
 

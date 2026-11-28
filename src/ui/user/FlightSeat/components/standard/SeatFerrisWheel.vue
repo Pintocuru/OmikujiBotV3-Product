@@ -1,4 +1,4 @@
-<!-- src/ui/user/FlightSeat/components/standard/SeatFerrisWheel.vue -->
+<!-- products/src/ui/user/FlightSeat/components/standard/SeatFerrisWheel.vue -->
 <template>
   <div class="flex flex-col items-center gap-0">
     <div class="relative" :style="{ width: diameter + 'px', height: diameter + 'px' }">

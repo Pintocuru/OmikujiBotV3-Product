@@ -1,4 +1,4 @@
-<!-- src/console/control/Amidakuji/components/AmidakujiTopBar.vue -->
+<!-- products/src/console/control/Amidakuji/components/AmidakujiTopBar.vue -->
 <template>
   <ToolTopBar title="あみだくじ">
     <div class="badge badge-neutral text-xs gap-1">

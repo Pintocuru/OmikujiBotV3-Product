@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/boardTiles.test.ts
+// products/src/console/game/WordAlchemy/render/boardTiles.test.ts
 import { describe, expect, it } from 'vitest'
 import { GRID_COLS, GRID_ROWS } from '../scripts/wordAlchemyConstants'
 import { floorTone, wallTileAt } from './boardTiles'

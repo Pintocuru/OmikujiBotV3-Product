@@ -1,4 +1,4 @@
-// src/games/scripts/tool/FortuneRanking/meta.ts
+// products/src/games/scripts/tool/FortuneRanking/meta.ts
 import type { GameScriptMeta } from '@/games/types'
 import { DEFAULT_PROJECT_NAME, resolveFortuneConfig } from './params'
 

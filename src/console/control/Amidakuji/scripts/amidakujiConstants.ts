@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/amidakujiConstants.ts
+// products/src/console/control/Amidakuji/scripts/amidakujiConstants.ts
 
 /** 縦線(参加者)の上限数 */
 export const PLAYER_MAX = 100

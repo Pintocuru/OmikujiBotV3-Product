@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyBrewConfirm.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyBrewConfirm.vue -->
 <!-- 煮込みの確認。材料が揃ったら、盤面の下に出す (盤面は止まらない)。Enter / Esc でも答えられる (キーは盤面が受ける) -->
 <template>
   <div class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center">

@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/composables/useCookieLabelResolver.ts
+// products/src/ui/counter/CookieCounter/composables/useCookieLabelResolver.ts
 import { LIVER_TEXT_LABELS } from './DefaultLabels'
 import type { StreamDefaultKey } from '@product/types/ui'
 

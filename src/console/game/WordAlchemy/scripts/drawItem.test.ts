@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/drawItem.test.ts
+// products/src/console/game/WordAlchemy/scripts/drawItem.test.ts
 import { describe, expect, it } from 'vitest'
 import { itemList, type ItemDefinition } from '../maps/WordAlchemyItemMap'
 import { drawItem } from './drawItem'

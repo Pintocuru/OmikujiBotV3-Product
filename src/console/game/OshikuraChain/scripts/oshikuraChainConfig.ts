@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/scripts/oshikuraChainConfig.ts
+// products/src/console/game/OshikuraChain/scripts/oshikuraChainConfig.ts
 // おしくらチェインの難易度設定 (サーバーに保存する。ゲーム内の調整値は難易度から導出する)
 import { z } from 'zod'
 import { TIME_ATTACK_TARGET_SECONDS } from './oshikuraChainConstants'

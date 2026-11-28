@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/drawItem.ts
+// products/src/console/game/WordAlchemy/scripts/drawItem.ts
 // 分類・色 → アイテムの抽選 (純粋関数)。分類と色の両方に一致するものから、一様なランダムで選ぶ
 import type { AlchemyCategory, AlchemyColor, Rng } from '../ai/alchemyTypes'
 import type { ItemDefinition } from '../maps/WordAlchemyItemMap'

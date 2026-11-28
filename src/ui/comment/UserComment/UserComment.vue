@@ -1,4 +1,4 @@
-<!-- src/ui/comment/UserComment/UserComment.vue -->
+<!-- products/src/ui/comment/UserComment/UserComment.vue -->
 <!-- おみくじが反応したコメントと、その結果をレス風に並べて表示する -->
 <template>
   <UserCommentList :entries="entries" :fontFamily="appStore.data.ui.fontFamily" />

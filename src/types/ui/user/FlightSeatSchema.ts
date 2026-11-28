@@ -1,4 +1,4 @@
-// src/types/ui/user/FlightSeatSchema.ts
+// products/src/types/ui/user/FlightSeatSchema.ts
 import { z } from 'zod'
 import { normalizedObject } from '@/types/core'
 import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'

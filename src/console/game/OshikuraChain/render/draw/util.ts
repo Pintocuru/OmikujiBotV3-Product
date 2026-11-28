@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/draw/util.ts
+// products/src/console/game/OshikuraChain/render/draw/util.ts
 // 描画の小さな計算
 
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t

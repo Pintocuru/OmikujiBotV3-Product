@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/words.ts
+// products/src/console/game/WordAlchemy/scripts/words.ts
 // コメントを「ことば」に分ける (純粋関数)。素材として価値の低いことばは弾く
 import { WORD_CHARS_PER_ITEM, WORD_MAX_PER_COMMENT } from './wordAlchemyConstants'
 

@@ -1,4 +1,4 @@
-<!-- src/console/control/Amidakuji/Amidakuji.vue -->
+<!-- products/src/console/control/Amidakuji/Amidakuji.vue -->
 <template>
   <div class="flex h-screen w-screen flex-col overflow-hidden bg-base-100 font-sans text-base-content select-none">
     <AmidakujiTopBar />

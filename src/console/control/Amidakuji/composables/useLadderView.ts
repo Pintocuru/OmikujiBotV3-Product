@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/composables/useLadderView.ts
+// products/src/console/control/Amidakuji/composables/useLadderView.ts
 // 盤面の拡大・移動。全体が見える倍率 (fit) を下限にして、ウィンドウに合わせる
 import { computed, ref } from 'vue'
 

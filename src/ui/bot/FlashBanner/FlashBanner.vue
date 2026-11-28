@@ -1,4 +1,4 @@
-<!-- src/ui/bot/FlashBanner/FlashBanner.vue -->
+<!-- products/src/ui/bot/FlashBanner/FlashBanner.vue -->
 <template>
   <FlashBannerSelector
     :key="currentKey"

@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/composables/useLiverBingoSound.ts
+// products/src/ui/game/LiverBingo/composables/useLiverBingoSound.ts
 import { playSoundResolved } from '@/common/sounds'
 
 /** assets/sounds/ からの相対パス */

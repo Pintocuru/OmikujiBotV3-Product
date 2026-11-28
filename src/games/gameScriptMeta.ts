@@ -1,3 +1,4 @@
+// products/src/games/gameScriptMeta.ts
 import type { GameScriptKey } from '@/types/OmikujiData'
 import type { GameScriptMeta } from '@/games/types'
 import { bomberSpinMeta } from '@product/games/scripts/game/BomberSpin/meta'

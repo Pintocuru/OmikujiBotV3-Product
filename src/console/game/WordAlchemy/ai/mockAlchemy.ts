@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/mockAlchemy.ts
+// products/src/console/game/WordAlchemy/ai/mockAlchemy.ts
 // 規則ベースの Mock (純粋関数)。AI を使えないとき (キー未設定・エラー・上限超過) の代替で、キーなしでも通して遊べる。
 // 全鍋で同じ処理: 材料の文字を並べ替え・省略して名前を作り、分類と色はランダムにする (圧力鍋だけ、短くする)
 import { potMap, type PotKey } from '../maps/WordAlchemyPotMap'

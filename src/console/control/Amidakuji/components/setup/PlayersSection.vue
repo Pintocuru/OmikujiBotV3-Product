@@ -1,4 +1,4 @@
-<!-- src/console/control/Amidakuji/components/setup/PlayersSection.vue -->
+<!-- products/src/console/control/Amidakuji/components/setup/PlayersSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
     <div class="font-bold text-sm flex items-center justify-between">

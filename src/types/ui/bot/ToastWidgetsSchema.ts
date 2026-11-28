@@ -1,4 +1,4 @@
-// src/types/ui/bot/ToastWidgetsSchema.ts
+// products/src/types/ui/bot/ToastWidgetsSchema.ts
 import { z } from 'zod'
 import { enterMotions } from '@/types/OmikujiData/assets/EnterMotionSchema'
 

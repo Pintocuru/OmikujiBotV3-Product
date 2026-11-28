@@ -1,4 +1,4 @@
-// src/games/scripts/game/GoogolClover/execute.ts
+// products/src/games/scripts/game/GoogolClover/execute.ts
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult } from '@/games/types'
 

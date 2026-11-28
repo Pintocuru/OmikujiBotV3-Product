@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/scripts/ladder.ts
+// products/src/console/control/Amidakuji/scripts/ladder.ts
 // あみだくじの横線モデル・検証・自動生成・経路探索純粋関数
 
 export type LadderPoint = {

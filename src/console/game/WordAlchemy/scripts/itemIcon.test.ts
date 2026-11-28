@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/itemIcon.test.ts
+// products/src/console/game/WordAlchemy/scripts/itemIcon.test.ts
 import { describe, expect, it } from 'vitest'
 import { ALCHEMY_CATEGORIES, ALCHEMY_PALETTE } from '../ai/alchemyTypes'
 import { itemIconUrl } from './itemIcon'

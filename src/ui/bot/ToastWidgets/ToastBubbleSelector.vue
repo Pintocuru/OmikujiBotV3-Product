@@ -1,4 +1,4 @@
-<!-- src/ui/bot/ToastWidgets/ToastBubbleSelector.vue -->
+<!-- products/src/ui/bot/ToastWidgets/ToastBubbleSelector.vue -->
 <template>
   <div :class="[useFontFamily(props.fontFamily), settings.showToastsOnRight ? 'ml-auto' : 'mr-auto']">
     <component

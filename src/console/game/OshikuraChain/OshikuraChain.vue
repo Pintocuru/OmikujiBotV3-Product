@@ -1,4 +1,4 @@
-<!-- src/console/game/OshikuraChain/OshikuraChain.vue -->
+<!-- products/src/console/game/OshikuraChain/OshikuraChain.vue -->
 <!-- おしくらチェイン: コメントのアイコンや文字を WASD で盤面の外へ押し出し、連鎖で残り時間を増やす -->
 <template>
   <div class="flex h-screen flex-col bg-neutral text-neutral-content">

@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/composables/useCodex.ts
+// products/src/console/game/WordAlchemy/composables/useCodex.ts
 // 図鑑 (鍋ごと) の読み込み・記録・保存・リセット (サーバーの game-configs/wordAlchemyCodex.json。配信者ごとに 1 つ)
 import { ref } from 'vue'
 import { ConnectionError } from '@/manager/services/baseApiClient'

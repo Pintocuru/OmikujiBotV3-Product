@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/composables/useJoinComments.ts
+// products/src/console/control/Amidakuji/composables/useJoinComments.ts
 import { onBeforeUnmount, ref } from 'vue'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { POST_SETTINGS } from '@/sdk/PostSettings'

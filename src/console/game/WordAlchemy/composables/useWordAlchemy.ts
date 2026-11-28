@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/composables/useWordAlchemy.ts
+// products/src/console/game/WordAlchemy/composables/useWordAlchemy.ts
 // 言葉の錬金術の進行 (idle ↔ running) と、コメントの受け取り。盤面の進行そのものは render/WordAlchemyStage.ts が持つ
 import { onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { nanoid } from 'nanoid'

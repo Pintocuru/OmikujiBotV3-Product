@@ -1,4 +1,4 @@
-// src/games/scripts/tool/SnipeTimer/execute.test.ts
+// products/src/games/scripts/tool/SnipeTimer/execute.test.ts
 import { describe, expect, it } from 'vitest'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { SnipeTimerSlotMap } from '@product/types/generator'

@@ -1,4 +1,4 @@
-<!-- src/ui/comment/UserComment/editor/UserCommentEditor.vue -->
+<!-- products/src/ui/comment/UserComment/editor/UserCommentEditor.vue -->
 <template>
   <!-- サンプル表示 -->
   <HudPreview>

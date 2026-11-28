@@ -1,4 +1,4 @@
-// packages/2026-Q4/MaidenOmikuji/editor.ts
+// products/packages/2026-Q4/MaidenOmikuji/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { definePackage } from '@/register/definePackage'

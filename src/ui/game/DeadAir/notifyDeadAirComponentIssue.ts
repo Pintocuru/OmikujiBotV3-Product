@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/notifyDeadAirComponentIssue.ts
+// products/src/ui/game/DeadAir/notifyDeadAirComponentIssue.ts
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 
 const notifiedIds = new Set<string>()

@@ -1,4 +1,4 @@
-// src/ui/user/LuckyDraw/notifyLuckyDrawComponentIssue.ts
+// products/src/ui/user/LuckyDraw/notifyLuckyDrawComponentIssue.ts
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 
 const notifiedIds = new Set<string>()

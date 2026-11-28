@@ -1,4 +1,4 @@
-<!-- src/ui/user/UserBoard/editor/UserBoardEditor.vue -->
+<!-- products/src/ui/user/UserBoard/editor/UserBoardEditor.vue -->
 <template>
   <!-- プレビュー (ダミーのユーザーで表示) -->
   <HudPreview>

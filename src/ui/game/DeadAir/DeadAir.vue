@@ -1,4 +1,4 @@
-<!-- src/ui/game/DeadAir/DeadAir.vue -->
+<!-- products/src/ui/game/DeadAir/DeadAir.vue -->
 <template>
   <DeadAirSelector
     :settings="settings"

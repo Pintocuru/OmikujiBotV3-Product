@@ -1,4 +1,4 @@
-// src/types/ui/comment/UserCommentSchema.ts
+// products/src/types/ui/comment/UserCommentSchema.ts
 import { z } from 'zod'
 
 /**

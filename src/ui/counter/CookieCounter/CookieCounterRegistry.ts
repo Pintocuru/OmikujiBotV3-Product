@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/CookieCounterRegistry.ts
+// products/src/ui/counter/CookieCounter/CookieCounterRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

@@ -1,4 +1,4 @@
-<!-- src/ui/game/LiverBingo/editor/LiverBingoEditor.vue -->
+<!-- products/src/ui/game/LiverBingo/editor/LiverBingoEditor.vue -->
 <template>
   <!-- プレビュー(クリックで実際に操作できる) -->
   <HudPreview>

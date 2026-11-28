@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/scripts/oshikuraChainEngine.ts
+// products/src/console/game/OshikuraChain/scripts/oshikuraChainEngine.ts
 // おしくらチェインの進行を決める純粋関数
 import {
   GRID_COLS,

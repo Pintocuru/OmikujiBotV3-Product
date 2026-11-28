@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/maps/WordAlchemyPotMap.ts
+// products/src/console/game/WordAlchemy/maps/WordAlchemyPotMap.ts
 // 鍋の種類。鍋は、名前の命名スタイル・加工方法を決める指示文のルールセット (SPEC の「鍋」)。
 // 鍋の表示名は AI に送らず、instruction だけを送る。鍋が増えたら、ここに足す (闇鍋の抽選の候補にも自動で入る)
 import { PRESSURE_POT_NAME_LENGTH } from '../scripts/wordAlchemyConstants'

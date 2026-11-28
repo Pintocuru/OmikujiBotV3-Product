@@ -1,4 +1,4 @@
-// src/ui/game/LiverBingo/editor/packs/LiverBingoPackSchema.ts
+// products/src/ui/game/LiverBingo/editor/packs/LiverBingoPackSchema.ts
 import { z } from 'zod'
 import { REPO_BASE } from '@/editor/constants'
 import { LiverBingoItemSchema } from '@product/types/ui'

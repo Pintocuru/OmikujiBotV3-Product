@@ -1,4 +1,4 @@
-// src/ui/bot/ToastWidgets/toastCharacter.test.ts
+// products/src/ui/bot/ToastWidgets/toastCharacter.test.ts
 import { describe, expect, it } from 'vitest'
 import type { CharacterType } from '@/types/OmikujiData'
 import { getRandomToastCharacterKey, resolveToastCharacterKey, toastIconLayers } from './toastCharacter'

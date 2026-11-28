@@ -1,4 +1,4 @@
-// src/types/OmikujiData/ui/schemas/comment.ts
+// products/src/types/OmikujiData/ui/schemas/comment.ts
 import { UserCommentSchema } from '@product/types/ui/comment'
 
 /** comment カテゴリの UI スキーマ */

@@ -1,4 +1,4 @@
-// src/games/scripts/tool/SnipeTimer/params.ts
+// products/src/games/scripts/tool/SnipeTimer/params.ts
 import {
   SNIPE_MAX_SECONDS_LIMIT,
   SNIPE_SECOND_ADJUSTS,

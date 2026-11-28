@@ -1,3 +1,4 @@
+// products/src/types/generator/scripts/BotMessageSlotMap.ts
 import type { UiKind } from '@/types/OmikujiData'
 import type { SlotMeta, UiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'
 

@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/composables/useStreamCounterDisplay.ts
+// products/src/ui/counter/CookieCounter/composables/useStreamCounterDisplay.ts
 import { computed, type Ref } from 'vue'
 import type { CookieCounterType } from '@product/types/ui'
 import type { CharacterColorType } from '@/types/OmikujiData/'

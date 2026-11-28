@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/reelGenerator.ts
+// products/src/games/scripts/game/MultiplyBonanza/reelGenerator.ts
 import { GAME_CONFIG, SYMBOLS, TOTAL_WEIGHT } from './gameConfig'
 
 /**

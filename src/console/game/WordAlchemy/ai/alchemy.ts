@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/alchemy.ts
+// products/src/console/game/WordAlchemy/ai/alchemy.ts
 // 完成品の判定の流れ: AI に聞く → 検証 → 失敗したらやり直し (最大 ALCHEMY_MAX_RETRIES 回) → それでも失敗なら Mock
 import type { PotKey } from '../maps/WordAlchemyPotMap'
 import { ALCHEMY_MAX_RETRIES } from '../scripts/wordAlchemyConstants'

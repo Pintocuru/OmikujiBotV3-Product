@@ -1,4 +1,4 @@
-<!-- src/console/game/OshikuraChain/components/OshikuraChainMenu.vue -->
+<!-- products/src/console/game/OshikuraChain/components/OshikuraChainMenu.vue -->
 <!-- メニュー: 説明・難易度・コンフィグ・スタート -->
 <template>
   <div class="absolute inset-0 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">

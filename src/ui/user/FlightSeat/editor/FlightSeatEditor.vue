@@ -1,4 +1,4 @@
-<!-- src/ui/user/FlightSeat/editor/FlightSeatEditor.vue -->
+<!-- products/src/ui/user/FlightSeat/editor/FlightSeatEditor.vue -->
 <template>
   <!-- プレビュー -->
   <FlightSeatPreview :flightSeat="flightSeat" />

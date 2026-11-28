@@ -1,4 +1,4 @@
-// src/types/api/bingo/BingoPatternApi.ts
+// products/src/types/api/bingo/BingoPatternApi.ts
 import { z } from 'zod'
 import {
   LiverBingoPatternIdSchema,

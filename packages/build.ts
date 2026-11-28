@@ -1,3 +1,4 @@
+// products/packages/build.ts
 import { buildPackages } from '@tools/viteBuild'
 import packages from './index'
 import { syncPresetMeta } from '@tools/presetMeta/syncPresetMeta'

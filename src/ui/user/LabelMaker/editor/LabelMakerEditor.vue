@@ -1,4 +1,4 @@
-<!-- src/ui/user/LabelMaker/editor/LabelMakerEditor.vue -->
+<!-- products/src/ui/user/LabelMaker/editor/LabelMakerEditor.vue -->
 <template>
   <!-- プレビュー (ダミーのユーザーで表示) -->
   <HudPreview>

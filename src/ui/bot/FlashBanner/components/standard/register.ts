@@ -1,4 +1,4 @@
-// src/ui/bot/FlashBanner/components/standard/register.ts
+// products/src/ui/bot/FlashBanner/components/standard/register.ts
 import type { FlashBannerComponentOf } from '@product/types/ui'
 import { registerFlashBannerComponents, type FlashBannerComponentDefinition } from '../../FlashBannerRegistry'
 

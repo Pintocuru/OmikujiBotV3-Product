@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/stageSounds.ts
+// products/src/console/game/WordAlchemy/render/stageSounds.ts
 // 効果音の一覧。素材は assets/sounds/core/ のものだけを使う (配布後は sounds/core/)。
 // ファイル名を変えるときは、ここだけを変える。ファイルがなくても、その音が鳴らないだけでゲームは動く
 export type SoundKey = 'land' | 'intake' | 'reject' | 'remove' | 'brewStart' | 'discoverNew' | 'discoverKnown' | 'lost'

@@ -1,4 +1,4 @@
-// src/types/ui/user/LuckyDrawSchema.ts
+// products/src/types/ui/user/LuckyDrawSchema.ts
 import { z } from 'zod'
 import { normalizedObject } from '@/types/core'
 import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'

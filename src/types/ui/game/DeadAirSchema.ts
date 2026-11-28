@@ -1,4 +1,4 @@
-// src/types/ui/game/DeadAirSchema.ts
+// products/src/types/ui/game/DeadAirSchema.ts
 import { z } from 'zod'
 
 // DeadAir のコンポーネントセット

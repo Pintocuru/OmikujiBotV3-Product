@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/components/miniColumn/MiniColumn.vue -->
+<!-- products/src/ui/counter/CookieCounter/components/miniColumn/MiniColumn.vue -->
 <template>
   <MiniCounterList direction="column" v-bind="props" />
 </template>

@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/gameConfig.ts
+// products/src/games/scripts/game/MultiplyBonanza/gameConfig.ts
 
 // 支払いテーブルのインターフェース定義
 export interface GameResult {

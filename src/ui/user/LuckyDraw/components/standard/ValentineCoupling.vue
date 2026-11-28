@@ -1,4 +1,4 @@
-<!-- src/ui/user/LuckyDraw/components/standard/ValentineCoupling.vue -->
+<!-- products/src/ui/user/LuckyDraw/components/standard/ValentineCoupling.vue -->
 <!-- 2 名をペアにして、ハートで結んで表示する(旧 WinnerGroup の valentineCoupling) -->
 <template>
   <div

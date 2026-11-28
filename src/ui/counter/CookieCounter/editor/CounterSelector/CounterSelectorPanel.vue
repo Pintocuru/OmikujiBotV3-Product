@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/editor/CounterSelector/CounterSelectorPanel.vue -->
+<!-- products/src/ui/counter/CookieCounter/editor/CounterSelector/CounterSelectorPanel.vue -->
 <template>
   <!-- 標準カウンター -->
   <SettingItem

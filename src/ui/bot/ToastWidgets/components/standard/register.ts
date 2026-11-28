@@ -1,4 +1,4 @@
-// src/ui/bot/ToastWidgets/components/standard/register.ts
+// products/src/ui/bot/ToastWidgets/components/standard/register.ts
 import type { ToastComponentOf } from '@product/types/ui'
 import { registerToastWidgetsComponents, type ToastWidgetsComponent } from '../../ToastWidgetsRegistry'
 

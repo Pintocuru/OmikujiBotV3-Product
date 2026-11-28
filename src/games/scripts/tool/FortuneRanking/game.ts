@@ -1,4 +1,4 @@
-// src/games/scripts/tool/FortuneRanking/game.ts
+// products/src/games/scripts/tool/FortuneRanking/game.ts
 
 // ゲーム結果のインターフェース定義
 interface GameResult {

@@ -1,4 +1,4 @@
-// src/games/scripts/game/BomberSpin/params.ts
+// products/src/games/scripts/game/BomberSpin/params.ts
 import { z } from 'zod'
 
 /**

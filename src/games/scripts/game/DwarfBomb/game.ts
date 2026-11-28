@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/game.ts
+// products/src/games/scripts/game/DwarfBomb/game.ts
 // ! 使用しない(バックアップ用)
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData/'
 import { RewardType, Dwarf, GameResult, GAME_CONFIG } from './game/gameConfigs'

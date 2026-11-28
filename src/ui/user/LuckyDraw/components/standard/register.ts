@@ -1,4 +1,4 @@
-// src/ui/user/LuckyDraw/components/standard/register.ts
+// products/src/ui/user/LuckyDraw/components/standard/register.ts
 import type { LuckyDrawComponentOf } from '@product/types/ui'
 import { registerLuckyDrawComponents, type LuckyDrawUiComponent } from '../../LuckyDrawRegistry'
 

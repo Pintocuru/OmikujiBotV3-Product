@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/editor/usePreviewCounters.ts
+// products/src/ui/counter/CookieCounter/editor/usePreviewCounters.ts
 import { ref, computed } from 'vue'
 
 export const baseCounters: Record<string, number> = {

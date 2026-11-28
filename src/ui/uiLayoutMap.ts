@@ -1,3 +1,4 @@
+// products/src/ui/uiLayoutMap.ts
 import type { UiKind, UiLayoutType } from '@/types/OmikujiData'
 
 export const privateUiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> = {

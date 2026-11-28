@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/discoveryLog.ts
+// products/src/console/game/WordAlchemy/scripts/discoveryLog.ts
 // 発見をゲームログ (GameLog) に残す記録の組み立て (純粋関数)。ユーザーの得点 (update-user-stats) は変えない
 import type { GameLogType } from '@/types/api'
 

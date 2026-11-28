@@ -1,3 +1,4 @@
+// products/src/maps/games/GameScriptMap.ts
 import type { GameScriptKey } from '@/types/OmikujiData'
 import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 

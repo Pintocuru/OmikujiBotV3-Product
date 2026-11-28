@@ -1,4 +1,4 @@
-// src/ui/bot/LiveClock/LiveClockRegistry.ts
+// products/src/ui/bot/LiveClock/LiveClockRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

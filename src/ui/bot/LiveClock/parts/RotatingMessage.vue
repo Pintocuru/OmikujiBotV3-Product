@@ -1,4 +1,4 @@
-<!-- src/ui/bot/LiveClock/parts/RotatingMessage.vue -->
+<!-- products/src/ui/bot/LiveClock/parts/RotatingMessage.vue -->
 <template>
   <transition name="msg-slide" mode="out-in">
     <span :key="message" v-html="message" />

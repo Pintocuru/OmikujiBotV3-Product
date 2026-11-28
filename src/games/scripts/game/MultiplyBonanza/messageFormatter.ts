@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/messageFormatter.ts
+// products/src/games/scripts/game/MultiplyBonanza/messageFormatter.ts
 import { GAME_CONFIG, SYMBOLS, WIN_MESSAGES, GameResult } from './gameConfig'
 
 /**

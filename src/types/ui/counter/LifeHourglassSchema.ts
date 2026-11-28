@@ -1,4 +1,4 @@
-// src/types/ui/counter/LifeHourglassSchema.ts
+// products/src/types/ui/counter/LifeHourglassSchema.ts
 import { normalizedObject } from '@/types/core'
 import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'
 import { z } from 'zod'

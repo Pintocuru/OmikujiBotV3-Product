@@ -1,4 +1,4 @@
-<!-- src/ui/bot/FlashBanner/FlashBannerSelector.vue -->
+<!-- products/src/ui/bot/FlashBanner/FlashBannerSelector.vue -->
 <template>
   <div
     v-if="currentComponent && message"

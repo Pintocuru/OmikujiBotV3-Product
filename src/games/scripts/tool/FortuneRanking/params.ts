@@ -1,4 +1,4 @@
-// src/games/scripts/tool/FortuneRanking/params.ts
+// products/src/games/scripts/tool/FortuneRanking/params.ts
 import { z } from 'zod'
 
 /**

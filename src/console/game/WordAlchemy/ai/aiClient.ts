@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/ai/aiClient.ts
+// products/src/console/game/WordAlchemy/ai/aiClient.ts
 // AI への問い合わせ (サーバーの中継ハンドラを呼ぶ層)。メイン → サブの切り替えは、サーバーが行う
 import { aiApi, AiRateLimitedError } from '@/manager/services/aiApi'
 import type { AiSlotKeyType } from '@/types/api'

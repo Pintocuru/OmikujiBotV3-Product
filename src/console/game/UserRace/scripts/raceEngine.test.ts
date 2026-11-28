@@ -1,4 +1,4 @@
-// src/console/game/UserRace/scripts/raceEngine.test.ts
+// products/src/console/game/UserRace/scripts/raceEngine.test.ts
 import { describe, expect, it } from 'vitest'
 import type { UserListItemType } from '@/types/api'
 import {

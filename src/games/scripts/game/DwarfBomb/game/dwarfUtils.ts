@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/game/dwarfUtils.ts
+// products/src/games/scripts/game/DwarfBomb/game/dwarfUtils.ts
 import { Dwarf, GAME_CONFIG } from './gameConfigs'
 
 export function createDwarfs(mode: string): Dwarf[] {

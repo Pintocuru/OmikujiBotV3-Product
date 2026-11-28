@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/game/gameConfigs.ts
+// products/src/games/scripts/game/DwarfBomb/game/gameConfigs.ts
 
 export interface GameResult {
   day: number

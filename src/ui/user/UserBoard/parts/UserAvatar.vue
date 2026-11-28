@@ -1,4 +1,4 @@
-<!-- src/ui/user/UserBoard/parts/UserAvatar.vue -->
+<!-- products/src/ui/user/UserBoard/parts/UserAvatar.vue -->
 <template>
   <img
     :src="src"

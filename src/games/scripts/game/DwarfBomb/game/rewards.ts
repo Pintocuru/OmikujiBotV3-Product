@@ -1,4 +1,4 @@
-// src/games/scripts/game/DwarfBomb/game/rewards.ts
+// products/src/games/scripts/game/DwarfBomb/game/rewards.ts
 import { Dwarf, RewardType, GAME_CONFIG } from './gameConfigs'
 
 // ---- 重み付き抽選 ----

@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/editor/useDeadAirPreview.ts
+// products/src/ui/game/DeadAir/editor/useDeadAirPreview.ts
 import { reactive, ref, type Ref } from 'vue'
 import type { DeadAirType } from '@product/types/ui'
 import { useDeadAirLogic } from '../composables/useDeadAirLogic'

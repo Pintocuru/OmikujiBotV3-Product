@@ -1,4 +1,4 @@
-// src/ui/counter/LifeHourglass/composables/useAnimatedNumber.ts
+// products/src/ui/counter/LifeHourglass/composables/useAnimatedNumber.ts
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 
 /**

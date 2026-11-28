@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/composables/useDeadAirLogic.ts
+// products/src/ui/game/DeadAir/composables/useDeadAirLogic.ts
 import { computed, onUnmounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 import { DEAD_AIR_BUILTIN_COUNTER_KEYS, type DeadAirEventRuleType, type DeadAirType } from '@product/types/ui'
 

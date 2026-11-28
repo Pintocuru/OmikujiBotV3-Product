@@ -1,4 +1,4 @@
-// src/ui/bot/LiveClock/components/standard/register.ts
+// products/src/ui/bot/LiveClock/components/standard/register.ts
 import type { ClockComponentOf } from '@product/types/ui'
 import { registerLiveClockComponents, type LiveClockComponent } from '../../LiveClockRegistry'
 

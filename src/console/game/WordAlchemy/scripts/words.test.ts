@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/scripts/words.test.ts
+// products/src/console/game/WordAlchemy/scripts/words.test.ts
 import { describe, expect, it } from 'vitest'
 import { isJunkWord, splitWords } from './words'
 import { WORD_MAX_PER_COMMENT } from './wordAlchemyConstants'

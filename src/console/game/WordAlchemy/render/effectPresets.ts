@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/effectPresets.ts
+// products/src/console/game/WordAlchemy/render/effectPresets.ts
 // 演出のプリセット。出来事に対して「何を、どれくらい派手に出すか」だけを決める。
 // 描画の実体 (Excalibur) は EffectHost の向こう側にあり、ここは Excalibur を知らない
 import { POT_INGREDIENTS } from '../scripts/wordAlchemyConstants'

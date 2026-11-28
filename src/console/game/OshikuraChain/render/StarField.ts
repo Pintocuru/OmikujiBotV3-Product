@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/StarField.ts
+// products/src/console/game/OshikuraChain/render/StarField.ts
 // 背景の星 (ロケットでの星間旅行)。盤面の中央から外へ星が広がり、連鎖が続くほど速く、長い尾を引く。
 // 見た目だけで、ゲームには影響しない。連鎖数を読み取って動かすだけ (Excalibur は知らない)
 

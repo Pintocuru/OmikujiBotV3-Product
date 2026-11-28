@@ -1,4 +1,4 @@
-<!-- src/ui/counter/CookieCounter/editor/CounterSelector/CounterVariableSection.vue -->
+<!-- products/src/ui/counter/CookieCounter/editor/CounterSelector/CounterVariableSection.vue -->
 <template>
   <SettingItem
     labelKey="uiSettings.counterSelector.variable.label"

@@ -1,4 +1,4 @@
-// src/ui/user/LabelMaker/parts/labelStyle.ts
+// products/src/ui/user/LabelMaker/parts/labelStyle.ts
 import type { LabelMakerType } from '@product/types/ui'
 
 /**

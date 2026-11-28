@@ -1,4 +1,4 @@
-// src/console/control/BingoConsole/composables/useBingoConsole.ts
+// products/src/console/control/BingoConsole/composables/useBingoConsole.ts
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { bingoApi } from '@product/manager/services/bingoApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'

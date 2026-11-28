@@ -1,4 +1,4 @@
-// src/ui/comment/UserComment/scripts/userCommentEntries.ts
+// products/src/ui/comment/UserComment/scripts/userCommentEntries.ts
 import type { BotMessageBubbleType } from '@product/types/generator'
 import type { UserCommentType } from '@product/types/ui'
 import { resolveCommentName } from './userCommentName'

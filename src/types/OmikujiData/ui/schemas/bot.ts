@@ -1,4 +1,4 @@
-// src/types/OmikujiData/ui/schemas/bot.ts
+// products/src/types/OmikujiData/ui/schemas/bot.ts
 import {
   FlashBannerSchema,
   LiveClockSchema,

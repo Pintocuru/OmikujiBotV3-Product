@@ -1,3 +1,3 @@
-// src/types/api/bingo/index.ts
+// products/src/types/api/bingo/index.ts
 
 export * from './BingoPatternApi'

@@ -1,4 +1,4 @@
-// src/console/game/OshikuraChain/render/OshikuraChainStage.ts
+// products/src/console/game/OshikuraChain/render/OshikuraChainStage.ts
 // Excalibur による盤面の描画・演出。ゲームの状態 (GameState) を毎フレーム読み取って映すだけで、ゲームには何も返さない。
 // 進行 (oshikuraChainEngine) からは呼ばれない。受け取るのは source (読み取り専用の窓口) だけ
 import { Actor, Canvas, Color, DisplayMode, Engine, EmitterType, ParticleEmitter, vec, type Scene } from 'excalibur'

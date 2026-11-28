@@ -1,4 +1,4 @@
-// src/games/scripts/game/MultiplyBonanza/params.ts
+// products/src/games/scripts/game/MultiplyBonanza/params.ts
 import { z } from 'zod'
 
 /**

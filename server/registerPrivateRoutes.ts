@@ -1,3 +1,4 @@
+// products/server/registerPrivateRoutes.ts
 import { API_ACTION } from '@server/api/actions'
 import { registerApiRoutes } from '@server/core/router'
 import * as bingoPatternHandler from './core/handlers/bingoPatternHandler'

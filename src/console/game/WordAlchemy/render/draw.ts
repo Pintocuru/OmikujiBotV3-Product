@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/draw.ts
+// products/src/console/game/WordAlchemy/render/draw.ts
 // 盤面・主人公・ことば・鍋の絵 (Canvas 2D。素材が入るまでの仮の見た目)
 import type { PotLook } from '../maps/WordAlchemyPotMap'
 import { CELL_PX, GRID_COLS, GRID_ROWS, POT_INGREDIENTS, POT_SIZE } from '../scripts/wordAlchemyConstants'

@@ -1,4 +1,4 @@
-// src/ui/user/LabelMaker/LabelMakerRegistry.ts
+// products/src/ui/user/LabelMaker/LabelMakerRegistry.ts
 import {
   getUiComponent,
   getUiComponentSets,

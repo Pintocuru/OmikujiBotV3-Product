@@ -1,4 +1,4 @@
-<!-- src/console/game/WordAlchemy/components/WordAlchemyAiSettings.vue -->
+<!-- products/src/console/game/WordAlchemy/components/WordAlchemyAiSettings.vue -->
 <!-- AI の接続先の設定。メインとサブの 2 つ。キーは伏せ字の入力欄で、保存が成功したあとは画面に戻ってこない (末尾 4 文字のヒントだけ) -->
 <template>
   <div class="absolute inset-0 z-30 flex flex-col gap-3 overflow-y-auto bg-base-300/95 p-4 text-base-content">

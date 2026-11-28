@@ -1,3 +1,4 @@
+// products/src/register/registerPrivate.ts
 import type { Component } from 'vue'
 import { registerAll } from '@/register/registerAll'
 import { registerAllConsoleViews } from '@/register/registerConsoleViews'

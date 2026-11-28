@@ -1,4 +1,4 @@
-<!-- src/console/game/UserRace/components/RaceTrack.vue -->
+<!-- products/src/console/game/UserRace/components/RaceTrack.vue -->
 <!-- コース (レーンごとの名前・走者・ゴール)。表示だけで、進行は持たない -->
 <template>
   <div class="flex h-full w-full flex-col justify-center gap-2 px-6 py-4">

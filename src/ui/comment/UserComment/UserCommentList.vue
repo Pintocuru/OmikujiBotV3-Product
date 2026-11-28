@@ -1,4 +1,4 @@
-<!-- src/ui/comment/UserComment/UserCommentList.vue -->
+<!-- products/src/ui/comment/UserComment/UserCommentList.vue -->
 <!-- 元コメントとおみくじ結果を、レス風に縦に積んで表示する(配信側・editor のプレビュー共通) -->
 <template>
   <div class="flex flex-col w-full max-w-lg" :class="useFontFamily(fontFamily)">

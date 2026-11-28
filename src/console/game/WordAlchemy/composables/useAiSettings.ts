@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/composables/useAiSettings.ts
+// products/src/console/game/WordAlchemy/composables/useAiSettings.ts
 // AI の接続先の設定 (メイン・サブ) の読み込み・保存。キーは画面に返ってこない (末尾 4 文字のヒントだけ)
 import { computed, ref } from 'vue'
 import { aiApi } from '@/manager/services/aiApi'

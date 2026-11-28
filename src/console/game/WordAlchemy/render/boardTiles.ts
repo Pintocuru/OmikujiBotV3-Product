@@ -1,4 +1,4 @@
-// src/console/game/WordAlchemy/render/boardTiles.ts
+// products/src/console/game/WordAlchemy/render/boardTiles.ts
 // 盤面の素材 (Kenney「Roguelike Indoors」。CC0 なので、クレジットは必須ではない)。
 // 16px のタイルが、1px の間隔で並んでいる (tilesheetInfo.txt)。どのタイルをどこに置くかの決定 (純粋関数) と、読み込みだけを持つ。
 // 素材を読み込めなくても、仮の見た目のまま、ゲームは動く

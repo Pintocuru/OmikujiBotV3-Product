@@ -1,3 +1,4 @@
+// products/src/main.ts
 import { registerAllPrivate } from './register/registerPrivate'
 import '@assets/styles/DaisyUiAll.css'
 

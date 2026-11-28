@@ -1,4 +1,4 @@
-// src/ui/game/DeadAir/composables/useDeadAirLogic.test.ts
+// products/src/ui/game/DeadAir/composables/useDeadAirLogic.test.ts
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 import { DeadAirSchema } from '@product/types/ui'

@@ -1,4 +1,4 @@
-// src/ui/counter/CookieCounter/components/mini/register.ts
+// products/src/ui/counter/CookieCounter/components/mini/register.ts
 import type { CookieComponentOf } from '@product/types/ui'
 import { registerCookieCounterComponents, type CookieCounterComponent } from '../../CookieCounterRegistry'
 

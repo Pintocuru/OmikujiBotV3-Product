@@ -1,4 +1,4 @@
-// src/console/control/Amidakuji/composables/useAmidakujiContext.ts
+// products/src/console/control/Amidakuji/composables/useAmidakujiContext.ts
 // Amidakuji.vue が作った状態を、子コンポーネントが inject で受け取る (props・emit の素通しをなくす)
 import { inject, provide, watch, type InjectionKey } from 'vue'
 import { FOLLOW_ZOOM } from '../scripts/amidakujiConstants'

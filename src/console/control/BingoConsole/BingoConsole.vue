@@ -1,4 +1,4 @@
-<!-- src/console/control/BingoConsole/BingoConsole.vue -->
+<!-- products/src/console/control/BingoConsole/BingoConsole.vue -->
 <!-- ライバービンゴを操作する画面 (OBS のカードの写しを見ながら、進捗・お題・注目・リセットを命令する) -->
 <template>
   <div class="flex flex-col">
