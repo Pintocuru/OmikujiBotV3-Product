@@ -12,7 +12,7 @@ import { registerUiLayoutMap } from '@/ui/uiLayoutMap'
 import { registerUiKindIcons } from '@/maps/OmikujiData/ui/UiKindMap'
 import { registerUiMessageSpecs } from '@/types/generator/scripts/BotMessageSlotMap'
 import type { GameScriptKey, UiKind, UiLayoutType } from '@/types/OmikujiData'
-import { registerUiMessages } from '@/i18n/uiMessageRegistry'
+import { addMessages } from '@/i18n/editorI18n'
 import { privateMessages } from '@product/i18n'
 import { registerStandardDeadAirComponents } from '@product/ui/game/DeadAir/components/standard/register'
 import { registerStandardClockComponents } from '@product/ui/bot/LiveClock/components/standard/register'
@@ -104,7 +104,7 @@ export const registerAllPrivate = () => {
   registerAll()
   registerAllConsoleViews()
 
-  registerUiMessages(privateMessages)
+  addMessages(privateMessages)
   registerUiKindIcons(privateUiKindIcons)
   registerGameScriptMetadata(privateGameIcons, privateGameLinks)
   registerGameScriptMetas(privateGameScriptMetas)
