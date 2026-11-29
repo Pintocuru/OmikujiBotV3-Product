@@ -81,7 +81,7 @@ Product を変更したら、**先に Product 側をコミット・プッシュ*
 
 ## `.gitignore` について
 
-実行時に作られるデータ (`server/streams/` `server/bingo-patterns/` `server/game-configs/` `server/userStats.json` `server/omikujiData.js` `server/ai-settings.json`) はコミットしません。`ai-settings.json` は API キーを含みます。
+実行時に作られるデータ (`server/data/`) はコミットしません。`ai-settings.json` は API キーを含みます。
 
 ## ライセンス
 
