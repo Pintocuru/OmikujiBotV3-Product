@@ -31,7 +31,7 @@ LiveConsole の `control` カテゴリの画面。別ウィンドウで開き、
 
 ## 画面の登録
 
-- `src/console/maps/ConsoleViewMap.ts` に、1 項目を足す。【決定】
+- `definition.ts`(`defineConsoleView`)に、key・loader・meta を 1 つにまとめる。【決定】
 
   ```ts
   amidakuji: {
@@ -44,7 +44,7 @@ LiveConsole の `control` カテゴリの画面。別ウィンドウで開き、
   ```
 
 - 並び順は、`control` の中で、`usersConsole` の後ろ。【案】
-- loader は、`src/register/registerConsoleViews.ts` に 1 行足す。
+- `definition.ts` は、`src/register/registerPrivate.ts` の `consoleViewDefinitions` に足す。
 - `category` と `launch` は、独立している。`control` カテゴリで `window` 起動にするのは、「抽選ツールだが、OBS でキャプチャする」ため。【決定】
 
 ## 参加者

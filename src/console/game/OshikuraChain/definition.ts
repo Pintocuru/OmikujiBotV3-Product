@@ -1,0 +1,14 @@
+// products/src/console/game/OshikuraChain/definition.ts
+import { defineConsoleView } from '@/register/defineConsoleView'
+
+export const oshikuraChainView = defineConsoleView({
+  key: 'oshikuraChain',
+  loader: () => import('./OshikuraChain.vue'),
+  meta: {
+    label: 'おしくらチェイン',
+    icon: 'Swords',
+    category: 'game',
+    launch: 'window',
+    windowSize: { width: 704, height: 488 },
+  },
+})

@@ -30,7 +30,7 @@ LiveConsole の `game` カテゴリのブラウザゲーム。別ウィンドウ
 ## 盤面
 
 - 横長の 11 列 × 7 行（`GRID_COLS` / `GRID_ROWS`）、1 マス 64px（`CELL_PX`）。
-- 変えるときは、`ConsoleViewMap.ts` の `windowSize`（盤面 + 上部バー 40px）も合わせる。
+- 変えるときは、`definition.ts` の `windowSize`（盤面 + 上部バー 40px）も合わせる。
 - 画面はウィンドウの大きさに合わせて縮尺が変わる（縦横比は保つ）。
 - 移動と当たり判定は、すべてマス単位。
 
