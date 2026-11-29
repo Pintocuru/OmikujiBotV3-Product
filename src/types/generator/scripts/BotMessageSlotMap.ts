@@ -1,6 +1,5 @@
 // products/src/types/generator/scripts/BotMessageSlotMap.ts
-import type { UiKind } from '@/types/OmikujiData'
-import type { SlotMeta, UiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'
+import type { SlotMeta } from '@/types/generator/scripts/BotMessageSlotMap'
 
 export const LiveClockSlotMap = {
   message: { slot: 'slot0' },
@@ -22,18 +21,3 @@ export const LuckyDrawSlotMap = {
   count: { slot: 'slot1' },
 } as const satisfies Record<string, SlotMeta>
 export type LuckyDrawSlotKey = keyof typeof LuckyDrawSlotMap
-
-export const privateUiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
-  cookieCounter: { bubble: false, slots: {} },
-  deadAir: { bubble: false, slots: {} },
-  flightSeat: { bubble: 'comment', slots: {} },
-  flashBanner: { bubble: 'comment', slots: FlashBannerSlotMap },
-  labelMaker: { bubble: false, slots: {} },
-  lifeHourglass: { bubble: false, slots: {} },
-  liverBingo: { bubble: false, slots: {} },
-  luckyDraw: { bubble: false, slots: LuckyDrawSlotMap },
-  snipeTimer: { bubble: false, slots: SnipeTimerSlotMap },
-  toastWidgets: { bubble: 'comment', slots: {} },
-  userBoard: { bubble: false, slots: {} },
-  userComment: { bubble: 'comment', slots: {} },
-}

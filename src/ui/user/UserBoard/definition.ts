@@ -1,0 +1,12 @@
+// products/src/ui/user/UserBoard/definition.ts
+import { defineUi } from '@product/register/defineUi'
+import { registerStandardBoardComponents } from '@product/ui/user/UserBoard/components/standard/register'
+
+export const userBoardUi = defineUi({
+  kind: 'userBoard',
+  icon: 'Users',
+  loader: () => import('@product/ui/user/UserBoard/UserBoard.vue'),
+  editor: () => import('@product/ui/user/UserBoard/editor/UserBoardEditor.vue'),
+  messageSpec: { bubble: false, slots: {} },
+  registerComponents: registerStandardBoardComponents,
+})
