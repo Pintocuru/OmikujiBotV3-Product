@@ -53,11 +53,14 @@ const privateUiLoaders = {
   userComment: () => import('@product/ui/comment/UserComment/UserComment.vue'),
 } satisfies Partial<Record<UiKind, UiLoader>>
 
+// レイアウト
 const privateLayoutLoaders = {
   lifeHourglass: () => import('@product/layout/2026-Q4/LifeHourglass/LifeHourglass.vue'),
+  liverBingo: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
   sesupinTest: () => import('@product/layout/common/SesupinTest/SesupinTest.vue'),
 } satisfies Partial<Record<NonNullable<UiLayoutType>, UiLoader>>
 
+// UI エディター
 const privateUiEditors = {
   cookieCounter: () => import('@product/ui/counter/CookieCounter/editor/CookieCounterEditor.vue'),
   deadAir: () => import('@product/ui/game/DeadAir/editor/DeadAirEditor.vue'),
