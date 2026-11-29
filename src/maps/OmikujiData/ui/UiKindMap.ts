@@ -9,7 +9,6 @@ export const privateUiKindIcons: Partial<Record<UiKind, LucideIconName>> = {
   flashBanner: 'Megaphone',
   labelMaker: 'Tags',
   lifeHourglass: 'Hourglass',
-  liveClock: 'Clock',
   liverBingo: 'LayoutGrid',
   luckyDraw: 'Gift',
   snipeTimer: 'Timer',

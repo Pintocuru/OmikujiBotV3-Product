@@ -14,9 +14,10 @@ import { registerUiKindIcons } from '@/maps/OmikujiData/ui/UiKindMap'
 import { registerUiMessageSpecs } from '@/types/generator/scripts/BotMessageSlotMap'
 import type { GameScriptKey, UiKind, UiLayoutType } from '@/types/OmikujiData'
 import { addMessages } from '@/i18n/editorI18n'
+import { registerUiDefinitions, type UiDefinition } from '@product/register/defineUi'
+import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { privateMessages } from '@product/i18n'
 import { registerStandardDeadAirComponents } from '@product/ui/game/DeadAir/components/standard/register'
-import { registerStandardClockComponents } from '@product/ui/bot/LiveClock/components/standard/register'
 import { registerStandardFlashBannerComponents } from '@product/ui/bot/FlashBanner/components/standard/register'
 import { registerStandardToastComponents } from '@product/ui/bot/ToastWidgets/components/standard/register'
 import { registerStandardBoardComponents } from '@product/ui/user/UserBoard/components/standard/register'
@@ -35,6 +36,9 @@ import { privateUiKindIcons } from '@product/maps/OmikujiData/ui/UiKindMap'
 import { privateUiLayoutMap } from '@product/ui/uiLayoutMap'
 import { privateUiMessageSpecs } from '@product/types/generator/scripts/BotMessageSlotMap'
 
+// 新方式(1 UI = 1 定義)。移行済みの UI はここに足し、下の旧マップからは削除する
+const uiDefinitions: UiDefinition[] = [liveClockUi]
+
 type UiEditorLoader = () => Promise<{ default: Component }>
 
 const privateUiLoaders = {
@@ -44,7 +48,6 @@ const privateUiLoaders = {
   flashBanner: () => import('@product/ui/bot/FlashBanner/FlashBanner.vue'),
   labelMaker: () => import('@product/ui/user/LabelMaker/LabelMaker.vue'),
   lifeHourglass: () => import('@product/ui/counter/LifeHourglass/LifeHourglass.vue'),
-  liveClock: () => import('@product/ui/bot/LiveClock/LiveClock.vue'),
   liverBingo: () => import('@product/ui/game/LiverBingo/LiverBingo.vue'),
   luckyDraw: () => import('@product/ui/user/LuckyDraw/LuckyDraw.vue'),
   snipeTimer: () => import('@product/ui/counter/SnipeTimer/SnipeTimer.vue'),
@@ -71,10 +74,6 @@ const privateUiEditors = {
   },
   labelMaker: () => import('@product/ui/user/LabelMaker/editor/LabelMakerEditor.vue'),
   lifeHourglass: () => import('@product/ui/counter/LifeHourglass/editor/LifeHourglassEditor.vue'),
-  liveClock: {
-    editor: () => import('@product/ui/bot/LiveClock/editor/LiveClockEditor.vue'),
-    preview: () => import('@product/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue'),
-  },
   liverBingo: () => import('@product/ui/game/LiverBingo/editor/LiverBingoEditor.vue'),
   luckyDraw: () => import('@product/ui/user/LuckyDraw/editor/LuckyDrawEditor.vue'),
   snipeTimer: () => import('@product/ui/counter/SnipeTimer/editor/SnipeTimerEditor.vue'),
@@ -115,6 +114,7 @@ export const registerAllPrivate = () => {
   registerConsoleViewMetadata(privateConsoleViewMap)
   registerUiLayoutMap(privateUiLayoutMap)
   registerUiMessageSpecs(privateUiMessageSpecs)
+  registerUiDefinitions(uiDefinitions)
 
   registerLayout(privateLayoutLoaders)
   registerUi(privateUiLoaders)
@@ -123,7 +123,6 @@ export const registerAllPrivate = () => {
   registerConsoleView(privateConsoleViews)
 
   registerStandardDeadAirComponents()
-  registerStandardClockComponents()
   registerStandardFlashBannerComponents()
   registerStandardToastComponents()
   registerStandardBoardComponents()

@@ -30,7 +30,6 @@ export const privateUiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
   flashBanner: { bubble: 'comment', slots: FlashBannerSlotMap },
   labelMaker: { bubble: false, slots: {} },
   lifeHourglass: { bubble: false, slots: {} },
-  liveClock: { bubble: 'comment', slots: LiveClockSlotMap },
   liverBingo: { bubble: false, slots: {} },
   luckyDraw: { bubble: false, slots: LuckyDrawSlotMap },
   snipeTimer: { bubble: false, slots: SnipeTimerSlotMap },
