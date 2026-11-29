@@ -3,6 +3,7 @@ import type { UiKind, UiLayoutType } from '@/types/OmikujiData'
 
 export const privateUiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> = {
   lifeHourglass: ['lifeHourglass'],
+  liverBingo: ['liverBingo'],
   sesupinTest: [
     'characterStage',
     'commentBubble',
