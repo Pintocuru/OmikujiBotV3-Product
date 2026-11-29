@@ -5,7 +5,6 @@ import * as fileSystem from '@server/core/services/fileSystemService'
 import { ok, badRequest, guard } from '@server/core/utils/result'
 import { parseWith } from '@server/core/utils/schema'
 import { withLock } from '@server/core/utils/mutex'
-import { DIR_NAME } from '@server/core/constants'
 import {
   LiverBingoPatternIdSchema,
   LiverBingoPatternSchema,
@@ -13,6 +12,9 @@ import {
   type LiverBingoPatternInfoType,
 } from '@product/types/ui'
 import { SaveBingoPatternRequestSchema } from '@product/types/api'
+
+/** 保存先 (server 配下) */
+const BINGO_PATTERNS_DIR = 'data/bingo-patterns'
 
 const toFileName = (id: string) => `${id}.json`
 
@@ -22,14 +24,14 @@ const toFileName = (id: string) => `${id}.json`
  */
 export async function listBingoPatterns(): Promise<ApiResult> {
   return guard('List bingo patterns', 'Failed to list bingo patterns', async () => {
-    const files = await fileSystem.getFileList(DIR_NAME.bingoPatterns, { withMeta: false, recursive: false })
+    const files = await fileSystem.getFileList(BINGO_PATTERNS_DIR, { withMeta: false, recursive: false })
 
     const items: LiverBingoPatternInfoType[] = []
     for (const file of files) {
       if (file.name.includes('/') || !file.name.endsWith('.json')) continue
       if (!LiverBingoPatternIdSchema.safeParse(file.name.replace(/\.json$/, '')).success) continue
       try {
-        const pattern = LiverBingoPatternSchema.parse(await fileSystem.loadFile(DIR_NAME.bingoPatterns, file.name))
+        const pattern = LiverBingoPatternSchema.parse(await fileSystem.loadFile(BINGO_PATTERNS_DIR, file.name))
         items.push(toLiverBingoPatternInfo(pattern))
       } catch (error) {
         console.warn(`Skipped invalid bingo pattern: ${file.name}`, error)
@@ -51,7 +53,7 @@ export async function loadBingoPattern(id: string | undefined): Promise<ApiResul
     'Load bingo pattern',
     'Failed to load bingo pattern',
     async () =>
-      ok(LiverBingoPatternSchema.parse(await fileSystem.loadFile(DIR_NAME.bingoPatterns, toFileName(parsedId.data)))),
+      ok(LiverBingoPatternSchema.parse(await fileSystem.loadFile(BINGO_PATTERNS_DIR, toFileName(parsedId.data)))),
     { notFound: 'Bingo pattern not found' }
   )
 }
@@ -68,7 +70,7 @@ export async function saveBingoPattern(body: unknown): Promise<ApiResult> {
     guard('Save bingo pattern', 'Failed to save bingo pattern', async () => {
       const updatedAt = Date.now()
       await fileSystem.saveFile(
-        DIR_NAME.bingoPatterns,
+        BINGO_PATTERNS_DIR,
         toFileName(pattern.id),
         JSON.stringify({ ...pattern, updatedAt })
       )
@@ -90,7 +92,7 @@ export async function deleteBingoPattern(id: string | undefined): Promise<ApiRes
       'Delete bingo pattern',
       'Failed to delete bingo pattern',
       async () => {
-        await fileSystem.deleteFile(DIR_NAME.bingoPatterns, toFileName(parsedId.data))
+        await fileSystem.deleteFile(BINGO_PATTERNS_DIR, toFileName(parsedId.data))
         console.info(`🗑️ Deleted bingo pattern: ${parsedId.data}`)
         return ok({ message: 'Bingo pattern deleted successfully' })
       },
