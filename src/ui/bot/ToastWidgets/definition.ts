@@ -1,5 +1,5 @@
 // products/src/ui/bot/ToastWidgets/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { registerStandardToastComponents } from '@product/ui/bot/ToastWidgets/components/standard/register'
 
 export const toastWidgetsUi = defineUi({

@@ -1,5 +1,5 @@
 // products/src/ui/game/DeadAir/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { registerStandardDeadAirComponents } from '@product/ui/game/DeadAir/components/standard/register'
 
 export const deadAirUi = defineUi({

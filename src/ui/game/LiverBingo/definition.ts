@@ -1,5 +1,5 @@
 // products/src/ui/game/LiverBingo/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 
 export const liverBingoUi = defineUi({
   kind: 'liverBingo',

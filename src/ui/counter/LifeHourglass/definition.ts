@@ -1,5 +1,5 @@
 // products/src/ui/counter/LifeHourglass/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { registerStandardLifeHourglassComponents } from '@product/ui/counter/LifeHourglass/components/standard/register'
 
 export const lifeHourglassUi = defineUi({

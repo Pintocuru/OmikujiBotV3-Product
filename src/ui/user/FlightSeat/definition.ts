@@ -1,5 +1,5 @@
 // products/src/ui/user/FlightSeat/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { registerStandardFlightSeatComponents } from '@product/ui/user/FlightSeat/components/standard/register'
 
 export const flightSeatUi = defineUi({

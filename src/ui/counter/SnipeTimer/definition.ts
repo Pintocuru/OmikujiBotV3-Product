@@ -1,5 +1,5 @@
 // products/src/ui/counter/SnipeTimer/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { SnipeTimerSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardSnipeTimerComponents } from '@product/ui/counter/SnipeTimer/components/standard/register'
 

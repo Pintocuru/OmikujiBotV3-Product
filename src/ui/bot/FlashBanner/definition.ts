@@ -1,5 +1,5 @@
 // products/src/ui/bot/FlashBanner/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { FlashBannerSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardFlashBannerComponents } from '@product/ui/bot/FlashBanner/components/standard/register'
 

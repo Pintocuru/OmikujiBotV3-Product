@@ -1,5 +1,5 @@
 // products/src/ui/bot/LiveClock/definition.ts
-import { defineUi } from '@product/register/defineUi'
+import { defineUi } from '@/register/defineUi'
 import { LiveClockSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardClockComponents } from '@product/ui/bot/LiveClock/components/standard/register'
 
