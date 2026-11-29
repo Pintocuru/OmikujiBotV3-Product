@@ -52,9 +52,10 @@ Product を変更したら、**先に Product 側をコミット・プッシュ*
 
 すべて `src/register/registerPrivate.ts` に集まっています。
 
-- **UI**: `src/ui/<役割>/<名前>/` を作り、`privateUiLoaders` と `privateUiEditors` に足す。あわせて `src/maps/OmikujiData/ui/UiKindMap.ts` (アイコン)、`src/ui/uiLayoutMap.ts`、`src/types/generator/scripts/BotMessageSlotMap.ts` (スロット) を更新し、コンポーネントの `register` 関数を呼ぶ。
-- **ゲームスクリプト**: `src/games/scripts/<game|tool>/<名前>/execute` を作り、`privateGameScripts` に足す。あわせて `src/games/gameScriptMeta.ts` と `src/maps/games/GameScriptMap.ts` を更新する。
-- **Console の画面**: `src/console/<control|game>/<名前>/<名前>.vue` を作り、`privateConsoleViews` と `src/console/maps/ConsoleViewMap.ts` (`privateConsoleViewMap`) に足す。
+- **UI**: `src/ui/<役割>/<名前>/` を作り、同じフォルダの `definition.ts` (`defineUi`) に loader・エディター・アイコン・スロット (`messageSpec`)・コンポーネントの登録関数をまとめて、`uiDefinitions` に足す。レイアウトを持つ場合は `src/ui/uiLayoutMap.ts` と `privateLayoutLoaders` も更新する。
+- **ゲームスクリプト**: `src/games/scripts/<game|tool>/<名前>/` に `execute` と `meta` を作り、同じフォルダの `definition.ts` (`defineGameScript`) に key・loader・meta・アイコン・リンクをまとめて、`gameScriptDefinitions` に足す。
+- **Console の画面**: `src/console/<control|game>/<名前>/<名前>.vue` を作り、同じフォルダの `definition.ts` (`defineConsoleView`) に key・loader・meta をまとめて、`consoleViewDefinitions` に足す (タブの並び順はこの配列の順)。
+- **確認**: `npx vitest run products/src/register` が、登録の同期漏れを検査する (本体のルートで実行)。詳しくは本体の `development/architecture/Registration.md`。
 - **パッケージ**: `packages/YYYY-QN/<名前>/` に `build.ts` `editor.ts` `main.ts` を作り、`packages/index.ts` に足す。
 
 ## 開発・ビルド
