@@ -1,6 +1,5 @@
 // products/src/ui/game/LiverBingo/editor/packs/LiverBingoPackSchema.ts
 import { z } from 'zod'
-import { REPO_BASE } from '@/editor/constants'
 import { LiverBingoItemSchema } from '@product/types/ui'
 
 /**
@@ -8,7 +7,7 @@ import { LiverBingoItemSchema } from '@product/types/ui'
  * - index.json: パックの一覧
  * - <file>: パック本体
  */
-export const LIVER_BINGO_PACK_BASE = `${REPO_BASE}/packages/2026-Q4/LiverBingo/bingoCard/`
+export const LIVER_BINGO_PACK_BASE = `https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3-Product/e911f7c60b8556837582c9b3bbb92b9c03522195/packages/2026-Q4/LiverBingo/bingoCard`
 export const LIVER_BINGO_PACK_INDEX_URL = `${LIVER_BINGO_PACK_BASE}/index.json`
 
 /** パック本体のファイル名(URL に組み込むので、英数字・_・- の .json だけ許す) */
