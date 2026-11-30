@@ -19,7 +19,9 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withConsole: true,
     jsonFileName: null,
-    extraFiles: [],
+    extraFiles: [
+      { from: 'products/packages/wip/OshikuraChain/images', to: 'images/OshikuraChain' },
+    ],
   },
 ]
 
