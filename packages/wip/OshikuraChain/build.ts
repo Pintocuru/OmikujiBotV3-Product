@@ -11,12 +11,12 @@ const PROJECT: PackageProject = {
 }
 
 // Console 専用パッケージ (Generator の main.ts と Editor は持たない)
+// index.html は console.html への入口になる (withGenerator: false)
 // プリセットJSONも持たない (jsonFileName: null)
-// ※ 現行ビルダーは main.ts が必須のため、まだ有効化できない。
-//    本体 development/work/console-only-package.md の課題が直ってから、packages/index.ts で有効化する
 const VARIANTS: PackageVariant[] = [
   {
     variant: '',
+    withGenerator: false,
     withConsole: true,
     jsonFileName: null,
     extraFiles: [

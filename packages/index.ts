@@ -13,7 +13,7 @@ export default [
   //  MaidenOmikuji
   LiverBingo,
   // BigBangFortune,
-  // Console 専用パッケージ (main.ts 必須の課題が直るまで有効化できない)
-  // OshikuraChain,
-  // WordAlchemy,
+  // Console 専用パッケージ (withGenerator: false)
+  OshikuraChain,
+  WordAlchemy,
 ]
