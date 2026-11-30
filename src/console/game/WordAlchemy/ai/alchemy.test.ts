@@ -75,7 +75,7 @@ describe('validateResult', () => {
 describe('buildPrompt', () => {
   it('材料は JSON 配列で、コメントの引用符やカンマで壊れない', () => {
     const prompt = buildPrompt(['a,"b"', 'c', 'd'], 'pressure')
-    expect(prompt).toContain('材料:["a,\"b\"","c","d"]')
+    expect(prompt).toContain('材料:["a,\\"b\\"","c","d"]')
     expect(prompt).toContain('6文字以内')
     expect(prompt).toContain('出力JSONのみ:{"n":"名前","c":"A|B|C|D","k":"色"}')
   })
