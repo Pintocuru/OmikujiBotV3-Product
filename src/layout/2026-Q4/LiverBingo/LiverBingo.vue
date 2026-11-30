@@ -1,4 +1,4 @@
-<!-- products/src/layout/2026-Q4/LifeHourglass/LifeHourglass.vue -->
+<!-- products/src/layout/2026-Q4/LiverBingo/LiverBingo.vue -->
 <template>
   <LayoutPosition>
     <LiverBingo />
