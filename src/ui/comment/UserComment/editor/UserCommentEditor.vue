@@ -46,7 +46,12 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { USER_COMMENT_MAX_ITEMS, UserCommentSchema, userCommentNameModes, type UserCommentType } from '@product/types/ui'
+  import {
+    USER_COMMENT_MAX_ITEMS,
+    UserCommentSchema,
+    userCommentNameModes,
+    type UserCommentType,
+  } from '@product/types/ui'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import UserCommentList from '../UserCommentList.vue'

@@ -173,13 +173,13 @@ export function useWordAlchemy() {
   /** 煮込みの確認への答え (盤面のボタンから。キーの答えは盤面が直接受ける) */
   const confirm = (yes: boolean) => stage.value?.confirm(yes)
 
-  let autoPool: MockUserPool | null = null
+  let _autoPool: MockUserPool | null = null
   let autoTimer = 0
 
   const stopAuto = () => {
     clearInterval(autoTimer)
     autoTimer = 0
-    autoPool = null
+    _autoPool = null
   }
 
   const start = (source: CommentSource) => {
@@ -188,7 +188,7 @@ export function useWordAlchemy() {
     stopAuto()
     if (source === 'auto') {
       const pool = createMockUserPool(AUTO_COMMENT_USER_COUNT)
-      autoPool = pool
+      _autoPool = pool
       autoTimer = window.setInterval(() => {
         if (document.hidden) return
         const user = pool.pick('regular')

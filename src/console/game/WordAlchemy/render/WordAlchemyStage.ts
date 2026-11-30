@@ -4,7 +4,6 @@
 // 非表示の間は rAF が止まり、再表示の最初のフレームも Excalibur が丸める (200ms 超は 1ms) ので、ゲームも止まる
 import { Actor, Canvas, Color, DisplayMode, EmitterType, Engine, ParticleEmitter, vec } from 'excalibur'
 import { isMoveKey, resolveInput } from '../../common/heroInput'
-import type { PotLook } from '../maps/WordAlchemyPotMap'
 import {
   BREW_SECONDS,
   CELL_PX,
@@ -54,7 +53,7 @@ import {
   isTyping,
   lerp,
 } from './stage/stageGeometry'
-import type { BrewHandler, BrewMaterial, BrewOutcome, StageOptions, Word, WordSpawnRequest } from './stage/stageTypes'
+import type { BrewMaterial, BrewOutcome, StageOptions, Word, WordSpawnRequest } from './stage/stageTypes'
 import { PopupLayer } from './stage/popupLayer'
 import { showResultCard } from './stage/resultCard'
 

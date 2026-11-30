@@ -81,7 +81,12 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
-  import { LIVER_BINGO_UNITS, PROGRESS_COUNTER_KEYS, type LiverBingoItemType, type LiverBingoUnit } from '@product/types/ui'
+  import {
+    LIVER_BINGO_UNITS,
+    PROGRESS_COUNTER_KEYS,
+    type LiverBingoItemType,
+    type LiverBingoUnit,
+  } from '@product/types/ui'
 
   const props = defineProps<{
     item: LiverBingoItemType

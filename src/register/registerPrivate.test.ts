@@ -38,8 +38,25 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       ])
     )
     expect(getRegisteredGameScriptKeys()).toEqual(
-      expect.arrayContaining(['BomberSpin', 'DwarfBomb', 'MultiplyBonanza', 'GoogolClover', 'HugEmAll', 'FortuneRanking', 'SnipeTimer'])
+      expect.arrayContaining([
+        'BomberSpin',
+        'DwarfBomb',
+        'MultiplyBonanza',
+        'GoogolClover',
+        'HugEmAll',
+        'FortuneRanking',
+        'SnipeTimer',
+      ])
     )
-    expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog', 'bingoConsole', 'amidakuji', 'userRace', 'oshikuraChain', 'wordAlchemy'])
+    expect(getConsoleViewKeys()).toEqual([
+      'eventPads',
+      'usersConsole',
+      'gameLog',
+      'bingoConsole',
+      'amidakuji',
+      'userRace',
+      'oshikuraChain',
+      'wordAlchemy',
+    ])
   })
 })

@@ -159,7 +159,12 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { DEAD_AIR_BUILTIN_COUNTER_KEYS, DeadAirSchema, type DeadAirEventRuleType, type DeadAirType } from '@product/types/ui'
+  import {
+    DEAD_AIR_BUILTIN_COUNTER_KEYS,
+    DeadAirSchema,
+    type DeadAirEventRuleType,
+    type DeadAirType,
+  } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
