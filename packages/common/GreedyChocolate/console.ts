@@ -1,4 +1,4 @@
-// packages/StrawberryChocolate/console.ts
+// products/packages/common/GreedyChocolate/console.ts
 // LiveConsole 用のアクセスポイント。build.ts の getProjects で withConsole を true にしたときだけ同梱される
 import LiveConsole from '@/console/App.vue'
 import { createBaseApp } from '@/common/EntryCore/core'

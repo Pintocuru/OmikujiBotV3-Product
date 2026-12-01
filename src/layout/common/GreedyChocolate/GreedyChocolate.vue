@@ -1,4 +1,4 @@
-<!-- products/src/layout/common/SesupinTest/SesupinTest.vue -->
+<!-- products/src/layout/common/GreedyChocolate/GreedyChocolate.vue -->
 <template>
   <!-- 画像 -->
   <CharacterStage />
@@ -6,7 +6,7 @@
   <div class="h-screen w-full flex items-center justify-center">
     <KujibikiPanel />
   </div>
-    <!-- フキダシ -->
+  <!-- フキダシ -->
   <CommentBubble />
 </template>
 

@@ -1,4 +1,4 @@
-// packages/GreedyChocolate/build.ts
+// products/packages/common/GreedyChocolate/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

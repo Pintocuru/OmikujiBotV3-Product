@@ -1,4 +1,4 @@
-// packages/GreedyChocolate/editor.ts
+// products/packages/common/GreedyChocolate/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { registerLayout, registerUi } from '@/ui/uiRegistry'

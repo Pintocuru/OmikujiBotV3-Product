@@ -1,4 +1,4 @@
-// packages/StrawberryChocolate/main.ts
+// products/packages/common/GreedyChocolate/main.ts
 import App from '@/generator/App.vue'
 import { createAppOneSDK } from '@/common/EntryCore/core'
 import { registerLayout, registerUi } from '@/ui/uiRegistry'
