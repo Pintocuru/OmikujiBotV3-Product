@@ -1,6 +1,6 @@
 <!-- products/src/console/control/Amidakuji/components/AmidakujiTopBar.vue -->
 <template>
-  <ToolTopBar title="あみだくじ">
+  <ToolTopBar :title="t('consoleViews.amidakuji.label')">
     <div class="badge badge-neutral text-xs gap-1">
       {{ t('consoleViews.amidakuji.participants', { count: players.length }) }}
     </div>
