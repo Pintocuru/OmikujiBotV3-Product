@@ -20,12 +20,12 @@ export const productConsoleMessages = {
         result: { title: '結果発表', back: '盤面に戻る', again: 'もう一度(設定に戻る)' },
         board: { emptyTitle: '参加者を2人以上集めると、あみだくじが描かれます', emptyHint: '左側のパネルからコメント募集または手動追加してください', goal: 'ゴール' },
         setup: {
-          players: '参加者の募集', people: '人', keyword: '合言葉 (空なら全コメント):', keywordPlaceholder: '例: あみだ', recruitStart: 'コメント募集開始', recruitStop: '募集を締切る',
+          players: '参加者の募集', people: '人', commentSubscribeError: 'コメントの購読に失敗しました。わんコメとの接続を確認してください', commentSubscribeFailed: 'Comment subscription failed', keyword: '合言葉 (空なら全コメント):', keywordPlaceholder: '例: あみだ', recruitStart: 'コメント募集開始', recruitStop: '募集を締切る',
           manual: '手動追加 (改行で複数人):', manualPlaceholder: '名前1\\n名前2', manualAdd: '手動で追加', list: '参加者一覧:', remove: '削除', removed: '削除した人は、コメントしても再参加しません',
           prizes: '当たり賞品の設定', add: '＋追加', prizePlaceholder: '賞品名', item: '個', loseLabel: 'はずれの表示名:', total: '当たり合計 / 参加者数:', hideGoals: '発表前はゴールを隠す',
           rungs: '横線の生成', rungHint: '盤面をクリック/ドラッグで引く・消す。Shift+ドラッグ(または右ドラッグ)で移動', density: '密度 (既定 30%):', autoFill: '自動で埋める', redoAuto: '自動分やり直し', resetAll: '横線を全リセット',
           reveal: '発表設定', revealMode: '発表方式:', simultaneous: '一斉', individual: '一人ずつ', speed: '速度:', slow: 'ゆっくり', normal: 'ふつう', fast: 'はやい', start: 'あみだくじ スタート！',
-          minPlayers: '参加者を{count}人以上集めてください', tooManyPrizes: '当たりの合計数が参加者数を超えています',
+          minPlayers: '参加者を{count}人以上集めてください', maxReached: '参加者が上限({count}人)に達しました', skipped: '上限({max}人)のため、{count}人は追加できませんでした', defaultPrize: '当たり', prizeName: '賞品{count}', tooManyPrizes: '当たりの合計数が参加者数を超えています',
         },
       },
       userRace: {
@@ -60,12 +60,12 @@ export const productConsoleMessages = {
         result: { title: 'Results', back: 'Back to board', again: 'Play again (back to setup)' },
         board: { emptyTitle: 'Add at least 2 participants to create the ladder', emptyHint: 'Recruit through comments or add participants manually in the left panel', goal: 'Goal' },
         setup: {
-          players: 'Recruit Participants', people: 'participants', keyword: 'Keyword (blank = all comments):', keywordPlaceholder: 'e.g. ladder', recruitStart: 'Start Recruiting', recruitStop: 'Stop Recruiting',
+          players: 'Recruit Participants', people: 'participants', commentSubscribeError: 'Could not subscribe to comments. Check the connection to OneComme.', commentSubscribeFailed: 'Comment subscription failed', keyword: 'Keyword (blank = all comments):', keywordPlaceholder: 'e.g. ladder', recruitStart: 'Start Recruiting', recruitStop: 'Stop Recruiting',
           manual: 'Add Manually (one name per line):', manualPlaceholder: 'Name 1\\nName 2', manualAdd: 'Add Participants', list: 'Participants:', remove: 'Remove', removed: 'Removed participants cannot rejoin by commenting',
           prizes: 'Configure Prizes', add: '+ Add', prizePlaceholder: 'Prize name', item: 'items', loseLabel: 'No-prize label:', total: 'Prizes / Participants:', hideGoals: 'Hide goals before reveal',
           rungs: 'Ladder Lines', rungHint: 'Click or drag on the board to add/remove lines. Shift-drag or right-drag to pan.', density: 'Density (default 30%):', autoFill: 'Generate Automatically', redoAuto: 'Regenerate Auto Lines', resetAll: 'Clear All Lines',
           reveal: 'Reveal Settings', revealMode: 'Reveal mode:', simultaneous: 'All at Once', individual: 'One by One', speed: 'Speed:', slow: 'Slow', normal: 'Normal', fast: 'Fast', start: 'Start Amidakuji!',
-          minPlayers: 'Add at least {count} participants', tooManyPrizes: 'The total number of prizes exceeds the participant count',
+          minPlayers: 'Add at least {count} participants', maxReached: 'Participant limit reached ({count})', skipped: '{count} participant(s) could not be added because the limit is {max}', defaultPrize: 'Winner', prizeName: 'Prize {count}', tooManyPrizes: 'The total number of prizes exceeds the participant count',
         },
       },
       userRace: {
