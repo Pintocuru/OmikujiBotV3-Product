@@ -1,4 +1,5 @@
 // products/src/console/control/Amidakuji/composables/useJoinComments.ts
+import { useConsoleT } from '@/console/composables/useConsoleT'
 import { onBeforeUnmount, ref } from 'vue'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
@@ -17,6 +18,7 @@ export type JoinResult = 'added' | 'duplicate' | 'full'
 export function useJoinComments(onPlayerJoin: (player: AmidakujiPlayer) => JoinResult) {
   const isRecruiting = ref(false)
   const keyword = ref('')
+  const t = useConsoleT()
   const error = ref('')
   const isSubscribed = ref(false)
   let isConnecting = false
@@ -54,7 +56,7 @@ export function useJoinComments(onPlayerJoin: (player: AmidakujiPlayer) => JoinR
     isConnecting = true
     try {
       const ok = await GetOmikenComments(handleComments)
-      if (!ok) throw new Error('購読に失敗しました')
+      if (!ok) throw new Error(t('consoleViews.amidakuji.setup.commentSubscribeFailed'))
       isSubscribed.value = true
       return true
     } catch (e) {
@@ -70,7 +72,7 @@ export function useJoinComments(onPlayerJoin: (player: AmidakujiPlayer) => JoinR
     const ok = await ensureSubscribed()
     if (!ok) {
       isRecruiting.value = false
-      error.value = 'コメントの購読に失敗しました。わんコメとの接続を確認してください'
+      error.value = t('consoleViews.amidakuji.setup.commentSubscribeError')
       return
     }
     isRecruiting.value = true
