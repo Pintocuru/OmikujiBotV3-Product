@@ -1,0 +1,120 @@
+// products/src/register/devManifest.ts
+// 開発用「全部入り」の定義(registerAllPrivate が使う)。配布パッケージは import しない
+import { defineManifest } from '@/register/defineManifest'
+import { defineLayout } from '@/register/defineLayout'
+import type { UiDefinition } from '@/register/defineUi'
+import type { GameScriptDefinition } from '@/register/defineGameScript'
+import type { ConsoleViewDefinition } from '@/register/defineConsoleView'
+import { coreManifest, coreEditors, coreConsoleViews } from '@/register/coreManifest'
+import { commentBubbleLayout } from '@/layout/commentBubble.layout'
+import { gameRankingLayout } from '@/layout/gameRanking.layout'
+import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
+import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
+import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
+import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
+import { gameRankingRuntime } from '@/ui/game/GameRanking/definition'
+import { greedyChocolateLayout } from '@product/layout/greedyChocolate.layout'
+import { lifeHourglassLayout } from '@product/layout/lifeHourglass.layout'
+import { liverBingoLayout } from '@product/layout/liverBingo.layout'
+import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
+import { deadAirUi } from '@product/ui/game/DeadAir/definition'
+import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
+import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
+import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
+import { lifeHourglassRuntime, lifeHourglassUi } from '@product/ui/counter/LifeHourglass/definition'
+import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
+import { liverBingoRuntime, liverBingoUi } from '@product/ui/game/LiverBingo/definition'
+import { luckyDrawUi } from '@product/ui/user/LuckyDraw/definition'
+import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
+import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
+import { userBoardUi } from '@product/ui/user/UserBoard/definition'
+import { userCommentUi } from '@product/ui/comment/UserComment/definition'
+import { bomberSpinGame } from '@product/games/scripts/game/BomberSpin/definition'
+import { dwarfBombGame } from '@product/games/scripts/game/DwarfBomb/definition'
+import { multiplyBonanzaGame } from '@product/games/scripts/game/MultiplyBonanza/definition'
+import { googolCloverGame } from '@product/games/scripts/game/GoogolClover/definition'
+import { hugEmAllGame } from '@product/games/scripts/game/HugEmAll/definition'
+import { fortuneRankingGame } from '@product/games/scripts/tool/FortuneRanking/definition'
+import { snipeTimerGame } from '@product/games/scripts/tool/SnipeTimer/definition'
+import { bingoConsoleView } from '@product/console/control/BingoConsole/definition'
+import { amidakujiView } from '@product/console/control/Amidakuji/definition'
+import { userRaceView } from '@product/console/game/UserRace/definition'
+import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
+import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
+
+// 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
+// 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
+const sesupinTestLayout = defineLayout({
+  key: 'sesupinTest',
+  loader: () => import('@product/layout/common/SesupinTest.vue'),
+  uis: [
+    characterStageRuntime,
+    commentBubbleRuntime,
+    cookieCounterUi,
+    deadAirUi,
+    flightSeatUi,
+    flashBannerUi,
+    gameRankingRuntime,
+    kujibikiPanelRuntime,
+    labelMakerUi,
+    lifeHourglassRuntime,
+    liveClockUi,
+    liverBingoRuntime,
+    luckyDrawUi,
+    snipeTimerUi,
+    toastWidgetsUi,
+    userBoardUi,
+    userCommentUi,
+  ],
+})
+
+const privateGames: GameScriptDefinition[] = [
+  bomberSpinGame,
+  dwarfBombGame,
+  multiplyBonanzaGame,
+  googolCloverGame,
+  hugEmAllGame,
+  fortuneRankingGame,
+  snipeTimerGame,
+]
+
+export const devManifest = defineManifest({
+  layouts: [
+    commentBubbleLayout,
+    gameRankingLayout,
+    kujibikiPanelLayout,
+    lifeHourglassLayout,
+    liverBingoLayout,
+    greedyChocolateLayout,
+    sesupinTestLayout,
+  ],
+  games: [...(coreManifest.games ?? []), ...privateGames],
+})
+
+/** エディター定義(devManifest のレイアウトが使う UI と過不足なく対応する) */
+export const devEditors: readonly UiDefinition[] = [
+  ...coreEditors,
+  cookieCounterUi,
+  deadAirUi,
+  flashBannerUi,
+  flightSeatUi,
+  labelMakerUi,
+  lifeHourglassUi,
+  liveClockUi,
+  liverBingoUi,
+  luckyDrawUi,
+  snipeTimerUi,
+  toastWidgetsUi,
+  userBoardUi,
+  userCommentUi,
+]
+
+/** コンソール画面。タブの並び順は、この配列の並び順(本体 → Product) */
+export const devConsoleViews: readonly ConsoleViewDefinition[] = [
+  ...coreConsoleViews,
+  bingoConsoleView,
+  amidakujiView,
+  userRaceView,
+  oshikuraChainView,
+  wordAlchemyView,
+]

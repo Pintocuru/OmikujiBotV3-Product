@@ -1,0 +1,9 @@
+// products/src/layout/liverBingo.layout.ts
+import { defineLayout } from '@/register/defineLayout'
+import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
+
+export const liverBingoLayout = defineLayout({
+  key: 'liverBingo',
+  loader: () => import('@product/layout/2026-Q4/LiverBingo.vue'),
+  uis: [liverBingoRuntime],
+})

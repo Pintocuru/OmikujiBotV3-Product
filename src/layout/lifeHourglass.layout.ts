@@ -1,0 +1,9 @@
+// products/src/layout/lifeHourglass.layout.ts
+import { defineLayout } from '@/register/defineLayout'
+import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
+
+export const lifeHourglassLayout = defineLayout({
+  key: 'lifeHourglass',
+  loader: () => import('@product/layout/2026-Q4/LifeHourglass.vue'),
+  uis: [lifeHourglassRuntime],
+})

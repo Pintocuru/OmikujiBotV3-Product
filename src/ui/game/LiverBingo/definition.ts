@@ -1,10 +1,14 @@
 // products/src/ui/game/LiverBingo/definition.ts
-import { defineUi } from '@/register/defineUi'
+import { defineUiRuntime, withUiEditor } from '@/register/defineUi'
 
-export const liverBingoUi = defineUi({
+export const liverBingoRuntime = defineUiRuntime({
   kind: 'liverBingo',
   icon: 'LayoutGrid',
   loader: () => import('@product/ui/game/LiverBingo/LiverBingo.vue'),
-  editor: () => import('@product/ui/game/LiverBingo/editor/LiverBingoEditor.vue'),
   messageSpec: { bubble: false, slots: {} },
 })
+
+export const liverBingoUi = /* @__PURE__ */ withUiEditor(
+  liverBingoRuntime,
+  () => import('@product/ui/game/LiverBingo/editor/LiverBingoEditor.vue')
+)

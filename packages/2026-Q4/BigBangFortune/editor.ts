@@ -1,19 +1,10 @@
 // products/packages/2026-Q4/BigBangFortune/editor.ts
 import EditorApp from '@/editor/App.vue'
-import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
-import { definePackage } from '@/register/definePackage'
-import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
+import { startEditor } from '@/register/startEditor'
+import { characterStageUi } from '@/ui/bot/CharacterStage/definition'
+import { kujibikiPanelUi } from '@/ui/bot/KujibikiPanel/definition'
+import { manifest } from './manifest'
 import '@assets/styles/DaisyUi.css'
 
-definePackage({
-  kind: 'kujibikiPanel',
-  layout: 'kujibikiPanel',
-  loader: () => import('@/layout/KujibikiPanel.vue'),
-  registerComponents: registerFortuneKujibikiComponents,
-  editor: () => import('@/ui/bot/KujibikiPanel/editor/KujibikiPanelEditor.vue'),
-})
-
-window.OmikujiBot = window.OmikujiBot ?? {}
-window.OmikujiBot.mountEditor = () => {
-  createAppNotOneSDK(EditorApp)
-}
+// エディターは、マニフェストのレイアウトが使う UI と過不足なく対応している必要がある(ずれると起動時に例外)
+startEditor(manifest, [kujibikiPanelUi, characterStageUi], EditorApp)
