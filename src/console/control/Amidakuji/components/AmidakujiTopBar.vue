@@ -1,3 +1,4 @@
+  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/AmidakujiTopBar.vue -->
 <template>
   <ToolTopBar :title="t('consoleViews.amidakuji.label')">
@@ -44,10 +45,9 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import ToolTopBar from '@/console/parts/ToolTopBar.vue'
-  import { useConsoleT } from '@/console/composables/useConsoleT'
-  import { useAmidakujiContext } from '../composables/useAmidakujiContext'
+    import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const ctx = useAmidakujiContext()
   const { phase, players, revealMode, showSetup, showResult, nextPlayerReveal, resetToSetup } = ctx
   const { busy } = ctx.anim
