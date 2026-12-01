@@ -2,7 +2,15 @@
 export const productConsoleMessages = {
   ja: {
     consoleViews: {
-      bingoConsole: { label: 'ビンゴ' },
+      bingoConsole: {
+        label: 'ビンゴ',
+        status: { connected: 'OBS と接続中', stale: 'OBS からの更新なし ({seconds} 秒前)', waiting: 'OBS からの更新待ち' },
+        actions: { randomFocus: 'ランダム注目', clearFocus: '注目を解除', reset: 'リセット' },
+        empty: 'OBS にライバービンゴを表示すると、ここにカードが出ます(エディターのプレビューは対象外です)',
+        cell: { title: '{index} マス目のお題', auto: '自動', autoTitle: '自動で進むマス(± は補正になります)', decrement: '進捗 -1', increment: '進捗 +1', target: '達成目標', unit: '単位', focused: '注目中', focus: '注目', reroll: '入れ替え' },
+        summary: '成立ライン: {count} / 反映まで 1 秒ほどかかります(固定項目のマスは入れ替えできません)',
+        confirmReset: 'カードを作り直します。今の進捗とお題の入れ替えは失われます。よろしいですか?',
+      },
       amidakuji: { label: 'あみだくじ' },
       userRace: {
         label: 'ユーザーレース',
@@ -18,7 +26,15 @@ export const productConsoleMessages = {
   },
   en: {
     consoleViews: {
-      bingoConsole: { label: 'Bingo' },
+      bingoConsole: {
+        label: 'Bingo',
+        status: { connected: 'Connected to OBS', stale: 'No OBS update ({seconds}s ago)', waiting: 'Waiting for OBS update' },
+        actions: { randomFocus: 'Random Highlight', clearFocus: 'Clear Highlight', reset: 'Reset' },
+        empty: 'The bingo card will appear here when Liver Bingo is displayed in OBS (the editor preview is not supported).',
+        cell: { title: 'Cell {index} prompt', auto: 'Auto', autoTitle: 'Automatically updated cell (± values are adjustments)', decrement: 'Progress -1', increment: 'Progress +1', target: 'Target', unit: 'Unit', focused: 'Highlighted', focus: 'Highlight', reroll: 'Reroll' },
+        summary: 'Completed lines: {count} / Updates take about 1 second (fixed cells cannot be rerolled).',
+        confirmReset: 'Recreate the card? Current progress and prompt changes will be lost.',
+      },
       amidakuji: { label: 'Amidakuji' },
       userRace: {
         label: 'User Race',
