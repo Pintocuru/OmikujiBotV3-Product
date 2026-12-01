@@ -3,7 +3,7 @@
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
     <div class="font-bold text-sm flex items-center justify-between">
       <span>{{ t('consoleViews.amidakuji.setup.players') }}</span>
-      <span class="text-xs opacity-70">{{ players.length }}/{{ PLAYER_MAX }}人</span>
+      <span class="text-xs opacity-70">{{ players.length }}/{{ PLAYER_MAX }} {{ t('consoleViews.amidakuji.setup.people') }}</span>
     </div>
 
     <!-- コメント募集 -->
