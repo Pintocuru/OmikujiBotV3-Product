@@ -1,5 +1,6 @@
 // products/src/console/game/WordAlchemy/maps/WordAlchemyMessageMap.ts
 // 画面に出す文言
+import i18n from '@/i18n/consoleI18n'
 const jaMessages = {
   title: '言葉の錬金術',
   hint: 'WASD で動いて、ことばを鍋へ押し込もう',
@@ -84,7 +85,6 @@ const jaMessages = {
 } as const
 
 
-import i18n from '@/i18n/consoleI18n'
 
 const enMessages = {
   title: 'Word Alchemy',
