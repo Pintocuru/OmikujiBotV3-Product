@@ -1,7 +1,6 @@
 // products/src/console/game/WordAlchemy/composables/useWordAlchemy.ts
 // 言葉の錬金術の進行 (idle ↔ running) と、コメントの受け取り。盤面の進行そのものは render/WordAlchemyStage.ts が持つ
 import { onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
-import { useConsoleT } from '@/console/composables/useConsoleT'
 import { nanoid } from 'nanoid'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
@@ -47,7 +46,6 @@ export type AiLast = 'main' | 'sub' | 'mock' | 'failed' | 'limited'
  * - コメントオートモードでは、実コメントを無視して、一定間隔で架空のコメントを入れる (非表示の間は入れない)
  */
 export function useWordAlchemy() {
-  const t = useConsoleT()
   const phase = ref<WordAlchemyPhase>('idle')
   const commentSource = ref<CommentSource>('live')
   const commentStatus = ref<CommentStatus>('connecting')
@@ -93,7 +91,7 @@ export function useWordAlchemy() {
     } catch (error) {
       recordError.value =
         error instanceof ConnectionError
-          ? t('consoleViews.wordAlchemy.recordFailed')
+          ? wordAlchemyMessages.recordFailed
           : error instanceof Error
             ? error.message
             : String(error)
