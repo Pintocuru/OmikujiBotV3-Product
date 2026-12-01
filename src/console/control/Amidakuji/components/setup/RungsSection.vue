@@ -1,3 +1,4 @@
+  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/setup/RungsSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
@@ -29,10 +30,9 @@
 </template>
 
 <script setup lang="ts">
-  import { useConsoleT } from '@/console/composables/useConsoleT'
-  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const { players, generateAuto, rungs } = useAmidakujiContext()
   const { rungDensity, resetAutoRungs, resetAllRungs } = rungs
 </script>
