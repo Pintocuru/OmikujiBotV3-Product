@@ -1,4 +1,3 @@
-  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/setup/PrizesSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
@@ -49,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
     import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
