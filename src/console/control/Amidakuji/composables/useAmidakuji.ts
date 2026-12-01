@@ -34,7 +34,7 @@ export function useAmidakuji() {
 
   // 当たりリスト
   let prizeSeq = 1
-  const prizes = ref<PrizeInput[]>([{ id: '1', name: '当たり', count: 1 }])
+  const prizes = ref<PrizeInput[]>([{ id: '1', name: t('consoleViews.amidakuji.setup.defaultPrize'), count: 1 }])
   const loseLabel = ref(DEFAULT_LOSE_LABEL)
   const hideGoalsBeforeReveal = ref(true)
 
@@ -62,7 +62,7 @@ export function useAmidakuji() {
     if (phase.value !== 'setup') return 'duplicate'
     if (removedIds.has(player.id) || players.value.some((p) => p.id === player.id)) return 'duplicate'
     if (players.value.length >= PLAYER_MAX) {
-      notice.value = `参加者が上限(${PLAYER_MAX}人)に達しました`
+      notice.value = t('consoleViews.amidakuji.setup.maxReached', { count: PLAYER_MAX })
       return 'full'
     }
     players.value.push(player)
@@ -84,7 +84,7 @@ export function useAmidakuji() {
       }
       players.value.push({ id: `manual-${++manualSeq}-${Date.now()}`, name, isManual: true })
     }
-    notice.value = skipped > 0 ? `上限(${PLAYER_MAX}人)のため、${skipped}人は追加できませんでした` : ''
+    notice.value = skipped > 0 ? t('consoleViews.amidakuji.setup.skipped', { max: PLAYER_MAX, count: skipped }) : ''
   }
 
   const removePlayer = (id: string) => {
@@ -101,7 +101,7 @@ export function useAmidakuji() {
   // --- 当たり ---
   const addPrize = () => {
     const id = String(++prizeSeq)
-    prizes.value.push({ id, name: `賞品${prizes.value.length + 1}`, count: 1 })
+    prizes.value.push({ id, name: t('consoleViews.amidakuji.setup.prizeName', { count: prizes.value.length + 1 }), count: 1 })
   }
 
   const removePrize = (id: string) => {
