@@ -4,6 +4,8 @@ import type { ParticipantIconKind } from '../scripts/participantIconTraits'
 
 const jaMessages = {
   title: 'おしくらチェイン',
+  startMenuLabel: 'スタートメニューを開く',
+  fallbackTitle: 'おしくらチェイン',
   bar: {
     openHint: 'クリックでメニューを開く',
     timeLeft: '残り時間',
@@ -25,6 +27,9 @@ const jaMessages = {
     description:
       '盤面に降ってくるユーザーのアイコンやコメントを、外へ押し出そう！押し出すことで燃料が放出され、残り時間が増えます。連続で押し出して、連鎖ボーナスを狙おう。',
     howTo: '操作：',
+    pushHint: 'コメントにぶつかると押し出せます。',
+    difficultyEasy: 'やさしい',
+    difficultyHard: 'むずかしい',
     start: (difficulty: number, minutes: number) => `スタート（難易度 ${difficulty}・目安 約${minutes}分）`,
     difficulty: '難易度',
     difficultyValue: (level: number) => `レベル ${level}`,
@@ -106,6 +111,8 @@ import i18n from '@/i18n/consoleI18n'
 
 const enMessages = {
   title: 'Push Chain',
+  startMenuLabel: 'Open start menu',
+  fallbackTitle: 'Push Chain',
   bar: {
     openHint: 'Click to open the menu', timeLeft: 'Time left', heat: 'Heat',
     multiplier: (value: number) => `×${value.toFixed(2)}`,
@@ -118,7 +125,10 @@ const enMessages = {
   },
   menu: {
     description: 'Push user icons and comments falling onto the board out of the field! Pushing them releases fuel and adds time. Keep pushing in succession to earn chain bonuses.',
-    howTo: 'Controls:', start: (difficulty: number, minutes: number) => `Start (Difficulty ${difficulty} · approx. ${minutes} min)`,
+    howTo: 'Controls:',
+    pushHint: 'Bump into comments to push them out.',
+    difficultyEasy: 'Easy',
+    difficultyHard: 'Hard', start: (difficulty: number, minutes: number) => `Start (Difficulty ${difficulty} · approx. ${minutes} min)`,
     difficulty: 'Difficulty', difficultyValue: (level: number) => `Level ${level}`,
     estimate: (minutes: number) => `Approx. game length: ${minutes} min`,
     difficultyHint: 'Estimate does not account for multiplier resets on first-time commenters',
