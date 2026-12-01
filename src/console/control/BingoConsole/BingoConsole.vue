@@ -1,24 +1,29 @@
 <!-- products/src/console/control/BingoConsole/BingoConsole.vue -->
-<!-- ライバービンゴを操作する画面 (OBS のカードの写しを見ながら、進捗・お題・注目・リセットを命令する) -->
+<!-- ライバービンゴを操作する画面 -->
 <template>
   <div class="flex flex-col">
-    <!-- ツールバー -->
     <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
       <span class="badge" :class="obsActive ? 'badge-success' : 'badge-warning'">
-        <template v-if="obsActive">OBS と接続中</template>
-        <template v-else-if="snapshot">OBS からの更新なし ({{ obsAgeSeconds }} 秒前)</template>
-        <template v-else>OBS からの更新待ち</template>
+        <template v-if="obsActive">{{ t('consoleViews.bingoConsole.status.connected') }}</template>
+        <template v-else-if="snapshot">{{ t('consoleViews.bingoConsole.status.stale', { seconds: obsAgeSeconds }) }}</template>
+        <template v-else>{{ t('consoleViews.bingoConsole.status.waiting') }}</template>
       </span>
-      <button type="button" class="btn btn-sm" :disabled="!snapshot" @click="focusRandom">ランダム注目</button>
-      <button type="button" class="btn btn-sm" :disabled="!snapshot" @click="focus(null)">注目を解除</button>
-      <button type="button" class="btn btn-error btn-sm" :disabled="!snapshot" @click="confirmReset">リセット</button>
+      <button type="button" class="btn btn-sm" :disabled="!snapshot" @click="focusRandom">
+        {{ t('consoleViews.bingoConsole.actions.randomFocus') }}
+      </button>
+      <button type="button" class="btn btn-sm" :disabled="!snapshot" @click="focus(null)">
+        {{ t('consoleViews.bingoConsole.actions.clearFocus') }}
+      </button>
+      <button type="button" class="btn btn-error btn-sm" :disabled="!snapshot" @click="confirmReset">
+        {{ t('consoleViews.bingoConsole.actions.reset') }}
+      </button>
     </div>
 
     <StatusNotice :status="status" :errorMessage="errorMessage" />
 
     <main v-if="status !== 'offline' && status !== 'error'" class="mx-auto flex w-full max-w-5xl flex-col gap-3 p-4">
       <p v-if="!snapshot" class="text-center text-sm opacity-60">
-        OBS にライバービンゴを表示すると、ここにカードが出ます(エディターのプレビューは対象外です)
+        {{ t('consoleViews.bingoConsole.empty') }}
       </p>
 
       <div v-else class="grid gap-2" :style="{ gridTemplateColumns: `repeat(${snapshot.cardSize}, minmax(0, 1fr))` }">
@@ -28,67 +33,71 @@
           class="flex flex-col gap-1 rounded border p-2"
           :class="cellClass(cell, index)"
         >
-          <!-- お題 -->
           <input
             type="text"
             class="input input-bordered input-xs w-full"
             :value="cell.title"
-            :aria-label="`${index + 1} マス目のお題`"
+            :aria-label="t('consoleViews.bingoConsole.cell.title', { index: index + 1 })"
             @change="commitTitle(index, $event)"
           />
 
-          <span v-if="cell.auto" class="badge badge-info badge-xs self-start" title="自動で進むマス(± は補正になります)"
-            >自動</span
-          >
+          <span
+            v-if="cell.auto"
+            class="badge badge-info badge-xs self-start"
+            :title="t('consoleViews.bingoConsole.cell.autoTitle')"
+          >{{ t('consoleViews.bingoConsole.cell.auto') }}</span>
 
-          <!-- 進捗 -->
           <div class="flex items-center justify-between gap-1">
-            <button type="button" class="btn btn-xs btn-square" aria-label="進捗 -1" @click="decrement(index)">
-              −
-            </button>
+            <button
+              type="button"
+              class="btn btn-xs btn-square"
+              :aria-label="t('consoleViews.bingoConsole.cell.decrement')"
+              @click="decrement(index)"
+            >−</button>
             <span class="text-center text-sm">
               <span class="text-lg font-bold">{{ formatValue(cell) }}</span>
               / {{ cell.target * cell.unit }}
             </span>
-            <button type="button" class="btn btn-xs btn-square" aria-label="進捗 +1" @click="increment(index)">
-              +
-            </button>
+            <button
+              type="button"
+              class="btn btn-xs btn-square"
+              :aria-label="t('consoleViews.bingoConsole.cell.increment')"
+              @click="increment(index)"
+            >+</button>
           </div>
 
-          <!-- 目標・単位 -->
           <div class="flex gap-1">
             <input
               type="number"
               min="0"
               class="input input-bordered input-xs w-full"
               :value="cell.target"
-              aria-label="達成目標"
+              :aria-label="t('consoleViews.bingoConsole.cell.target')"
               @change="commitTarget(index, cell.target, $event)"
             />
             <select
               class="select select-bordered select-xs"
               :value="cell.unit"
-              aria-label="単位"
+              :aria-label="t('consoleViews.bingoConsole.cell.unit')"
               @change="commitUnit(index, cell.unit, $event)"
             >
               <option v-for="unit in LIVER_BINGO_UNITS" :key="unit" :value="unit">{{ unit }}</option>
             </select>
           </div>
 
-          <!-- 注目・お題の入れ替え -->
           <div class="flex gap-1">
             <button type="button" class="btn btn-xs flex-1" @click="focus(snapshot.focus === index ? null : index)">
-              {{ snapshot.focus === index ? '注目中' : '注目' }}
+              {{ snapshot.focus === index ? t('consoleViews.bingoConsole.cell.focused') : t('consoleViews.bingoConsole.cell.focus') }}
             </button>
             <button type="button" class="btn btn-xs flex-1" :disabled="cell.fixed" @click="reroll(index)">
-              入れ替え
+              {{ t('consoleViews.bingoConsole.cell.reroll') }}
             </button>
           </div>
         </div>
       </div>
 
       <p v-if="snapshot" class="text-center text-sm opacity-60">
-        成立ライン: {{ snapshot.lineCount }} / 反映まで 1 秒ほどかかります(固定項目のマスは入れ替えできません)
+        {{ t('consoleViews.bingoConsole.summary', { count: snapshot.lineCount }) }}
       </p>
     </main>
   </div>
@@ -98,8 +107,10 @@
   import { LIVER_BINGO_UNITS, type LiverBingoUnit } from '@product/types/ui'
   import type { LiverBingoSnapshotType } from '@product/types/api'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
+  import { useConsoleT } from '@/console/composables/useConsoleT'
   import { useBingoConsole } from './composables/useBingoConsole'
 
+  const t = useConsoleT()
   const {
     snapshot,
     status,
@@ -117,7 +128,6 @@
 
   type Cell = LiverBingoSnapshotType['cells'][number]
 
-  // 自動で進むマスは小数になるので、実際の値(元の単位)に直して、小数以下は切り捨てて表示する
   const formatValue = (cell: Cell) => Math.floor(cell.progress * cell.unit + 1e-6)
 
   const cellClass = (cell: Cell, index: number) => {
@@ -129,7 +139,6 @@
     void patchCell(index, { title: (event.target as HTMLInputElement).value })
   }
 
-  // 数値でない・負のときは、元の値に戻す
   const commitTarget = (index: number, current: number, event: Event) => {
     const input = event.target as HTMLInputElement
     const value = input.valueAsNumber
@@ -148,6 +157,6 @@
   }
 
   const confirmReset = () => {
-    if (window.confirm('カードを作り直します。今の進捗とお題の入れ替えは失われます。よろしいですか?')) void reset()
+    if (window.confirm(t('consoleViews.bingoConsole.confirmReset'))) void reset()
   }
 </script>
