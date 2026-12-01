@@ -22,15 +22,19 @@
       <button type="button" class="btn btn-xs btn-primary" :disabled="players.length < 2" @click="generateAuto">
         {{ t('consoleViews.amidakuji.setup.autoFill') }}
       </button>
-      <button type="button" class="btn btn-xs btn-outline" @click="resetAutoRungs">{{ t('consoleViews.amidakuji.setup.redoAuto') }}</button>
+      <button type="button" class="btn btn-xs btn-outline" @click="resetAutoRungs">
+        {{ t('consoleViews.amidakuji.setup.redoAuto') }}
+      </button>
     </div>
-    <button type="button" class="btn btn-xs btn-ghost text-error" @click="resetAllRungs">{{ t('consoleViews.amidakuji.setup.resetAll') }}</button>
+    <button type="button" class="btn btn-xs btn-ghost text-error" @click="resetAllRungs">
+      {{ t('consoleViews.amidakuji.setup.resetAll') }}
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const { players, generateAuto, rungs } = useAmidakujiContext()

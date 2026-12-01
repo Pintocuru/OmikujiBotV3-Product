@@ -107,64 +107,101 @@ const jaMessages = {
   },
 } as const
 
-
-
 const enMessages = {
   title: 'Push Chain',
   startMenuLabel: 'Open start menu',
   fallbackTitle: 'Push Chain',
   bar: {
-    openHint: 'Click to open the menu', timeLeft: 'Time left', heat: 'Heat',
+    openHint: 'Click to open the menu',
+    timeLeft: 'Time left',
+    heat: 'Heat',
     multiplier: (value: number) => `×${value.toFixed(2)}`,
     heatTitle: (value: number) => `Time is decreasing ${value.toFixed(2)} times faster (engine heat)`,
-    chainTitle: 'Chain count / seconds gained in this chain', elapsedTitle: 'Elapsed time',
-    iconsTitle: 'Icon count / limit', iconsNearLimit: 'The icon limit is approaching',
-    iconsAtLimit: 'Icon limit reached. No new icons will appear', gained: 'Gained',
+    chainTitle: 'Chain count / seconds gained in this chain',
+    elapsedTitle: 'Elapsed time',
+    iconsTitle: 'Icon count / limit',
+    iconsNearLimit: 'The icon limit is approaching',
+    iconsAtLimit: 'Icon limit reached. No new icons will appear',
+    gained: 'Gained',
     gainedValue: (gained: string, target: string) => `${gained} / ${target}`,
-    auto: 'Auto', abort: 'Quit', abortConfirm: 'Press again to finish and record the result',
+    auto: 'Auto',
+    abort: 'Quit',
+    abortConfirm: 'Press again to finish and record the result',
   },
   menu: {
-    description: 'Push user icons and comments falling onto the board out of the field! Pushing them releases fuel and adds time. Keep pushing in succession to earn chain bonuses.',
+    description:
+      'Push user icons and comments falling onto the board out of the field! Pushing them releases fuel and adds time. Keep pushing in succession to earn chain bonuses.',
     howTo: 'Controls:',
     pushHint: 'Bump into comments to push them out.',
     difficultyEasy: 'Easy',
-    difficultyHard: 'Hard', start: (difficulty: number, minutes: number) => `Start (Difficulty ${difficulty} · approx. ${minutes} min)`,
-    difficulty: 'Difficulty', difficultyValue: (level: number) => `Level ${level}`,
+    difficultyHard: 'Hard',
+    start: (difficulty: number, minutes: number) => `Start (Difficulty ${difficulty} · approx. ${minutes} min)`,
+    difficulty: 'Difficulty',
+    difficultyValue: (level: number) => `Level ${level}`,
     estimate: (minutes: number) => `Approx. game length: ${minutes} min`,
     difficultyHint: 'Estimate does not account for multiplier resets on first-time commenters',
     difficultyHintTimeAttack: 'Difficulty changes the seconds gained from icons and words',
-    mode: 'Mode', modes: { endurance: 'Endurance', timeAttack: 'Time Attack' },
-    enduranceHint: (max: number) => `Keep pushing to gain time until the timer reaches zero. The engine heats up over time, making the timer decrease faster (up to ×${max}).`,
+    mode: 'Mode',
+    modes: { endurance: 'Endurance', timeAttack: 'Time Attack' },
+    enduranceHint: (max: number) =>
+      `Keep pushing to gain time until the timer reaches zero. The engine heats up over time, making the timer decrease faster (up to ×${max}).`,
     timeAttackHint: (minutes: number) => `Race to reach a total of ${minutes} minutes in gained time.`,
-    commentSource: 'Comments', commentSources: { live: 'Live comments', auto: 'Auto' },
+    commentSource: 'Comments',
+    commentSources: { live: 'Live comments', auto: 'Auto' },
     liveHint: 'Live comments from OneComme become icons and words.',
     autoHint: (seconds: number) => `Live comments are ignored. A fictional comment appears every ${seconds} seconds.`,
     startTimeAttack: (difficulty: number) => `Start (Time Attack · Difficulty ${difficulty})`,
-    config: 'Settings', close: 'Close', resetConfig: 'Restore defaults',
+    config: 'Settings',
+    close: 'Close',
+    resetConfig: 'Restore defaults',
     configNote: 'Changes are saved when you start the game',
     resetMultiplierOnFirst: 'Reset heat multiplier for first-time commenters',
-    resetMultiplierHint: 'When enabled, the multiplier returns to ×1 when a first-time commenter arrives (the engine cools down). The game may last longer than estimated.',
+    resetMultiplierHint:
+      'When enabled, the multiplier returns to ×1 when a first-time commenter arrives (the engine cools down). The game may last longer than estimated.',
     configLoadError: (message: string) => `Could not load settings (starting with defaults): ${message}`,
     configSaveError: (message: string) => `Could not save settings: ${message}`,
     offline: 'Cannot connect to the server. Settings will not be saved and results cannot be recorded',
   },
-  comments: { connecting: 'Connecting to OneComme…', error: 'Cannot connect to OneComme. Comments will not become icons', retry: 'Reconnect' },
+  comments: {
+    connecting: 'Connecting to OneComme…',
+    error: 'Cannot connect to OneComme. Comments will not become icons',
+    retry: 'Reconnect',
+  },
   kinds: { static: 'Icon', boss: 'Giant' } satisfies Record<ParticipantIconKind, string>,
   result: {
-    title: 'Game Over', survived: 'Survival Time', bestChain: (count: number) => `Max chain: ${count}`,
+    title: 'Game Over',
+    survived: 'Survival Time',
+    bestChain: (count: number) => `Max chain: ${count}`,
     removed: (icons: number, words: number) => `Pushed out: ${icons} icons / ${words} words`,
-    ranking: 'Time Contributors', seconds: (seconds: number) => `+${seconds}s`, none: 'No records',
-    timeAttack: { cleared: 'Cleared!', aborted: 'Game Ended', time: 'Clear Time', playTime: 'Play Time', notRecorded: 'Target not reached; result was not recorded' },
-    again: 'Play Again', toMenu: 'Back to Menu',
+    ranking: 'Time Contributors',
+    seconds: (seconds: number) => `+${seconds}s`,
+    none: 'No records',
+    timeAttack: {
+      cleared: 'Cleared!',
+      aborted: 'Game Ended',
+      time: 'Clear Time',
+      playTime: 'Play Time',
+      notRecorded: 'Target not reached; result was not recorded',
+    },
+    again: 'Play Again',
+    toMenu: 'Back to Menu',
   },
   record: {
-    saving: 'Recording result…', saved: (streamId: string) => `Result recorded in GameLog (${streamId})`,
-    error: (message: string) => `Could not record result: ${message}`, retry: 'Retry',
+    saving: 'Recording result…',
+    saved: (streamId: string) => `Result recorded in GameLog (${streamId})`,
+    error: (message: string) => `Could not record result: ${message}`,
+    retry: 'Retry',
   },
   test: {
-    title: 'Test Comments', expectedUsers: 'Expected users', people: (count: number) => `${count} users`,
-    pickMode: { even: 'Even', regular: 'With regulars' }, interval: 'Interval (seconds)',
-    send: 'Send', auto: 'Auto', stop: 'Stop', burst: '×10',
+    title: 'Test Comments',
+    expectedUsers: 'Expected users',
+    people: (count: number) => `${count} users`,
+    pickMode: { even: 'Even', regular: 'With regulars' },
+    interval: 'Interval (seconds)',
+    send: 'Send',
+    auto: 'Auto',
+    stop: 'Stop',
+    burst: '×10',
     sent: (count: number) => `${count} sent`,
     unavailable: 'No posting slots available (add a slot in OneComme)',
     hint: 'Press H to hide or show this panel',
@@ -172,19 +209,20 @@ const enMessages = {
 } as const
 
 const isEnglish = () => i18n.global.locale.value === 'en'
-const localize = (ja: any, en: any): any => new Proxy(ja, {
-  get(target, key) {
-    const value = target[key]
-    const translated = en?.[key]
-    if (typeof value === 'function') {
-      if (typeof translated === 'function') {
-        return (...args: any[]) => isEnglish() ? translated(...args) : value(...args)
+const localize = (ja: any, en: any): any =>
+  new Proxy(ja, {
+    get(target, key) {
+      const value = target[key]
+      const translated = en?.[key]
+      if (typeof value === 'function') {
+        if (typeof translated === 'function') {
+          return (...args: any[]) => (isEnglish() ? translated(...args) : value(...args))
+        }
+        return value.bind(target)
       }
-      return value.bind(target)
-    }
-    if (value && typeof value === 'object') return localize(value, translated ?? {})
-    return isEnglish() && translated !== undefined ? translated : value
-  },
-})
+      if (value && typeof value === 'object') return localize(value, translated ?? {})
+      return isEnglish() && translated !== undefined ? translated : value
+    },
+  })
 
 export const oshikuraChainMessages = localize(jaMessages, enMessages)

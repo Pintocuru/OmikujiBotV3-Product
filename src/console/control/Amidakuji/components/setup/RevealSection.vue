@@ -10,7 +10,7 @@
           type="radio"
           name="revealMode"
           value="simultaneous"
-           :aria-label="t('consoleViews.amidakuji.setup.simultaneous')"
+          :aria-label="t('consoleViews.amidakuji.setup.simultaneous')"
           class="btn btn-xs join-item"
         />
         <input
@@ -18,7 +18,7 @@
           type="radio"
           name="revealMode"
           value="individual"
-           :aria-label="t('consoleViews.amidakuji.setup.individual')"
+          :aria-label="t('consoleViews.amidakuji.setup.individual')"
           class="btn btn-xs join-item"
         />
       </div>
@@ -52,7 +52,7 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { PLAYER_MIN } from '../../scripts/amidakujiConstants'
-    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const { players, totalPrizes, revealMode, followSpeed, canStartReveal, startReveal } = useAmidakujiContext()

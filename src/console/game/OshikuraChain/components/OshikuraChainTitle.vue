@@ -4,7 +4,7 @@
   <button
     type="button"
     class="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-6"
-     :aria-label="oshikuraChainMessages.startMenuLabel"
+    :aria-label="oshikuraChainMessages.startMenuLabel"
     @click="emit('openMenu')"
   >
     <img

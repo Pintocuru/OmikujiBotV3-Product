@@ -3,12 +3,19 @@
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
     <div class="font-bold text-sm flex items-center justify-between">
       <span>{{ t('consoleViews.amidakuji.setup.prizes') }}</span>
-      <button type="button" class="btn btn-xs btn-ghost text-primary" @click="addPrize">{{ t('consoleViews.amidakuji.setup.add') }}</button>
+      <button type="button" class="btn btn-xs btn-ghost text-primary" @click="addPrize">
+        {{ t('consoleViews.amidakuji.setup.add') }}
+      </button>
     </div>
 
     <div class="flex flex-col gap-2 max-h-36 overflow-y-auto pr-1">
       <div v-for="prize in prizes" :key="prize.id" class="flex items-center gap-1.5 bg-base-100 p-1.5 rounded">
-        <input v-model="prize.name" type="text"  :placeholder="t('consoleViews.amidakuji.setup.prizePlaceholder')" class="input input-xs input-bordered flex-1" />
+        <input
+          v-model="prize.name"
+          type="text"
+          :placeholder="t('consoleViews.amidakuji.setup.prizePlaceholder')"
+          class="input input-xs input-bordered flex-1"
+        />
         <input
           v-model.number="prize.count"
           type="number"
@@ -49,7 +56,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const { players, prizes, loseLabel, totalPrizes, hideGoalsBeforeReveal, addPrize, removePrize } =

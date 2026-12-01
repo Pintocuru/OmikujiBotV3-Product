@@ -140,7 +140,7 @@
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { rungKey } from '../scripts/ladder'
   import { pointAt, polylineUpTo } from '../scripts/trace'
-    import { useAmidakujiContext } from '../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const ctx = useAmidakujiContext()

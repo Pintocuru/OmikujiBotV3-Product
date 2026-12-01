@@ -3,7 +3,9 @@
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
     <div class="font-bold text-sm flex items-center justify-between">
       <span>{{ t('consoleViews.amidakuji.setup.players') }}</span>
-      <span class="text-xs opacity-70">{{ players.length }}/{{ PLAYER_MAX }} {{ t('consoleViews.amidakuji.setup.people') }}</span>
+      <span class="text-xs opacity-70"
+        >{{ players.length }}/{{ PLAYER_MAX }} {{ t('consoleViews.amidakuji.setup.people') }}</span
+      >
     </div>
 
     <!-- コメント募集 -->
@@ -12,7 +14,7 @@
       <input
         v-model="keyword"
         type="text"
-         :placeholder="t('consoleViews.amidakuji.setup.keywordPlaceholder')"
+        :placeholder="t('consoleViews.amidakuji.setup.keywordPlaceholder')"
         class="input input-xs input-bordered w-full"
         :disabled="isRecruiting"
       />
@@ -22,7 +24,9 @@
         :class="isRecruiting ? 'btn-error' : 'btn-success'"
         @click="isRecruiting ? stopRecruiting() : startRecruiting()"
       >
-        {{ isRecruiting ? t('consoleViews.amidakuji.setup.recruitStop') : t('consoleViews.amidakuji.setup.recruitStart') }}
+        {{
+          isRecruiting ? t('consoleViews.amidakuji.setup.recruitStop') : t('consoleViews.amidakuji.setup.recruitStart')
+        }}
       </button>
       <div v-if="joinError" class="text-error text-xs">{{ joinError }}</div>
     </div>
@@ -33,7 +37,7 @@
       <textarea
         v-model="manualInputText"
         rows="2"
-         :placeholder="t('consoleViews.amidakuji.setup.manualPlaceholder')"
+        :placeholder="t('consoleViews.amidakuji.setup.manualPlaceholder')"
         class="textarea textarea-bordered textarea-xs w-full"
       />
       <button
@@ -58,7 +62,12 @@
           class="flex items-center justify-between bg-base-100 rounded px-2 py-0.5 text-xs"
         >
           <span class="truncate max-w-42" :title="p.name"> {{ idx + 1 }}. {{ p.name }} </span>
-          <button type="button" class="text-error hover:font-bold px-1"  :title="t('consoleViews.amidakuji.setup.remove')" @click="removePlayer(p.id)">
+          <button
+            type="button"
+            class="text-error hover:font-bold px-1"
+            :title="t('consoleViews.amidakuji.setup.remove')"
+            @click="removePlayer(p.id)"
+          >
             ×
           </button>
         </div>
@@ -72,7 +81,7 @@
   import { useI18n } from 'vue-i18n'
   import { ref } from 'vue'
   import { PLAYER_MAX } from '../../scripts/amidakujiConstants'
-    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const { players, notice, commentJoin, addManualPlayers, removePlayer } = useAmidakujiContext()

@@ -1,13 +1,8 @@
 // products/src/console/control/Amidakuji/composables/useAmidakuji.ts
-import { useI18n } from 'vue-i18n'
 // フェーズ・参加者・賞品を持ち、横線 (useLadderRungs) と発表 (useRevealAnimation) をつなぐ
+import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
-import {
-  calculateRowCount,
-  PLAYER_MAX,
-  PLAYER_MIN,
-  type FollowSpeed,
-} from '../scripts/amidakujiConstants'
+import { calculateRowCount, PLAYER_MAX, PLAYER_MIN, type FollowSpeed } from '../scripts/amidakujiConstants'
 import { countTotalPrizes, generateShuffledGoals, type PrizeInput } from '../scripts/goals'
 import { traceAll } from '../scripts/ladder'
 import type { ResultEntry as BaseResultEntry } from '../scripts/results'
@@ -102,7 +97,11 @@ export function useAmidakuji() {
   // --- 当たり ---
   const addPrize = () => {
     const id = String(++prizeSeq)
-    prizes.value.push({ id, name: t('consoleViews.amidakuji.setup.prizeName', { count: prizes.value.length + 1 }), count: 1 })
+    prizes.value.push({
+      id,
+      name: t('consoleViews.amidakuji.setup.prizeName', { count: prizes.value.length + 1 }),
+      count: 1,
+    })
   }
 
   const removePrize = (id: string) => {

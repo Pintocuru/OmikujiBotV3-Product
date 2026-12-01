@@ -8,11 +8,25 @@
 
     <template #actions>
       <div class="join">
-        <button type="button" class="btn btn-xs join-item" :title="t('consoleViews.amidakuji.zoom.out')" @click="zoomOut">－</button>
-        <button type="button" class="btn btn-xs join-item font-mono" :title="t('consoleViews.amidakuji.zoom.reset')" @click="resetView">
+        <button
+          type="button"
+          class="btn btn-xs join-item"
+          :title="t('consoleViews.amidakuji.zoom.out')"
+          @click="zoomOut"
+        >
+          －
+        </button>
+        <button
+          type="button"
+          class="btn btn-xs join-item font-mono"
+          :title="t('consoleViews.amidakuji.zoom.reset')"
+          @click="resetView"
+        >
           {{ zoomPercent }}%
         </button>
-        <button type="button" class="btn btn-xs join-item" :title="t('consoleViews.amidakuji.zoom.in')" @click="zoomIn">＋</button>
+        <button type="button" class="btn btn-xs join-item" :title="t('consoleViews.amidakuji.zoom.in')" @click="zoomIn">
+          ＋
+        </button>
       </div>
 
       <button v-if="phase === 'setup'" type="button" class="btn btn-xs btn-outline" @click="showSetup = !showSetup">
@@ -25,14 +39,18 @@
         class="btn btn-xs btn-primary font-bold"
         :disabled="busy"
         @click="nextPlayerReveal"
-      >{{ t('consoleViews.amidakuji.actions.next') }}</button>
+      >
+        {{ t('consoleViews.amidakuji.actions.next') }}
+      </button>
 
       <button
         v-if="phase === 'completed' && !showResult"
         type="button"
         class="btn btn-xs btn-success font-bold"
         @click="showResult = true"
-      >{{ t('consoleViews.amidakuji.actions.results') }}</button>
+      >
+        {{ t('consoleViews.amidakuji.actions.results') }}
+      </button>
 
       <button v-if="phase !== 'setup'" type="button" class="btn btn-xs btn-warning font-bold" @click="resetToSetup">
         {{ t('consoleViews.amidakuji.actions.again') }}
@@ -45,7 +63,7 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import ToolTopBar from '@/console/parts/ToolTopBar.vue'
-    import { useAmidakujiContext } from '../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const ctx = useAmidakujiContext()
@@ -57,9 +75,12 @@
 
   const phaseBadgeClass = computed(() => {
     switch (phase.value) {
-      case 'setup': return 'badge-info'
-      case 'revealing': return 'badge-warning animate-pulse'
-      case 'completed': return 'badge-success'
+      case 'setup':
+        return 'badge-info'
+      case 'revealing':
+        return 'badge-warning animate-pulse'
+      case 'completed':
+        return 'badge-success'
     }
   })
 </script>

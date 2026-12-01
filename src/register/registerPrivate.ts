@@ -38,17 +38,37 @@ import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { privateUiLayoutMap } from '@product/ui/uiLayoutMap'
 
 const uiDefinitions: UiDefinition[] = [
-  cookieCounterUi, deadAirUi, flashBannerUi, flightSeatUi, labelMakerUi, lifeHourglassUi,
-  liveClockUi, liverBingoUi, luckyDrawUi, snipeTimerUi, toastWidgetsUi, userBoardUi, userCommentUi,
+  cookieCounterUi,
+  deadAirUi,
+  flashBannerUi,
+  flightSeatUi,
+  labelMakerUi,
+  lifeHourglassUi,
+  liveClockUi,
+  liverBingoUi,
+  luckyDrawUi,
+  snipeTimerUi,
+  toastWidgetsUi,
+  userBoardUi,
+  userCommentUi,
 ]
 
 const gameScriptDefinitions: GameScriptDefinition[] = [
-  bomberSpinGame, dwarfBombGame, multiplyBonanzaGame, googolCloverGame, hugEmAllGame,
-  fortuneRankingGame, snipeTimerGame,
+  bomberSpinGame,
+  dwarfBombGame,
+  multiplyBonanzaGame,
+  googolCloverGame,
+  hugEmAllGame,
+  fortuneRankingGame,
+  snipeTimerGame,
 ]
 
 const consoleViewDefinitions: ConsoleViewDefinition[] = [
-  bingoConsoleView, amidakujiView, userRaceView, oshikuraChainView, wordAlchemyView,
+  bingoConsoleView,
+  amidakujiView,
+  userRaceView,
+  oshikuraChainView,
+  wordAlchemyView,
 ]
 
 const privateLayoutLoaders = {

@@ -5,7 +5,9 @@
     <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
       <span class="badge" :class="obsActive ? 'badge-success' : 'badge-warning'">
         <template v-if="obsActive">{{ t('consoleViews.bingoConsole.status.connected') }}</template>
-        <template v-else-if="snapshot">{{ t('consoleViews.bingoConsole.status.stale', { seconds: obsAgeSeconds }) }}</template>
+        <template v-else-if="snapshot">{{
+          t('consoleViews.bingoConsole.status.stale', { seconds: obsAgeSeconds })
+        }}</template>
         <template v-else>{{ t('consoleViews.bingoConsole.status.waiting') }}</template>
       </span>
       <button type="button" class="btn btn-sm" :disabled="!snapshot" @click="focusRandom">
@@ -45,7 +47,8 @@
             v-if="cell.auto"
             class="badge badge-info badge-xs self-start"
             :title="t('consoleViews.bingoConsole.cell.autoTitle')"
-          >{{ t('consoleViews.bingoConsole.cell.auto') }}</span>
+            >{{ t('consoleViews.bingoConsole.cell.auto') }}</span
+          >
 
           <div class="flex items-center justify-between gap-1">
             <button
@@ -53,7 +56,9 @@
               class="btn btn-xs btn-square"
               :aria-label="t('consoleViews.bingoConsole.cell.decrement')"
               @click="decrement(index)"
-            >−</button>
+            >
+              −
+            </button>
             <span class="text-center text-sm">
               <span class="text-lg font-bold">{{ formatValue(cell) }}</span>
               / {{ cell.target * cell.unit }}
@@ -63,7 +68,9 @@
               class="btn btn-xs btn-square"
               :aria-label="t('consoleViews.bingoConsole.cell.increment')"
               @click="increment(index)"
-            >+</button>
+            >
+              +
+            </button>
           </div>
 
           <div class="flex gap-1">
@@ -87,7 +94,11 @@
 
           <div class="flex gap-1">
             <button type="button" class="btn btn-xs flex-1" @click="focus(snapshot.focus === index ? null : index)">
-              {{ snapshot.focus === index ? t('consoleViews.bingoConsole.cell.focused') : t('consoleViews.bingoConsole.cell.focus') }}
+              {{
+                snapshot.focus === index
+                  ? t('consoleViews.bingoConsole.cell.focused')
+                  : t('consoleViews.bingoConsole.cell.focus')
+              }}
             </button>
             <button type="button" class="btn btn-xs flex-1" :disabled="cell.fixed" @click="reroll(index)">
               {{ t('consoleViews.bingoConsole.cell.reroll') }}

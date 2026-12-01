@@ -1,9 +1,13 @@
 <!-- products/src/console/control/Amidakuji/components/ResultList.vue -->
 <template>
   <div class="absolute inset-0 bg-base-300/85 backdrop-blur-xs flex items-center justify-center p-6 z-20">
-    <div class="card bg-base-100 shadow-2xl border border-base-200 max-w-lg w-full max-h-[85vh] flex flex-col p-6 animate-scale-in">
+    <div
+      class="card bg-base-100 shadow-2xl border border-base-200 max-w-lg w-full max-h-[85vh] flex flex-col p-6 animate-scale-in"
+    >
       <div class="flex items-center justify-between pb-3 border-b border-base-200">
-        <h2 class="text-xl font-black flex items-center gap-2"><span>🎉</span> {{ t('consoleViews.amidakuji.result.title') }}</h2>
+        <h2 class="text-xl font-black flex items-center gap-2">
+          <span>🎉</span> {{ t('consoleViews.amidakuji.result.title') }}
+        </h2>
         <button type="button" class="btn btn-sm btn-outline font-bold" @click="showResult = false">
           {{ t('consoleViews.amidakuji.result.back') }}
         </button>
@@ -39,7 +43,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-    import { useAmidakujiContext } from '../composables/useAmidakujiContext'
+  import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
   const { t } = useI18n()
   const ctx = useAmidakujiContext()
