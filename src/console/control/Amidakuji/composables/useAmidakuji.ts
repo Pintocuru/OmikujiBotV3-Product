@@ -1,5 +1,5 @@
-import { useI18n } from 'vue-i18n'
 // products/src/console/control/Amidakuji/composables/useAmidakuji.ts
+import { useI18n } from 'vue-i18n'
 // フェーズ・参加者・賞品を持ち、横線 (useLadderRungs) と発表 (useRevealAnimation) をつなぐ
 import { computed, ref } from 'vue'
 import {
