@@ -25,7 +25,7 @@ export const productConsoleMessages = {
           prizes: '当たり賞品の設定', add: '＋追加', prizePlaceholder: '賞品名', item: '個', loseLabel: 'はずれの表示名:', total: '当たり合計 / 参加者数:', hideGoals: '発表前はゴールを隠す',
           rungs: '横線の生成', rungHint: '盤面をクリック/ドラッグで引く・消す。Shift+ドラッグ(または右ドラッグ)で移動', density: '密度 (既定 30%):', autoFill: '自動で埋める', redoAuto: '自動分やり直し', resetAll: '横線を全リセット',
           reveal: '発表設定', revealMode: '発表方式:', simultaneous: '一斉', individual: '一人ずつ', speed: '速度:', slow: 'ゆっくり', normal: 'ふつう', fast: 'はやい', start: 'あみだくじ スタート！',
-          minPlayers: '参加者を{count}人以上集めてください', maxReached: '参加者が上限({count}人)に達しました', skipped: '上限({max}人)のため、{count}人は追加できませんでした', defaultPrize: '当たり', prizeName: '賞品{count}', tooManyPrizes: '当たりの合計数が参加者数を超えています',
+          minPlayers: '参加者を{count}人以上集めてください', maxReached: '参加者が上限({count}人)に達しました', skipped: '上限({max}人)のため、{count}人は追加できませんでした', defaultPrize: '当たり', defaultLoseLabel: 'はずれ', prizeName: '賞品{count}', tooManyPrizes: '当たりの合計数が参加者数を超えています',
         },
       },
       userRace: {
@@ -65,7 +65,7 @@ export const productConsoleMessages = {
           prizes: 'Configure Prizes', add: '+ Add', prizePlaceholder: 'Prize name', item: 'items', loseLabel: 'No-prize label:', total: 'Prizes / Participants:', hideGoals: 'Hide goals before reveal',
           rungs: 'Ladder Lines', rungHint: 'Click or drag on the board to add/remove lines. Shift-drag or right-drag to pan.', density: 'Density (default 30%):', autoFill: 'Generate Automatically', redoAuto: 'Regenerate Auto Lines', resetAll: 'Clear All Lines',
           reveal: 'Reveal Settings', revealMode: 'Reveal mode:', simultaneous: 'All at Once', individual: 'One by One', speed: 'Speed:', slow: 'Slow', normal: 'Normal', fast: 'Fast', start: 'Start Amidakuji!',
-          minPlayers: 'Add at least {count} participants', maxReached: 'Participant limit reached ({count})', skipped: '{count} participant(s) could not be added because the limit is {max}', defaultPrize: 'Winner', prizeName: 'Prize {count}', tooManyPrizes: 'The total number of prizes exceeds the participant count',
+          minPlayers: 'Add at least {count} participants', maxReached: 'Participant limit reached ({count})', skipped: '{count} participant(s) could not be added because the limit is {max}', defaultPrize: 'Winner', defaultLoseLabel: 'No Prize', prizeName: 'Prize {count}', tooManyPrizes: 'The total number of prizes exceeds the participant count',
         },
       },
       userRace: {
