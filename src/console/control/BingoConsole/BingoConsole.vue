@@ -107,10 +107,10 @@
   import { LIVER_BINGO_UNITS, type LiverBingoUnit } from '@product/types/ui'
   import type { LiverBingoSnapshotType } from '@product/types/api'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
-  import { useConsoleT } from '@/console/composables/useConsoleT'
+  import { useI18n } from 'vue-i18n'
   import { useBingoConsole } from './composables/useBingoConsole'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const {
     snapshot,
     status,
