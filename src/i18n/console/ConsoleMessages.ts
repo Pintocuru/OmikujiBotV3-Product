@@ -11,7 +11,15 @@ export const productConsoleMessages = {
         summary: '成立ライン: {count} / 反映まで 1 秒ほどかかります(固定項目のマスは入れ替えできません)',
         confirmReset: 'カードを作り直します。今の進捗とお題の入れ替えは失われます。よろしいですか?',
       },
-      amidakuji: { label: 'あみだくじ' },
+      amidakuji: {
+        label: 'あみだくじ',
+        phases: { setup: '準備中', revealing: '発表中', completed: '完了' },
+        participants: '参加者: {count}人',
+        zoom: { out: '縮小', reset: '全体に戻す', in: '拡大' },
+        actions: { hideSetup: '設定を隠す', showSetup: '設定を表示', next: '次の人へ', results: '結果を見る', again: 'もう一度' },
+        result: { title: '結果発表', back: '盤面に戻る', again: 'もう一度(設定に戻る)' },
+        board: { emptyTitle: '参加者を2人以上集めると、あみだくじが描かれます', emptyHint: '左側のパネルからコメント募集または手動追加してください', goal: 'ゴール' },
+      },
       userRace: {
         label: 'ユーザーレース',
         controls: { start: 'スタート', again: 'もう一度', reset: 'リセット', hide: '操作を隠す', hint: 'H キーで、操作の表示 / 非表示', loading: '読み込み中…' },
@@ -35,7 +43,15 @@ export const productConsoleMessages = {
         summary: 'Completed lines: {count} / Updates take about 1 second (fixed cells cannot be rerolled).',
         confirmReset: 'Recreate the card? Current progress and prompt changes will be lost.',
       },
-      amidakuji: { label: 'Amidakuji' },
+      amidakuji: {
+        label: 'Amidakuji',
+        phases: { setup: 'Setup', revealing: 'Revealing', completed: 'Completed' },
+        participants: 'Participants: {count}',
+        zoom: { out: 'Zoom out', reset: 'Reset view', in: 'Zoom in' },
+        actions: { hideSetup: 'Hide setup', showSetup: 'Show setup', next: 'Next player', results: 'Show results', again: 'Play again' },
+        result: { title: 'Results', back: 'Back to board', again: 'Play again (back to setup)' },
+        board: { emptyTitle: 'Add at least 2 participants to create the ladder', emptyHint: 'Recruit through comments or add participants manually in the left panel', goal: 'Goal' },
+      },
       userRace: {
         label: 'User Race',
         controls: { start: 'Start', again: 'Run Again', reset: 'Reset', hide: 'Hide Controls', hint: 'Press H to show or hide controls', loading: 'Loading…' },
