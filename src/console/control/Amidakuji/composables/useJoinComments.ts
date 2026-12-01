@@ -1,4 +1,4 @@
-  import { useI18n } from 'vue-i18n'
+import { useI18n } from 'vue-i18n'
 // products/src/console/control/Amidakuji/composables/useJoinComments.ts
 import { onBeforeUnmount, ref } from 'vue'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
