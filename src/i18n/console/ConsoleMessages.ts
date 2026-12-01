@@ -20,7 +20,7 @@ export const productConsoleMessages = {
         result: { title: '結果発表', back: '盤面に戻る', again: 'もう一度(設定に戻る)' },
         board: { emptyTitle: '参加者を2人以上集めると、あみだくじが描かれます', emptyHint: '左側のパネルからコメント募集または手動追加してください', goal: 'ゴール' },
         setup: {
-          players: '参加者の募集', keyword: '合言葉 (空なら全コメント):', keywordPlaceholder: '例: あみだ', recruitStart: 'コメント募集開始', recruitStop: '募集を締切る',
+          players: '参加者の募集', people: '人', keyword: '合言葉 (空なら全コメント):', keywordPlaceholder: '例: あみだ', recruitStart: 'コメント募集開始', recruitStop: '募集を締切る',
           manual: '手動追加 (改行で複数人):', manualPlaceholder: '名前1\\n名前2', manualAdd: '手動で追加', list: '参加者一覧:', remove: '削除', removed: '削除した人は、コメントしても再参加しません',
           prizes: '当たり賞品の設定', add: '＋追加', prizePlaceholder: '賞品名', item: '個', loseLabel: 'はずれの表示名:', total: '当たり合計 / 参加者数:', hideGoals: '発表前はゴールを隠す',
           rungs: '横線の生成', rungHint: '盤面をクリック/ドラッグで引く・消す。Shift+ドラッグ(または右ドラッグ)で移動', density: '密度 (既定 30%):', autoFill: '自動で埋める', redoAuto: '自動分やり直し', resetAll: '横線を全リセット',
@@ -60,7 +60,7 @@ export const productConsoleMessages = {
         result: { title: 'Results', back: 'Back to board', again: 'Play again (back to setup)' },
         board: { emptyTitle: 'Add at least 2 participants to create the ladder', emptyHint: 'Recruit through comments or add participants manually in the left panel', goal: 'Goal' },
         setup: {
-          players: 'Recruit Participants', keyword: 'Keyword (blank = all comments):', keywordPlaceholder: 'e.g. ladder', recruitStart: 'Start Recruiting', recruitStop: 'Stop Recruiting',
+          players: 'Recruit Participants', people: 'participants', keyword: 'Keyword (blank = all comments):', keywordPlaceholder: 'e.g. ladder', recruitStart: 'Start Recruiting', recruitStop: 'Stop Recruiting',
           manual: 'Add Manually (one name per line):', manualPlaceholder: 'Name 1\\nName 2', manualAdd: 'Add Participants', list: 'Participants:', remove: 'Remove', removed: 'Removed participants cannot rejoin by commenting',
           prizes: 'Configure Prizes', add: '+ Add', prizePlaceholder: 'Prize name', item: 'items', loseLabel: 'No-prize label:', total: 'Prizes / Participants:', hideGoals: 'Hide goals before reveal',
           rungs: 'Ladder Lines', rungHint: 'Click or drag on the board to add/remove lines. Shift-drag or right-drag to pan.', density: 'Density (default 30%):', autoFill: 'Generate Automatically', redoAuto: 'Regenerate Auto Lines', resetAll: 'Clear All Lines',
