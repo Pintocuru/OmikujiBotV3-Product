@@ -1,4 +1,3 @@
-  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/AmidakujiTopBar.vue -->
 <template>
   <ToolTopBar :title="t('consoleViews.amidakuji.label')">
@@ -43,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import ToolTopBar from '@/console/parts/ToolTopBar.vue'
     import { useAmidakujiContext } from '../composables/useAmidakujiContext'
