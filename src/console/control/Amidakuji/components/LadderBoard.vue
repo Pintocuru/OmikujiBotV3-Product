@@ -129,8 +129,8 @@
       class="absolute inset-0 flex items-center justify-center flex-col gap-2 text-base-content/50 pointer-events-none"
     >
       <div class="text-4xl">🎋</div>
-      <div class="font-bold text-lg">参加者を2人以上集めると、あみだくじが描かれます</div>
-      <div class="text-sm">左側のパネルからコメント募集または手動追加してください</div>
+      <div class="font-bold text-lg">{{ t('consoleViews.amidakuji.board.emptyTitle') }}</div>
+      <div class="text-sm">{{ t('consoleViews.amidakuji.board.emptyHint') }}</div>
     </div>
   </div>
 </template>
@@ -139,8 +139,10 @@
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { rungKey } from '../scripts/ladder'
   import { pointAt, polylineUpTo } from '../scripts/trace'
+  import { useConsoleT } from '@/console/composables/useConsoleT'
   import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
+  const t = useConsoleT()
   const ctx = useAmidakujiContext()
   const { phase, players, rowCount, hideGoalsBeforeReveal, setRung, selectPlayerReveal } = ctx
   const { allRungs } = ctx.rungs
@@ -209,7 +211,7 @@
   }
 
   const goalLabel = (c: number): string => {
-    if (phase.value === 'setup') return hideGoalsBeforeReveal.value ? '？' : 'ゴール'
+    if (phase.value === 'setup') return hideGoalsBeforeReveal.value ? '？' : t('consoleViews.amidakuji.board.goal')
     const goal = goals.value[c]
     if (!goal || goalHidden(c)) return '？'
     return formatGoalName(goal.name)
