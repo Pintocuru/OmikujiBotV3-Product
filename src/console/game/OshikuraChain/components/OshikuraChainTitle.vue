@@ -4,7 +4,7 @@
   <button
     type="button"
     class="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-6"
-    aria-label="スタートメニューを開く"
+     :aria-label="oshikuraChainMessages.startMenuLabel"
     @click="emit('openMenu')"
   >
     <img
@@ -16,7 +16,7 @@
       @error="imageUnavailable = true"
     />
 
-    <span v-else class="text-5xl font-black tracking-widest"> おしくらチェイン </span>
+    <span v-else class="text-5xl font-black tracking-widest">{{ oshikuraChainMessages.fallbackTitle }}</span>
 
     <span
       class="animate-pulse text-xl font-bold tracking-[0.5em] text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"
@@ -29,6 +29,7 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import { getImagePath } from '@/common/AppEnv'
+  import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
 
   const emit = defineEmits<{ openMenu: [] }>()
 
