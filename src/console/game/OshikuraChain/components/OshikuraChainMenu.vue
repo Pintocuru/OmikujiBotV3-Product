@@ -11,7 +11,7 @@
         <kbd class="kbd kbd-sm">A</kbd>
         <kbd class="kbd kbd-sm">S</kbd>
         <kbd class="kbd kbd-sm">D</kbd>
-        <span>コメントにぶつかると押し出せます。</span>
+        <span>{{ oshikuraChainMessages.menu.pushHint }}</span>
       </p>
 
       <p v-if="!online" class="alert alert-warning mt-3 py-2 text-xs">{{ oshikuraChainMessages.menu.offline }}</p>
@@ -84,8 +84,8 @@
           @input="emit('difficulty', Number(($event.target as HTMLInputElement).value) as DifficultyLevel)"
         />
         <div class="flex justify-between text-xs opacity-60">
-          <span>やさしい</span>
-          <span>むずかしい</span>
+          <span>{{ oshikuraChainMessages.menu.difficultyEasy }}</span>
+          <span>{{ oshikuraChainMessages.menu.difficultyHard }}</span>
         </div>
         <p v-if="draft.gameMode === 'endurance'" class="text-center text-sm font-semibold">
           {{ oshikuraChainMessages.menu.estimate(DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes) }}
