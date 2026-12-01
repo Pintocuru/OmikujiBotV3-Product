@@ -1,8 +1,7 @@
 // products/src/register/registerPrivate.ts
 import { registerAll } from '@/register/registerAll'
 import { registerAllConsoleViews } from '@/register/registerConsoleViews'
-import { registerLayout, type UiLoader } from '@/ui/uiRegistry'
-import type { UiLayoutType } from '@/types/OmikujiData'
+import { registerLayout } from '@/ui/uiRegistry'
 import { registerUiLayoutMap } from '@/ui/uiLayoutMap'
 import { addMessages } from '@/i18n/editorI18n'
 import { addConsoleMessages } from '@/i18n/consoleI18n'
@@ -37,6 +36,7 @@ import { oshikuraChainView } from '@product/console/game/OshikuraChain/definitio
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { privateUiLayoutMap } from '@product/ui/uiLayoutMap'
 
+// UI定義
 const uiDefinitions: UiDefinition[] = [
   cookieCounterUi,
   deadAirUi,
@@ -53,6 +53,7 @@ const uiDefinitions: UiDefinition[] = [
   userCommentUi,
 ]
 
+// ゲームスクリプト定義
 const gameScriptDefinitions: GameScriptDefinition[] = [
   bomberSpinGame,
   dwarfBombGame,
@@ -63,6 +64,7 @@ const gameScriptDefinitions: GameScriptDefinition[] = [
   snipeTimerGame,
 ]
 
+// コンソール定義
 const consoleViewDefinitions: ConsoleViewDefinition[] = [
   bingoConsoleView,
   amidakujiView,
@@ -71,12 +73,15 @@ const consoleViewDefinitions: ConsoleViewDefinition[] = [
   wordAlchemyView,
 ]
 
+// レイアウト定義
 const privateLayoutLoaders = {
   lifeHourglass: () => import('@product/layout/2026-Q4/LifeHourglass/LifeHourglass.vue'),
   liverBingo: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
+  greedyChocolate: () => import('@product/layout/common/GreedyChocolate/GreedyChocolate.vue'),
   sesupinTest: () => import('@product/layout/common/SesupinTest/SesupinTest.vue'),
-} satisfies Partial<Record<NonNullable<UiLayoutType>, UiLoader>>
+}
 
+// 全てのプライベート定義を登録
 export const registerAllPrivate = () => {
   registerAll()
   registerAllConsoleViews()

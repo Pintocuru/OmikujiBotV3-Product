@@ -7,12 +7,26 @@ import LiverBingo from './2026-Q4/LiverBingo/build'
 import BigBangFortune from './2026-Q4/BigBangFortune/build'
 import OshikuraChain from './wip/OshikuraChain/build'
 import WordAlchemy from './wip/WordAlchemy/build'
+import GreedyChocolate from './common/GreedyChocolate/build'
 
 export default [
+  /**
+   * 2026-Q4
+   */
   // LifeHourglass,
   //  MaidenOmikuji
-  LiverBingo,
+
+  /**
+   * Common
+   */
+  GreedyChocolate,
+
+  /**
+   * WIP
+   */
+  // LiverBingo,
   // BigBangFortune,
+
   // Console 専用パッケージ (withGenerator: false)
   OshikuraChain,
   WordAlchemy,
