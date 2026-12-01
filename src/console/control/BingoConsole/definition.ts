@@ -4,5 +4,5 @@ import { defineConsoleView } from '@/register/defineConsoleView'
 export const bingoConsoleView = defineConsoleView({
   key: 'bingoConsole',
   loader: () => import('./BingoConsole.vue'),
-  meta: { label: 'ビンゴ', icon: 'LayoutGrid', category: 'control', launch: 'embedded' },
+  meta: { label: 'ビンゴ', labelKey: 'consoleViews.bingoConsole.label', icon: 'LayoutGrid', category: 'control', launch: 'embedded' },
 })

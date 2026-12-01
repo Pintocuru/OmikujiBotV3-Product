@@ -6,6 +6,7 @@ export const wordAlchemyView = defineConsoleView({
   loader: () => import('./WordAlchemy.vue'),
   meta: {
     label: '言葉の錬金術',
+    labelKey: 'consoleViews.wordAlchemy.label',
     icon: 'Sparkles',
     category: 'game',
     launch: 'window',

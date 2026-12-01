@@ -6,6 +6,7 @@ export const userRaceView = defineConsoleView({
   loader: () => import('./UserRace.vue'),
   meta: {
     label: 'ユーザーレース',
+    labelKey: 'consoleViews.userRace.label',
     icon: 'Trophy',
     category: 'game',
     launch: 'window',

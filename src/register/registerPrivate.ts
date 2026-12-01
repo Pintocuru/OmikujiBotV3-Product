@@ -5,10 +5,11 @@ import { registerLayout, type UiLoader } from '@/ui/uiRegistry'
 import type { UiLayoutType } from '@/types/OmikujiData'
 import { registerUiLayoutMap } from '@/ui/uiLayoutMap'
 import { addMessages } from '@/i18n/editorI18n'
+import { addConsoleMessages } from '@/i18n/consoleI18n'
 import { registerUiDefinitions, type UiDefinition } from '@/register/defineUi'
 import { registerGameScriptDefinitions, type GameScriptDefinition } from '@/register/defineGameScript'
 import { registerConsoleViewDefinitions, type ConsoleViewDefinition } from '@/register/defineConsoleView'
-import { privateMessages } from '@product/i18n'
+import { privateMessages, privateConsoleMessages } from '@product/i18n'
 import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
@@ -36,44 +37,20 @@ import { oshikuraChainView } from '@product/console/game/OshikuraChain/definitio
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { privateUiLayoutMap } from '@product/ui/uiLayoutMap'
 
-// UI 定義(1 UI = 1 定義)。UI を追加するときは各 UI の definition.ts を作り、ここに足す
 const uiDefinitions: UiDefinition[] = [
-  cookieCounterUi,
-  deadAirUi,
-  flashBannerUi,
-  flightSeatUi,
-  labelMakerUi,
-  lifeHourglassUi,
-  liveClockUi,
-  liverBingoUi,
-  luckyDrawUi,
-  snipeTimerUi,
-  toastWidgetsUi,
-  userBoardUi,
-  userCommentUi,
+  cookieCounterUi, deadAirUi, flashBannerUi, flightSeatUi, labelMakerUi, lifeHourglassUi,
+  liveClockUi, liverBingoUi, luckyDrawUi, snipeTimerUi, toastWidgetsUi, userBoardUi, userCommentUi,
 ]
 
-// ゲームスクリプト(1 スクリプト = 1 定義)
 const gameScriptDefinitions: GameScriptDefinition[] = [
-  bomberSpinGame,
-  dwarfBombGame,
-  multiplyBonanzaGame,
-  googolCloverGame,
-  hugEmAllGame,
-  fortuneRankingGame,
-  snipeTimerGame,
+  bomberSpinGame, dwarfBombGame, multiplyBonanzaGame, googolCloverGame, hugEmAllGame,
+  fortuneRankingGame, snipeTimerGame,
 ]
 
-// コンソール画面(1 画面 = 1 定義。タブの並び順はこの並び順)
 const consoleViewDefinitions: ConsoleViewDefinition[] = [
-  bingoConsoleView,
-  amidakujiView,
-  userRaceView,
-  oshikuraChainView,
-  wordAlchemyView,
+  bingoConsoleView, amidakujiView, userRaceView, oshikuraChainView, wordAlchemyView,
 ]
 
-// レイアウト
 const privateLayoutLoaders = {
   lifeHourglass: () => import('@product/layout/2026-Q4/LifeHourglass/LifeHourglass.vue'),
   liverBingo: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
@@ -83,12 +60,11 @@ const privateLayoutLoaders = {
 export const registerAllPrivate = () => {
   registerAll()
   registerAllConsoleViews()
-
   addMessages(privateMessages)
+  addConsoleMessages(privateConsoleMessages)
   registerUiLayoutMap(privateUiLayoutMap)
   registerUiDefinitions(uiDefinitions)
   registerGameScriptDefinitions(gameScriptDefinitions)
   registerConsoleViewDefinitions(consoleViewDefinitions)
-
   registerLayout(privateLayoutLoaders)
 }

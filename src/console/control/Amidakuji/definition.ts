@@ -6,6 +6,7 @@ export const amidakujiView = defineConsoleView({
   loader: () => import('./Amidakuji.vue'),
   meta: {
     label: 'あみだくじ',
+    labelKey: 'consoleViews.amidakuji.label',
     icon: 'Shuffle',
     category: 'control',
     launch: 'window',

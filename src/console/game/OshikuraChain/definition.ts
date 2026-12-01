@@ -6,6 +6,7 @@ export const oshikuraChainView = defineConsoleView({
   loader: () => import('./OshikuraChain.vue'),
   meta: {
     label: 'おしくらチェイン',
+    labelKey: 'consoleViews.oshikuraChain.label',
     icon: 'Swords',
     category: 'game',
     launch: 'window',
