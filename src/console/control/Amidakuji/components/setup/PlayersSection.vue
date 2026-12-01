@@ -1,3 +1,4 @@
+  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/setup/PlayersSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
@@ -71,10 +72,9 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import { PLAYER_MAX } from '../../scripts/amidakujiConstants'
-  import { useConsoleT } from '@/console/composables/useConsoleT'
-  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const { players, notice, commentJoin, addManualPlayers, removePlayer } = useAmidakujiContext()
   const { isRecruiting, keyword, error: joinError, startRecruiting, stopRecruiting } = commentJoin
 
