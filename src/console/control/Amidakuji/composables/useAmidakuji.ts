@@ -1,7 +1,7 @@
+  import { useI18n } from 'vue-i18n'
 // products/src/console/control/Amidakuji/composables/useAmidakuji.ts
 // フェーズ・参加者・賞品を持ち、横線 (useLadderRungs) と発表 (useRevealAnimation) をつなぐ
 import { computed, ref } from 'vue'
-import { useConsoleT } from '@/console/composables/useConsoleT'
 import {
   calculateRowCount,
   PLAYER_MAX,
@@ -19,7 +19,7 @@ export type AmidakujiPhase = 'setup' | 'revealing' | 'completed'
 export type ResultEntry = BaseResultEntry<AmidakujiPlayer>
 
 export function useAmidakuji() {
-  const t = useConsoleT()
+  const { t } = useI18n()
   const phase = ref<AmidakujiPhase>('setup')
   const showSetup = ref(true)
   /** 完了後に、結果一覧を重ねて見せるか (「結果を見る」で開く) */
