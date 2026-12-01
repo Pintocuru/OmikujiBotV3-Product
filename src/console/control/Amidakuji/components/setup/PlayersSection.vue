@@ -1,4 +1,3 @@
-  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/setup/PlayersSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
@@ -70,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { ref } from 'vue'
   import { PLAYER_MAX } from '../../scripts/amidakujiConstants'
     import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
