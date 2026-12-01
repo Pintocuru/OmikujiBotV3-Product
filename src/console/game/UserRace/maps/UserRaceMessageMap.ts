@@ -1,28 +1,29 @@
 // products/src/console/game/UserRace/maps/UserRaceMessageMap.ts
-// ユーザーレース画面の文言 (日本語)。画面のコンポーネントは、文字をここから取る。
-// i18n 化するときは、この map を翻訳ファイルに置き換える (関数の項目は、引数つきの文言)。
+import i18n from '@/i18n/consoleI18n'
+
+const t = (key: string, values?: Record<string, string | number>) => i18n.global.t(key, values ?? {})
+
 export const userRaceMessages = {
-  title: 'ユーザーレース',
+  get title() { return t('consoleViews.userRace.label') },
   controls: {
-    start: 'スタート',
-    again: 'もう一度',
-    reset: 'リセット',
-    hide: '操作を隠す',
-    hint: 'H キーで、操作の表示 / 非表示',
-    loading: '読み込み中…',
+    get start() { return t('consoleViews.userRace.controls.start') },
+    get again() { return t('consoleViews.userRace.controls.again') },
+    get reset() { return t('consoleViews.userRace.controls.reset') },
+    get hide() { return t('consoleViews.userRace.controls.hide') },
+    get hint() { return t('consoleViews.userRace.controls.hint') },
+    get loading() { return t('consoleViews.userRace.controls.loading') },
   },
-  notEnough: (min: number) =>
-    `走るユーザーが足りません (${min}人以上必要です)。ユーザー操作の画面で、テスト用ユーザーを追加できます`,
-  idle: 'スタートを押すと、ユーザーリストから最大8人が走ります (ピン留めのユーザーが優先)',
+  notEnough: (min: number) => t('consoleViews.userRace.notEnough', { min }),
+  get idle() { return t('consoleViews.userRace.idle') },
   result: {
-    title: '結果',
-    points: (points: number) => `${points} pt`,
-    note: 'ユーザーの得点は変わりません (必要なら、ユーザー操作の画面で手動で加算)',
+    get title() { return t('consoleViews.userRace.result.title') },
+    points: (points: number) => t('consoleViews.userRace.result.points', { points }),
+    get note() { return t('consoleViews.userRace.result.note') },
   },
   record: {
-    saving: '結果を記録中…',
-    saved: (streamId: string) => `結果を GameLog に記録しました (${streamId})`,
-    error: (message: string) => `結果を記録できませんでした: ${message}`,
-    retry: '再試行',
+    get saving() { return t('consoleViews.userRace.record.saving') },
+    saved: (streamId: string) => t('consoleViews.userRace.record.saved', { streamId }),
+    error: (message: string) => t('consoleViews.userRace.record.error', { message }),
+    get retry() { return t('consoleViews.userRace.record.retry') },
   },
 } as const
