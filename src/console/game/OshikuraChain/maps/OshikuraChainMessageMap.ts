@@ -177,7 +177,10 @@ const localize = (ja: any, en: any): any => new Proxy(ja, {
     const value = target[key]
     const translated = en?.[key]
     if (typeof value === 'function') {
-      return (...args: any[]) => isEnglish() && translated ? translated(...args) : value(...args)
+      if (typeof translated === 'function') {
+        return (...args: any[]) => isEnglish() ? translated(...args) : value(...args)
+      }
+      return value.bind(target)
     }
     if (value && typeof value === 'object') return localize(value, translated ?? {})
     return isEnglish() && translated !== undefined ? translated : value
