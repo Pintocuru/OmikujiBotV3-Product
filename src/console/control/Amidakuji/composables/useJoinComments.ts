@@ -1,5 +1,5 @@
+  import { useI18n } from 'vue-i18n'
 // products/src/console/control/Amidakuji/composables/useJoinComments.ts
-import { useConsoleT } from '@/console/composables/useConsoleT'
 import { onBeforeUnmount, ref } from 'vue'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
@@ -18,7 +18,7 @@ export type JoinResult = 'added' | 'duplicate' | 'full'
 export function useJoinComments(onPlayerJoin: (player: AmidakujiPlayer) => JoinResult) {
   const isRecruiting = ref(false)
   const keyword = ref('')
-  const t = useConsoleT()
+  const { t } = useI18n()
   const error = ref('')
   const isSubscribed = ref(false)
   let isConnecting = false
