@@ -4,7 +4,6 @@ import { computed, ref } from 'vue'
 import { useConsoleT } from '@/console/composables/useConsoleT'
 import {
   calculateRowCount,
-  DEFAULT_LOSE_LABEL,
   PLAYER_MAX,
   PLAYER_MIN,
   type FollowSpeed,
@@ -37,7 +36,7 @@ export function useAmidakuji() {
   // 当たりリスト
   let prizeSeq = 1
   const prizes = ref<PrizeInput[]>([{ id: '1', name: t('consoleViews.amidakuji.setup.defaultPrize'), count: 1 }])
-  const loseLabel = ref(DEFAULT_LOSE_LABEL)
+  const loseLabel = ref(t('consoleViews.amidakuji.setup.defaultLoseLabel'))
   const hideGoalsBeforeReveal = ref(true)
 
   // 発表設定
