@@ -7,7 +7,7 @@ import { definePackage } from '@/register/definePackage'
 definePackage({
   kind: 'liverBingo',
   layout: 'liverBingo',
-  loader: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
+  loader: () => import('@product/layout/2026-Q4/LiverBingo.vue'),
   // LiverBingo は内部コンポーネントだけで構成されるため、追加登録は不要
   registerComponents: () => {},
 })

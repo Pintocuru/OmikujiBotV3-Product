@@ -75,10 +75,10 @@ const consoleViewDefinitions: ConsoleViewDefinition[] = [
 
 // レイアウト定義
 const privateLayoutLoaders = {
-  lifeHourglass: () => import('@product/layout/2026-Q4/LifeHourglass/LifeHourglass.vue'),
-  liverBingo: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
-  greedyChocolate: () => import('@product/layout/common/GreedyChocolate/GreedyChocolate.vue'),
-  sesupinTest: () => import('@product/layout/common/SesupinTest/SesupinTest.vue'),
+  lifeHourglass: () => import('@product/layout/2026-Q4/LifeHourglass.vue'),
+  liverBingo: () => import('@product/layout/2026-Q4/LiverBingo.vue'),
+  greedyChocolate: () => import('@product/layout/common/GreedyChocolate.vue'),
+  sesupinTest: () => import('@product/layout/common/SesupinTest.vue'),
 }
 
 // 全てのプライベート定義を登録

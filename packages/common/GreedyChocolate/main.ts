@@ -6,7 +6,7 @@ import { registerCommentBubbleEditor } from '@packages/_shared/commentBubbleEdit
 import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
 import '@assets/styles/DaisyUiObs.css'
 
-const commentBubbleLayout = () => import('@/layout/common/CommentBubble/CommentBubble.vue')
+const commentBubbleLayout = () => import('@/layout/CommentBubble.vue')
 
 registerUi({ commentBubble: commentBubbleLayout })
 registerLayout({ commentBubble: commentBubbleLayout })

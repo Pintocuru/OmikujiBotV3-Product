@@ -8,7 +8,7 @@ import '@assets/styles/DaisyUiObs.css'
 definePackage({
   kind: 'kujibikiPanel',
   layout: 'kujibikiPanel',
-  loader: () => import('@/layout/common/KujibikiPanel/KujibikiPanel.vue'),
+  loader: () => import('@/layout/KujibikiPanel.vue'),
   registerComponents: registerFortuneKujibikiComponents,
 })
 

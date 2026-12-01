@@ -8,7 +8,7 @@ import { registerUiEditor } from '@/editor/ui/uiEditorRegistry'
 import { registerGameScriptDefinitions } from '@/register/defineGameScript'
 import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 
-const commentBubbleLayout = () => import('@/layout/common/CommentBubble/CommentBubble.vue')
+const commentBubbleLayout = () => import('@/layout/CommentBubble.vue')
 
 // レイアウト
 registerLayout({ commentBubble: commentBubbleLayout })

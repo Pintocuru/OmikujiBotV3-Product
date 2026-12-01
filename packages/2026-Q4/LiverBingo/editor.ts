@@ -21,7 +21,7 @@ registerUiLayoutMap({
 definePackage({
   kind: 'liverBingo',
   layout: 'liverBingo',
-  loader: () => import('@product/layout/2026-Q4/LiverBingo/LiverBingo.vue'),
+  loader: () => import('@product/layout/2026-Q4/LiverBingo.vue'),
   registerComponents: () => {},
   editor: () => import('@product/ui/game/LiverBingo/editor/LiverBingoEditor.vue'),
 })

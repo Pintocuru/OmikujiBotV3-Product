@@ -8,7 +8,7 @@ import '@assets/styles/DaisyUi.css'
 definePackage({
   kind: 'kujibikiPanel',
   layout: 'kujibikiPanel',
-  loader: () => import('@/layout/common/KujibikiPanel/KujibikiPanel.vue'),
+  loader: () => import('@/layout/KujibikiPanel.vue'),
   registerComponents: registerFortuneKujibikiComponents,
   editor: () => import('@/ui/bot/KujibikiPanel/editor/KujibikiPanelEditor.vue'),
 })

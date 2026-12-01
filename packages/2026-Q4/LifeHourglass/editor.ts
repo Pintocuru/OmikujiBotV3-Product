@@ -22,7 +22,7 @@ registerUiLayoutMap({
 definePackage({
   kind: 'lifeHourglass',
   layout: 'lifeHourglass',
-  loader: () => import('@product/layout/2026-Q4/LifeHourglass/LifeHourglass.vue'),
+  loader: () => import('@product/layout/2026-Q4/LifeHourglass.vue'),
   registerComponents: registerStandardLifeHourglassComponents,
   editor: () => import('@product/ui/counter/LifeHourglass/editor/LifeHourglassEditor.vue'),
 })
