@@ -1,4 +1,3 @@
-  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/LadderBoard.vue -->
 <template>
   <div
@@ -137,6 +136,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { rungKey } from '../scripts/ladder'
   import { pointAt, polylineUpTo } from '../scripts/trace'
