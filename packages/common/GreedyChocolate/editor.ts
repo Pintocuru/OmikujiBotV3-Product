@@ -7,6 +7,7 @@ import '@assets/styles/DaisyUi.css'
 import { registerUiEditor } from '@/editor/ui/uiEditorRegistry'
 import { registerGameScriptDefinitions } from '@/register/defineGameScript'
 import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
+import { registerUiLayoutMap } from '@/ui/uiLayoutMap'
 
 const commentBubbleLayout = () => import('@/layout/CommentBubble.vue')
 
@@ -19,6 +20,11 @@ registerBubbleBubbleComponents()
 
 // UIエディター
 registerUiEditor({ commentBubble: () => import('@/ui/bot/CommentBubble/editor/CommentBubbleEditor.vue') })
+
+// 選択中レイアウトから設定画面を引けるようにする
+registerUiLayoutMap({
+  GreedyChocolate: ['characterStage', 'commentBubble', 'kujibikiPanel'],
+})
 
 // gameScript
 registerGameScriptDefinitions([gouseiSuikaGame])
