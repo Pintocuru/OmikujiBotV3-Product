@@ -1,6 +1,7 @@
 // products/src/console/game/OshikuraChain/maps/OshikuraChainMessageMap.ts
 // おしくらチェイン画面の文言 (日本語)。
 import type { ParticipantIconKind } from '../scripts/participantIconTraits'
+import i18n from '@/i18n/consoleI18n'
 
 const jaMessages = {
   title: 'おしくらチェイン',
@@ -107,7 +108,6 @@ const jaMessages = {
 } as const
 
 
-import i18n from '@/i18n/consoleI18n'
 
 const enMessages = {
   title: 'Push Chain',
