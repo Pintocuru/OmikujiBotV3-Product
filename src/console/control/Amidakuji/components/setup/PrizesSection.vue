@@ -1,3 +1,4 @@
+  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/setup/PrizesSection.vue -->
 <template>
   <div class="card bg-base-200 shadow-sm p-3 flex flex-col gap-2">
@@ -48,10 +49,9 @@
 </template>
 
 <script setup lang="ts">
-  import { useConsoleT } from '@/console/composables/useConsoleT'
-  import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
+    import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const { players, prizes, loseLabel, totalPrizes, hideGoalsBeforeReveal, addPrize, removePrize } =
     useAmidakujiContext()
 </script>
