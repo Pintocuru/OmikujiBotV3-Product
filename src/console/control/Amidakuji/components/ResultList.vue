@@ -1,3 +1,4 @@
+  import { useI18n } from 'vue-i18n'
 <!-- products/src/console/control/Amidakuji/components/ResultList.vue -->
 <template>
   <div class="absolute inset-0 bg-base-300/85 backdrop-blur-xs flex items-center justify-center p-6 z-20">
@@ -38,10 +39,9 @@
 </template>
 
 <script setup lang="ts">
-  import { useConsoleT } from '@/console/composables/useConsoleT'
-  import { useAmidakujiContext } from '../composables/useAmidakujiContext'
+    import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const ctx = useAmidakujiContext()
   const { showResult, resetToSetup } = ctx
   const { results } = ctx.anim
