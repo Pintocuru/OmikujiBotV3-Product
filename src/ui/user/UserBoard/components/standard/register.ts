@@ -26,4 +26,4 @@ const standardComponents = {
   },
 } satisfies Record<BoardComponentOf<'standard'>, UserBoardComponent>
 
-export const registerStandardBoardComponents = () => registerUserBoardComponents({ standard: standardComponents })
+export const registerStandardBoardComponents = (select: ReadonlySet<string>) => registerUserBoardComponents({ standard: standardComponents }, select)
