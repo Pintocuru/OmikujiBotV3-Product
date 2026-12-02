@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/register.test.ts
+// products/packages/MaidenOmikuji/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
@@ -10,12 +10,11 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/registerManifest'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
+import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
-import { characterStageUi } from '@/ui/bot/CharacterStage/definition'
-import { kujibikiPanelUi } from '@/ui/bot/KujibikiPanel/definition'
 
-const editors = [kujibikiPanelUi, characterStageUi]
+const editors = resolveManifestEditors(manifest)
 
 describe('MaidenOmikuji の登録(main + editor)', () => {
   registerForEditor(manifest, editors)

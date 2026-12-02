@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/LiverBingo/register.test.ts
+// products/packages/LiverBingo/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
@@ -7,14 +7,15 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
   defineGuardedAsyncComponent: (loader: unknown) => loader,
 }))
 
+import '@product/register/productEditorAttachments'
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/registerManifest'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
+import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
-import { liverBingoUi } from '@product/ui/game/LiverBingo/definition'
 
-const editors = [liverBingoUi]
+const editors = resolveManifestEditors(manifest)
 
 describe('LiverBingo の登録(main + editor)', () => {
   registerForEditor(manifest, editors)
