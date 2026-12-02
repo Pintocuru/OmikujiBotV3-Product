@@ -9,5 +9,5 @@ export const luckyDrawUi = defineUi({
   loader: () => import('@product/ui/user/LuckyDraw/LuckyDraw.vue'),
   editor: () => import('@product/ui/user/LuckyDraw/editor/LuckyDrawEditor.vue'),
   messageSpec: { bubble: false, slots: LuckyDrawSlotMap },
-  registerComponents: registerStandardLuckyDrawComponents,
+  registerComponents: (select) => registerStandardLuckyDrawComponents(select),
 })
