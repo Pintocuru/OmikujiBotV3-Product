@@ -89,6 +89,11 @@ export const devManifest = defineManifest({
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
+  componentSets: {
+    ...coreManifest.componentSets,
+    cookieCounter: ['standard', 'cookie', 'mini'],
+    lifeHourglass: ['standard'],
+  },
 })
 
 /** コンソール画面。タブの並び順は、この配列の並び順(本体 → Product) */
