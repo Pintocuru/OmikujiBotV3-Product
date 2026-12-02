@@ -20,7 +20,7 @@ export default [
   /**
    * Common
    */
-  GreedyChocolate,
+  // GreedyChocolate,
   CookieCounterPetit,
 
   /**
@@ -30,6 +30,6 @@ export default [
   // BigBangFortune,
 
   // Console 専用パッケージ (withGenerator: false)
-  OshikuraChain,
-  WordAlchemy,
+  // OshikuraChain,
+  // WordAlchemy,
 ]
