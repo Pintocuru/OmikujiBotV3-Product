@@ -19,7 +19,8 @@ export type DeadAirUiComponent = UiComponentDefinition<Meta>
 export type DeadAirUiComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerDeadAirComponents = (sets: DeadAirUiComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerDeadAirComponents = (sets: DeadAirUiComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getDeadAirComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getDeadAirComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
