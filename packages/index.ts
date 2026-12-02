@@ -8,6 +8,7 @@ import BigBangFortune from './2026-Q4/BigBangFortune/build'
 import OshikuraChain from './wip/OshikuraChain/build'
 import WordAlchemy from './wip/WordAlchemy/build'
 import GreedyChocolate from './common/GreedyChocolate/build'
+import CookieCounterPetit from './common/CookieCounterPetit/build'
 
 export default [
   /**
@@ -20,6 +21,7 @@ export default [
    * Common
    */
   GreedyChocolate,
+  CookieCounterPetit,
 
   /**
    * WIP
