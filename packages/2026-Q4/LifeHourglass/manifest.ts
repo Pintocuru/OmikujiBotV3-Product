@@ -5,5 +5,5 @@ import { lifeHourglassLayout } from '@product/layout/lifeHourglass.layout'
 
 export const manifest = defineManifest({
   layouts: [lifeHourglassLayout],
-  componentSets: {},
+  componentSets: { lifeHourglass: ['standard'] },
 })
