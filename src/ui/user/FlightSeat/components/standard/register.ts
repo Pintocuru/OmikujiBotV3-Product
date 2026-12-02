@@ -84,4 +84,4 @@ const standardComponents = {
   },
 } satisfies Record<FlightSeatComponentOf<'standard'>, FlightSeatUiComponent>
 
-export const registerStandardFlightSeatComponents = () => registerFlightSeatComponents({ standard: standardComponents })
+export const registerStandardFlightSeatComponents = (select: ReadonlySet<string>) => registerFlightSeatComponents({ standard: standardComponents }, select)
