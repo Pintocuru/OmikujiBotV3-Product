@@ -15,4 +15,4 @@ const standardComponents = {
   },
 } satisfies Record<CookieComponentOf<'standard'>, CookieCounterComponent>
 
-export const registerStandardCookieComponents = () => registerCookieCounterComponents({ standard: standardComponents })
+export const registerStandardCookieComponents = (select: ReadonlySet<string>) => registerCookieCounterComponents({ standard: standardComponents }, select)
