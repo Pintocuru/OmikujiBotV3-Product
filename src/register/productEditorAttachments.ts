@@ -1,0 +1,38 @@
+// products/src/register/productEditorAttachments.ts
+// Product 固有 UI のエディター添付(kind → editor)を、共有側の添付表に登録する。
+// このモジュールは、エディター側の入口(package の editor.ts / register.test.ts / registerAllPrivate)から
+// import する。配信画面(main.ts)の配布ビルドからは import しない
+// (エディターのコードが OBS 配布物に同梱されるため)
+import { registerUiEditorAttachment } from '@/register/uiEditorAttachments'
+import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
+import { deadAirUi } from '@product/ui/game/DeadAir/definition'
+import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
+import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
+import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
+import { lifeHourglassUi } from '@product/ui/counter/LifeHourglass/definition'
+import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
+import { liverBingoUi } from '@product/ui/game/LiverBingo/definition'
+import { luckyDrawUi } from '@product/ui/user/LuckyDraw/definition'
+import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
+import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
+import { userBoardUi } from '@product/ui/user/UserBoard/definition'
+import { userCommentUi } from '@product/ui/comment/UserComment/definition'
+
+// Product 固有 UI のエディターを、UI 定義から添付表に登録する
+const productUis = [
+  cookieCounterUi,
+  deadAirUi,
+  flashBannerUi,
+  flightSeatUi,
+  labelMakerUi,
+  lifeHourglassUi,
+  liveClockUi,
+  liverBingoUi,
+  luckyDrawUi,
+  snipeTimerUi,
+  toastWidgetsUi,
+  userBoardUi,
+  userCommentUi,
+]
+
+for (const ui of productUis) registerUiEditorAttachment(ui.kind, ui.editor)

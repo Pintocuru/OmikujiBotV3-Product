@@ -1,11 +1,11 @@
 // products/src/register/devManifest.ts
 // 開発用「全部入り」の定義(registerAllPrivate が使う)。配布パッケージは import しない
+// エディター定義は manifest から導出される(productEditorAttachments が Product 固有 UI を添付表に登録する)
 import { defineManifest } from '@/register/defineManifest'
 import { defineLayout } from '@/register/defineLayout'
-import type { UiDefinition } from '@/register/defineUi'
 import type { GameScriptDefinition } from '@/register/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/defineConsoleView'
-import { coreManifest, coreEditors, coreConsoleViews } from '@/register/coreManifest'
+import { coreManifest, coreConsoleViews } from '@/register/coreManifest'
 import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 import { gameRankingLayout } from '@/layout/gameRanking.layout'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
@@ -90,24 +90,6 @@ export const devManifest = defineManifest({
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
 })
-
-/** エディター定義(devManifest のレイアウトが使う UI と過不足なく対応する) */
-export const devEditors: readonly UiDefinition[] = [
-  ...coreEditors,
-  cookieCounterUi,
-  deadAirUi,
-  flashBannerUi,
-  flightSeatUi,
-  labelMakerUi,
-  lifeHourglassUi,
-  liveClockUi,
-  liverBingoUi,
-  luckyDrawUi,
-  snipeTimerUi,
-  toastWidgetsUi,
-  userBoardUi,
-  userCommentUi,
-]
 
 /** コンソール画面。タブの並び順は、この配列の並び順(本体 → Product) */
 export const devConsoleViews: readonly ConsoleViewDefinition[] = [
