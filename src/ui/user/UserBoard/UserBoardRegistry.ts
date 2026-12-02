@@ -22,7 +22,8 @@ export type UserBoardComponent = UiComponentDefinition<Meta>
 export type UserBoardComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerUserBoardComponents = (sets: UserBoardComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerUserBoardComponents = (sets: UserBoardComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getUserBoardComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getUserBoardComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
