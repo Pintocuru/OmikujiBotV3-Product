@@ -8,7 +8,7 @@ export const manifest = defineManifest({
   layouts: [greedyChocolateLayout],
   games: [gouseiSuikaGame],
   componentSets: {
-    commentBubble: ['bubble', 'messageBoard'],
-    kujibikiPanel: ['standard', 'fortune', 'special'],
+    commentBubble: ['bubble'],
+    kujibikiPanel: ['standard'],
   },
 })
