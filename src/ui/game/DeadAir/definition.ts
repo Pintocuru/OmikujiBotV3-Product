@@ -8,5 +8,5 @@ export const deadAirUi = defineUi({
   loader: () => import('@product/ui/game/DeadAir/DeadAir.vue'),
   editor: () => import('@product/ui/game/DeadAir/editor/DeadAirEditor.vue'),
   messageSpec: { bubble: false, slots: {} },
-  registerComponents: registerStandardDeadAirComponents,
+  registerComponents: (select) => registerStandardDeadAirComponents(select),
 })
