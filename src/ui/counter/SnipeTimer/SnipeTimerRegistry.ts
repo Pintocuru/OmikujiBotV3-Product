@@ -20,7 +20,8 @@ export type SnipeTimerUiComponent = UiComponentDefinition<Meta>
 export type SnipeTimerUiComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerSnipeTimerComponents = (sets: SnipeTimerUiComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerSnipeTimerComponents = (sets: SnipeTimerUiComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getSnipeTimerComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getSnipeTimerComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
