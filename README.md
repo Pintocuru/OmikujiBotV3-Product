@@ -44,17 +44,18 @@ Product を変更したら、**先に Product 側をコミット・プッシュ*
 
 - `@product/*` は `products/src/*` を指します (本体の `tsconfig.json`)。
 - 開発時 (`import.meta.env.DEV`) だけ、本体の `src/main.ts` (エディター) と `src/console/main.ts` (コンソール) が `@product/register/registerPrivate` を動的に読み込み、`registerAllPrivate()` を呼びます。
-  - `registerAllPrivate()` は、本体の `registerAll()` と `registerAllConsoleViews()` に続けて、Product の UI・エディター・レイアウト・ゲーム・Console 画面・マップ・翻訳を登録します。
+  - `registerAllPrivate()` は、開発用 Manifest と Editor 定義を使って Product の機能を登録し、Console 画面と翻訳も追加します。
   - 開発時以外は、本体の登録だけが使われます。
 - サーバーは、本体の `server/dev-api.ts` が `registerPrivateServerRoutes()` を呼び、Product 側の API (ビンゴの保存パターン) を足しています。
 
 ## 追加するときの手順
 
-すべて `src/register/registerPrivate.ts` に集まっています。
+開発用の全部入り登録は `src/register/devManifest.ts` と `src/register/registerPrivate.ts` にあります。配布パッケージは各自の `manifest.ts`・`main.ts`・`editor.ts`・`console.ts` から必要な定義だけを登録します。
 
-- **UI**: `src/ui/<役割>/<名前>/` を作り、同じフォルダの `definition.ts` (`defineUi`) に loader・エディター・アイコン・スロット (`messageSpec`)・コンポーネントの登録関数をまとめて、`uiDefinitions` に足す。レイアウトを持つ場合は `src/ui/uiLayoutMap.ts` と `privateLayoutLoaders` も更新する。
-- **ゲームスクリプト**: `src/games/scripts/<game|tool>/<名前>/` に `execute` と `meta` を作り、同じフォルダの `definition.ts` (`defineGameScript`) に key・loader・meta・アイコン・リンクをまとめて、`gameScriptDefinitions` に足す。
-- **Console の画面**: `src/console/<control|game>/<名前>/<名前>.vue` を作り、同じフォルダの `definition.ts` (`defineConsoleView`) に key・loader・meta をまとめて、`consoleViewDefinitions` に足す (タブの並び順はこの配列の順)。
+- **UI**: `src/ui/<役割>/<名前>/` に実装し、同じフォルダの `definition.ts` (`defineUi`) に loader・エディター・アイコン・スロット (`messageSpec`)・コンポーネントの登録関数をまとめる。配布 Generator と Editor を分離する場合は `defineUiRuntime()` / `withUiEditor()` を使う。使用するレイアウトは Manifest に列挙する。
+- **レイアウト**: `src/layout/<名前>.layout.ts` に `defineLayout()` で key・loader・Runtime 定義をまとめ、各パッケージの `manifest.ts` から参照する。
+- **ゲームスクリプト**: `src/games/scripts/<game|tool>/<名前>/` に実装と `definition.ts` (`defineGameScript`) を作り、使用するものを各パッケージの Manifest の `games` に列挙する。
+- **Console の画面**: `src/console/<control|game>/<名前>/<名前>.vue` と `definition.ts` (`defineConsoleView`) を作る。パッケージの `console.ts` で `startConsole([画面], LiveConsole)` を呼び、配列順でタブ順を指定する。
 - **確認**: `npx vitest run products/src/register` が、登録の同期漏れを検査する (本体のルートで実行)。詳しくは本体の `development/architecture/Registration.md`。
 - **パッケージ**: `packages/YYYY-QN/<名前>/` に `build.ts` `editor.ts` `main.ts` を作り、`packages/index.ts` に足す。
 

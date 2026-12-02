@@ -15,6 +15,10 @@ export const uiMapMessages = {
           label: 'せすぴん(管理者)用',
           description: 'すべてのUIを表示するレイアウト',
         },
+        greedyChocolate: {
+          label: 'Greedy Chocolate',
+          description: '複数のUIを組み合わせたレイアウト',
+        },
         lifeHourglass: {
           label: '命の砂時計',
           description: 'リスナーが配信を閲覧した時間を「砂粒」として表示する、砂時計ジェネレーター',
@@ -111,6 +115,10 @@ export const uiMapMessages = {
         sesupinTest: {
           label: 'Test layout (admin only)',
           description: 'A layout that displays all UI items.',
+        },
+        greedyChocolate: {
+          label: 'Greedy Chocolate',
+          description: 'A layout combining multiple UI components.',
         },
         kujibikiPanel: {
           label: 'Lottery panel',

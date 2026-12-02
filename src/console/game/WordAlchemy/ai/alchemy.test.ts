@@ -57,7 +57,7 @@ describe('validateResult', () => {
     expect(validateResult(json('')).ok).toBe(false)
   })
   it('名前の文字は検証しない。長すぎる名前は、上限 (ALCHEMY_NAME_MAX) に切り落とす', () => {
-    expect(validateResult(json('ねこ')).result).toMatchObject({ n: 'ねこ' })
+    expect(validateResult(json('ねこ'))).toMatchObject({ ok: true, result: { n: 'ねこ' } })
     const long = 'あ'.repeat(40)
     expect(validateResult(json(long))).toEqual({
       ok: true,

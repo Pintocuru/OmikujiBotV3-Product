@@ -10,28 +10,21 @@ Product は本家の登録 API を利用し、Product 固有の定義を追加�
 
 ## 登録入口
 
-`src/register/registerPrivate.ts` の `registerAllPrivate()` が Product の登録入口です。現在の処理順は次のとおりです。
+`src/register/registerPrivate.ts` の `registerAllPrivate()` は、開発時に本家と Product の機能をまとめて起動する入口です。Product の定義は `src/register/devManifest.ts` に集約し、`registerForEditor()` で登録します。翻訳を Editor・Console の登録より先に追加し、Console 画面は Manifest と分けて登録します。
 
-1. 本家の `registerAll()` を呼ぶ。
-2. 本家の `registerAllConsoleViews()` を呼ぶ。
-3. Product の Editor 向け翻訳と Console 向け翻訳を追加する（UI 登録より先に `addMessages(...)` を呼ぶ）。
-4. Product の UI レイアウト対応表を登録する。
-5. Product の UI 定義を登録する。
-6. Product のゲームスクリプト定義を登録する。
-7. Product の Console 画面定義を登録する。
-8. Product のレイアウト loader を登録する。
+配布パッケージは全部入り登録を使わず、各パッケージの Manifest に必要なレイアウトとゲームスクリプトだけを列挙します。
 
-登録対象は同ファイル内の配列・オブジェクトに集約されています。
+- `main.ts`: `startGenerator(manifest, App)`
+- `editor.ts`: 翻訳を追加してから `startEditor(manifest, editors, EditorApp)`
+- `console.ts`: `startConsole(views, LiveConsole)`
 
 ## UI
 
 - 定義関数: 本家の `defineUi`（Runtime / Editor 分離時は `defineUiRuntime()` / `withUiEditor()`）
-- 定義一覧: `uiDefinitions`
-- 登録関数: 本家の `registerUiDefinitions`
-- レイアウト対応表: `src/ui/uiLayoutMap.ts`
-- レイアウト loader: `privateLayoutLoaders`
+- 定義一覧: パッケージごとの Editor 定義、および開発用の `devEditors`
+- 登録関数: 本家の `registerForEditor()` / `startEditor()`
 
-UI は `definition.ts` に Runtime と Editor の情報を定義し、`uiDefinitions` に追加します。レイアウトを使う場合は対応表と loader も更新します。
+UI は `definition.ts` に定義します。配布 Generator が Editor の loader を同梱しないよう、必要に応じて Runtime と Editor を `defineUiRuntime()` / `withUiEditor()` で分離します。レイアウトが使う Runtime 定義は各 Manifest のレイアウトから登録されます。
 
 ## レイアウトの定義
 
@@ -50,15 +43,14 @@ UI は `definition.ts` に Runtime と Editor の情報を定義し、`uiDefinit
 
 スクリプトの実装・meta と定義を作成し、キー、loader、Editor 用 meta、アイコンなどを `defineGameScript()` で定義して `gameScriptDefinitions` に追加します。
 
-パッケージは Manifest の `games` に使うものを並べます。本家の標準スクリプトは `src/register/coreManifest.ts` の `coreManifest.games` にまとめており、Product 固有スクリプトは Product 側の `devManifest.ts` などで管理します。
+パッケージは Manifest の `games` に使うものを並べます。Product の開発用全部入り Manifest は `src/register/devManifest.ts` に定義します。
 
 ## Console 画面
 
 - 定義関数: 本家の `defineConsoleView`
-- 定義一覧: `consoleViewDefinitions`
 - 登録関数: 本家の `registerConsoleViewDefinitions`
 
-画面の実装と `definition.ts` を作成し、`defineConsoleView()` でキー、loader、表示メタ情報を定義して `consoleViewDefinitions` に追加します。配列順がタブの並び順に関係するため、追加位置にも注意します。
+画面の実装と `definition.ts` を作成し、`defineConsoleView()` でキー、loader、表示メタ情報を定義します。配布パッケージでは `startConsole()` に渡した画面だけが登録され、配列順がタブの並び順になります。
 
 `registerConsoleViewDefinitions()` や `startConsole()` に渡した画面だけが Registry に登録されます。Console 画面は Generator の Manifest には含めません。Manifest を import する `main.ts` に Console のコードが同梱されるのを防ぐため、`console.ts` から `startConsole([...画面], App)` で別に渡します。
 
@@ -79,10 +71,9 @@ UI は `definition.ts` に Runtime と Editor の情報を定義し、`uiDefinit
 
 1. 使うレイアウトを決めます。既存で足りなければ `src/layout/<名前>.layout.ts` を追加します。
 2. `packages/<名前>/manifest.ts` に `defineManifest({ layouts, games })` を書きます。
-3. `main.ts` は `startGenerator(manifest, App)`、`editor.ts` は `startEditor(manifest, [Editor 定義], EditorApp)`、`console.ts` は `startConsole([画面], App)` を書きます。
+3. `main.ts` は `startGenerator(manifest, App)`、`editor.ts` は必要な翻訳を追加してから `startEditor(manifest, editors, EditorApp)`、`console.ts` は `startConsole(views, LiveConsole)` を呼びます。
 4. Editor 定義は、レイアウトが使う UI と過不足なく揃えます。ずれると `startEditor` が不足と過剰を示して例外にします。
 5. `register.test.ts` で、エディター定義の過不足と登録の同期漏れを検査します。
-6. Product の場合は、UI の登録より先に翻訳追加（`addMessages` 相当）を呼びます。
 
 ## Server API
 

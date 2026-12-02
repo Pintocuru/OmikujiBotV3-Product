@@ -7,9 +7,8 @@ Product UI は、配信画面に表示する商品固有の UI と、UI を組�
 ## 構成
 
 - src/ui/<category>/<Name>/: UI 本体、編集画面、プレビュー、内部コンポーネントなど
-- src/ui/uiLayoutMap.ts: Product UI とレイアウトの対応情報
 - src/layout/: 複数 UI を組み合わせる Product レイアウト
-- src/register/registerPrivate.ts: Product UI 定義・レイアウトの登録入口
+- src/register/devManifest.ts: 開発用の Product UI・レイアウト定義
 - src/i18n/: Product UI に必要な翻訳
 - src/types/、src/maps/: 本家の型・マップへ追加する Product 側の定義
 
@@ -28,18 +27,15 @@ Product UI は、配信画面に表示する商品固有の UI と、UI を組�
 
 ## UI の登録
 
-各 UI の definition.ts で、本家が提供する defineUi を使って定義します。定義には UI 種別、動的 loader、エディター、アイコン、メッセージ仕様、UI 内部コンポーネントの登録関数などをまとめます。
+各 UI の definition.ts で、本家が提供する `defineUi()` を使って定義します。定義には UI 種別、動的 loader、エディター、アイコン、メッセージ仕様、UI 内部コンポーネントの登録関数などをまとめます。配布 Generator に Editor を同梱しない場合は `defineUiRuntime()` / `withUiEditor()` で分離します。
 
-Product の定義は src/register/registerPrivate.ts の uiDefinitions 配列に集め、registerUiDefinitions(uiDefinitions) で登録します。登録の仕組みは [Registration](./Registration.md) を参照してください。
+各パッケージの Manifest がレイアウトを通じて Runtime 定義を指定します。Editor 定義は `startEditor()` に渡し、Manifest が使う UI と過不足なく一致させます。登録の仕組みは [Registration](./Registration.md) を参照してください。
 
 ## レイアウト
 
-Product のレイアウトは src/layout/ に配置します。レイアウトを追加・変更した場合は、次の両方を確認します。
+Product のレイアウトは `src/layout/` に配置し、`defineLayout()` で `key`・loader・使用する UI Runtime 定義をまとめます。使用するレイアウトは各パッケージの Manifest に列挙します。
 
-1. registerPrivate.ts の privateLayoutLoaders に loader を登録する。
-2. src/ui/uiLayoutMap.ts の対応情報を更新し、registerUiLayoutMap で登録する。
-
-UI の登録だけではレイアウトが利用可能にならないため、両者を同期させます。
+実行時の UI 対応表は Manifest のレイアウトから導出されます。Product 側で別の UI・レイアウト対応表を重複管理しません。
 
 ## 本家との責務分担
 
