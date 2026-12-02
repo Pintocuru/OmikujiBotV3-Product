@@ -11,4 +11,4 @@ const standardComponents = {
   card: { labelKey: 'uiComponents.toastWidgets.card.label', loader: () => import('./Card.vue') },
 } satisfies Record<ToastComponentOf<'standard'>, ToastWidgetsComponent>
 
-export const registerStandardToastComponents = () => registerToastWidgetsComponents({ standard: standardComponents })
+export const registerStandardToastComponents = (select: ReadonlySet<string>) => registerToastWidgetsComponents({ standard: standardComponents }, select)
