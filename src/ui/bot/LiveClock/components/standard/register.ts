@@ -25,4 +25,4 @@ const standardComponents = {
   disco: { labelKey: 'uiComponents.liveClock.disco.label', isColor: false, loader: () => import('./Disco.vue') },
 } satisfies Record<ClockComponentOf<'standard'>, LiveClockComponent>
 
-export const registerStandardClockComponents = () => registerLiveClockComponents({ standard: standardComponents })
+export const registerStandardClockComponents = (select: ReadonlySet<string>) => registerLiveClockComponents({ standard: standardComponents }, select)
