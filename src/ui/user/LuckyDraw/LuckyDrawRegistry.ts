@@ -20,7 +20,8 @@ export type LuckyDrawUiComponent = UiComponentDefinition<Meta>
 export type LuckyDrawUiComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerLuckyDrawComponents = (sets: LuckyDrawUiComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerLuckyDrawComponents = (sets: LuckyDrawUiComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getLuckyDrawComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getLuckyDrawComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
