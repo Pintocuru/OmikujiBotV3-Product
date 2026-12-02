@@ -1,5 +1,5 @@
 // products/src/console/game/WordAlchemy/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const wordAlchemyView = defineConsoleView({
   key: 'wordAlchemy',

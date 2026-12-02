@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/LiverBingo/console.ts
 import LiveConsole from '@/console/App.vue'
-import { startConsole } from '@/register/startConsole'
+import { startConsole } from '@/register/start/startConsole'
 import { bingoConsoleView } from '@product/console/control/BingoConsole/definition'
 import '@assets/styles/DaisyUi.css'
 

@@ -1,5 +1,5 @@
 // products/src/games/scripts/tool/SnipeTimer/definition.ts
-import { defineGameScript } from '@/register/defineGameScript'
+import { defineGameScript } from '@/register/define/defineGameScript'
 import { snipeTimerMeta } from './meta'
 
 export const snipeTimerGame = defineGameScript({

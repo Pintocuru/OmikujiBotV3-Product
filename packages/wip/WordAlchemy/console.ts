@@ -1,6 +1,6 @@
 // products/packages/wip/WordAlchemy/console.ts
 import LiveConsole from '@/console/App.vue'
-import { startConsole } from '@/register/startConsole'
+import { startConsole } from '@/register/start/startConsole'
 import { gameLogView } from '@/console/log/GameLog/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import '@assets/styles/DaisyUi.css'

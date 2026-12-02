@@ -1,5 +1,5 @@
 // products/src/ui/user/LabelMaker/definition.ts
-import { defineUi } from '@/register/defineUi'
+import { defineUi } from '@/register/define/defineUi'
 import { registerStandardLabelMakerComponents } from '@product/ui/user/LabelMaker/components/standard/register'
 
 export const labelMakerUi = defineUi({

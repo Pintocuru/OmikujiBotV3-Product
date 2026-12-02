@@ -8,9 +8,9 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 }))
 
 import { manifest } from './manifest'
-import { collectManifestEditorProblems, registerForEditor } from '@/register/registerManifest'
+import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
-import { resolveManifestEditors } from '@/register/uiEditorAttachments'
+import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'

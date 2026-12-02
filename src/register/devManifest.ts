@@ -1,11 +1,11 @@
 // products/src/register/devManifest.ts
 // 開発用「全部入り」の定義(registerAllPrivate が使う)。配布パッケージは import しない
 // エディター定義は manifest から導出される(productEditorAttachments が Product 固有 UI を添付表に登録する)
-import { defineManifest } from '@/register/defineManifest'
-import { defineLayout } from '@/register/defineLayout'
-import type { GameScriptDefinition } from '@/register/defineGameScript'
-import type { ConsoleViewDefinition } from '@/register/defineConsoleView'
-import { coreManifest, coreConsoleViews } from '@/register/coreManifest'
+import { defineManifest } from '@/register/manifest/defineManifest'
+import { defineLayout } from '@/register/define/defineLayout'
+import type { GameScriptDefinition } from '@/register/define/defineGameScript'
+import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
+import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
 import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 import { gameRankingLayout } from '@/layout/gameRanking.layout'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'

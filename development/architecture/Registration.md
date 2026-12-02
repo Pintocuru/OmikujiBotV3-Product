@@ -56,7 +56,7 @@ UI は `definition.ts` に定義します。配布 Generator が Editor の load
 
 ## 全部入りの定義
 
-- 本家: `src/register/coreManifest.ts` が `coreManifest`・`coreEditors`・`coreConsoleViews` を持ちます。全部入りエディター（`src/main.ts`）と LiveConsole（`src/console/main.ts`）が使います。
+- 本家: `src/register/manifest/coreManifest.ts` が `coreManifest`・`coreEditors`・`coreConsoleViews` を持ちます。全部入りエディター（`src/main.ts`）と LiveConsole（`src/console/main.ts`）が使います。
 - Product: `src/register/devManifest.ts` が本体と Product を合わせた全部入りを持ち、`registerAllPrivate()` が使います。全 UI を並べる開発用レイアウト `sesupinTest` もここにあります。
 
 配布パッケージは、全部入りの定義を import しません。import すると全部同梱されます。

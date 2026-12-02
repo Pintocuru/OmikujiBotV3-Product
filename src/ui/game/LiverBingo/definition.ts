@@ -1,5 +1,5 @@
 // products/src/ui/game/LiverBingo/definition.ts
-import { defineUiRuntime, withUiEditor } from '@/register/defineUi'
+import { defineUiRuntime, withUiEditor } from '@/register/define/defineUi'
 
 export const liverBingoRuntime = defineUiRuntime({
   kind: 'liverBingo',

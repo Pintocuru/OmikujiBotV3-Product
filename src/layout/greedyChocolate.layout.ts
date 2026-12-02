@@ -1,6 +1,6 @@
 // products/src/layout/greedyChocolate.layout.ts
 // 複数の UI(画像・おみくじパネル・フキダシ)を組み合わせたレイアウト
-import { defineLayout } from '@/register/defineLayout'
+import { defineLayout } from '@/register/define/defineLayout'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'

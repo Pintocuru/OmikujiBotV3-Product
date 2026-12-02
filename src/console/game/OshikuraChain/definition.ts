@@ -1,5 +1,5 @@
 // products/src/console/game/OshikuraChain/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const oshikuraChainView = defineConsoleView({
   key: 'oshikuraChain',

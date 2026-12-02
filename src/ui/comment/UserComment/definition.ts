@@ -1,5 +1,5 @@
 // products/src/ui/comment/UserComment/definition.ts
-import { defineUi } from '@/register/defineUi'
+import { defineUi } from '@/register/define/defineUi'
 
 export const userCommentUi = defineUi({
   kind: 'userComment',

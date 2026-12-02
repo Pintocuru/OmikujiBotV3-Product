@@ -1,5 +1,5 @@
 // products/src/console/control/BingoConsole/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const bingoConsoleView = defineConsoleView({
   key: 'bingoConsole',

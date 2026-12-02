@@ -1,5 +1,5 @@
 // products/src/games/scripts/tool/FortuneRanking/definition.ts
-import { defineGameScript } from '@/register/defineGameScript'
+import { defineGameScript } from '@/register/define/defineGameScript'
 import { fortuneRankingMeta } from './meta'
 
 export const fortuneRankingGame = defineGameScript({

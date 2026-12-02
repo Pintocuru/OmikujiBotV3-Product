@@ -1,5 +1,5 @@
 // products/src/console/control/Amidakuji/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const amidakujiView = defineConsoleView({
   key: 'amidakuji',

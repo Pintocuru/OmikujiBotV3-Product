@@ -1,5 +1,5 @@
 // products/src/games/scripts/game/MultiplyBonanza/definition.ts
-import { defineGameScript } from '@/register/defineGameScript'
+import { defineGameScript } from '@/register/define/defineGameScript'
 import { docsLink } from '@/maps/games/GameScriptMap'
 import { multiplyBonanzaMeta } from './meta'
 

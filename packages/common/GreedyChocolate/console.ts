@@ -1,7 +1,7 @@
 // products/packages/common/GreedyChocolate/console.ts
 // LiveConsole 用のアクセスポイント。build.ts の getProjects で withConsole を true にしたときだけ同梱される
 import LiveConsole from '@/console/App.vue'
-import { startConsole } from '@/register/startConsole'
+import { startConsole } from '@/register/start/startConsole'
 import { eventPadsView } from '@/console/control/EventPads/definition'
 import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'

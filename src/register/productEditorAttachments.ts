@@ -3,7 +3,7 @@
 // このモジュールは、エディター側の入口(package の editor.ts / register.test.ts / registerAllPrivate)から
 // import する。配信画面(main.ts)の配布ビルドからは import しない
 // (エディターのコードが OBS 配布物に同梱されるため)
-import { registerUiEditorAttachment } from '@/register/uiEditorAttachments'
+import { registerUiEditorAttachment } from '@/register/editor/uiEditorAttachments'
 import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'

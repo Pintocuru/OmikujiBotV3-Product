@@ -1,6 +1,6 @@
 // products/packages/common/GreedyChocolate/editor.ts
 import EditorApp from '@/editor/App.vue'
-import { startEditor } from '@/register/startEditor'
+import { startEditor } from '@/register/start/startEditor'
 import { addMessages } from '@/i18n/editorI18n'
 import { privateMessages } from '@product/i18n'
 import { manifest } from './manifest'

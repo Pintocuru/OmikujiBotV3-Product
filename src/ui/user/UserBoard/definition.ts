@@ -1,5 +1,5 @@
 // products/src/ui/user/UserBoard/definition.ts
-import { defineUi } from '@/register/defineUi'
+import { defineUi } from '@/register/define/defineUi'
 import { registerStandardBoardComponents } from '@product/ui/user/UserBoard/components/standard/register'
 
 export const userBoardUi = defineUi({

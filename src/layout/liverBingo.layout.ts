@@ -1,5 +1,5 @@
 // products/src/layout/liverBingo.layout.ts
-import { defineLayout } from '@/register/defineLayout'
+import { defineLayout } from '@/register/define/defineLayout'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
 
 export const liverBingoLayout = defineLayout({

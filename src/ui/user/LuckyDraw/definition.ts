@@ -1,5 +1,5 @@
 // products/src/ui/user/LuckyDraw/definition.ts
-import { defineUi } from '@/register/defineUi'
+import { defineUi } from '@/register/define/defineUi'
 import { LuckyDrawSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardLuckyDrawComponents } from '@product/ui/user/LuckyDraw/components/standard/register'
 

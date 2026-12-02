@@ -1,5 +1,5 @@
 // products/src/ui/counter/LifeHourglass/definition.ts
-import { defineUiRuntime, withUiEditor } from '@/register/defineUi'
+import { defineUiRuntime, withUiEditor } from '@/register/define/defineUi'
 import { registerStandardLifeHourglassComponents } from '@product/ui/counter/LifeHourglass/components/standard/register'
 
 export const lifeHourglassRuntime = defineUiRuntime({
