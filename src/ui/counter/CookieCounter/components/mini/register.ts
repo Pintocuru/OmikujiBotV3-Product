@@ -19,4 +19,4 @@ const miniComponents = {
   },
 } satisfies Record<CookieComponentOf<'mini'>, CookieCounterComponent>
 
-export const registerMiniCookieComponents = () => registerCookieCounterComponents({ mini: miniComponents })
+export const registerMiniCookieComponents = (select: ReadonlySet<string>) => registerCookieCounterComponents({ mini: miniComponents }, select)
