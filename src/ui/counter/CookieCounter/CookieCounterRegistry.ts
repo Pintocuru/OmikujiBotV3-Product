@@ -23,7 +23,8 @@ export type CookieCounterComponent = UiComponentDefinition<Meta>
 export type CookieCounterComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerCookieCounterComponents = (sets: CookieCounterComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerCookieCounterComponents = (sets: CookieCounterComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getCookieCounterComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getCookieCounterComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
