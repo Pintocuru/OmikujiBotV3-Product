@@ -13,6 +13,7 @@ import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -31,5 +32,7 @@ describe('GreedyChocolate の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['greedyChocolate'])
     expect([...getLayoutUis('greedyChocolate')!].sort()).toEqual(['characterStage', 'commentBubble', 'kujibikiPanel'])
     expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'commentBubble', 'kujibikiPanel'])
+    expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
+    expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard'])
   })
 })
