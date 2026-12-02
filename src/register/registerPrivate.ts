@@ -11,9 +11,12 @@ import { devManifest, devConsoleViews } from '@product/register/devManifest'
 
 // 全てのプライベート定義を登録
 export const registerAllPrivate = () => {
-  // 翻訳を、UI エディターの登録より先に追加する
+  // 翻訳
   addMessages(privateMessages)
+  // Console
   addConsoleMessages(privateConsoleMessages)
+  // editor
   registerForEditor(devManifest, resolveManifestEditors(devManifest))
+  // ??
   registerConsoleViewDefinitions(devConsoleViews)
 }
