@@ -7,4 +7,5 @@ import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/compon
 // fortune の表示セットだけを同梱する
 export const manifest = defineManifest({
   layouts: [defineKujibikiPanelLayout(registerFortuneKujibikiComponents)],
+  componentSets: { kujibikiPanel: ['fortune'] },
 })
