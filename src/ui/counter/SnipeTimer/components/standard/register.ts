@@ -28,4 +28,5 @@ const standardComponents = {
   },
 } satisfies Record<SnipeTimerComponentOf<'standard'>, SnipeTimerUiComponent>
 
-export const registerStandardSnipeTimerComponents = (select: ReadonlySet<string>) => registerSnipeTimerComponents({ standard: standardComponents }, select)
+export const registerStandardSnipeTimerComponents = (select: ReadonlySet<string>) =>
+  registerSnipeTimerComponents({ standard: standardComponents }, select)

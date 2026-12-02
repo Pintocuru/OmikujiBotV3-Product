@@ -9,4 +9,5 @@ const standardComponents = {
   bomb: { labelKey: 'uiComponents.deadAir.bomb.label', loader: () => import('./DeadAirBomb.vue') },
 } satisfies Record<DeadAirComponentOf<'standard'>, DeadAirUiComponent>
 
-export const registerStandardDeadAirComponents = (select: ReadonlySet<string>) => registerDeadAirComponents({ standard: standardComponents }, select)
+export const registerStandardDeadAirComponents = (select: ReadonlySet<string>) =>
+  registerDeadAirComponents({ standard: standardComponents }, select)

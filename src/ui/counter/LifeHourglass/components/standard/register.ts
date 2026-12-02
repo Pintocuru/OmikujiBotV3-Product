@@ -9,4 +9,5 @@ const standardComponents = {
   sandBowl: { labelKey: 'uiComponents.lifeHourglass.sandBowl.label', loader: () => import('./SandBowl.vue') },
 } satisfies Record<LifeHourglassComponentOf<'standard'>, LifeHourglassUiComponent>
 
-export const registerStandardLifeHourglassComponents = (select: ReadonlySet<string>) => registerLifeHourglassComponents({ standard: standardComponents }, select)
+export const registerStandardLifeHourglassComponents = (select: ReadonlySet<string>) =>
+  registerLifeHourglassComponents({ standard: standardComponents }, select)

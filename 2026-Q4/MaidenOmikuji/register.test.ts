@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/register.test.ts
+// products/2026-Q4/MaidenOmikuji/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
