@@ -19,4 +19,4 @@ const cookieComponents = {
   },
 } satisfies Record<CookieComponentOf<'cookie'>, CookieCounterComponent>
 
-export const registerCookieComponents = () => registerCookieCounterComponents({ cookie: cookieComponents })
+export const registerCookieComponents = (select: ReadonlySet<string>) => registerCookieCounterComponents({ cookie: cookieComponents }, select)
