@@ -5,7 +5,7 @@ import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
 
-export const defineKujibikiPanelLayout = (registerComponents: (select?: ReadonlySet<string>) => void) =>
+export const defineKujibikiPanelLayout = (registerComponents: (select: ReadonlySet<string>) => void) =>
   defineLayout({
     ...kujibikiPanelLayout,
     uis: [
