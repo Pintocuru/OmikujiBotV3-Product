@@ -8,5 +8,5 @@ export const userBoardUi = defineUi({
   loader: () => import('@product/ui/user/UserBoard/UserBoard.vue'),
   editor: () => import('@product/ui/user/UserBoard/editor/UserBoardEditor.vue'),
   messageSpec: { bubble: false, slots: {} },
-  registerComponents: registerStandardBoardComponents,
+  registerComponents: (select) => registerStandardBoardComponents(select),
 })
