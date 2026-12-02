@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/register.test.ts
+// products/2026-Q4/MaidenOmikuji/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
@@ -13,6 +13,7 @@ import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -31,5 +32,9 @@ describe('MaidenOmikuji の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['kujibikiPanel'])
     expect([...getLayoutUis('kujibikiPanel')!].sort()).toEqual(['characterStage', 'kujibikiPanel'])
     expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'kujibikiPanel'])
+  })
+
+  it('manifest で選択した標準セットだけが登録されている', () => {
+    expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard'])
   })
 })

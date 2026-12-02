@@ -1,6 +1,7 @@
 // products/packages/common/CookieCounterPetit/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
+import '@product/register/productEditorAttachments'
 
 // .vue の読み込みを避ける(登録の検証には不要)
 vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({

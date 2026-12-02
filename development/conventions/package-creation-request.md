@@ -121,6 +121,7 @@
 8. エントリーファイル（`main.ts` / `editor.ts` / `console.ts`）は定型文がある。新規に文面を考えず、類似パッケージのものを土台にし、差分（翻訳追加、editor attachments の import、Console画面の一覧）だけを変えること。
 9. 実行できていないテスト・ビルドは、実行済みとして報告しない。
 10. 検証は本体リポジトリ側の手順で行う（Product は本体のサブモジュール `products/` として組み込まれている）：型チェック＋テストは `npm run check`（本体テストと Product テストの両方を含む）、Product のビルドは `npm run build:private`。なお Product のビルドは開始時にプリセットJSONの meta をパッケージ定義に合わせて書き換える処理（`syncPresetMeta`）が走るため、ビルド後に presets 側の差分が出ていないかも確認すること。
+11. 開発用として全てのプラグインを扱う src/register/devManifest.ts にも、内容を記載すること。
 
 ## 作業・Git運用
 

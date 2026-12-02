@@ -6,14 +6,15 @@ const PROJECT: PackageProject = {
   title: 'CookieCounter Petit',
   description: 'CookieCounter の mini コンポーネントを使用する、カウンター動作確認用のシンプルなパッケージ',
   tags: ['CookieCounter', 'カウンター', '動作確認'],
-  licenseLabel: '利用規約に準拠',
   boothId: '',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [
   {
     variant: '',
     withEditor: true,
+    jsonFileName: 'CookieCounterPetit.json',
     extraFiles: [],
   },
 ]

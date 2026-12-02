@@ -41,6 +41,7 @@ import { amidakujiView } from '@product/console/control/Amidakuji/definition'
 import { userRaceView } from '@product/console/game/UserRace/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
+import { cookieCounterPetitLayout } from '@product/layout/cookieCounterPetit.layout'
 
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
 // 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
@@ -86,6 +87,7 @@ export const devManifest = defineManifest({
     lifeHourglassLayout,
     liverBingoLayout,
     greedyChocolateLayout,
+    cookieCounterPetitLayout,
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
