@@ -32,7 +32,8 @@ export type FlashBannerComponentDefinition = UiComponentDefinition<Meta>
 export type FlashBannerComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerFlashBannerComponents = (sets: FlashBannerComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerFlashBannerComponents = (sets: FlashBannerComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getFlashBannerComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getFlashBannerComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
