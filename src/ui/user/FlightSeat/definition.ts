@@ -8,5 +8,5 @@ export const flightSeatUi = defineUi({
   loader: () => import('@product/ui/user/FlightSeat/FlightSeat.vue'),
   editor: () => import('@product/ui/user/FlightSeat/editor/FlightSeatEditor.vue'),
   messageSpec: { bubble: 'comment', slots: {} },
-  registerComponents: registerStandardFlightSeatComponents,
+  registerComponents: (select) => registerStandardFlightSeatComponents(select),
 })
