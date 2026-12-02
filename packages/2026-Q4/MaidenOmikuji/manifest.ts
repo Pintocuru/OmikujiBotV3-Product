@@ -7,4 +7,5 @@ import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/compo
 // 標準の表示セットだけを同梱する
 export const manifest = defineManifest({
   layouts: [defineKujibikiPanelLayout(registerStandardKujibikiComponents)],
+  componentSets: { kujibikiPanel: ['standard'] },
 })
