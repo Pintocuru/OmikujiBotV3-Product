@@ -16,4 +16,4 @@ const standardComponents = {
   },
 } satisfies Record<LuckyDrawComponentOf<'standard'>, LuckyDrawUiComponent>
 
-export const registerStandardLuckyDrawComponents = () => registerLuckyDrawComponents({ standard: standardComponents })
+export const registerStandardLuckyDrawComponents = (select: ReadonlySet<string>) => registerLuckyDrawComponents({ standard: standardComponents }, select)
