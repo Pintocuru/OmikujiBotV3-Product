@@ -21,7 +21,8 @@ export type LabelMakerUiComponent = UiComponentDefinition<Meta>
 export type LabelMakerUiComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerLabelMakerComponents = (sets: LabelMakerUiComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerLabelMakerComponents = (sets: LabelMakerUiComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getLabelMakerComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getLabelMakerComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
