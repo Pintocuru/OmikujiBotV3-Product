@@ -12,5 +12,5 @@ export const flashBannerUi = defineUi({
     preview: () => import('@product/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue'),
   },
   messageSpec: { bubble: 'comment', slots: FlashBannerSlotMap },
-  registerComponents: registerStandardFlashBannerComponents,
+  registerComponents: (select) => registerStandardFlashBannerComponents(select),
 })
