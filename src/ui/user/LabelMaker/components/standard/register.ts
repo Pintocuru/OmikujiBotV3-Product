@@ -18,4 +18,4 @@ const standardComponents = {
   },
 } satisfies Record<LabelMakerComponentOf<'standard'>, LabelMakerUiComponent>
 
-export const registerStandardLabelMakerComponents = () => registerLabelMakerComponents({ standard: standardComponents })
+export const registerStandardLabelMakerComponents = (select: ReadonlySet<string>) => registerLabelMakerComponents({ standard: standardComponents }, select)
