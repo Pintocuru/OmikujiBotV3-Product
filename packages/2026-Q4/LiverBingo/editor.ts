@@ -1,4 +1,4 @@
-// products/packages/LiverBingo/editor.ts
+// products/packages/2026-Q4/LiverBingo/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { startEditor } from '@/register/startEditor'
 import { addMessages } from '@/i18n/editorI18n'

@@ -1,4 +1,4 @@
-// products/packages/BigBangFortune/editor.ts
+// products/packages/2026-Q4/BigBangFortune/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { startEditor } from '@/register/startEditor'
 import { manifest } from './manifest'

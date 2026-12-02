@@ -1,4 +1,4 @@
-// products/packages/GreedyChocolate/register.test.ts
+// products/packages/common/GreedyChocolate/register.test.ts
 // 配布パッケージの登録に、同期漏れとエディターの過不足がないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
