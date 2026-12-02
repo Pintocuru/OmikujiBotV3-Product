@@ -31,7 +31,8 @@ export type FlightSeatUiComponent = UiComponentDefinition<Meta>
 export type FlightSeatUiComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerFlightSeatComponents = (sets: FlightSeatUiComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerFlightSeatComponents = (sets: FlightSeatUiComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getFlightSeatComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getFlightSeatComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
