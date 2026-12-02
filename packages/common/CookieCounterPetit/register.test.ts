@@ -30,8 +30,8 @@ describe('CookieCounterPetit の登録(main + editor)', () => {
 
   it('CookieCounter と mini セットだけが登録されている', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['cookieCounterPetit'])
-    expect(getLayoutUis('cookieCounterPetit')).toEqual(['cookieCounter'])
-    expect(getRegisteredUiKinds()).toEqual(['cookieCounter'])
+    expect([...getLayoutUis('cookieCounterPetit')!]).toEqual(['cookieCounter'])
+    expect(getRegisteredUiKinds().sort()).toEqual(['cookieCounter'])
     expect(Object.keys(getUiComponentSets('cookieCounter'))).toEqual(['mini'])
   })
 })
