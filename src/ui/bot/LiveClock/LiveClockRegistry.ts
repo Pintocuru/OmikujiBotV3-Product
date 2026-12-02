@@ -21,7 +21,8 @@ export type LiveClockComponent = UiComponentDefinition<Meta>
 export type LiveClockComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerLiveClockComponents = (sets: LiveClockComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerLiveClockComponents = (sets: LiveClockComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getLiveClockComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getLiveClockComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
