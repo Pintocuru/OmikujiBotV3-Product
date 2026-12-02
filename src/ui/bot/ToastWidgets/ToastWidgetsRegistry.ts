@@ -19,7 +19,8 @@ export type ToastWidgetsComponent = UiComponentDefinition<Meta>
 export type ToastWidgetsComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録
-export const registerToastWidgetsComponents = (sets: ToastWidgetsComponentSets) => registerUiComponents(UI_NAME, sets)
+export const registerToastWidgetsComponents = (sets: ToastWidgetsComponentSets, select: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getToastWidgetsComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getToastWidgetsComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 
