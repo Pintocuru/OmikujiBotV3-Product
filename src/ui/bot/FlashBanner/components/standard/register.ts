@@ -39,5 +39,4 @@ const standardComponents = {
   },
 } satisfies Record<FlashBannerComponentOf<'standard'>, FlashBannerComponentDefinition>
 
-export const registerStandardFlashBannerComponents = () =>
-  registerFlashBannerComponents({ standard: standardComponents })
+export const registerStandardFlashBannerComponents = (select: ReadonlySet<string>) => registerFlashBannerComponents({ standard: standardComponents }, select)
