@@ -5,4 +5,5 @@ import { liverBingoLayout } from '@product/layout/liverBingo.layout'
 
 export const manifest = defineManifest({
   layouts: [liverBingoLayout],
+  componentSets: {},
 })
