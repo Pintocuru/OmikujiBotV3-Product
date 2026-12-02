@@ -10,9 +10,9 @@ export const cookieCounterUi = defineUi({
   loader: () => import('@product/ui/counter/CookieCounter/CookieCounter.vue'),
   editor: () => import('@product/ui/counter/CookieCounter/editor/CookieCounterEditor.vue'),
   messageSpec: { bubble: false, slots: {} },
-  registerComponents: () => {
-    registerStandardCookieComponents()
-    registerCookieSetComponents()
-    registerMiniCookieComponents()
+  registerComponents: (select) => {
+    registerStandardCookieComponents(select)
+    registerCookieSetComponents(select)
+    registerMiniCookieComponents(select)
   },
 })
