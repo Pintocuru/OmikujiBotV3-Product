@@ -92,7 +92,16 @@ export const devManifest = defineManifest({
   componentSets: {
     ...coreManifest.componentSets,
     cookieCounter: ['standard', 'cookie', 'mini'],
+    deadAir: ['standard'],
+    flashBanner: ['standard'],
+    flightSeat: ['standard'],
+    labelMaker: ['standard'],
     lifeHourglass: ['standard'],
+    liveClock: ['standard'],
+    luckyDraw: ['standard'],
+    snipeTimer: ['standard'],
+    toastWidgets: ['standard'],
+    userBoard: ['standard'],
   },
 })
 
