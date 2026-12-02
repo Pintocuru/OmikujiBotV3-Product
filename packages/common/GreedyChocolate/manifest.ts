@@ -7,5 +7,8 @@ import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 export const manifest = defineManifest({
   layouts: [greedyChocolateLayout],
   games: [gouseiSuikaGame],
-  componentSets: {},
+  componentSets: {
+    commentBubble: ['bubble', 'messageBoard'],
+    kujibikiPanel: ['standard', 'fortune', 'special'],
+  },
 })
