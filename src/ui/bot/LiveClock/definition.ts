@@ -12,5 +12,5 @@ export const liveClockUi = defineUi({
     preview: () => import('@product/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue'),
   },
   messageSpec: { bubble: 'comment', slots: LiveClockSlotMap },
-  registerComponents: registerStandardClockComponents,
+  registerComponents: (select) => registerStandardClockComponents(select),
 })
