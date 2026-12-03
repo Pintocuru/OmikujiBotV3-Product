@@ -54,7 +54,6 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'gameLog',
       'bingoConsole',
       'amidakuji',
-      'userRace',
       'oshikuraChain',
       'wordAlchemy',
     ])
