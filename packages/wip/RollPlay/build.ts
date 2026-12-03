@@ -1,0 +1,26 @@
+// products/packages/wip/RollPlay/build.ts
+import { definePackage } from '@tools/viteBuild'
+import { PackageProject, PackageVariant } from '@tools/types'
+
+const PROJECT: PackageProject = {
+  title: 'ロールプレイ',
+  description: 'リアクションの玉を2層のロールフィルターで倍加して主人公を育てる、LiveConsole向けゲーム (仮組み)',
+  tags: ['ロールプレイ', 'RollPlay', 'リアクション'],
+  boothId: '',
+  licenseLabel: '利用規約に従う',
+}
+
+// Console 専用パッケージ (Generator の main.ts と Editor は持たない)
+// index.html は console.html への入口になる (withGenerator: false)
+// プリセットJSONも持たない (jsonFileName: null)
+const VARIANTS: PackageVariant[] = [
+  {
+    variant: '',
+    withGenerator: false,
+    withConsole: true,
+    jsonFileName: null,
+    extraFiles: [],
+  },
+]
+
+export default definePackage(import.meta.url, PROJECT, VARIANTS)

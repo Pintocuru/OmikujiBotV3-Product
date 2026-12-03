@@ -117,6 +117,7 @@ export const productConsoleMessages = {
       },
       oshikuraChain: { label: 'おしくらチェイン' },
       wordAlchemy: { label: '言葉の錬金術' },
+      rollPlay: { label: 'ロールプレイ' },
     },
   },
   en: {
@@ -236,6 +237,8 @@ export const productConsoleMessages = {
       },
       oshikuraChain: { label: 'Push Chain' },
       wordAlchemy: { label: 'Word Alchemy' },
+      rollPlay: { label: 'Roll Play' },
     },
   },
 } as const
+

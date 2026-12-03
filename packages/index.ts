@@ -7,6 +7,7 @@ import LiverBingo from './2026-Q4/LiverBingo/build'
 import BigBangFortune from './2026-Q4/BigBangFortune/build'
 import OshikuraChain from './wip/OshikuraChain/build'
 import WordAlchemy from './wip/WordAlchemy/build'
+import RollPlay from './wip/RollPlay/build'
 import GreedyChocolate from './common/GreedyChocolate/build'
 import CookieCounterPetit from './common/CookieCounterPetit/build'
 
@@ -32,4 +33,6 @@ export default [
   // Console 専用パッケージ (withGenerator: false)
   // OshikuraChain,
   // WordAlchemy,
+  // RollPlay,
 ]
+

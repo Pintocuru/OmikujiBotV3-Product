@@ -41,6 +41,7 @@ import { amidakujiView } from '@product/console/control/Amidakuji/definition'
 import { userRaceView } from '@product/console/game/UserRace/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
+import { rollPlayView } from '@product/console/game/RollPlay/definition'
 import { cookieCounterPetitLayout } from '@product/layout/cookieCounterPetit.layout'
 
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
@@ -115,4 +116,6 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   userRaceView,
   oshikuraChainView,
   wordAlchemyView,
+  rollPlayView,
 ]
+
