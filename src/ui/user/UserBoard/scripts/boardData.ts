@@ -70,6 +70,7 @@ export function buildPreviewUsers(): UserStatsRecord[] {
     team: teams[index],
     score: (names.length - index) * 10,
     tags: [],
+    title: '',
     badges: [],
     giftPrice: 0,
     lastVisit: 0,
