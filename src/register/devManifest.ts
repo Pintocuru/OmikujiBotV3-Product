@@ -116,4 +116,3 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   wordAlchemyView,
   rollPlayView,
 ]
-

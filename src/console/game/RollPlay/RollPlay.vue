@@ -152,7 +152,9 @@
   let ballId = 0
   const heldKeys = new Set<string>()
 
-  const phaseLabel = computed(() => ({ idle: '待機', firing: '発射', battle: 'バトル', result: 'リザルト' })[phase.value])
+  const phaseLabel = computed(
+    () => ({ idle: '待機', firing: '発射', battle: 'バトル', result: 'リザルト' })[phase.value]
+  )
 
   // ===== タイル抽選 (仮の確率・数値) =====
   // charge が高いほど良い緑が出やすい。コメント数も少しだけ効く (仮)
@@ -206,7 +208,14 @@
   const emitBall = () => {
     const next = emitQueue.shift()
     if (!next) return
-    balls.value.push({ id: ++ballId, col: emitterCol.value, row: 0, value: next.value, gold: next.gold, hit: new Set() })
+    balls.value.push({
+      id: ++ballId,
+      col: emitterCol.value,
+      row: 0,
+      value: next.value,
+      gold: next.gold,
+      hit: new Set(),
+    })
   }
   const judge = () => {
     // 3秒判定: 貯めた分を発射キューへ。最大30個、超過分は消える
@@ -224,7 +233,8 @@
     if (tile.op === 'add') ball.value += tile.value
     if (tile.op === 'mul') ball.value *= tile.value
     tile.life-- // 緑の隠れライフ。補正値自体は減らない
-    if (tile.life <= 0) layers.value[li][ball.col] = { kind: 'blank', label: '', op: 'none', value: 0, life: 0, maxLife: 0 }
+    if (tile.life <= 0)
+      layers.value[li][ball.col] = { kind: 'blank', label: '', op: 'none', value: 0, life: 0, maxLife: 0 }
   }
 
   // ===== バトル =====
