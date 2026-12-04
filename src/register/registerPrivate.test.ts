@@ -52,10 +52,12 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'eventPads',
       'usersConsole',
       'gameLog',
+      'scoreRecords',
       'bingoConsole',
       'amidakuji',
       'oshikuraChain',
       'wordAlchemy',
+      'rollPlay',
     ])
   })
 })
