@@ -9,6 +9,6 @@ import { useAppStore } from '@/generator/stores/useAppStore'
  * まとめて何件も変わっても、再描画は Vue が 1 回にまとめる。
  */
 export function useUserStatsList() {
-  const { userStats } = useAppStore()
-  return computed(() => userStats.getAll())
+  const { userStatsSync } = useAppStore()
+  return computed(() => userStatsSync.getAll())
 }
