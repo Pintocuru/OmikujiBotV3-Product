@@ -9,7 +9,6 @@ export const amidakujiView = defineConsoleView({
     labelKey: 'consoleViews.amidakuji.label',
     icon: 'Shuffle',
     category: 'control',
-    launch: 'window',
-    windowSize: { width: 960, height: 540 },
+    launch: 'embedded',
   },
 })

@@ -10,7 +10,7 @@ export const privateUiKindIcons: Partial<Record<UiKind, LucideIconName>> = {
   labelMaker: 'Tags',
   lifeHourglass: 'Hourglass',
   liverBingo: 'LayoutGrid',
-  luckyDraw: 'Gift',
+  amidakujiUi: 'Gift',
   snipeTimer: 'Timer',
   toastWidgets: 'Bell',
   userBoard: 'Users',

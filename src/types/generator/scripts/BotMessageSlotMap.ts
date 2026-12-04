@@ -15,9 +15,3 @@ export const FlashBannerSlotMap = {
   defaultMessage: { slot: 'slot0' },
 } as const satisfies Record<string, SlotMeta>
 export type FlashBannerSlotKey = keyof typeof FlashBannerSlotMap
-
-export const LuckyDrawSlotMap = {
-  action: { slot: 'slot0' },
-  count: { slot: 'slot1' },
-} as const satisfies Record<string, SlotMeta>
-export type LuckyDrawSlotKey = keyof typeof LuckyDrawSlotMap

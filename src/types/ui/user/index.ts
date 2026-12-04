@@ -1,5 +1,6 @@
 // products/src/types/ui/user/index.ts
 export * from './FlightSeatSchema'
 export * from './LabelMakerSchema'
-export * from './LuckyDrawSchema'
+export * from './AmidakujiUiSchema'
+export * from './AmidakujiUiState'
 export * from './UserBoardSchema'

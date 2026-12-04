@@ -46,11 +46,6 @@
         {{ totalPrizes }} / {{ players.length }}
       </span>
     </div>
-
-    <label class="label cursor-pointer justify-start gap-2 pt-0 pb-0 text-xs">
-      <input v-model="hideGoalsBeforeReveal" type="checkbox" class="checkbox checkbox-xs" />
-      <span class="label-text text-xs">{{ t('consoleViews.amidakuji.setup.hideGoals') }}</span>
-    </label>
   </div>
 </template>
 
@@ -59,6 +54,5 @@
   import { useAmidakujiContext } from '../../composables/useAmidakujiContext'
 
   const { t } = useI18n()
-  const { players, prizes, loseLabel, totalPrizes, hideGoalsBeforeReveal, addPrize, removePrize } =
-    useAmidakujiContext()
+  const { players, prizes, loseLabel, totalPrizes, addPrize, removePrize } = useAmidakujiContext()
 </script>

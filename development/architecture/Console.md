@@ -34,6 +34,8 @@ Product Console は、LiveConsole に追加する商品固有の操作画面・�
 
 起動方式などの共通契約は本家の Console Registry に従います。Product の画面は、本家が提供する API クライアント・サーバー API を利用します。ビンゴのように Product 独自 API が必要な場合は、Product の Manager サービスと Server ハンドラーを追加します。
 
+Console から OBS 側の UI へ、JSON を渡すだけでよい場合は、機能ごとの専用 API を足さず、共有ステート API (`liveStateApi`) を使います。Console が `key` と値を保存し、UI が `sinceRev` 付きで読みます。書き込みは Console のみ、保存はメモリのみです。詳細は [Server](./Server.md) を参照してください。
+
 ## 本家との責務分担
 
 Product は画面本体と画面固有の処理を担当します。LiveConsole の共通シェル、タブ・ウィンドウ管理、共通通信基盤、共通データ API は本家側の責務です。

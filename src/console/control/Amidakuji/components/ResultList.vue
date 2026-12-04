@@ -1,52 +1,35 @@
 <!-- products/src/console/control/Amidakuji/components/ResultList.vue -->
+<!-- 確定した当選者 (順位順)。OBS 側の UI へは、同じ内容を共有ステートで送っている -->
 <template>
-  <div class="absolute inset-0 bg-base-300/85 backdrop-blur-xs flex items-center justify-center p-6 z-20">
-    <div
-      class="card bg-base-100 shadow-2xl border border-base-200 max-w-lg w-full max-h-[85vh] flex flex-col p-6 animate-scale-in"
-    >
-      <div class="flex items-center justify-between pb-3 border-b border-base-200">
-        <h2 class="text-xl font-black flex items-center gap-2">
-          <span>🎉</span> {{ t('consoleViews.amidakuji.result.title') }}
-        </h2>
-        <button type="button" class="btn btn-sm btn-outline font-bold" @click="showResult = false">
-          {{ t('consoleViews.amidakuji.result.back') }}
-        </button>
-      </div>
+  <section class="card border border-base-300 bg-base-200 p-4 shadow-sm">
+    <h2 class="flex items-center gap-2 text-base font-black">
+      <span>🎉</span> {{ t('consoleViews.amidakuji.result.title') }}
+    </h2>
+    <p class="mt-1 text-xs opacity-70">{{ t('consoleViews.amidakuji.result.hint') }}</p>
 
-      <div class="flex-1 overflow-y-auto my-4 pr-1 flex flex-col gap-2">
-        <div
-          v-for="(res, idx) in results"
-          :key="res.player.id"
-          class="flex items-center justify-between p-2.5 rounded-lg border text-sm transition-all"
-          :class="res.goal.isHit ? 'bg-primary/10 border-primary/40 font-bold' : 'bg-base-200/50 border-base-300'"
-        >
-          <div class="flex items-center gap-2.5 truncate max-w-60">
-            <span class="text-xs opacity-60 w-5 font-mono">{{ idx + 1 }}.</span>
-            <span class="truncate" :title="res.player.name">{{ res.player.name }}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="badge text-xs font-bold" :class="res.goal.isHit ? 'badge-primary' : 'badge-neutral'">
-              {{ res.goal.name }}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pt-2 border-t border-base-200">
-        <button type="button" class="btn btn-warning btn-sm font-bold w-full" @click="resetToSetup">
-          {{ t('consoleViews.amidakuji.result.again') }}
-        </button>
-      </div>
-    </div>
-  </div>
+    <p v-if="winners.length === 0" class="mt-3 text-sm opacity-60">{{ t('consoleViews.amidakuji.result.empty') }}</p>
+    <ol v-else class="mt-3 flex max-h-72 flex-col gap-1.5 overflow-y-auto pr-1">
+      <li
+        v-for="(winner, index) in winners"
+        :key="winner.player.id"
+        class="flex items-center justify-between gap-3 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm"
+      >
+        <span class="flex min-w-0 items-center gap-2">
+          <span class="w-6 shrink-0 font-mono text-xs opacity-60">{{ index + 1 }}.</span>
+          <span class="truncate font-bold" :title="winner.player.name">{{ winner.player.name }}</span>
+        </span>
+        <span class="badge badge-primary shrink-0 text-xs font-bold">{{ winner.prize }}</span>
+      </li>
+    </ol>
+  </section>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { computed } from 'vue'
   import { useAmidakujiContext } from '../composables/useAmidakujiContext'
 
   const { t } = useI18n()
-  const ctx = useAmidakujiContext()
-  const { showResult, resetToSetup } = ctx
-  const { results } = ctx.anim
+  const { result } = useAmidakujiContext()
+  const winners = computed(() => result.value?.winners ?? [])
 </script>

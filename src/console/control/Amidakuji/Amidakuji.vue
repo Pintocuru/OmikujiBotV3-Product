@@ -1,28 +1,38 @@
 <!-- products/src/console/control/Amidakuji/Amidakuji.vue -->
+<!-- あみだくじの操作専用パネル。募集・景品・表示コンポーネントの選択・抽選の確定までを行い、発表の演出は OBS 側の UI (AmidakujiUi) が持つ -->
 <template>
-  <div class="flex h-screen w-screen flex-col overflow-hidden bg-base-100 font-sans text-base-content select-none">
-    <AmidakujiTopBar />
+  <div class="flex flex-col">
+    <AmidakujiStatusBar />
 
-    <!-- メイン領域 (左: 設定パネル / 右: 盤面) -->
-    <div class="relative flex flex-1 overflow-hidden">
-      <SetupPanel v-if="phase === 'setup' && showSetup" />
-      <LadderBoard />
-      <!-- 完了後、「結果を見る」を押したときだけ、結果を重ねて出す -->
-      <ResultList v-if="phase === 'completed' && showResult" />
-    </div>
+    <main class="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
+      <!-- 確定後は、確定した結果を見せる (募集の設定は、「もう一度」で戻る) -->
+      <ResultList v-if="phase === 'drawn'" />
+
+      <div
+        class="grid items-start gap-4 md:grid-cols-2"
+        :class="phase === 'drawn' ? 'pointer-events-none opacity-60' : ''"
+      >
+        <PlayersSection />
+        <div class="flex flex-col gap-4">
+          <PrizesSection />
+          <DisplaySection />
+        </div>
+      </div>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-  import AmidakujiTopBar from './components/AmidakujiTopBar.vue'
-  import SetupPanel from './components/SetupPanel.vue'
-  import LadderBoard from './components/LadderBoard.vue'
+  import AmidakujiStatusBar from './components/AmidakujiStatusBar.vue'
   import ResultList from './components/ResultList.vue'
+  import PlayersSection from './components/setup/PlayersSection.vue'
+  import PrizesSection from './components/setup/PrizesSection.vue'
+  import DisplaySection from './components/setup/DisplaySection.vue'
   import { createAmidakujiContext, provideAmidakuji } from './composables/useAmidakujiContext'
 
   // 状態は composable に集め、子コンポーネントは inject で受け取る
   const ctx = createAmidakujiContext()
   provideAmidakuji(ctx)
 
-  const { phase, showSetup, showResult } = ctx
+  const { phase } = ctx
 </script>

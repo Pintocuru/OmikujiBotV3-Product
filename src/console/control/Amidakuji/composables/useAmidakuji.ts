@@ -1,28 +1,28 @@
 // products/src/console/control/Amidakuji/composables/useAmidakuji.ts
-// フェーズ・参加者・賞品を持ち、横線 (useLadderRungs) と発表 (useRevealAnimation) をつなぐ
+// 募集 → 抽選の確定。確定した結果を共有ステートへ預ける (発表の演出は、OBS 側の UI が持つ)
 import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
-import { calculateRowCount, PLAYER_MAX, PLAYER_MIN, type FollowSpeed } from '../scripts/amidakujiConstants'
-import { countTotalPrizes, generateShuffledGoals, type PrizeInput } from '../scripts/goals'
-import { traceAll } from '../scripts/ladder'
-import type { ResultEntry as BaseResultEntry } from '../scripts/results'
+import { DEFAULT_COMPONENT_ID, PLAYER_MAX, PLAYER_MIN } from '../scripts/amidakujiConstants'
+import { drawWinners, type DrawWinner } from '../scripts/draw'
+import { countTotalPrizes, type PrizeInput } from '../scripts/goals'
+import { checkHitCount } from '../scripts/requirements'
+import { buildAmidakujiState } from '../scripts/state'
+import { useAmidakujiSync } from './useAmidakujiSync'
 import { useJoinComments, type AmidakujiPlayer, type JoinResult } from './useJoinComments'
-import { useLadderRungs } from './useLadderRungs'
-import { useRevealAnimation, type RevealMode } from './useRevealAnimation'
 
-export type AmidakujiPhase = 'setup' | 'revealing' | 'completed'
-export type ResultEntry = BaseResultEntry<AmidakujiPlayer>
+export type AmidakujiPhase = 'recruiting' | 'drawn'
+export type DrawResult = { drawId: string; winners: DrawWinner<AmidakujiPlayer>[] }
+
+/** 募集・確定のたびに新しくする ID (UI が、新しい募集・確定を見分けるため) */
+const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 
 export function useAmidakuji() {
   const { t } = useI18n()
-  const phase = ref<AmidakujiPhase>('setup')
-  const showSetup = ref(true)
-  /** 完了後に、結果一覧を重ねて見せるか (「結果を見る」で開く) */
-  const showResult = ref(false)
+  const phase = ref<AmidakujiPhase>('recruiting')
   /** 上限などの、画面に出す知らせ */
   const notice = ref('')
 
-  // 参加者 (縦線の並び = 追加順)
+  // 参加者
   const players = ref<AmidakujiPlayer[]>([])
   // 削除したコメント参加者は、コメントしても再参加させない
   const removedIds = new Set<string>()
@@ -32,30 +32,18 @@ export function useAmidakuji() {
   let prizeSeq = 1
   const prizes = ref<PrizeInput[]>([{ id: '1', name: t('consoleViews.amidakuji.setup.defaultPrize'), count: 1 }])
   const loseLabel = ref(t('consoleViews.amidakuji.setup.defaultLoseLabel'))
-  const hideGoalsBeforeReveal = ref(true)
 
-  // 発表設定
-  const followSpeed = ref<FollowSpeed>('normal')
-  const revealMode = ref<RevealMode>('simultaneous')
+  // 表示コンポーネント (OBS 側の UI が、この ID で発表する)
+  const componentId = ref<string>(DEFAULT_COMPONENT_ID)
 
-  const colCount = computed(() => players.value.length)
-  const rowCount = computed(() => calculateRowCount(colCount.value))
+  const sessionId = ref(newId())
+  const result = ref<DrawResult | null>(null)
+
   const totalPrizes = computed(() => countTotalPrizes(prizes.value))
 
-  const rungs = useLadderRungs(colCount, rowCount)
-  const anim = useRevealAnimation({
-    players,
-    rowCount,
-    speed: followSpeed,
-    onAllRevealed: () => {
-      phase.value = 'completed'
-      showResult.value = false
-    },
-  })
-
-  // --- 参加者 ---
+  // --- 参加者 (募集中だけ) ---
   const addPlayer = (player: AmidakujiPlayer): JoinResult => {
-    if (phase.value !== 'setup') return 'duplicate'
+    if (phase.value !== 'recruiting') return 'duplicate'
     if (removedIds.has(player.id) || players.value.some((p) => p.id === player.id)) return 'duplicate'
     if (players.value.length >= PLAYER_MAX) {
       notice.value = t('consoleViews.amidakuji.setup.maxReached', { count: PLAYER_MAX })
@@ -67,7 +55,7 @@ export function useAmidakuji() {
 
   // 1 行 1 人で、手動追加
   const addManualPlayers = (namesText: string) => {
-    if (phase.value !== 'setup') return
+    if (phase.value !== 'recruiting') return
     const names = namesText
       .split('\n')
       .map((l) => l.trim())
@@ -84,7 +72,7 @@ export function useAmidakuji() {
   }
 
   const removePlayer = (id: string) => {
-    if (phase.value !== 'setup') return
+    if (phase.value !== 'recruiting') return
     const target = players.value.find((p) => p.id === id)
     if (!target) return
     if (!target.isManual) removedIds.add(id)
@@ -108,77 +96,69 @@ export function useAmidakuji() {
     prizes.value = prizes.value.filter((p) => p.id !== id)
   }
 
-  // --- 横線 (準備中だけ) ---
-  const setRung = (col: number, row: number, on: boolean) => {
-    if (phase.value !== 'setup') return
-    rungs.setRung(col, row, on)
-  }
-  const generateAuto = () => {
-    if (phase.value === 'setup') rungs.generateAuto()
-  }
+  // --- 確定 ---
+  /** 確定できない理由 (確定できるときは空) */
+  const validationMessage = computed(() => {
+    if (players.value.length < PLAYER_MIN) return t('consoleViews.amidakuji.setup.minPlayers', { count: PLAYER_MIN })
+    if (totalPrizes.value > players.value.length) return t('consoleViews.amidakuji.setup.tooManyPrizes')
 
-  // --- 発表 ---
-  const canStartReveal = computed(() => {
-    if (phase.value !== 'setup') return false
-    if (players.value.length < PLAYER_MIN) return false
-    return totalPrizes.value <= players.value.length
+    // 表示コンポーネントが、結果に求める条件
+    const check = checkHitCount(componentId.value, totalPrizes.value)
+    if (check.ok) return ''
+    if (check.min === check.max) return t('consoleViews.amidakuji.display.hitExact', { count: check.min })
+    return check.reason === 'tooFew'
+      ? t('consoleViews.amidakuji.display.hitMin', { count: check.min })
+      : t('consoleViews.amidakuji.display.hitMax', { count: check.max })
   })
 
-  const startReveal = () => {
-    if (!canStartReveal.value) return
+  const canDraw = computed(() => phase.value === 'recruiting' && validationMessage.value === '')
+
+  /** 抽選を確定して、結果を共有ステートへ送る (OBS 側の UI が、これを受けて発表を始める) */
+  const draw = () => {
+    if (!canDraw.value) return
     commentJoin.stopRecruiting()
-
-    const goals = generateShuffledGoals(prizes.value, colCount.value, loseLabel.value)
-    const paths = traceAll(colCount.value, rungs.allRungs.value, rowCount.value)
-    anim.prepare(paths, goals)
-
-    phase.value = 'revealing'
-    showResult.value = false
-    if (revealMode.value === 'simultaneous') anim.runAll()
-    else anim.runNext()
+    result.value = { drawId: newId(), winners: drawWinners(players.value, prizes.value, loseLabel.value) }
+    phase.value = 'drawn'
+    void sync.flush()
   }
 
-  const nextPlayerReveal = () => {
-    if (phase.value === 'revealing' && revealMode.value === 'individual') anim.runNext()
+  /** 募集に戻る (参加者・当たりの設定はそのまま。新しい募集として扱う) */
+  const resetToRecruiting = () => {
+    result.value = null
+    phase.value = 'recruiting'
+    sessionId.value = newId()
+    void sync.flush()
   }
 
-  const selectPlayerReveal = (idx: number) => {
-    if (phase.value === 'revealing' && revealMode.value === 'individual') anim.runOne(idx)
-  }
-
-  const resetToSetup = () => {
-    anim.reset()
-    phase.value = 'setup'
-    showResult.value = false
-  }
+  // --- 共有ステート ---
+  const sharedState = computed(() =>
+    buildAmidakujiState({
+      sessionId: sessionId.value,
+      componentId: componentId.value,
+      players: players.value,
+      result: result.value ?? undefined,
+    })
+  )
+  const sync = useAmidakujiSync(sharedState)
 
   return {
     phase,
-    showSetup,
-    showResult,
     notice,
     players,
     prizes,
     loseLabel,
-    hideGoalsBeforeReveal,
-    followSpeed,
-    revealMode,
-    colCount,
-    rowCount,
+    componentId,
+    result,
     totalPrizes,
-    canStartReveal,
+    validationMessage,
+    canDraw,
     commentJoin,
-    rungs,
-    anim,
+    syncError: sync.error,
     addManualPlayers,
     removePlayer,
     addPrize,
     removePrize,
-    setRung,
-    generateAuto,
-    startReveal,
-    nextPlayerReveal,
-    selectPlayerReveal,
-    resetToSetup,
+    draw,
+    resetToRecruiting,
   }
 }

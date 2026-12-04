@@ -82,9 +82,9 @@ export const uiMapMessages = {
           label: 'ユーザーコメント',
           description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
         },
-        luckyDraw: {
+        amidakujiUi: {
           label: 'リスナー抽選機',
-          description: '参加者の中から、ランダムに1名または複数名を選んで表示します(カップリング・ランキング風の表示)',
+          description: 'あみだくじの結果(当選者)を発表します。参加者の募集と抽選は、LiveConsole の「あみだくじ」で行います',
         },
         liveClock: {
           label: 'ライブクロック',

@@ -7,8 +7,9 @@ Product Manager は、Product 固有の機能が必要とする API クライア
 ## 現在の構成
 
 - src/manager/services/bingoApi.ts: ビンゴ機能用 API クライアント
+- src/manager/services/liveStateApi.ts: 共有ステート (汎用) の API クライアント
 
-現時点で確認できる Product Manager のサービスはビンゴ用 API です。共通 Manager の構造を Product 側に複製しているわけではありません。
+現時点で確認できる Product Manager のサービスは、ビンゴ用 API と共有ステート API です。共通 Manager の構造を Product 側に複製しているわけではありません。
 
 ## 通信先
 

@@ -30,7 +30,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
         'lifeHourglass',
         'liveClock',
         'liverBingo',
-        'luckyDraw',
+        'amidakujiUi',
         'snipeTimer',
         'toastWidgets',
         'userBoard',

@@ -137,12 +137,15 @@ export const uiComponentMessages = {
           label: 'ティッカー',
         },
       },
-      luckyDraw: {
+      amidakujiUi: {
         valentineCoupling: {
           label: 'バレンタインカップル',
         },
         topStars: {
           label: 'トップスター',
+        },
+        shrineOmikuji: {
+          label: '神社のおみくじ',
         },
       },
       liveClock: {
@@ -333,12 +336,15 @@ export const uiComponentMessages = {
           label: 'Ticker',
         },
       },
-      luckyDraw: {
+      amidakujiUi: {
         valentineCoupling: {
           label: 'Valentine coupling',
         },
         topStars: {
           label: 'Top stars',
+        },
+        shrineOmikuji: {
+          label: 'Shrine omikuji',
         },
       },
       liveClock: {

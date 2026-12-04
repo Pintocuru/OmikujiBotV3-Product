@@ -24,7 +24,7 @@ import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
 import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
-import { luckyDrawUi } from '@product/ui/user/LuckyDraw/definition'
+import { amidakujiUiUi } from '@product/ui/user/AmidakujiUi/definition'
 import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
 import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
 import { userBoardUi } from '@product/ui/user/UserBoard/definition'
@@ -61,7 +61,7 @@ const sesupinTestLayout = defineLayout({
     lifeHourglassRuntime,
     liveClockUi,
     liverBingoRuntime,
-    luckyDrawUi,
+    amidakujiUiUi,
     snipeTimerUi,
     toastWidgetsUi,
     userBoardUi,
@@ -100,7 +100,7 @@ export const devManifest = defineManifest({
     labelMaker: ['standard'],
     lifeHourglass: ['standard'],
     liveClock: ['standard'],
-    luckyDraw: ['standard'],
+    amidakujiUi: ['standard'],
     snipeTimer: ['standard'],
     toastWidgets: ['standard'],
     userBoard: ['standard'],
