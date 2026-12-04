@@ -26,7 +26,7 @@
   const { totalSeats, parsedCustomLayout } = useFlightSeatLayout(settings)
 
   // 座席の管理(統計は userStats から引く)と、投稿されたユーザーの着席
-  const { seats, registerUser } = useSeatManager(totalSeats, (userId) => appStore.userStats.get(userId))
+  const { seats, registerUser } = useSeatManager(totalSeats, (userId) => appStore.userStatsSync.getRecord(userId))
   useFlightSeatBoarding(registerUser)
 
   // 右下のステータス(クリックで 非表示 → ユーザー名 → チャット数 → ギフト金額 の順に切り替える)
