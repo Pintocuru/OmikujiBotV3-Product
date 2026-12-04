@@ -58,6 +58,7 @@ export function buildTeamBars(users: UserStatsRecord[]): TeamBar[] {
  */
 export function buildPreviewUsers(): UserStatsRecord[] {
   const teams: (DaisyUIColorType | null)[] = ['info', 'error', 'info', 'success', 'error', 'info', null, 'success']
+  // TODO:src/common/MockUser を使え
   const names = ['ひなた', 'さくら', 'あおい', 'ゆうと', 'はると', 'みお', 'そうた', 'りん']
   return names.map((userName, index) => ({
     userId: `preview-${index}`,
@@ -72,6 +73,8 @@ export function buildPreviewUsers(): UserStatsRecord[] {
     tags: [],
     title: '',
     badges: [],
+    platformBadges: [],
+    platformAccessLevel: 'basic',
     giftPrice: 0,
     lastVisit: 0,
   }))
