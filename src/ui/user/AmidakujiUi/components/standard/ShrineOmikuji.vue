@@ -26,7 +26,7 @@
     </div>
 
     <!-- 発表前 -->
-    <div v-if="waiting" class="flex min-h-[160px] items-center justify-center">
+    <div v-if="waiting" class="flex min-h-40 items-center justify-center">
       <div class="text-center opacity-60">
         <Bell class="mx-auto mb-3 h-14 w-14 animate-pulse" :style="{ color: color.accent }" />
         <p class="text-sm">{{ $t('uiSettings.amidakujiUi.waiting') }}</p>
@@ -59,7 +59,7 @@
             <Sparkles class="h-3 w-3" />
           </div>
           <div
-            class="my-2 flex min-h-[3.5rem] w-full items-center justify-center break-words text-center text-2xl font-black leading-tight"
+            class="my-2 flex min-h-14 w-full items-center justify-center wrap-break-word text-center text-2xl font-black leading-tight"
             :style="{ color: color.name }"
           >
             {{ prizes?.[index] || $t('uiSettings.amidakujiUi.shrineOmikuji.noPrize') }}

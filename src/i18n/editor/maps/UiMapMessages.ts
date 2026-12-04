@@ -84,7 +84,8 @@ export const uiMapMessages = {
         },
         amidakujiUi: {
           label: 'リスナー抽選機',
-          description: 'あみだくじの結果(当選者)を発表します。参加者の募集と抽選は、LiveConsole の「あみだくじ」で行います',
+          description:
+            'あみだくじの結果(当選者)を発表します。参加者の募集と抽選は、LiveConsole の「あみだくじ」で行います',
         },
         liveClock: {
           label: 'ライブクロック',
