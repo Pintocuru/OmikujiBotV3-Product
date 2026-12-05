@@ -30,7 +30,7 @@
 
 ## Product editor i18n 日本語のみ化・言語別フォルダ移行（分割4）／ブランチ: editor-i18n-language-split
 
-- 状態: 進行中
+- 状態: 完了（実装・ブランチ反映済み。ローカル検証は依頼者側）
 - 開始日: 2026-12-06
 - やったこと:
   - Product の `main` から作業ブランチ `editor-i18n-language-split` を作成
@@ -39,10 +39,17 @@
   - editor maps 2 ファイル・ui 12 ファイルを構文解析し、ja オブジェクトのみを新しい言語別フォルダへ移す変換内容を生成
   - 変換前の日本語辞書をキー順正規化 JSON として一時的に構築し、変換後との深い一致を確認（maps 143 末端キー、ui 454 末端キー）
   - 英語だけに存在する末端キーは maps 0 件、ui 0 件と確認（英語辞書の保存・移植なし）
+  - 14 件の文言ファイルを `editor/ja/maps` / `ui/ja` へ移し、ja オブジェクト以外の言語ラッパーと英語文言を出力しない形に変更
+  - 旧配置の文言ファイルと index を削除し、新しい配置の index を追加
+  - `privateMessages` を `LocaleMessages[]` に変更し、`mergeMessageModules` で maps / ui をそれぞれ登録
+  - `privateConsoleMessages` と Console 関連ファイルは変更していない
+  - `src/i18n/privateMessages.test.ts` を追加し、maps / ui の全 export がプレーンな日本語メッセージオブジェクトであることと、登録形式を検査
+  - 旧配置のファイルが残っていないこと、移行先に `en/` がないことを Git tree で確認
+  - 変換用スクリプトはコミットしていない
+  - 実装コミット: `23f56b14301661411efd626fa192d68be385ada`（初回反映後の整形コミット）
 - 決めたこと:
   - 今回の追随は Product リポジトリ内で行い、本体リポジトリは変更しない
 - 残っていること:
-  - 変換後の配置・旧形式残存の検索確認、テストファイルの追加、GitHub ブランチへの反映
   - `npm run tsc` / `npm run test` / `npm run test:product` の実行結果確認（依頼者側）
 - 詰まっている点:
-  - 現時点ではなし
+  - GitHub 連携上ではローカルのテスト・型チェックを実行できないため未実行
