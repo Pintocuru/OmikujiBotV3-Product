@@ -70,7 +70,7 @@ export function buildPreviewUsers(): UserStatsRecord[] {
     isSyoken: false,
     team: teams[index],
     score: (names.length - index) * 10,
-    tags: [],
+    tags: {},
     title: '',
     badges: [],
     platformBadges: [],
