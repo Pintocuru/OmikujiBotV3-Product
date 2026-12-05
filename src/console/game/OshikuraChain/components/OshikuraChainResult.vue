@@ -10,45 +10,45 @@
         <span class="ml-2 text-3xl font-black">{{ formatSurvival(survivalSeconds) }}</span>
       </p>
       <p class="mt-1 text-center text-xs opacity-70">
-        {{ oshikuraChainMessages.result.bestChain(state.bestChain) }} /
-        {{ oshikuraChainMessages.result.removed(state.removedCount, state.removedWordCount) }}
+        {{ t('oshikuraChain.result.bestChain', { count: state.bestChain }) }} /
+        {{ t('oshikuraChain.result.removed', { icons: state.removedCount, words: state.removedWordCount }) }}
       </p>
 
       <p v-if="isTimeAttack && !state.cleared" class="mt-2 text-center text-xs opacity-60">
-        {{ oshikuraChainMessages.result.timeAttack.notRecorded }}
+        {{ t('oshikuraChain.result.timeAttack.notRecorded') }}
       </p>
 
-      <h3 class="mt-4 text-sm font-bold">{{ oshikuraChainMessages.result.ranking }}</h3>
+      <h3 class="mt-4 text-sm font-bold">{{ t('oshikuraChain.result.ranking') }}</h3>
       <ol v-if="top.length" class="mt-2 flex flex-col gap-1.5">
         <li v-for="(c, i) in top" :key="c.userId" class="flex items-center gap-2">
           <span class="w-6 text-center text-lg">{{ MEDALS[i] ?? i + 1 }}</span>
           <UserIcon :src="c.profileImage" :userName="c.userName" />
           <span class="grow truncate font-bold">{{ c.userName }}</span>
-          <span class="font-mono text-sm">{{ oshikuraChainMessages.result.seconds(Math.round(c.seconds)) }}</span>
+          <span class="font-mono text-sm">{{ t('oshikuraChain.result.seconds', { seconds: Math.round(c.seconds) }) }}</span>
         </li>
       </ol>
-      <p v-else class="mt-2 text-xs opacity-60">{{ oshikuraChainMessages.result.none }}</p>
+      <p v-else class="mt-2 text-xs opacity-60">{{ t('oshikuraChain.result.none') }}</p>
 
       <!-- ゲームログへの記録 (自動。失敗したときだけ、再試行できる) -->
       <p v-if="recordStatus === 'saving'" class="mt-3 text-center text-xs opacity-60">
-        {{ oshikuraChainMessages.record.saving }}
+        {{ t('oshikuraChain.record.saving') }}
       </p>
       <p v-else-if="recordStatus === 'saved'" class="mt-3 text-center text-xs opacity-60">
-        {{ oshikuraChainMessages.record.saved(streamId) }}
+        {{ t('oshikuraChain.record.saved', { streamId }) }}
       </p>
       <p v-else-if="recordStatus === 'error'" class="text-error mt-3 flex items-center justify-center gap-2 text-xs">
-        <span class="break-all">{{ oshikuraChainMessages.record.error(recordError) }}</span>
+        <span class="break-all">{{ t('oshikuraChain.record.error', { message: recordError }) }}</span>
         <button type="button" class="btn btn-xs" @click="emit('retryRecord')">
-          {{ oshikuraChainMessages.record.retry }}
+          {{ t('oshikuraChain.record.retry') }}
         </button>
       </p>
 
       <div class="mt-5 flex justify-center gap-3">
         <button type="button" class="btn btn-primary" @click="emit('again')">
-          {{ oshikuraChainMessages.result.again }}
+          {{ t('oshikuraChain.result.again') }}
         </button>
         <button type="button" class="btn btn-ghost" @click="emit('toMenu')">
-          {{ oshikuraChainMessages.result.toMenu }}
+          {{ t('oshikuraChain.result.toMenu') }}
         </button>
       </div>
     </div>
@@ -57,11 +57,11 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import type { Contribution, GameState } from '../scripts/oshikuraChainEngine'
   import { formatSurvival } from '../scripts/oshikuraChainRecord'
   import type { RecordStatus } from '../composables/useOshikuraChain'
-  import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
 
   const props = defineProps<{
     state: GameState
@@ -71,6 +71,7 @@
     streamId: string
   }>()
   const emit = defineEmits<{ again: []; toMenu: []; retryRecord: [] }>()
+  const { t } = useI18n()
 
   const MEDALS = ['🥇', '🥈', '🥉']
   const TOP_COUNT = 5
@@ -78,17 +79,17 @@
   // 耐久: ゲームオーバー / 生存時間。タイムアタック: クリア / クリアタイム (目標に届かずやめたときは、ゲーム終了 / プレイ時間)
   const title = computed(() =>
     !isTimeAttack.value
-      ? oshikuraChainMessages.result.title
+      ? t('oshikuraChain.result.title')
       : props.state.cleared
-        ? oshikuraChainMessages.result.timeAttack.cleared
-        : oshikuraChainMessages.result.timeAttack.aborted
+        ? t('oshikuraChain.result.timeAttack.cleared')
+        : t('oshikuraChain.result.timeAttack.aborted')
   )
   const timeLabel = computed(() =>
     !isTimeAttack.value
-      ? oshikuraChainMessages.result.survived
+      ? t('oshikuraChain.result.survived')
       : props.state.cleared
-        ? oshikuraChainMessages.result.timeAttack.time
-        : oshikuraChainMessages.result.timeAttack.playTime
+        ? t('oshikuraChain.result.timeAttack.time')
+        : t('oshikuraChain.result.timeAttack.playTime')
   )
   const survivalSeconds = computed(() => props.state.endedAt ?? props.state.elapsed)
   const top = computed(() => props.ranking.filter((c) => Math.round(c.seconds) > 0).slice(0, TOP_COUNT))
