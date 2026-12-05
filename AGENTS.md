@@ -2,19 +2,27 @@
 
 ## OshikuraChain i18n 移行（分割5）／ブランチ: console-i18n
 
-- 状態: 進行中
+- 状態: 完了（実装・ブランチ反映済み。ローカル検証は依頼者側）
 - 開始日: 2026-12-06
 - やったこと:
   - 本体 `Pintocuru/OmikujiBotV3` の `main` を再確認し、分割1〜4の成果が反映済みであることを確認
   - 本体の `addConsoleMessages` 入力契約（言語別辞書モジュールを受け取り、locale message にマージ）を確認
   - Product の `main` から `console-i18n` ブランチを作成
-  - OshikuraChain の画面・components・composables・旧 MessageMap と Product Console 辞書の現状を確認
+  - `src/i18n/console/ja/oshikuraChain.ts` / `en/oshikuraChain.ts` を追加し、既存の日英文言を移行
+  - 関数形式だった文言を名前付きプレースホルダへ変更。倍率の小数整形・時刻整形などは呼び出し側に維持
+  - OshikuraChain の components と `useTestComments.ts` を `useI18n()` / `t()` に移行
+  - `definition.ts` の `labelKey` を `oshikuraChain.label` に変更し、未翻訳時の `label` は維持
+  - `ConsoleMessages.ts` から OshikuraChain の旧画面名キーだけを削除。他画面のキー・文言は維持
+  - `src/i18n/console/index.ts` から既存の `productConsoleMessages` と新しい `oshikuraChainConsoleMessages` を公開し、既存の `privateConsoleMessages` → `addConsoleMessages` 登録経路を維持
+  - `OshikuraChainMessageMap.ts` を削除。対象 components / composable に旧 Proxy・旧 MessageMap の参照がないことを確認
+  - `consoleViews.oshikuraChain.label` が Product の ConsoleMessages と画面定義に残っていないことを確認
+  - 日英辞書のキー・空文字・名前付きプレースホルダ一致を検証する `src/i18n/console/oshikuraChain.test.ts` を追加
 - 決めたこと:
-  - 既存の `productConsoleMessages` は維持し、OshikuraChain 専用辞書を同じ `addConsoleMessages` 入力契約で追加する
-  - OshikuraChain 以外の Product 画面のキーと文言は変更しない
+  - 既存の `productConsoleMessages` は変更せず、新しい辞書を同じ `addConsoleMessages` 入力契約の別エントリとして追加
+  - 旧 MessageMap の `bar.heat`（日英とも表示文言）は旧コードに「もう使いません」と記録されており、対象コンポーネント・composable に直接参照がないことを確認したため削除。`bar.heatTitle` と倍率表示は維持
+  - Product には Console 辞書専用の既存テストがなかったため、本体の `src/i18n/console/index.test.ts` と同じ検査内容で OshikuraChain 辞書だけを対象にした Vitest を追加
+  - OshikuraChain 以外の Product 画面の文言・キーは変更しない
 - 残っていること:
-  - 日英辞書の追加、画面参照の `useI18n()` 化、旧 MessageMap と旧画面名キーの削除
-  - 日英キー構造の確認、関連テスト・型チェックの実行可否確認
-  - 差分確認と `console-i18n` のプッシュ
+  - `npm run test:product` / `npm run tsc` の実行結果確認（依頼者側）
 - 詰まっている点:
-  - なし
+  - GitHub 連携上ではローカルのテスト・型チェックを実行できないため未実行
