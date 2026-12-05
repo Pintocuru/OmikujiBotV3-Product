@@ -4,7 +4,7 @@
   <button
     type="button"
     class="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-6"
-    :aria-label="oshikuraChainMessages.startMenuLabel"
+    :aria-label="t('oshikuraChain.startMenuLabel')"
     @click="emit('openMenu')"
   >
     <img
@@ -16,7 +16,7 @@
       @error="imageUnavailable = true"
     />
 
-    <span v-else class="text-5xl font-black tracking-widest">{{ oshikuraChainMessages.fallbackTitle }}</span>
+    <span v-else class="text-5xl font-black tracking-widest">{{ t('oshikuraChain.fallbackTitle') }}</span>
 
     <span
       class="animate-pulse text-xl font-bold tracking-[0.5em] text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"
@@ -28,10 +28,11 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import { getImagePath } from '@/common/AppEnv'
-  import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
 
   const emit = defineEmits<{ openMenu: [] }>()
+  const { t } = useI18n()
 
   // 実ファイル: assets/images/2026-Q4/OshikuraChain/title.webp
   // 実行時 URL: images/OshikuraChain/title.webp (四半期名は URL に含めない)
