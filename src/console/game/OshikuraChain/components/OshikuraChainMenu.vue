@@ -3,28 +3,28 @@
 <template>
   <div class="absolute inset-0 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">
     <div class="rounded-box max-h-full w-full max-w-md overflow-y-auto bg-base-100 p-6 text-base-content shadow-2xl">
-      <h2 class="text-center text-2xl font-black">{{ oshikuraChainMessages.title }}</h2>
-      <p class="mt-3 text-sm opacity-80">{{ oshikuraChainMessages.menu.description }}</p>
+      <h2 class="text-center text-2xl font-black">{{ t('oshikuraChain.title') }}</h2>
+      <p class="mt-3 text-sm opacity-80">{{ t('oshikuraChain.menu.description') }}</p>
       <p class="mt-2 flex flex-wrap items-center gap-1 text-xs opacity-70">
-        {{ oshikuraChainMessages.menu.howTo }}
+        {{ t('oshikuraChain.menu.howTo') }}
         <kbd class="kbd kbd-sm">W</kbd>
         <kbd class="kbd kbd-sm">A</kbd>
         <kbd class="kbd kbd-sm">S</kbd>
         <kbd class="kbd kbd-sm">D</kbd>
-        <span>{{ oshikuraChainMessages.menu.pushHint }}</span>
+        <span>{{ t('oshikuraChain.menu.pushHint') }}</span>
       </p>
 
-      <p v-if="!online" class="alert alert-warning mt-3 py-2 text-xs">{{ oshikuraChainMessages.menu.offline }}</p>
+      <p v-if="!online" class="alert alert-warning mt-3 py-2 text-xs">{{ t('oshikuraChain.menu.offline') }}</p>
       <p v-if="loadError" class="alert alert-warning mt-3 py-2 text-xs break-all">
-        {{ oshikuraChainMessages.menu.configLoadError(loadError) }}
+        {{ t('oshikuraChain.menu.configLoadError', { message: loadError }) }}
       </p>
       <p v-if="saveError" class="alert alert-error mt-3 py-2 text-xs break-all">
-        {{ oshikuraChainMessages.menu.configSaveError(saveError) }}
+        {{ t('oshikuraChain.menu.configSaveError', { message: saveError }) }}
       </p>
 
       <section class="mt-5 flex flex-col gap-3">
         <div class="flex flex-col gap-1">
-          <span class="text-sm font-bold">{{ oshikuraChainMessages.menu.mode }}</span>
+          <span class="text-sm font-bold">{{ t('oshikuraChain.menu.mode') }}</span>
           <div class="join w-full">
             <button
               v-for="mode in GAME_MODES"
@@ -34,19 +34,19 @@
               :class="draft.gameMode === mode ? 'btn-primary' : ''"
               @click="emit('gameMode', mode)"
             >
-              {{ oshikuraChainMessages.menu.modes[mode] }}
+              {{ t(`oshikuraChain.menu.modes.${mode}`) }}
             </button>
           </div>
           <p class="text-xs opacity-70">
             {{
               draft.gameMode === 'timeAttack'
-                ? oshikuraChainMessages.menu.timeAttackHint(Math.round(draft.targetSeconds / 60))
-                : oshikuraChainMessages.menu.enduranceHint(draft.multiplierMax)
+                ? t('oshikuraChain.menu.timeAttackHint', { minutes: Math.round(draft.targetSeconds / 60) })
+                : t('oshikuraChain.menu.enduranceHint', { max: draft.multiplierMax })
             }}
           </p>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-sm font-bold">{{ oshikuraChainMessages.menu.commentSource }}</span>
+          <span class="text-sm font-bold">{{ t('oshikuraChain.menu.commentSource') }}</span>
           <div class="join w-full">
             <button
               v-for="source in COMMENT_SOURCES"
@@ -56,14 +56,14 @@
               :class="draft.commentSource === source ? 'btn-primary' : ''"
               @click="emit('commentSource', source)"
             >
-              {{ oshikuraChainMessages.menu.commentSources[source] }}
+              {{ t(`oshikuraChain.menu.commentSources.${source}`) }}
             </button>
           </div>
           <p class="text-xs opacity-70">
             {{
               draft.commentSource === 'auto'
-                ? oshikuraChainMessages.menu.autoHint(AUTO_COMMENT_INTERVAL_SECONDS)
-                : oshikuraChainMessages.menu.liveHint
+                ? t('oshikuraChain.menu.autoHint', { seconds: AUTO_COMMENT_INTERVAL_SECONDS })
+                : t('oshikuraChain.menu.liveHint')
             }}
           </p>
         </div>
@@ -71,8 +71,8 @@
 
       <section class="mt-5 flex flex-col gap-2">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold">{{ oshikuraChainMessages.menu.difficulty }}</span>
-          <span class="text-sm">{{ oshikuraChainMessages.menu.difficultyValue(draft.difficulty) }}</span>
+          <span class="text-sm font-bold">{{ t('oshikuraChain.menu.difficulty') }}</span>
+          <span class="text-sm">{{ t('oshikuraChain.menu.difficultyValue', { level: draft.difficulty }) }}</span>
         </div>
         <input
           type="range"
@@ -84,17 +84,17 @@
           @input="emit('difficulty', Number(($event.target as HTMLInputElement).value) as DifficultyLevel)"
         />
         <div class="flex justify-between text-xs opacity-60">
-          <span>{{ oshikuraChainMessages.menu.difficultyEasy }}</span>
-          <span>{{ oshikuraChainMessages.menu.difficultyHard }}</span>
+          <span>{{ t('oshikuraChain.menu.difficultyEasy') }}</span>
+          <span>{{ t('oshikuraChain.menu.difficultyHard') }}</span>
         </div>
         <p v-if="draft.gameMode === 'endurance'" class="text-center text-sm font-semibold">
-          {{ oshikuraChainMessages.menu.estimate(DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes) }}
+          {{ t('oshikuraChain.menu.estimate', { minutes: DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes }) }}
         </p>
         <p class="text-center text-xs opacity-60">
           {{
             draft.gameMode === 'endurance'
-              ? oshikuraChainMessages.menu.difficultyHint
-              : oshikuraChainMessages.menu.difficultyHintTimeAttack
+              ? t('oshikuraChain.menu.difficultyHint')
+              : t('oshikuraChain.menu.difficultyHintTimeAttack')
           }}
         </p>
       </section>
@@ -108,14 +108,14 @@
               :checked="draft.resetMultiplierOnFirst"
               @change="emit('resetMultiplier', ($event.target as HTMLInputElement).checked)"
             />
-            <span class="text-sm">{{ oshikuraChainMessages.menu.resetMultiplierOnFirst }}</span>
+            <span class="text-sm">{{ t('oshikuraChain.menu.resetMultiplierOnFirst') }}</span>
           </label>
-          <p class="mt-2 text-xs opacity-60">{{ oshikuraChainMessages.menu.resetMultiplierHint }}</p>
+          <p class="mt-2 text-xs opacity-60">{{ t('oshikuraChain.menu.resetMultiplierHint') }}</p>
         </template>
         <div class="mt-3 flex items-center justify-between gap-2">
-          <span class="text-xs opacity-60">{{ oshikuraChainMessages.menu.configNote }}</span>
+          <span class="text-xs opacity-60">{{ t('oshikuraChain.menu.configNote') }}</span>
           <button type="button" class="btn btn-ghost btn-xs" @click="emit('resetConfig')">
-            {{ oshikuraChainMessages.menu.resetConfig }}
+            {{ t('oshikuraChain.menu.resetConfig') }}
           </button>
         </div>
       </section>
@@ -124,18 +124,18 @@
         <button type="button" class="btn btn-primary" @click="emit('start')">
           {{
             draft.gameMode === 'timeAttack'
-              ? oshikuraChainMessages.menu.startTimeAttack(draft.difficulty)
-              : oshikuraChainMessages.menu.start(
-                  draft.difficulty,
-                  DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes
-                )
+              ? t('oshikuraChain.menu.startTimeAttack', { difficulty: draft.difficulty })
+              : t('oshikuraChain.menu.start', {
+                  difficulty: draft.difficulty,
+                  minutes: DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes,
+                })
           }}
         </button>
         <button type="button" class="btn btn-outline" @click="showConfig = !showConfig">
-          {{ oshikuraChainMessages.menu.config }}
+          {{ t('oshikuraChain.menu.config') }}
         </button>
         <button type="button" class="btn btn-ghost" @click="emit('close')">
-          {{ oshikuraChainMessages.menu.close }}
+          {{ t('oshikuraChain.menu.close') }}
         </button>
       </div>
     </div>
@@ -144,7 +144,7 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
+  import { useI18n } from 'vue-i18n'
   import {
     COMMENT_SOURCES,
     DIFFICULTY_PROFILES,
@@ -173,4 +173,5 @@
   }>()
 
   const showConfig = ref(false)
+  const { t } = useI18n()
 </script>
