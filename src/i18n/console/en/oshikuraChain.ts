@@ -1,5 +1,4 @@
 // products/src/i18n/console/en/oshikuraChain.ts
-import type { ParticipantIconKind } from '@/console/game/OshikuraChain/scripts/participantIconTraits'
 
 export const oshikuraChain = {
   label: 'Push Chain',
@@ -64,7 +63,7 @@ export const oshikuraChain = {
   kinds: {
     static: 'Icon',
     boss: 'Giant',
-  } satisfies Record<ParticipantIconKind, string>,
+  },
   result: {
     title: 'Game Over',
     survived: 'Survival Time',
