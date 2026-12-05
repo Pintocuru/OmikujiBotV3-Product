@@ -26,3 +26,19 @@
   - `npm run test:product` / `npm run tsc` の実行結果確認（依頼者側）
 - 詰まっている点:
   - GitHub 連携上ではローカルのテスト・型チェックを実行できないため未実行
+
+
+## Product editor i18n 日本語のみ化・言語別フォルダ移行（分割4）／ブランチ: editor-i18n-language-split
+
+- 状態: 着手
+- 開始日: 2026-12-06
+- やったこと:
+  - Product の `main` から作業ブランチ `editor-i18n-language-split` を作成
+  - 本体 `Pintocuru/OmikujiBotV3` の `main` に `mergeLocaleMessages.ts`、新しい editor i18n 登録方式、`addMessages(LocaleMessages[])` が存在することを確認
+  - 本体 `main` の `products` サブモジュール参照が Product `main` のコミット `9837c9e7aaa0d62a959fa223d9abab1e2620a36e` と一致することを確認
+- 決めたこと:
+  - 今回の追随は Product リポジトリ内で行い、本体リポジトリは変更しない
+- 残っていること:
+  - editor maps・ui の日本語辞書移行、登録方式更新、検証、テスト、ブランチへのプッシュ
+- 詰まっている点:
+  - 現時点ではなし
