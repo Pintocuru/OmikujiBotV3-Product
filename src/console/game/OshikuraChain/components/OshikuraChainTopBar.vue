@@ -6,7 +6,7 @@
       <!-- 残り時間 (耐久) / 獲得秒数 (タイムアタック) -->
       <div
         class="flex items-center gap-1"
-        :title="isTimeAttack ? oshikuraChainMessages.bar.gained : oshikuraChainMessages.bar.timeLeft"
+        :title="isTimeAttack ? t('oshikuraChain.bar.gained') : t('oshikuraChain.bar.timeLeft')"
       >
         <component :is="isTimeAttack ? Target : Hourglass" :size="16" class="opacity-70" />
         <div class="h-3 w-25 overflow-hidden rounded bg-base-100">
@@ -23,7 +23,7 @@
       <div
         v-if="!isTimeAttack"
         class="flex items-center gap-2"
-        :title="oshikuraChainMessages.bar.heatTitle(multiplier)"
+        :title="t('oshikuraChain.bar.heatTitle', { value: multiplier.toFixed(2) })"
       >
         <Flame :size="16" :class="isMaxHeat ? 'text-error animate-pulse' : heatTextColor" />
         <div class="h-3 w-15 overflow-hidden rounded bg-base-100">
@@ -34,12 +34,12 @@
           />
         </div>
         <span class="font-mono text-sm" :class="isMaxHeat ? 'text-error animate-pulse' : ''">
-          {{ oshikuraChainMessages.bar.multiplier(multiplier) }}
+          {{ t('oshikuraChain.bar.multiplier', { value: multiplier.toFixed(2) }) }}
         </span>
       </div>
 
       <!-- 経過時間 -->
-      <div class="flex items-center gap-1" :title="oshikuraChainMessages.bar.elapsedTitle">
+      <div class="flex items-center gap-1" :title="t('oshikuraChain.bar.elapsedTitle')">
         <Clock :size="16" class="opacity-70" />
         <span :class="isTimeAttack ? 'font-mono text-sm' : 'font-mono text-xs opacity-70'">
           {{ formatClock(clockSeconds) }}
@@ -56,35 +56,35 @@
     </template>
     <span v-else class="flex items-center gap-2 text-xs opacity-60">
       <Menu :size="16" />
-      {{ oshikuraChainMessages.bar.openHint }}
+      {{ t('oshikuraChain.bar.openHint') }}
     </span>
 
     <template #actions>
       <!-- オートモード (実コメントは使わないので、購読の状態は出さない) -->
-      <span v-if="isAuto" class="badge badge-outline badge-sm gap-1" :title="oshikuraChainMessages.bar.auto">
+      <span v-if="isAuto" class="badge badge-outline badge-sm gap-1" :title="t('oshikuraChain.bar.auto')">
         <Bot :size="12" />
-        {{ oshikuraChainMessages.bar.auto }}
+        {{ t('oshikuraChain.bar.auto') }}
       </span>
 
       <!-- コメント購読の状態 (つながっていないと、コメントがアイコンにならない。言葉でないと伝わらないので文字も出す) -->
       <span v-if="isAuto" />
       <span v-else-if="commentStatus === 'connecting'" class="flex items-center gap-1 text-xs opacity-60">
         <Loader :size="14" class="animate-spin" />
-        {{ oshikuraChainMessages.comments.connecting }}
+        {{ t('oshikuraChain.comments.connecting') }}
       </span>
       <span v-else-if="commentStatus === 'error'" class="text-error flex items-center gap-2 text-xs" @click.stop>
         <WifiOff :size="14" />
-        {{ oshikuraChainMessages.comments.error }}
+        {{ t('oshikuraChain.comments.error') }}
         <button type="button" class="btn btn-xs gap-1" @click="emit('reconnect')">
           <RefreshCw :size="12" />
-          {{ oshikuraChainMessages.comments.retry }}
+          {{ t('oshikuraChain.comments.retry') }}
         </button>
       </span>
       <!-- やめる: 配信中の押し間違いを防ぐため、2 回押しで終了する -->
       <ConfirmButton
         v-if="phase === 'running'"
-        :label="oshikuraChainMessages.bar.abort"
-        :confirm-label="oshikuraChainMessages.bar.abortConfirm"
+        :label="t('oshikuraChain.bar.abort')"
+        :confirm-label="t('oshikuraChain.bar.abortConfirm')"
         @confirm="emit('abort')"
       >
         <template #icon><X :size="14" /></template>
@@ -95,6 +95,7 @@
 
 <script setup lang="ts">
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import ConfirmButton from '@/console/parts/ConfirmButton.vue'
   import ToolTopBar from '@/console/parts/ToolTopBar.vue'
   import { Bot, Clock, Flame, Hourglass, Loader, Menu, RefreshCw, Target, Users, WifiOff, X } from '@lucide/vue'
@@ -102,7 +103,6 @@
   import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
   import { multiplierOf, type GameState } from '../scripts/oshikuraChainEngine'
   import type { CommentStatus, OshikuraChainPhase } from '../composables/useOshikuraChain'
-  import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
 
   const props = defineProps<{
     phase: OshikuraChainPhase
@@ -112,6 +112,7 @@
     getClock: () => number
   }>()
   const emit = defineEmits<{ toggle: []; reconnect: []; abort: [] }>()
+  const { t } = useI18n()
 
   const isTimeAttack = computed(() => props.state?.gameMode === 'timeAttack')
   const isAuto = computed(() => props.config?.commentSource === 'auto')
@@ -128,10 +129,10 @@
   )
   const iconCountTitle = computed(() =>
     isAtIconLimit.value
-      ? oshikuraChainMessages.bar.iconsAtLimit
+      ? t('oshikuraChain.bar.iconsAtLimit')
       : isNearIconLimit.value
-        ? oshikuraChainMessages.bar.iconsNearLimit
-        : oshikuraChainMessages.bar.iconsTitle
+        ? t('oshikuraChain.bar.iconsNearLimit')
+        : t('oshikuraChain.bar.iconsTitle')
   )
 
   // 耐久: 残り時間 (少ないほど赤) / タイムアタック: 目標までの獲得秒数 (増えていく)
@@ -154,10 +155,10 @@
   const barLabel = computed(() => {
     if (!props.state || !props.config) return ''
     return isTimeAttack.value
-      ? oshikuraChainMessages.bar.gainedValue(
-          formatClock(props.state.gainedSeconds),
-          formatClock(props.config.targetSeconds)
-        )
+      ? t('oshikuraChain.bar.gainedValue', {
+          gained: formatClock(props.state.gainedSeconds),
+          target: formatClock(props.config.targetSeconds),
+        })
       : formatClock(props.state.timeLeft)
   })
 
