@@ -2,18 +2,19 @@
 // テストコメント: 想定ユーザー数のプールから投稿者を選び、わんコメにコメントを投稿する
 // 投稿したコメントは、本番と同じ経路 (わんコメ → OneSDK の購読) でゲームに届く (editor の TestComment と同じ仕組み)
 import { onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { MOCK_USER_POOL_MAX, createMockUserPool, pickTestComment, type MockUserPickMode } from '@/common/MockUser'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { postComment } from '@/sdk/post/PostOneComme'
 import { getPostServiceId, resetPostServiceId } from '@/sdk/service/getPostServiceId'
 import { CommentPickSchema } from '@/types/subscribe'
-import { oshikuraChainMessages } from '../maps/OshikuraChainMessageMap'
 
 const MIN_INTERVAL_SECONDS = 0.1
 const BURST_COUNT = 10
 const BURST_GAP_MS = 20
 
 export function useTestComments() {
+  const { t } = useI18n()
   const userCount = ref(50)
   const pickMode = ref<MockUserPickMode>('regular')
   const intervalSeconds = ref(2)
@@ -38,7 +39,7 @@ export function useTestComments() {
     const serviceId = await getPostServiceId()
     if (!serviceId) {
       resetPostServiceId() // 次回また取得し直す
-      notice.value = oshikuraChainMessages.test.unavailable
+      notice.value = t('oshikuraChain.test.unavailable')
       if (isRunning.value) stop()
       return
     }
