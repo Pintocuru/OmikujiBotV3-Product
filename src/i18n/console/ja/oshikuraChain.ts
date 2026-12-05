@@ -1,4 +1,6 @@
 // products/src/i18n/console/ja/oshikuraChain.ts
+import type { ParticipantIconKind } from '@/console/game/OshikuraChain/scripts/participantIconTraits'
+
 export const oshikuraChain = {
   label: 'おしくらチェイン',
   title: 'おしくらチェイン',
@@ -62,7 +64,7 @@ export const oshikuraChain = {
   kinds: {
     static: 'アイコン',
     boss: '巨大化',
-  },
+  } satisfies Record<ParticipantIconKind, string>,
   result: {
     title: 'ゲームオーバー',
     survived: '生存時間',
