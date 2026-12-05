@@ -1,4 +1,4 @@
-// products/src/i18n/ui/index.ts
+// products/src/i18n/ui/ja/index.ts
 export * from './UiComponentMessages'
 export * from './UiSettingsComponentsMessages'
 export * from './UiSettingsCoreMessages'

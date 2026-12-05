@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsSnipeTimerMessages.ts
+// products/src/i18n/ui/ja/UiSettingsSnipeTimerMessages.ts
 // UI 設定の翻訳: snipeTimer
 export const uiSettingsSnipeTimer = {
-  ja: {
     uiSettings: {
       snipeTimer: {
         previewHint: '左クリック: 開始・停止 / 右クリック: リセット',
@@ -29,35 +28,4 @@ export const uiSettingsSnipeTimer = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      snipeTimer: {
-        previewHint: 'Left-click: start / stop. Right-click: reset',
-        animation: {
-          label: 'Animation',
-          description: 'Animation for showing and hiding the timer',
-        },
-        initialSeconds: {
-          label: 'Start seconds',
-          description: 'Countdown length when started by a click',
-          unit: 'sec',
-        },
-        secondAdjust: {
-          label: 'Round seconds to',
-          description: 'When started by a click, the target time is rounded up to a multiple of this many seconds',
-          option: '{seconds}s',
-        },
-        alwaysVisible: {
-          label: 'Always visible',
-          description:
-            'When off, the timer is shown only while counting and after it ends (turn on to operate it by clicking)',
-        },
-        afterShowSeconds: {
-          label: 'Seconds shown after end',
-          description: 'How long the timer stays visible after it reaches 0',
-        },
-      },
-    },
-  },
-} as const
+  } as const

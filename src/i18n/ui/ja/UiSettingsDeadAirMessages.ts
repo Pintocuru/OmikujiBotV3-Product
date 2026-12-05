@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsDeadAirMessages.ts
+// products/src/i18n/ui/ja/UiSettingsDeadAirMessages.ts
 // UI 設定の翻訳: deadAir
 export const uiSettingsDeadAir = {
-  ja: {
     uiSettings: {
       deadAir: {
         obstacle: {
@@ -43,48 +42,4 @@ export const uiSettingsDeadAir = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      deadAir: {
-        obstacle: {
-          label: 'Background color',
-          description: 'Background color of the screen',
-          black: 'Black',
-          white: 'White',
-        },
-        initialMinutes: {
-          label: 'Time (minutes)',
-          description: 'When the time reaches 0, you lose one life and the time is reset',
-        },
-        initialLives: {
-          label: 'Lives',
-          description: 'The game is over when lives reach 0',
-        },
-        bonus: {
-          label: 'Bonus',
-          description: 'Time restored beyond the limit is saved up, and a full gauge restores one life',
-        },
-        optionalCounter: {
-          label: 'Displayed counter',
-          description: 'Key of a counter shown on the bomb (leave empty to hide)',
-        },
-        eventRules: {
-          label: 'Recovery rules',
-          description: 'Decide what is restored when a counter increases',
-          every: 'every',
-          then: 'increase:',
-          timer: 'add minutes',
-          life: 'restore lives',
-          add: 'Add rule',
-          remove: 'Remove rule',
-        },
-        preview: {
-          speed: 'Speed',
-          counter: 'Counter',
-          restart: 'Restart',
-        },
-      },
-    },
-  },
-} as const
+  } as const

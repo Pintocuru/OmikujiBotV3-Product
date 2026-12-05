@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsAmidakujiUiMessages.ts
+// products/src/i18n/ui/ja/UiSettingsAmidakujiUiMessages.ts
 // UI 設定の翻訳: amidakujiUi
 export const uiSettingsAmidakujiUi = {
-  ja: {
     uiSettings: {
       amidakujiUi: {
         waiting: 'まもなく発表します',
@@ -43,47 +42,4 @@ export const uiSettingsAmidakujiUi = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      amidakujiUi: {
-        waiting: 'The reveal starts soon',
-        previewHint: 'Preview (the display used on stream is chosen in LiveConsole > Amidakuji)',
-        preview: {
-          component: 'Display to preview',
-          componentDescription: 'For preview only. The display used on stream is chosen in LiveConsole > Amidakuji',
-          replay: 'Replay the reveal',
-          recruiting: 'Recruiting display',
-        },
-        animation: {
-          label: 'Animation',
-          description: 'Animation for showing and hiding the display',
-        },
-        label: {
-          label: 'Heading',
-          description: 'A heading shown above the display (hidden when empty)',
-        },
-        revealInterval: {
-          label: 'Reveal interval',
-          description: 'Time between revealing one winner and the next',
-          unit: 'sec',
-        },
-        recruiting: {
-          count: '{count} participants',
-          empty: 'Recruiting participants through comments',
-        },
-        coupling: {
-          notEnough: 'Coupling needs 2 winners',
-        },
-        topStars: {
-          noUsers: 'There are no users to show',
-        },
-        shrineOmikuji: {
-          winner: 'WINNER',
-          noPrize: 'Winner',
-          noUsers: 'There are no winners',
-        },
-      },
-    },
-  },
-} as const
+  } as const

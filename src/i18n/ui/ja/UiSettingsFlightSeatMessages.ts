@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsFlightSeatMessages.ts
+// products/src/i18n/ui/ja/UiSettingsFlightSeatMessages.ts
 // UI 設定の翻訳: flightSeat
 export const uiSettingsFlightSeat = {
-  ja: {
     uiSettings: {
       flightSeat: {
         preset: {
@@ -44,49 +43,4 @@ export const uiSettingsFlightSeat = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      flightSeat: {
-        preset: {
-          label: 'Presets',
-          description: 'Apply a seat layout preset',
-        },
-        customLayout: {
-          label: 'Custom layout',
-          description: 'Set the number of seats in each row as a JSON array (e.g. [12, 13, 12])',
-          invalid: 'Invalid JSON format',
-        },
-        statKey: {
-          label: 'Bottom-right status',
-          description: 'What to show at the bottom right of each icon',
-          none: 'Hidden',
-          userName: 'User name',
-          tc: 'Comment count',
-          giftPrice: 'Gift amount',
-        },
-        preview: {
-          totalSeats: 'Seats: {n}',
-          addUser: '👤 Board',
-          reset: '🔄 Reset',
-        },
-        presets: {
-          grid3x3: '3×3 grid',
-          row: 'Single row',
-          column: 'Single column',
-          standardCabin: 'Standard cabin',
-          regionalJet: 'Regional jet',
-          wideBody: 'Wide-body layout',
-          fullLongHaul: 'Full long-haul flight',
-          jumboCabin: 'Jumbo cabin',
-          normalClass: 'Typical class',
-          smallClass: 'Small class',
-          twoClasses: 'Two classes together',
-          wholeGrade: 'Whole grade',
-          friends100: 'Can you make 100 friends?',
-          fill300: 'Fill all 300 seats, VTuber!',
-        },
-      },
-    },
-  },
-} as const
+  } as const

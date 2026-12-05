@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsCoreMessages.ts
+// products/src/i18n/ui/ja/UiSettingsCoreMessages.ts
 // UI 設定の翻訳: common / characterStage / lifeHourglass / slots
 export const uiSettingsCore = {
-  ja: {
     uiSettings: {
       common: {
         color: {
@@ -186,24 +185,4 @@ export const uiSettingsCore = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      common: {
-        color: {
-          label: 'Color',
-          description: 'Set the display color',
-        },
-        bubbleMotion: {
-          label: 'Bubble animation',
-          description: 'Set the display animation of the bubble',
-        },
-        displayStyle: {
-          label: 'Display style',
-          description: 'Choose the display format',
-        },
-        unregistered: 'Unregistered: {id}',
-      },
-    },
-  },
-} as const
+  } as const

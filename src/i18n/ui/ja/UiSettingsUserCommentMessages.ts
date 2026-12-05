@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsUserCommentMessages.ts
+// products/src/i18n/ui/ja/UiSettingsUserCommentMessages.ts
 // UI 設定の翻訳: userComment
 export const uiSettingsUserComment = {
-  ja: {
     uiSettings: {
       userComment: {
         nameMode: {
@@ -18,24 +17,4 @@ export const uiSettingsUserComment = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      userComment: {
-        nameMode: {
-          label: 'Name display',
-          description:
-            'Show the user name as is, or an anonymous name with an ID (the same user always gets the same ID)',
-          options: {
-            userName: 'User name',
-            anonymous: 'Anonymous + ID',
-          },
-        },
-        maxItems: {
-          label: 'Items shown',
-          description: 'Shows up to this many of the newest comments (max 30)',
-        },
-      },
-    },
-  },
-}
+  } as const

@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsDisplayMessages.ts
+// products/src/i18n/ui/ja/UiSettingsDisplayMessages.ts
 // UI 設定の翻訳: userBoard / toastWidgets / commentBubble / counterSelector / liveClock
 export const uiSettingsDisplay = {
-  ja: {
     uiSettings: {
       userBoard: {
         liveConsoleNote:
@@ -96,86 +95,4 @@ export const uiSettingsDisplay = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      userBoard: {
-        component: {
-          label: 'Display mode',
-          description: 'Choose between the individual score list and team scores (2 types)',
-        },
-        color: {
-          label: 'Color',
-          description: 'Set the display color (team colors use the colors assigned in LiveConsole)',
-        },
-        limit: {
-          label: 'Number of entries',
-          description: 'Set how many people appear in the score list (max 30)',
-        },
-      },
-      toastWidgets: {
-        position: {
-          label: 'Toast position',
-          description: 'Whether to show notification messages on the right side',
-        },
-        showCharacter: {
-          label: 'Show character',
-          description: 'Whether to show a character icon on the toast',
-        },
-        preview: {
-          add: 'Add bubble',
-          clear: 'Clear',
-        },
-      },
-      commentBubble: {
-        persistentCharacter: {
-          label: 'Always-visible character',
-          description: 'If not set, the character appears only when a comment arrives',
-          none: 'None',
-        },
-        characterSize: {
-          label: 'Character size',
-          description: 'Adjust the width of the character image',
-          current: 'Current: {size}px',
-        },
-        preview: {
-          replay: 'Replay',
-          userName: 'Test user',
-          sample1: 'This is a preview.',
-          sample2: 'You can check it with the same layout as the actual display type.',
-        },
-      },
-      counterSelector: {
-        default: {
-          label: 'Standard counters',
-          description: 'Select the items you want to display',
-          options: {
-            syoken: 'First-time commenters',
-            commenter: 'Unique commenters',
-            lc: 'Stream comments',
-            totalComments: 'Total comments',
-            upVote: 'Likes',
-            viewer: 'Concurrent viewers',
-            totalPrice: 'Gift amount',
-            follower: 'Subscribers',
-            reaction: 'Reactions (YouTube only)',
-          },
-        },
-        variable: {
-          label: 'Evaluation block counters',
-          description: 'Enter the evaluation block name and a label',
-        },
-      },
-      liveClock: {
-        isDate: {
-          label: 'Show date',
-          description: 'Whether to show the date on the clock',
-        },
-        isSecond: {
-          label: 'Show seconds',
-          description: 'Whether to show seconds on the clock',
-        },
-      },
-    },
-  },
-} as const
+  } as const

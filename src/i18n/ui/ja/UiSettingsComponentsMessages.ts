@@ -1,7 +1,6 @@
-// products/src/i18n/ui/UiSettingsComponentsMessages.ts
+// products/src/i18n/ui/ja/UiSettingsComponentsMessages.ts
 // UI 設定の翻訳: kujibikiPanel / gameRanking / cookieCounter / fontFamily / layout / unused / editorSections
 export const uiSettingsComponents = {
-  ja: {
     uiSettings: {
       kujibikiPanel: {
         title: {
@@ -103,107 +102,4 @@ export const uiSettingsComponents = {
         },
       },
     },
-  },
-  en: {
-    uiSettings: {
-      kujibikiPanel: {
-        title: {
-          label: 'Title',
-          description: 'Set the title',
-        },
-        displaySeconds: {
-          label: 'Display time (seconds)',
-          description: '0 means always visible',
-        },
-        imagePath: {
-          label: 'Image path',
-          description: 'Specify the frame image for the face-in-hole board',
-        },
-        iconSize: {
-          label: 'Icon size',
-          description: 'Set the size of the icon placed at the center',
-        },
-      },
-      gameRanking: {
-        sortOrder: {
-          label: 'Ranking sort',
-          description: 'Choose from highest score, lowest score, or newest first',
-          options: {
-            new: 'Newest first',
-            high: 'Highest score first',
-            low: 'Lowest score first',
-          },
-        },
-        limit: {
-          label: 'Number of entries',
-          description: 'Set how many entries appear in the ranking (max 20)',
-        },
-        uniqueUser: {
-          label: 'One entry per user',
-          description: 'Only the latest record of each user is shown',
-        },
-        preview: {
-          add: 'Add one dummy entry',
-          clear: 'Clear all entries (check the empty display)',
-        },
-      },
-      cookieCounter: {
-        character: {
-          label: 'Character {n}',
-          description: 'The character and emotion to show. Motion such as rotation follows the emotion settings',
-        },
-        color: {
-          add: 'Add color',
-          remove: 'Remove this color',
-        },
-      },
-      fontFamily: {
-        label: 'Font family',
-        description: 'The font used for display',
-        previewTitle: 'Preview title',
-        previewText: 'This is sample text for previewing the font.',
-        default: 'Default',
-        categories: {
-          all: 'All',
-          gothic: 'Gothic',
-          mincho: 'Mincho',
-          rounded: 'Rounded Gothic',
-          handwriting: 'Handwriting',
-          display: 'Display',
-        },
-      },
-      layout: {
-        label: 'Layout',
-        description: 'The layout used by the generator',
-        mismatch: 'Data mismatch: {details}',
-      },
-      unused: {
-        label: 'Unused UI settings',
-        description: 'Delete UI settings that are not used with the current layout',
-        empty: 'There are no settings to remove',
-        delete: 'Delete',
-        deleteAll: 'Delete all unused settings',
-        deleteOneConfirm: 'Delete the settings for "{label}"?',
-        deleteAllConfirm: {
-          one: 'Delete {count} unused setting?',
-          other: 'Delete {count} unused settings?',
-        },
-        deleteSuccess: 'Deleted',
-      },
-      editorSections: {
-        layout: {
-          label: 'Layout',
-          description: 'Switch the layout used by the generator',
-        },
-        unused: {
-          label: 'Clean up unused UI',
-          description: 'Remove unnecessary UI settings before release',
-        },
-        common: {
-          label: 'Common settings',
-          description: 'Settings shared by all displays, such as fonts',
-        },
-      },
-    },
-  },
-} as const
+  } as const
