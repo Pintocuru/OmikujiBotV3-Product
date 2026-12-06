@@ -42,6 +42,7 @@ import { oshikuraChainView } from '@product/console/game/OshikuraChain/definitio
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
 import { cookieCounterPetitLayout } from '@product/layout/common/cookieCounterPetit.layout'
+import { userBoardLayout } from '@product/layout/common/userBoard.layout'
 
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
 // 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
@@ -88,6 +89,7 @@ export const devManifest = defineManifest({
     liverBingoLayout,
     greedyChocolateLayout,
     cookieCounterPetitLayout,
+    userBoardLayout,
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
