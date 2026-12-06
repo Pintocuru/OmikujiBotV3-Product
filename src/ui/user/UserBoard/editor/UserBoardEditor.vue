@@ -15,12 +15,26 @@
   />
 
   <!-- カラー設定 -->
-  <SettingItem
-    labelKey="uiSettings.userBoard.color.label"
-    descriptionKey="uiSettings.userBoard.color.description"
-    layout="vertical"
-  >
+  <SettingItem labelKey="uiSettings.userBoard.color.label" descriptionKey="uiSettings.userBoard.color.description">
     <ColorPicker :modelValue="board.color" @update:modelValue="(val) => update('color', val)" />
+  </SettingItem>
+
+  <!-- チーム数 -->
+  <SettingItem
+    v-if="currentDefinition?.hasTeamCount"
+    labelKey="uiSettings.userBoard.teamCount.label"
+    descriptionKey="uiSettings.userBoard.teamCount.description"
+  >
+    <input
+      type="range"
+      min="1"
+      max="8"
+      step="1"
+      class="range range-primary w-48"
+      :value="board.teamCount"
+      @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
+    />
+    <span class="ml-2">{{ board.teamCount }}</span>
   </SettingItem>
 
   <!-- 表示件数 -->
@@ -28,7 +42,6 @@
     v-if="currentDefinition?.hasLimit"
     labelKey="uiSettings.userBoard.limit.label"
     descriptionKey="uiSettings.userBoard.limit.description"
-    layout="vertical"
     :showReset="true"
     @reset="resetField('limit')"
   >
@@ -39,26 +52,6 @@
       class="input input-bordered w-24"
       :value="board.limit"
       @input="(e) => update('limit', Number((e.target as HTMLInputElement).value))"
-    />
-  </SettingItem>
-
-  <!-- チーム数 -->
-  <SettingItem
-    v-if="currentDefinition?.hasTeamCount"
-    labelKey="uiSettings.userBoard.teamCount.label"
-    descriptionKey="uiSettings.userBoard.teamCount.description"
-    layout="vertical"
-    :showReset="true"
-    @reset="resetField('teamCount')"
-  >
-    <input
-      type="number"
-      min="1"
-      max="8"
-      step="1"
-      class="input input-bordered w-24"
-      :value="board.teamCount"
-      @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
     />
   </SettingItem>
 </template>
