@@ -23,7 +23,7 @@
     <ColorPicker :modelValue="board.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>
 
-  <!-- 表示件数 (個人の得点リストだけで使う) -->
+  <!-- 表示件数 -->
   <SettingItem
     v-if="currentDefinition?.hasLimit"
     labelKey="uiSettings.userBoard.limit.label"
@@ -39,6 +39,26 @@
       class="input input-bordered w-24"
       :value="board.limit"
       @input="(e) => update('limit', Number((e.target as HTMLInputElement).value))"
+    />
+  </SettingItem>
+
+  <!-- チーム数 -->
+  <SettingItem
+    v-if="currentDefinition?.hasTeamCount"
+    labelKey="uiSettings.userBoard.teamCount.label"
+    descriptionKey="uiSettings.userBoard.teamCount.description"
+    layout="vertical"
+    :showReset="true"
+    @reset="resetField('teamCount')"
+  >
+    <input
+      type="number"
+      min="1"
+      max="8"
+      step="1"
+      class="input input-bordered w-24"
+      :value="board.teamCount"
+      @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
     />
   </SettingItem>
 </template>
