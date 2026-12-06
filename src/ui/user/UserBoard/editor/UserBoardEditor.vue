@@ -25,16 +25,26 @@
     labelKey="uiSettings.userBoard.teamCount.label"
     descriptionKey="uiSettings.userBoard.teamCount.description"
   >
-    <input
-      type="range"
-      min="1"
-      max="8"
-      step="1"
-      class="range range-primary w-48"
-      :value="board.teamCount"
-      @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
-    />
-    <span class="ml-2">{{ board.teamCount }}</span>
+    <div class="flex items-center gap-2">
+      <input
+        type="range"
+        min="1"
+        max="8"
+        step="1"
+        class="range range-primary w-48"
+        :value="board.teamCount"
+        @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
+      />
+      <input
+        type="number"
+        min="1"
+        max="8"
+        step="1"
+        class="input input-bordered w-16"
+        :value="board.teamCount"
+        @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
+      />
+    </div>
   </SettingItem>
 
   <!-- 表示件数 -->
