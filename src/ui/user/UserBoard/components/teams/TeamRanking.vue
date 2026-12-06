@@ -78,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
+  import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import type { UserStatsRecord } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildRanking, buildTeamBars } from '../../scripts/boardData'
@@ -175,7 +175,7 @@
   })
 
   watch(
-    () => [props.users, props.settings.teamCount, props.settings.limit],
+    () => [props.settings.teamCount, props.settings.limit],
     async () => {
       await nextTick()
       resetScrollAreas()
