@@ -1,0 +1,189 @@
+<!-- products/src/ui/user/UserBoard/components/teams/TeamRanking.vue -->
+<!-- チーム別の合計得点と、チームごとの個人ランキング -->
+<template>
+  <div
+    v-if="teams.length > 0"
+    ref="root"
+    class="flex flex-col gap-2 overflow-hidden rounded-2xl p-2 shadow-xl"
+    :style="boardRootStyle(settings)"
+  >
+    <section
+      v-for="bar in teams"
+      :key="bar.team"
+      class="flex min-h-0 flex-col overflow-hidden rounded-xl"
+      :style="{ maxHeight: teamAreaMaxHeight }"
+    >
+      <!-- チーム合計得点: スクロール領域の外に固定 -->
+      <header
+        class="flex shrink-0 items-center justify-between gap-2 rounded-lg px-2 py-1.5"
+        :style="{ backgroundColor: teamColor(bar.team), color: teamContentColor(bar.team) }"
+      >
+        <span class="min-w-0 truncate text-sm font-bold">{{ bar.team }}</span>
+        <span class="shrink-0 text-lg leading-none font-bold">{{ formatScore(bar.totalScore) }}</span>
+      </header>
+
+      <!-- 個人ランキング: 領域を超えた場合のみ自動スクロール -->
+      <div
+        class="min-h-0 overflow-hidden"
+        data-team-scroll
+        :style="{ maxHeight: rankingAreaMaxHeight }"
+      >
+        <div class="flex flex-col gap-1 pt-1">
+          <template v-if="rankingRows(bar.team).length > 0">
+            <div
+              v-for="row in rankingRows(bar.team)"
+              :key="row.user.userId"
+              class="flex min-h-9 items-center gap-1 rounded-lg p-1"
+              :style="getRowStyle(row.rank)"
+            >
+              <div
+                class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold"
+                :style="getRankBadgeStyle(row.rank)"
+              >
+                {{ row.rank }}
+              </div>
+              <UserAvatar :user="row.user" :size="24" />
+              <span class="min-w-0 grow truncate text-sm font-bold" :style="{ color: 'var(--rk-name)' }">
+                {{ row.user.userName }}
+              </span>
+              <span
+                class="shrink-0 rounded-md px-1.5 py-1 text-sm font-bold"
+                :style="scoreBadgeStyle"
+              >
+                {{ formatScore(row.user.score) }}
+              </span>
+            </div>
+          </template>
+
+          <!-- 得点記録がない場合も limit 件ぶんの高さを確保 -->
+          <div
+            v-else
+            v-for="rank in emptyRanks"
+            :key="rank"
+            class="flex min-h-9 items-center gap-1 rounded-lg p-1"
+            :style="getRowStyle(rank)"
+          >
+            <div
+              class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold"
+              :style="getRankBadgeStyle(rank)"
+            >
+              {{ rank }}
+            </div>
+            <div class="h-2 min-w-0 grow rounded-full" :style="{ backgroundColor: mix('var(--rk-text)', 20) }" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+  import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
+  import type { UserStatsRecord } from '@/types/api'
+  import type { UserBoardType } from '@product/types/ui'
+  import { buildRanking, buildTeamBars } from '../../scripts/boardData'
+  import { boardRootStyle, mix, teamColor, teamContentColor } from '../../parts/boardStyle'
+  import UserAvatar from '../../parts/UserAvatar.vue'
+
+  const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
+
+  const root = ref<HTMLElement | null>(null)
+  const teams = computed(() => buildTeamBars(props.users).slice(0, props.settings.teamCount))
+  const emptyRanks = computed(() => Array.from({ length: props.settings.limit }, (_, index) => index + 1))
+  const teamAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount})`)
+  const rankingAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount} - 3rem)`)
+
+  const rankingRows = (team: UserStatsRecord['team']) =>
+    buildRanking(
+      props.users.filter((user) => user.team === team),
+      props.settings.limit
+    )
+
+  const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
+
+  const RANK_ROW_ALPHA = [70, 45, 25] as const
+  const getRowStyle = (rank: number) => {
+    const alpha = RANK_ROW_ALPHA[rank - 1]
+    return alpha ? { backgroundColor: mix('var(--rk-accent)', alpha) } : {}
+  }
+  const getRankBadgeStyle = (rank: number) =>
+    rank <= RANK_ROW_ALPHA.length
+      ? { backgroundColor: 'var(--rk-accent)', color: 'var(--rk-bg)' }
+      : { backgroundColor: mix('var(--rk-text)', 15), color: 'var(--rk-text)' }
+  const scoreBadgeStyle = computed(() => ({
+    backgroundColor: mix('var(--rk-accent)', 25),
+    color: 'var(--rk-text)',
+  }))
+
+  // はみ出すランキングだけを、上から下・下から上へゆっくり往復させる
+  let scrollTimer: ReturnType<typeof setInterval> | undefined
+  const SCROLL_STEP = 0.45
+  const TICK_MS = 30
+  const TOP_PAUSE_MS = 1800
+  const BOTTOM_PAUSE_MS = 1500
+
+  const resetScrollAreas = () => {
+    root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
+      area.scrollTop = 0
+      delete area.dataset.scrollMode
+      delete area.dataset.pauseUntil
+    })
+  }
+
+  onMounted(() => {
+    scrollTimer = setInterval(() => {
+      const now = Date.now()
+      root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
+        const maxScroll = area.scrollHeight - area.clientHeight
+        if (maxScroll <= 1) {
+          area.scrollTop = 0
+          delete area.dataset.scrollMode
+          return
+        }
+
+        const mode = area.dataset.scrollMode
+        if (!mode) {
+          area.dataset.scrollMode = 'topPause'
+          area.dataset.pauseUntil = String(now + TOP_PAUSE_MS)
+          return
+        }
+
+        if (mode === 'topPause') {
+          if (now >= Number(area.dataset.pauseUntil)) area.dataset.scrollMode = 'down'
+          return
+        }
+        if (mode === 'down') {
+          area.scrollTop = Math.min(area.scrollTop + SCROLL_STEP, maxScroll)
+          if (area.scrollTop >= maxScroll) {
+            area.dataset.scrollMode = 'bottomPause'
+            area.dataset.pauseUntil = String(now + BOTTOM_PAUSE_MS)
+          }
+          return
+        }
+        if (mode === 'bottomPause') {
+          if (now >= Number(area.dataset.pauseUntil)) area.dataset.scrollMode = 'up'
+          return
+        }
+
+        area.scrollTop = Math.max(area.scrollTop - SCROLL_STEP, 0)
+        if (area.scrollTop <= 0) {
+          area.dataset.scrollMode = 'topPause'
+          area.dataset.pauseUntil = String(now + TOP_PAUSE_MS)
+        }
+      })
+    }, TICK_MS)
+  })
+
+  watch(
+    () => [props.users, props.settings.teamCount, props.settings.limit],
+    async () => {
+      await nextTick()
+      resetScrollAreas()
+    },
+    { deep: true }
+  )
+
+  onBeforeUnmount(() => {
+    if (scrollTimer !== undefined) clearInterval(scrollTimer)
+  })
+</script>
