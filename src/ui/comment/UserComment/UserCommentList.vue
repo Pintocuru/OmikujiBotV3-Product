@@ -3,9 +3,16 @@
 <template>
   <div class="flex flex-col w-full max-w-lg" :class="useFontFamily(fontFamily)">
     <TransitionGroup name="user-comment" tag="div" class="flex flex-col gap-2">
-      <div v-for="entry in entries" :key="entry.id" class="rounded-lg bg-black/60 px-3 py-2 text-white shadow-lg">
-        <!-- 名前 -->
-        <div class="text-xs font-bold text-sky-300">{{ entry.name }}</div>
+      <div
+        v-for="entry in entries"
+        :key="entry.id"
+        class="rounded-lg bg-black/60 px-3 py-2 text-white shadow-lg"
+        :class="split ? ['max-w-[85%]', entry.side === 'right' ? 'self-end' : 'self-start'] : ''"
+      >
+        <!-- 名前(二つ名があれば【】で前に付ける) -->
+        <div class="text-xs font-bold text-sky-300">
+          <span v-if="entry.title" class="text-amber-300">【{{ entry.title }}】</span>{{ entry.name }}
+        </div>
         <!-- 元コメント(ユーザー入力なので、HTML として扱わない) -->
         <div class="text-base leading-tight wrap-break-word">{{ entry.comment }}</div>
         <!-- おみくじ結果(BOT が作る文面。アイコン置換の <img> を含むので HTML として表示) -->
@@ -24,6 +31,7 @@
 
   defineProps<{
     entries: UserCommentEntry[]
+    split?: boolean // tag による左右の振り分けを使うか(使わないときは全幅で縦に積む)
     fontFamily?: FontFamilyType
   }>()
 </script>
