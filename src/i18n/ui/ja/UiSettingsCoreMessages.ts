@@ -26,6 +26,12 @@ export const uiSettingsCore = {
         loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',
       },
     },
+    userBoard: {
+      teamCount: {
+        label: 'チーム数',
+        description: '表示するチーム数(1〜8)',
+      },
+    },
     characterStage: {
       noSettings: {
         line1: 'シナリオで個別に編集するものです。',
