@@ -1,5 +1,6 @@
 // products/src/ui/user/UserBoard/scripts/boardData.ts
 // ユーザーボードの表示データを作る (純粋関数)
+import { generateDummyUserStats } from '@/common/MockUser'
 import type { UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 
@@ -55,27 +56,24 @@ export function buildTeamBars(users: UserStatsRecord[]): TeamBar[] {
 
 /**
  * 設定画面のプレビュー用のダミー (実際の配信では使わない)
+ * 本体の MockUser で統計情報を生成し、8 チームに均等に割り当てる
  */
 export function buildPreviewUsers(): UserStatsRecord[] {
-  const teams: (DaisyUIColorType | null)[] = ['info', 'error', 'info', 'success', 'error', 'info', null, 'success']
-  // TODO:src/common/MockUser を使え
-  const names = ['ひなた', 'さくら', 'あおい', 'ゆうと', 'はると', 'みお', 'そうた', 'りん']
-  return names.map((userName, index) => ({
-    userId: `preview-${index}`,
-    userName,
-    profileImage: '',
-    timestamp: 0,
-    tc: 1,
-    no: 1,
-    isSyoken: false,
-    team: teams[index],
-    score: (names.length - index) * 10,
-    tags: {},
-    title: '',
-    badges: [],
-    platformBadges: [],
-    platformAccessLevel: 'basic',
-    giftPrice: 0,
-    lastVisit: 0,
+  const previewTeams: DaisyUIColorType[] = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+  ]
+  const membersPerTeam = 12
+  const users = generateDummyUserStats(previewTeams.length * membersPerTeam)
+
+  return users.map((user, index) => ({
+    ...user,
+    team: previewTeams[Math.floor(index / membersPerTeam)],
   }))
 }
