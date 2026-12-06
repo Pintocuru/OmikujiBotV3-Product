@@ -199,5 +199,10 @@ export const uiComponentMessages = {
         description: 'ユーザーのカードを縦に並べ、新しいユーザーを右から滑り込ませます',
       },
     },
+    userComment: {
+      standard: {
+        label: 'スタンダード',
+      },
+    },
   },
 } as const

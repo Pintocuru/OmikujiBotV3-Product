@@ -104,6 +104,7 @@ export const devManifest = defineManifest({
     snipeTimer: ['standard'],
     toastWidgets: ['standard'],
     userBoard: ['standard'],
+    userComment: ['standard'],
   },
 })
 

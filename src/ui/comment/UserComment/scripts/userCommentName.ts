@@ -22,7 +22,7 @@ export function resolveCommentName(user: { userName: string; userId: string }, m
   return user.userName || ANONYMOUS_NAME
 }
 
-/** 表示する二つ名を決める(表示しない設定・未設定は空) */
-export function resolveCommentTitle(title: string | undefined, showTitle: boolean): string {
-  return showTitle ? (title ?? '').trim() : ''
+/** 表示する二つ名を決める(未設定は空) */
+export function resolveCommentTitle(title: string | undefined): string {
+  return (title ?? '').trim()
 }

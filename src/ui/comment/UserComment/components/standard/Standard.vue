@@ -1,13 +1,12 @@
-<!-- products/src/ui/comment/UserComment/UserCommentList.vue -->
-<!-- 元コメントとおみくじ結果を、レス風に縦に積んで表示する(配信側・editor のプレビュー共通) -->
+<!-- products/src/ui/comment/UserComment/components/standard/Standard.vue -->
+<!-- 標準: 元コメントとおみくじ結果を、レス風に縦に積んで表示する(配信側・editor のプレビュー共通) -->
 <template>
-  <div class="flex flex-col w-full max-w-lg" :class="useFontFamily(fontFamily)">
+  <div class="flex flex-col w-full max-w-lg">
     <TransitionGroup name="user-comment" tag="div" class="flex flex-col gap-2">
       <div
         v-for="entry in entries"
         :key="entry.id"
         class="rounded-lg bg-black/60 px-3 py-2 text-white shadow-lg"
-        :class="split ? ['max-w-[85%]', entry.side === 'right' ? 'self-end' : 'self-start'] : ''"
       >
         <!-- 名前(二つ名があれば【】で前に付ける) -->
         <div class="text-xs font-bold text-sky-300">
@@ -25,14 +24,10 @@
 </template>
 
 <script setup lang="ts">
-  import type { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
-  import type { UserCommentEntry } from './scripts/userCommentEntries'
+  import type { UserCommentEntry } from '../../scripts/userCommentEntries'
 
   defineProps<{
     entries: UserCommentEntry[]
-    split?: boolean // tag による左右の振り分けを使うか(使わないときは全幅で縦に積む)
-    fontFamily?: FontFamilyType
   }>()
 </script>
 
