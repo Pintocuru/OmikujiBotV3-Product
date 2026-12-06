@@ -1,37 +1,60 @@
 <!-- products/src/ui/user/UserBoard/components/standard/Ranking.vue -->
 <!-- 個人の得点リスト (得点の高い順) -->
 <template>
-  <div v-if="rows.length > 0" class="flex flex-col gap-1 rounded-2xl p-2 shadow-xl" :style="boardRootStyle(settings)">
+  <div
+    v-if="rows.length > 0 || emptyRanks.length > 0"
+    class="flex flex-col gap-1 rounded-2xl p-2 shadow-xl"
+    :style="boardRootStyle(settings)"
+  >
+    <template v-if="rows.length > 0">
+      <div
+        v-for="row in rows"
+        :key="row.user.userId"
+        class="flex items-center gap-1.5 rounded-lg p-1 transition-all"
+        :style="getRowStyle(row.rank)"
+      >
+        <!-- 順位 -->
+        <div
+          class="ml-1 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold"
+          :style="getRankBadgeStyle(row.rank)"
+        >
+          {{ row.rank }}
+        </div>
+
+        <UserAvatar :user="row.user" :size="28" />
+
+        <!-- チーム色 -->
+        <span
+          v-if="row.user.team"
+          class="inline-block h-3 w-3 shrink-0 rounded-full"
+          :style="{ backgroundColor: teamColor(row.user.team) }"
+        />
+
+        <!-- 名前 -->
+        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ row.user.userName }}</span>
+
+        <!-- 得点 -->
+        <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle">
+          {{ formatScore(row.user.score) }}
+        </span>
+      </div>
+    </template>
+
+    <!-- 記録がない場合も、設定件数分の高さを確保する -->
     <div
-      v-for="row in rows"
-      :key="row.user.userId"
-      class="flex items-center gap-1.5 rounded-lg p-1 transition-all"
-      :style="getRowStyle(row.rank)"
+      v-else
+      v-for="rank in emptyRanks"
+      :key="rank"
+      class="flex min-h-10 items-center gap-1.5 rounded-lg p-1"
+      :style="getRowStyle(rank)"
     >
-      <!-- 順位 -->
       <div
         class="ml-1 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold"
-        :style="getRankBadgeStyle(row.rank)"
+        :style="getRankBadgeStyle(rank)"
       >
-        {{ row.rank }}
+        {{ rank }}
       </div>
-
-      <UserAvatar :user="row.user" :size="28" />
-
-      <!-- チーム色 -->
-      <span
-        v-if="row.user.team"
-        class="inline-block h-3 w-3 shrink-0 rounded-full"
-        :style="{ backgroundColor: teamColor(row.user.team) }"
-      />
-
-      <!-- 名前 -->
-      <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ row.user.userName }}</span>
-
-      <!-- 得点 -->
-      <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle">
-        {{ formatScore(row.user.score) }}
-      </span>
+      <div class="h-2 min-w-0 grow rounded-full" :style="{ backgroundColor: mix('var(--rk-text)', 20) }" />
     </div>
   </div>
 </template>
@@ -47,6 +70,9 @@
   const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
 
   const rows = computed(() => buildRanking(props.users, props.settings.limit))
+  const emptyRanks = computed(() =>
+    rows.value.length === 0 ? Array.from({ length: props.settings.limit }, (_, index) => index + 1) : []
+  )
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
