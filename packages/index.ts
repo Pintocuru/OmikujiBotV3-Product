@@ -10,6 +10,7 @@ import WordAlchemy from './wip/WordAlchemy/build'
 import RollPlay from './wip/RollPlay/build'
 import GreedyChocolate from './common/GreedyChocolate/build'
 import CookieCounterPetit from './common/CookieCounterPetit/build'
+import UserBoardRanking from './common/UserBoardRanking/build'
 
 export default [
   /**
@@ -23,6 +24,7 @@ export default [
    */
   // GreedyChocolate,
   CookieCounterPetit,
+  UserBoardRanking,
 
   /**
    * WIP
