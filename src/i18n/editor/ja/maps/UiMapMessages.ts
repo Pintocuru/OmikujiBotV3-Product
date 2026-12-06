@@ -70,8 +70,7 @@ export const uiMapMessages = {
       },
       snipeTimer: {
         label: 'スナイプタイマー',
-        description:
-          'コメントの時刻(例: 30秒後・21:30)でカウントダウンを始めるタイマー。クリックで手動操作もできます',
+        description: 'コメントの時刻(例: 30秒後・21:30)でカウントダウンを始めるタイマー。クリックで手動操作もできます',
       },
       flashBanner: {
         label: 'ニュースフラッシュ',

@@ -24,7 +24,9 @@
           <span class="w-6 text-center text-lg">{{ MEDALS[i] ?? i + 1 }}</span>
           <UserIcon :src="c.profileImage" :userName="c.userName" />
           <span class="grow truncate font-bold">{{ c.userName }}</span>
-          <span class="font-mono text-sm">{{ t('oshikuraChain.result.seconds', { seconds: Math.round(c.seconds) }) }}</span>
+          <span class="font-mono text-sm">{{
+            t('oshikuraChain.result.seconds', { seconds: Math.round(c.seconds) })
+          }}</span>
         </li>
       </ol>
       <p v-else class="mt-2 text-xs opacity-60">{{ t('oshikuraChain.result.none') }}</p>

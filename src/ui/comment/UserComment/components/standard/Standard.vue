@@ -3,11 +3,7 @@
 <template>
   <div class="flex flex-col w-full max-w-lg">
     <TransitionGroup name="user-comment" tag="div" class="flex flex-col gap-2">
-      <div
-        v-for="entry in entries"
-        :key="entry.id"
-        class="rounded-lg bg-black/60 px-3 py-2 text-white shadow-lg"
-      >
+      <div v-for="entry in entries" :key="entry.id" class="rounded-lg bg-black/60 px-3 py-2 text-white shadow-lg">
         <!-- 名前(二つ名があれば【】で前に付ける) -->
         <div class="text-xs font-bold text-sky-300">
           <span v-if="entry.title" class="text-amber-300">【{{ entry.title }}】</span>{{ entry.name }}
