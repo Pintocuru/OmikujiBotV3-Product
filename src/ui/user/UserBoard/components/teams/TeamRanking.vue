@@ -5,7 +5,7 @@
     v-if="teams.length > 0"
     ref="root"
     class="flex flex-col gap-2 overflow-hidden rounded-2xl p-2 shadow-xl"
-    :style="boardRootStyle(settings)"
+    :style="{ ...boardRootStyle(settings), maxHeight: '80vh' }"
   >
     <section
       v-for="bar in teams"
