@@ -26,6 +26,21 @@ export const uiMapMessages = {
         label: 'くじ引きパネル',
         description: 'おみくじ・占いの結果をパネル形式で表示',
       },
+
+      liverBingo: {
+        label: 'ライバービンゴ',
+        description: 'ライブ配信向けビンゴジェネレーター',
+      },
+
+      cookieCounterPetit: {
+        label: 'CookieCounter Petit',
+        description: 'CookieCounter の mini コンポーネントを使用する、カウンター動作確認用のシンプルなパッケージ',
+      },
+
+      userBoard: {
+        label: 'ユーザーボード',
+        description: 'ユーザーの得点・チームをリストやスコアボードで表示',
+      },
     },
     uiKind: {
       characterStage: {
