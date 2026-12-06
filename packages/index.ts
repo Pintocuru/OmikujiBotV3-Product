@@ -23,7 +23,7 @@ export default [
    * Common
    */
   // GreedyChocolate,
-  CookieCounterPetit,
+  // CookieCounterPetit,
   UserBoardRanking,
 
   /**
@@ -37,4 +37,3 @@ export default [
   // WordAlchemy,
   // RollPlay,
 ]
-
