@@ -1,4 +1,4 @@
-// products/src/layout/userBoard.layout.ts
+// products/src/layout/common/userBoard.layout.ts
 
 import { defineLayout } from '@/register/define/defineLayout'
 

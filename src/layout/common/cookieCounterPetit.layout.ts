@@ -1,4 +1,4 @@
-// products/src/layout/cookieCounterPetit.layout.ts
+// products/src/layout/common/cookieCounterPetit.layout.ts
 import { defineLayout } from '@/register/define/defineLayout'
 import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
 

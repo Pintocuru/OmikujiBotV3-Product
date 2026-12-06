@@ -1,4 +1,4 @@
-// products/src/layout/liverBingo.layout.ts
+// products/src/layout/2026-Q4/liverBingo.layout.ts
 import { defineLayout } from '@/register/define/defineLayout'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
 

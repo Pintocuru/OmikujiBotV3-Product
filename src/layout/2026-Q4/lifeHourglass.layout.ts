@@ -1,4 +1,4 @@
-// products/src/layout/lifeHourglass.layout.ts
+// products/src/layout/2026-Q4/lifeHourglass.layout.ts
 import { defineLayout } from '@/register/define/defineLayout'
 import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
 
