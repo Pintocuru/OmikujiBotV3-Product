@@ -9,7 +9,7 @@ const isTree = (value: unknown): value is Tree =>
 
 const flatten = (tree: Tree, prefix = ''): Record<string, unknown> =>
   Object.entries(tree).reduce<Record<string, unknown>>((acc, [key, value]) => {
-    const path = prefix ? \`${prefix}.${key}\` : key
+    const path = prefix ? prefix + '.' + key : key
     return Object.assign(acc, isTree(value) ? flatten(value, path) : { [path]: value })
   }, {})
 
