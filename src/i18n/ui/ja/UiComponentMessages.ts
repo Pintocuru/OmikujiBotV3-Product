@@ -188,6 +188,10 @@ export const uiComponentMessages = {
         label: 'チームの得点(スコアボード)',
         description: 'チーム色ごとの合計得点を、大きな数字で横に並べて表示します',
       },
+      teamRanking: {
+        label: 'チーム別ランキング',
+        description: 'チームの合計得点と、チームごとの個人ランキングを表示します',
+      },
     },
     labelMaker: {
       userList: {
