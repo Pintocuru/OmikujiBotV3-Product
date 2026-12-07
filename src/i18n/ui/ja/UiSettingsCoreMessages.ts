@@ -31,6 +31,9 @@ export const uiSettingsCore = {
         label: 'チーム数',
         description: '表示するチーム数(1〜8)',
       },
+      character: {
+        label: 'チーム{n}のキャラクター',
+      },
     },
     characterStage: {
       noSettings: {

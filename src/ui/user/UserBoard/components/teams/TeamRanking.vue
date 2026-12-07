@@ -2,7 +2,6 @@
 <!-- チーム別の合計得点と、チームごとの個人ランキング -->
 <template>
   <div
-    v-if="teams.length > 0"
     ref="root"
     class="flex flex-col gap-2 overflow-hidden rounded-2xl p-2 shadow-xl"
     :style="{ ...boardRootStyle(settings), maxHeight: '80vh' }"
@@ -22,7 +21,8 @@
           ...(isWinnerTeam(bar.team) ? winnerRingStyle() : {}),
         }"
       >
-        <span class="min-w-0 truncate text-sm font-bold">{{ bar.team }}</span>
+        <TeamCharacter :team="bar.team" :size="28" />
+        <span class="min-w-0 grow truncate text-sm font-bold">{{ teamName(bar.team) }}</span>
         <!-- 優勝バッジ -->
         <WinnerBadge v-if="isWinnerTeam(bar.team)" />
         <span class="shrink-0 text-lg leading-none font-bold">{{ formatScore(bar.totalScore) }}</span>
@@ -35,39 +35,33 @@
         :style="{ maxHeight: rankingAreaMaxHeight }"
       >
         <div class="flex flex-col gap-1 pt-1">
-          <template v-if="rankingRows(bar.team).length > 0">
-            <div
-              v-for="row in rankingRows(bar.team)"
-              :key="row.user.userId"
-              class="flex min-h-9 items-center gap-1 rounded-lg p-1"
-              :style="getRowStyle(row.rank, row.user.userId)"
-            >
-              <div
-                class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold"
-                :style="getRankBadgeStyle(row.rank)"
-              >
-                {{ row.rank }}
-              </div>
-              <UserAvatar :user="row.user" :size="24" />
-              <span class="min-w-0 grow truncate text-sm font-bold" :style="{ color: 'var(--rk-name)' }">
-                {{ row.user.userName }}
-              </span>
-              <!-- 優勝バッジ -->
-              <WinnerBadge v-if="isWinnerUser(row.user.userId)" />
-              <span
-                class="shrink-0 rounded-md px-1.5 py-1 text-sm font-bold"
-                :style="scoreBadgeStyle"
-              >
-                {{ formatScore(row.user.score) }}
-              </span>
-            </div>
-          </template>
-
-          <!-- 得点記録がない場合も limit 件ぶんの高さを確保 -->
           <div
-            v-else
-            v-for="rank in emptyRanks"
-            :key="rank"
+            v-for="row in rankingRows(bar.team)"
+            :key="row.user.userId"
+            class="flex min-h-9 items-center gap-1 rounded-lg p-1"
+            :style="getRowStyle(row.rank, row.user.userId)"
+          >
+            <div
+              class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold"
+              :style="getRankBadgeStyle(row.rank)"
+            >
+              {{ row.rank }}
+            </div>
+            <UserAvatar :user="row.user" :size="24" />
+            <span class="min-w-0 grow truncate text-sm font-bold" :style="{ color: 'var(--rk-name)' }">
+              {{ row.user.userName }}
+            </span>
+            <!-- 優勝バッジ -->
+            <WinnerBadge v-if="isWinnerUser(row.user.userId)" />
+            <span class="shrink-0 rounded-md px-1.5 py-1 text-sm font-bold" :style="scoreBadgeStyle">
+              {{ formatScore(row.user.score) }}
+            </span>
+          </div>
+
+          <!-- ユーザーが limit に足りない分は、プレースホルダ行で補う (チームにメンバーがいなくても limit 件の高さを確保) -->
+          <div
+            v-for="rank in placeholderRanks(bar.team)"
+            :key="`placeholder-${rank}`"
             class="flex min-h-9 items-center gap-1 rounded-lg p-1"
             :style="getRowStyle(rank)"
           >
@@ -89,8 +83,10 @@
   import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
-  import { buildRanking, buildTeamBars } from '../../scripts/boardData'
+  import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '../../scripts/boardData'
+  import { useTeamNames } from '../../composables/useTeamNames'
   import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
+  import TeamCharacter from '../../parts/TeamCharacter.vue'
   import UserAvatar from '../../parts/UserAvatar.vue'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
@@ -104,15 +100,19 @@
   const teams = computed(() =>
     buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [])
   )
-  const emptyRanks = computed(() => Array.from({ length: props.settings.limit }, (_, index) => index + 1))
-  const teamAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount})`)
-  const rankingAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount} - 3rem)`)
+  const { teamName } = useTeamNames()
+  // teamCount を超えてメンバーのいるチームがあっても、全チームが 80vh に収まるよう、表示チーム数で割る
+  const areaCount = computed(() => Math.max(teams.value.length, 1))
+  const teamAreaMaxHeight = computed(() => `calc(80vh / ${areaCount.value})`)
+  const rankingAreaMaxHeight = computed(() => `calc(80vh / ${areaCount.value} - 3rem)`)
 
   const rankingRows = (team: UserStatsRecord['team']) =>
     buildRanking(
       props.users.filter((user) => user.team === team),
       props.settings.limit
     )
+  const placeholderRanks = (team: UserStatsRecord['team']) =>
+    buildPlaceholderRanks(rankingRows(team).length, props.settings.limit)
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 

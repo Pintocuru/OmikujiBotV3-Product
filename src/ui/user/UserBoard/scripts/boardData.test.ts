@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import { buildPreviewUsers, buildRanking, buildTeamBars } from './boardData'
+import { buildPlaceholderRanks, buildPreviewUsers, buildRanking, buildTeamBars, formatShare, pickAvatarMembers, scoreFontClass, selectRankingRows, showSegmentScore } from './boardData'
 
 const user = (userId: string, score = 0, team: DaisyUIColorType | null = null, userName = userId): UserStatsRecord =>
   ({ userId, userName, score, team }) as UserStatsRecord
@@ -38,6 +38,49 @@ describe('buildRanking', () => {
     const users = [user('a', 1), user('b', 3), user('c', 2)]
     buildRanking(users, 10)
     expect(users.map((u) => u.userId)).toEqual(['a', 'b', 'c'])
+  })
+})
+
+describe('selectRankingRows', () => {
+  const all = buildRanking([user('a', 5), user('b', 4), user('c', 3), user('d', 2)], Number.POSITIVE_INFINITY)
+
+  it('先頭 limit 件を返す', () => {
+    expect(selectRankingRows(all, 2).map((r) => r.user.userId)).toEqual(['a', 'b'])
+  })
+
+  it('圏内の優勝者は、追加しない', () => {
+    expect(selectRankingRows(all, 2, 'b').map((r) => r.user.userId)).toEqual(['a', 'b'])
+  })
+
+  it('圏外の優勝者は、実際の順位のまま末尾に追加する', () => {
+    const rows = selectRankingRows(all, 2, 'd')
+    expect(rows.map((r) => [r.user.userId, r.rank])).toEqual([
+      ['a', 1],
+      ['b', 2],
+      ['d', 4],
+    ])
+  })
+
+  it('名簿にいない優勝者・null・undefined は無視する', () => {
+    expect(selectRankingRows(all, 2, 'zzz')).toHaveLength(2)
+    expect(selectRankingRows(all, 2, null)).toHaveLength(2)
+    expect(selectRankingRows(all, 2, undefined)).toHaveLength(2)
+  })
+
+  it('ユーザーが limit 未満なら、あるだけ返す', () => {
+    expect(selectRankingRows(all, 10)).toHaveLength(4)
+  })
+})
+
+describe('buildPlaceholderRanks', () => {
+  it('実ユーザーの続きの番号で、limit まで補う', () => {
+    expect(buildPlaceholderRanks(3, 6)).toEqual([4, 5, 6])
+    expect(buildPlaceholderRanks(0, 3)).toEqual([1, 2, 3])
+  })
+
+  it('足りている (または超えている) ときは空', () => {
+    expect(buildPlaceholderRanks(5, 5)).toEqual([])
+    expect(buildPlaceholderRanks(6, 5)).toEqual([])
   })
 })
 
@@ -112,16 +155,68 @@ describe('buildTeamBars', () => {
     expect(bars).toHaveLength(3)
   })
 
-  it('ratio: 最高チームを 1 とし、下限 0.03 (分割3で削除予定)', () => {
-    const bars = buildTeamBars([user('a', 10, 'error'), user('b', 0, 'info')], 2)
-    expect(bars[0].ratio).toBe(1)
-    expect(bars[1].ratio).toBe(0.03)
-  })
-
   it('元の users を変更しない', () => {
     const users = [user('a', 1, 'error'), user('b', 2, 'error')]
     buildTeamBars(users, 2)
     expect(users.map((u) => u.userId)).toEqual(['a', 'b'])
+  })
+})
+
+describe('formatShare / showSegmentScore', () => {
+  it('小数第 1 位までの % 表記にする', () => {
+    expect(formatShare(0.375)).toBe('37.5%')
+    expect(formatShare(0)).toBe('0.0%')
+    expect(formatShare(1)).toBe('100.0%')
+    expect(formatShare(1 / 3)).toBe('33.3%')
+  })
+
+  it('割合が小さい区間は、区間内の得点表示を省く', () => {
+    expect(showSegmentScore(0.5)).toBe(true)
+    expect(showSegmentScore(0.15)).toBe(true)
+    expect(showSegmentScore(0.14)).toBe(false)
+    expect(showSegmentScore(0)).toBe(false)
+  })
+})
+
+describe('scoreFontClass', () => {
+  it('文字数の境界 (4/5/6/7/8/9) で、段階的に小さくなる', () => {
+    expect(scoreFontClass('1,234')).toBe('text-3xl') // 5
+    expect(scoreFontClass('1234')).toBe('text-4xl') // 4
+    expect(scoreFontClass('123,45')).toBe('text-3xl') // 6
+    expect(scoreFontClass('1234,56')).toBe('text-2xl') // 7
+    expect(scoreFontClass('1234,567')).toBe('text-2xl') // 8
+    expect(scoreFontClass('1234,5678')).toBe('text-xl') // 9
+  })
+
+  it('10,000 / 100,000 / 1,000,000 は、段階が下がる', () => {
+    expect(scoreFontClass('10,000')).toBe('text-3xl')
+    expect(scoreFontClass('100,000')).toBe('text-2xl')
+    expect(scoreFontClass('1,000,000')).toBe('text-xl')
+  })
+
+  it('0 や短い数は最大サイズ。マイナス記号も文字数に含める', () => {
+    expect(scoreFontClass('0')).toBe('text-4xl')
+    expect(scoreFontClass('-999')).toBe('text-4xl')
+    expect(scoreFontClass('-1,000')).toBe('text-3xl')
+  })
+})
+
+describe('pickAvatarMembers', () => {
+  const members = Array.from({ length: 11 }, (_, i) => user(`u${i}`))
+
+  it('9 人以上は、先頭 8 人と +N', () => {
+    const { shown, rest } = pickAvatarMembers(members)
+    expect(shown.map((m) => m.userId)).toEqual(members.slice(0, 8).map((m) => m.userId))
+    expect(rest).toBe(3)
+  })
+
+  it('8 人以下は、全員を表示して +N なし', () => {
+    expect(pickAvatarMembers(members.slice(0, 8))).toEqual({ shown: members.slice(0, 8), rest: 0 })
+    expect(pickAvatarMembers([])).toEqual({ shown: [], rest: 0 })
+  })
+
+  it('max を指定できる', () => {
+    expect(pickAvatarMembers(members, 2).rest).toBe(9)
   })
 })
 

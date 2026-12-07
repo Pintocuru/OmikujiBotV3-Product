@@ -1,11 +1,7 @@
 <!-- products/src/ui/user/UserBoard/components/standard/Ranking.vue -->
 <!-- 個人の得点リスト (得点の高い順) -->
 <template>
-  <div
-    v-if="rows.length > 0 || emptyRanks.length > 0"
-    class="flex flex-col gap-1 rounded-2xl p-2 shadow-xl"
-    :style="boardRootStyle(settings)"
-  >
+  <div class="flex flex-col gap-1 rounded-2xl p-2 shadow-xl" :style="boardRootStyle(settings)">
     <template v-if="rows.length > 0">
       <div
         v-for="row in rows"
@@ -43,9 +39,8 @@
       </div>
     </template>
 
-    <!-- 記録がない場合も、設定件数分の高さを確保する -->
+    <!-- ユーザーが足りない分は、プレースホルダで limit 件の高さを確保する -->
     <div
-      v-else
       v-for="rank in emptyRanks"
       :key="rank"
       class="flex min-h-10 items-center gap-1.5 rounded-lg p-1"
@@ -66,7 +61,7 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
-  import { buildRanking } from '../../scripts/boardData'
+  import { buildPlaceholderRanks, buildRanking, selectRankingRows } from '../../scripts/boardData'
   import { boardRootStyle, mix, teamColor, winnerRowStyle } from '../../parts/boardStyle'
   import UserAvatar from '../../parts/UserAvatar.vue'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
@@ -75,10 +70,15 @@
     winner: null,
   })
 
-  const rows = computed(() => buildRanking(props.users, props.settings.limit))
-  const emptyRanks = computed(() =>
-    rows.value.length === 0 ? Array.from({ length: props.settings.limit }, (_, index) => index + 1) : []
+  // 圏外の優勝者を末尾に足せるよう、切り捨てなしの順位から表示行を選ぶ
+  const rows = computed(() =>
+    selectRankingRows(
+      buildRanking(props.users, Number.POSITIVE_INFINITY),
+      props.settings.limit,
+      props.winner?.userId
+    )
   )
+  const emptyRanks = computed(() => buildPlaceholderRanks(rows.value.length, props.settings.limit))
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 

@@ -11,6 +11,7 @@ const teamsComponents = {
     descriptionKey: 'uiComponents.userBoard.teamRanking.description',
     hasLimit: true,
     hasTeamCount: true,
+    hasTeamCharacters: true,
     loader: () => import('./TeamRanking.vue'),
   },
 } satisfies Record<BoardComponentOf<'teams'>, UserBoardComponent>

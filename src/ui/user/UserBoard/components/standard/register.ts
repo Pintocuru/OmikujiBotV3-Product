@@ -11,6 +11,7 @@ const standardComponents = {
     descriptionKey: 'uiComponents.userBoard.ranking.description',
     hasLimit: true,
     hasTeamCount: false,
+    hasTeamCharacters: false,
     loader: () => import('./Ranking.vue'),
   },
   teamBar: {
@@ -18,6 +19,7 @@ const standardComponents = {
     descriptionKey: 'uiComponents.userBoard.teamBar.description',
     hasLimit: false,
     hasTeamCount: true,
+    hasTeamCharacters: false,
     loader: () => import('./TeamBar.vue'),
   },
   teamScore: {
@@ -25,6 +27,7 @@ const standardComponents = {
     descriptionKey: 'uiComponents.userBoard.teamScore.description',
     hasLimit: false,
     hasTeamCount: true,
+    hasTeamCharacters: false,
     loader: () => import('./TeamScore.vue'),
   },
 } satisfies Record<BoardComponentOf<'standard'>, UserBoardComponent>

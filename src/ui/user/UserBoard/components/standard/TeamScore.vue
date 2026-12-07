@@ -1,11 +1,11 @@
 <!-- products/src/ui/user/UserBoard/components/standard/TeamScore.vue -->
 <!-- チームの得点 (チーム色ごとの大きな得点を、横に並べるスコアボード) -->
 <template>
-  <div v-if="bars.length > 0" class="flex gap-2 rounded-2xl p-2 shadow-xl" :style="boardRootStyle(settings)">
+  <div class="flex gap-2 rounded-2xl p-2 shadow-xl" :style="boardRootStyle(settings)">
     <div
       v-for="bar in bars"
       :key="bar.team"
-      class="flex min-w-28 flex-1 flex-col items-center gap-1 rounded-xl px-4 py-3 transition-all"
+      class="flex min-w-0 flex-1 flex-col items-center gap-1 overflow-hidden rounded-xl px-2 py-3 transition-all"
       :class="{ 'ring-4 ring-offset-2': isTop(bar) }"
       :style="{
         backgroundColor: teamColor(bar.team),
@@ -15,12 +15,43 @@
         ...(isWinner(bar.team) ? winnerRingStyle() : {}),
       }"
     >
-      <!-- 優勝バッジ -->
-      <WinnerBadge v-if="isWinner(bar.team)" />
-      <!-- 得点 -->
-      <span class="text-4xl leading-none font-bold whitespace-nowrap">{{ formatScore(bar.totalScore) }}</span>
+      <!-- 優勝バッジ: 有無でカードの高さが変わらないよう、常に高さを確保する -->
+      <div class="flex h-5 items-center justify-center">
+        <WinnerBadge v-if="isWinner(bar.team)" />
+      </div>
+      <!-- 得点: 桁数に応じて文字サイズを下げ、カードからはみ出さない -->
+      <span
+        class="max-w-full leading-none font-bold whitespace-nowrap tabular-nums"
+        :class="scoreFontClass(formatScore(bar.totalScore))"
+      >
+        {{ formatScore(bar.totalScore) }}
+      </span>
       <!-- 人数 -->
       <span class="text-sm opacity-80">{{ bar.memberCount }}人</span>
+      <!-- メンバーのアイコン (得点の高い順、最大 8 人 + 残り人数): メンバーがいなくても高さを確保する -->
+      <div class="flex h-7 max-w-full items-center justify-center overflow-hidden">
+        <div class="flex -space-x-2">
+          <span
+            v-for="member in avatars(bar).shown"
+            :key="member.userId"
+            class="inline-flex rounded-full ring-2"
+            :style="{ '--tw-ring-color': teamColor(bar.team) }"
+          >
+            <UserAvatar :user="member" :size="24" />
+          </span>
+          <span
+            v-if="avatars(bar).rest > 0"
+            class="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1 text-xs font-bold ring-2"
+            :style="{
+              '--tw-ring-color': teamColor(bar.team),
+              backgroundColor: teamContentColor(bar.team),
+              color: teamColor(bar.team),
+            }"
+          >
+            +{{ avatars(bar).rest }}
+          </span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -30,8 +61,9 @@
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import type { DaisyUIColorType } from '@/types/core'
-  import { buildTeamBars, type TeamBar } from '../../scripts/boardData'
+  import { buildTeamBars, pickAvatarMembers, scoreFontClass, type TeamBar } from '../../scripts/boardData'
   import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
+  import UserAvatar from '../../parts/UserAvatar.vue'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
   const props = withDefaults(
@@ -44,6 +76,7 @@
   )
   const isWinner = (team: DaisyUIColorType) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
+  const avatars = (bar: TeamBar) => pickAvatarMembers(bar.members)
 
   // 1位のチーム (得点が 0 以下のときは、だれも強調しない。同点は、すべて強調する)
   const topScore = computed(() => Math.max(...bars.value.map((bar) => bar.totalScore)))

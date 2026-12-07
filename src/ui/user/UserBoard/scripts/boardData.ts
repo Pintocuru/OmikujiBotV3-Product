@@ -26,13 +26,28 @@ export function buildRanking(users: UserStatsRecord[], limit: number): RankingRo
   return rows.slice(0, limit)
 }
 
+/**
+ * 表示する行を決める: 先頭 limit 件。winnerUserId のユーザーが圏外なら、その行を末尾に追加する (実際の順位のまま)
+ * rows は buildRanking の結果 (切り捨てなし) を渡す
+ */
+export function selectRankingRows(rows: RankingRow[], limit: number, winnerUserId?: string | null): RankingRow[] {
+  const shown = rows.slice(0, Math.max(limit, 0))
+  if (!winnerUserId || shown.some((row) => row.user.userId === winnerUserId)) return shown
+  const winner = rows.find((row) => row.user.userId === winnerUserId)
+  return winner ? [...shown, winner] : shown
+}
+
+/** 実ユーザーの行が limit に足りない分のプレースホルダの順位 (実ユーザーの続きの番号) */
+export function buildPlaceholderRanks(rowCount: number, limit: number): number[] {
+  return Array.from({ length: Math.max(limit - rowCount, 0) }, (_, index) => rowCount + index + 1)
+}
+
 export interface TeamBar {
   team: DaisyUIColorType
   totalScore: number
   memberCount: number
   members: UserStatsRecord[] // 得点の高い順、同点は名前順
   share: number // 全チーム合計に対する割合。0 〜 1 (合計のマイナスは 0 として計算。全チーム 0 なら等分)
-  ratio: number // 一番高いチームを 1 としたときの比率 (バーの長さ)。0 〜 1 (分割3で削除予定)
 }
 
 /**
@@ -72,12 +87,44 @@ export function buildTeamBars(
   bars.sort((a, b) => b.totalScore - a.totalScore || orderOf(a.team) - orderOf(b.team))
 
   const positiveSum = bars.reduce((sum, bar) => sum + Math.max(bar.totalScore, 0), 0)
-  const max = Math.max(...bars.map((b) => b.totalScore), 1)
   return bars.map((bar) => ({
     ...bar,
     share: positiveSum > 0 ? Math.max(bar.totalScore, 0) / positiveSum : 1 / bars.length,
-    ratio: Math.max(Math.max(bar.totalScore, 0) / max, 0.03),
   }))
+}
+
+/** 積み上げバーの区間の最小幅 (%)。得点 0 のチームも、存在が分かるようにする */
+export const SEGMENT_MIN_WIDTH_PERCENT = 6
+/** 区間内に得点を出す最小の割合。これ未満は、区間内表示を省いて一覧で見せる */
+export const SEGMENT_LABEL_MIN_SHARE = 0.15
+
+/** 割合 (0〜1) を、小数第 1 位までの % 表記にする (例: 0.375 → 37.5%) */
+export function formatShare(share: number): string {
+  return `${(share * 100).toFixed(1)}%`
+}
+
+/** 区間内に得点を表示できる幅があるか */
+export const showSegmentScore = (share: number): boolean => share >= SEGMENT_LABEL_MIN_SHARE
+
+/** teamScore の得点の文字サイズ: 整形済みの文字列 (桁区切り込み) が長いほど、段階的に小さくする */
+export function scoreFontClass(formatted: string): string {
+  const length = formatted.length
+  if (length <= 4) return 'text-4xl'
+  if (length <= 6) return 'text-3xl'
+  if (length <= 8) return 'text-2xl'
+  return 'text-xl'
+}
+
+/** teamScore のメンバーアイコンの最大表示数 */
+export const MAX_MEMBER_AVATARS = 8
+
+/** メンバーのアイコン表示: 先頭 max 人 (members の順) と、超えた人数 (+N 用) */
+export function pickAvatarMembers(
+  members: UserStatsRecord[],
+  max: number = MAX_MEMBER_AVATARS
+): { shown: UserStatsRecord[]; rest: number } {
+  const shown = members.slice(0, Math.max(max, 0))
+  return { shown, rest: members.length - shown.length }
 }
 
 /**

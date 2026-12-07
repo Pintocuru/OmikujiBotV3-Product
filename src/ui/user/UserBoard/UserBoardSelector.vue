@@ -9,13 +9,14 @@
 </template>
 
 <script setup lang="ts">
-  import { shallowRef, watch, type Component } from 'vue'
+  import { computed, provide, shallowRef, watch, type Component } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import type { UserBoardType } from '@product/types/ui'
   import { getUserBoardComponent } from './UserBoardRegistry'
   import { notifyUserBoardComponentIssue } from './notifyUserBoardComponentIssue'
+import { teamCharactersKey, type TeamCharacterMap } from './composables/teamCharacters'
 
   const props = withDefaults(
     defineProps<{
@@ -23,9 +24,16 @@
       settings: UserBoardType
       fontFamily?: FontFamilyType
       winner?: WinnerType | null
+      teamCharacters?: TeamCharacterMap // チームのキャラクター (解決済み)。なければ全チーム色ドット
       editorPreview?: boolean
     }>(),
-    { editorPreview: false }
+    { editorPreview: false, teamCharacters: () => ({}) }
+  )
+
+  // 表示コンポーネントの props を増やさないよう、provide で渡す (TeamCharacter が受け取る)
+  provide(
+    teamCharactersKey,
+    computed(() => props.teamCharacters)
   )
 
   // 未登録・読み込み失敗のときは null のまま(配信画面は無表示。わんコメへ一度だけ通知する)

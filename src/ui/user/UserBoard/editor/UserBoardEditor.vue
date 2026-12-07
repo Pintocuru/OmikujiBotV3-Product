@@ -2,7 +2,13 @@
 <template>
   <!-- プレビュー (ダミーのユーザーで表示) -->
   <HudPreview>
-    <UserBoardSelector :users="previewUsers" :settings="board" :fontFamily="fontFamily" editorPreview />
+    <UserBoardSelector
+      :users="previewUsers"
+      :settings="board"
+      :teamCharacters="teamCharacters"
+      :fontFamily="fontFamily"
+      editorPreview
+    />
   </HudPreview>
 
   <p class="text-sm opacity-70">{{ t('uiSettings.userBoard.liveConsoleNote') }}</p>
@@ -47,6 +53,22 @@
     </div>
   </SettingItem>
 
+  <!-- チームのキャラクター(チーム色の順に割り当て。未設定のチームは色ドット) -->
+  <div v-if="currentDefinition?.hasTeamCharacters" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <SettingItem
+      v-for="index in characterSlots"
+      :key="index"
+      :label="t('uiSettings.userBoard.character.label', { n: index + 1 })"
+      layout="vertical"
+    >
+      <CharacterIconPicker
+        :character-key="characterAt(index).characterKey"
+        :icon-key="characterAt(index).iconKey"
+        @select="(payload) => setCharacter(index, payload)"
+      />
+    </SettingItem>
+  </div>
+
   <!-- 表示件数 -->
   <SettingItem
     v-if="currentDefinition?.hasLimit"
@@ -71,14 +93,18 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { UserBoardSchema, type UserBoardType } from '@product/types/ui'
+  import { UserBoardCharacterSchema, UserBoardSchema, type UserBoardType } from '@product/types/ui'
   import { getUserBoardComponent, getUserBoardComponentSets } from '../UserBoardRegistry'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
+  import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
+  import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
+  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import UserBoardSelector from '@product/ui/user/UserBoard/UserBoardSelector.vue'
   import { buildPreviewUsers } from '@product/ui/user/UserBoard/scripts/boardData'
+  import { resolveTeamCharacters } from '@product/ui/user/UserBoard/composables/teamCharacters'
 
   const { t } = useI18n()
 
@@ -89,6 +115,10 @@
 
   const board = computed(() => UserBoardSchema.parse(data.value.ui.settings.userBoard ?? {}))
   const previewUsers = buildPreviewUsers()
+
+  // エディターでは、編集中のデータのキャラクターを使う
+  const characterLookup = useCharacterLookup()
+  const teamCharacters = computed(() => resolveTeamCharacters(board.value.characters, characterLookup))
 
   // 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
   const currentDefinition = computed(() => getUserBoardComponent(board.value.component))
@@ -102,6 +132,18 @@
     }
     return options
   })
+
+  // ---- characters 更新 ----
+  const characterSlots = computed(() => Array.from({ length: board.value.teamCount }, (_, index) => index))
+  const characterAt = (index: number) => board.value.characters[index] ?? UserBoardCharacterSchema.parse({})
+
+  // 指定の番号まで空で埋めて、その番号だけ差し替える
+  const setCharacter = (index: number, payload: SelectPayload) => {
+    const next = [...board.value.characters]
+    while (next.length <= index) next.push(UserBoardCharacterSchema.parse({}))
+    next[index] = UserBoardCharacterSchema.parse(payload)
+    update('characters', next)
+  }
 
   // 更新関数
   const update = <K extends keyof UserBoardType>(field: K, value: UserBoardType[K]) => {
