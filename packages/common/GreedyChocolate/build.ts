@@ -21,7 +21,7 @@ const PROJECT: PackageProject = {
 }
 
 // バリエーション定義
-const extraFiles = [{ from: 'packages/common/GreedyChocolate/images/chocolate/', to: 'images/chocolate/' }]
+const extraFiles = [{ from: 'products/packages/common/GreedyChocolate/images/chocolate/', to: 'images/chocolate/' }]
 
 const VARIANTS: PackageVariant[] = [
   {
