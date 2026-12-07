@@ -12,7 +12,7 @@
       editorPreview
     />
     <!-- プレビュー用チーム数 (保存しない。本番のチーム数はコンソールのチーム設定が決める) -->
-    <template v-if="currentDefinition?.teamMode === 'server'" #hudLeft>
+    <template v-if="currentDefinition?.teamMode === 'server'" #hud>
       <div class="flex items-center gap-2">
         <div class="text-xs text-white bg-black/50 px-1 rounded">
           {{ t('uiSettings.userBoard.previewTeamCount.label') }} {{ previewTeamCount }}
