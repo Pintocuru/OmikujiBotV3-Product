@@ -1,7 +1,14 @@
 <!-- products/src/ui/user/UserBoard/UserBoardSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
-    <component :is="currentComponent" v-if="currentComponent" :users="users" :winner="winner" :teamScores="teamScores" :settings="settings" />
+    <component
+      :is="currentComponent"
+      v-if="currentComponent"
+      :users="users"
+      :winner="winner"
+      :teamScores="teamScores"
+      :settings="settings"
+    />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>
@@ -16,7 +23,7 @@
   import type { UserBoardType } from '@product/types/ui'
   import { getUserBoardComponent } from './UserBoardRegistry'
   import { notifyUserBoardComponentIssue } from './notifyUserBoardComponentIssue'
-import { teamCharactersKey, type TeamCharacterMap } from './composables/teamCharacters'
+  import { teamCharactersKey, type TeamCharacterMap } from './composables/teamCharacters'
 
   const props = withDefaults(
     defineProps<{

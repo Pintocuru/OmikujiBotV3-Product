@@ -3,8 +3,8 @@
 <template>
   <div
     ref="root"
-    class="flex flex-col gap-2 overflow-hidden rounded-2xl p-2 shadow-xl"
-    :style="{ ...boardRootStyle(settings), maxHeight: '80vh' }"
+    class="flex flex-col gap-2 overflow-hidden rounded-2xl p-2 shadow-xl h-full w-full"
+    :style="{ ...boardRootStyle(settings) }"
   >
     <section
       v-for="bar in teams"
@@ -29,11 +29,7 @@
       </header>
 
       <!-- 個人ランキング: 領域を超えた場合のみ自動スクロール -->
-      <div
-        class="min-h-0 overflow-hidden"
-        data-team-scroll
-        :style="{ maxHeight: rankingAreaMaxHeight }"
-      >
+      <div class="min-h-0 overflow-hidden">
         <div class="flex flex-col gap-1 pt-1">
           <div
             v-for="row in rankingRows(bar.team)"
@@ -103,13 +99,17 @@
   const root = ref<HTMLElement | null>(null)
   // 表示チーム = 先頭 teamCount 色 + メンバーがいる色 + 優勝チーム (teamCount は表示チーム数の下限)
   const teams = computed(() =>
-    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
+    buildTeamBars(
+      props.users,
+      props.settings.teamCount,
+      props.winner?.team ? [props.winner.team] : [],
+      props.teamScores
+    )
   )
   const { teamName } = useTeamNames()
   // teamCount を超えてメンバーのいるチームがあっても、全チームが 80vh に収まるよう、表示チーム数で割る
   const areaCount = computed(() => Math.max(teams.value.length, 1))
-  const teamAreaMaxHeight = computed(() => `calc(80vh / ${areaCount.value})`)
-  const rankingAreaMaxHeight = computed(() => `calc(80vh / ${areaCount.value} - 3rem)`)
+  const teamAreaMaxHeight = computed(() => `calc((80vh - 1rem - 0.5rem * ${areaCount.value - 1}) / ${areaCount.value})`)
 
   const rankingRows = (team: UserStatsRecord['team']) =>
     buildRanking(
