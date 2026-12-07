@@ -17,14 +17,14 @@ const standardComponents = {
     labelKey: 'uiComponents.userBoard.teamBar.label',
     descriptionKey: 'uiComponents.userBoard.teamBar.description',
     hasLimit: false,
-    hasTeamCount: false,
+    hasTeamCount: true,
     loader: () => import('./TeamBar.vue'),
   },
   teamScore: {
     labelKey: 'uiComponents.userBoard.teamScore.label',
     descriptionKey: 'uiComponents.userBoard.teamScore.description',
     hasLimit: false,
-    hasTeamCount: false,
+    hasTeamCount: true,
     loader: () => import('./TeamScore.vue'),
   },
 } satisfies Record<BoardComponentOf<'standard'>, UserBoardComponent>

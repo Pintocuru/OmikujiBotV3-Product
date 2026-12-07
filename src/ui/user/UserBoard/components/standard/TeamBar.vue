@@ -38,7 +38,7 @@
   )
 
   const bars = computed(() =>
-    buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : [])
+    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [])
   )
   const isWinner = (team: UserStatsRecord['team']) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })

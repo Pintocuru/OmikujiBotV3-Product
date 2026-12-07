@@ -100,9 +100,9 @@
   )
 
   const root = ref<HTMLElement | null>(null)
-  // 優勝チームが表示対象 (先頭 teamCount 色) に含まれないときは、表示対象に加える
+  // 表示チーム = 先頭 teamCount 色 + メンバーがいる色 + 優勝チーム (teamCount は表示チーム数の下限)
   const teams = computed(() =>
-    buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : []).slice(0, props.settings.teamCount)
+    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [])
   )
   const emptyRanks = computed(() => Array.from({ length: props.settings.limit }, (_, index) => index + 1))
   const teamAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount})`)
