@@ -20,8 +20,15 @@ const PROJECT: PackageProject = {
   licenseLabel: 'CC-BY 4.0',
 }
 
-// バリエーション定義
-const extraFiles = [{ from: 'products/packages/common/GreedyChocolate/images/chocolate/', to: 'images/chocolate/' }]
+// バリエーション定義 C:\_root\_nodejs\OmikujiBotV3\products\packages\common\MaidenOmikuji
+const extraFiles = [
+  // ショコラ
+  { from: 'packages/StrawberryChocolate/images/chocolate/', to: 'images/chocolate/' },
+  // じゃんけん
+  { from: 'packages/HondaJanken/images/honda/', to: 'images/honda/' },
+  // 巫女さん
+  { from: 'products/packages/common/MaidenOmikuji/images/omikuji/', to: 'images/omikuji/' },
+]
 
 const VARIANTS: PackageVariant[] = [
   {
