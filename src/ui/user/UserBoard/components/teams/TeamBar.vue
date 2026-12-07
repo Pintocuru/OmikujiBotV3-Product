@@ -41,15 +41,16 @@
       settings: UserBoardType
       winner?: WinnerType | null
       teamScores?: TeamScoresType
+      teamCount?: number // サーバーのチーム数 (表示チーム数の下限)
     }>(),
-    { winner: null, teamScores: () => ({}) }
+    { winner: null, teamScores: () => ({}), teamCount: 0 }
   )
 
   const { teamName } = useTeamNames()
   const bars = computed(() =>
     buildTeamBars(
       props.users,
-      props.settings.teamCount,
+      props.teamCount,
       props.winner?.team ? [props.winner.team] : [],
       props.teamScores
     )

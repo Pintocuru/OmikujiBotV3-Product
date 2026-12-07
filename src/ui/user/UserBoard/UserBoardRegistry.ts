@@ -11,11 +11,14 @@ import type { BoardComponent } from '@product/types/ui'
 
 const UI_NAME = 'userBoard'
 
+/** チーム数の決め方: none = チームを使わない / server = コンソールのチーム設定 (サーバー) に従う / fixed2 = 2 チーム固定 */
+export type TeamMode = 'none' | 'server' | 'fixed2'
+
 /** この UI 固有のメタ。 */
 type Meta = {
   descriptionKey: string // エディターの選択肢に出す説明の i18n キー
   hasLimit: boolean // 表示件数(limit)の設定を使うか
-  hasTeamCount: boolean // チーム数(teamCount)の設定を使うか
+  teamMode: TeamMode // チーム数の決め方 (チーム数は保存設定ではなく、サーバーのチーム設定が正)
   hasTeamCharacters: boolean // チームのキャラクター(characters)の設定を使うか
 }
 

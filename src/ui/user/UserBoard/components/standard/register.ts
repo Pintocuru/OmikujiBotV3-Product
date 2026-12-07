@@ -10,7 +10,7 @@ const standardComponents = {
     labelKey: 'uiComponents.userBoard.ranking.label',
     descriptionKey: 'uiComponents.userBoard.ranking.description',
     hasLimit: true,
-    hasTeamCount: false,
+    teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./Ranking.vue'),
   },

@@ -10,6 +10,50 @@ const setup = async () => {
   return import('./useTeamNames')
 }
 
+describe('useTeamSettings (チーム数)', () => {
+  beforeEach(() => {
+    loadTeamSettings.mockReset()
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  })
+
+  it('読み込み前は ready でなく、読み込み後はサーバーのチーム数を返す', async () => {
+    loadTeamSettings.mockResolvedValue({ teamCount: 3, teamNames: {} })
+    const { loadTeamNames, useTeamSettings } = await setup()
+    const { teamCount, ready } = useTeamSettings()
+    expect(ready.value).toBe(false)
+    await loadTeamNames()
+    expect(ready.value).toBe(true)
+    expect(teamCount.value).toBe(3)
+  })
+
+  it('サーバーのチーム数 0 (チーム区分なし) も、そのまま返す', async () => {
+    loadTeamSettings.mockResolvedValue({ teamCount: 0, teamNames: {} })
+    const { loadTeamNames, useTeamSettings } = await setup()
+    const { teamCount, ready } = useTeamSettings()
+    await loadTeamNames()
+    expect(ready.value).toBe(true)
+    expect(teamCount.value).toBe(0)
+  })
+
+  it('取得に失敗しても ready になり、既定の 8 チームで表示を続ける', async () => {
+    loadTeamSettings.mockRejectedValue(new Error('network'))
+    const { loadTeamNames, useTeamSettings } = await setup()
+    const { teamCount, ready } = useTeamSettings()
+    await loadTeamNames()
+    expect(ready.value).toBe(true)
+    expect(teamCount.value).toBe(8)
+  })
+
+  it('表示用のチーム数は、読み込み前は 0、読み込み後はサーバー値になる', async () => {
+    loadTeamSettings.mockResolvedValue({ teamCount: 4, teamNames: {} })
+    const { loadTeamNames, useEffectiveTeamCount } = await setup()
+    const effective = useEffectiveTeamCount()
+    expect(effective.value).toBe(0)
+    await loadTeamNames()
+    expect(effective.value).toBe(4)
+  })
+})
+
 describe('useTeamNames', () => {
   beforeEach(() => {
     loadTeamSettings.mockReset()

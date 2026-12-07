@@ -5,6 +5,7 @@
     :users="users"
     :winner="winner"
     :teamScores="teamScores"
+    :teamCount="teamCount"
     :settings="settings"
     :teamCharacters="teamCharacters"
     :fontFamily="appStore.data.ui.fontFamily"
@@ -19,6 +20,7 @@
   import UserBoardSelector from './UserBoardSelector.vue'
   import { resolveTeamCharacters } from './composables/teamCharacters'
   import { useUserStatsList } from './composables/useUserStatsList'
+  import { useEffectiveTeamCount } from './composables/useTeamNames'
   import { useTeamScores } from './composables/useTeamScores'
   import { useWinner } from './composables/useWinner'
 
@@ -26,6 +28,8 @@
   const users = useUserStatsList()
   const winner = useWinner()
   const teamScores = useTeamScores()
+  // チーム数はコンソールのチーム設定 (サーバー) が正。保存設定には持たない
+  const teamCount = useEffectiveTeamCount()
 
   const settings = computed(() => UserBoardSchema.parse(appStore.data.ui?.settings?.userBoard ?? {}))
 

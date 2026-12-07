@@ -10,7 +10,7 @@ const battleComponents = {
     labelKey: 'uiComponents.userBoard.battleBar.label',
     descriptionKey: 'uiComponents.userBoard.battleBar.description',
     hasLimit: false,
-    hasTeamCount: false, // 2 チーム固定
+    teamMode: 'fixed2', // 2 チーム固定
     hasTeamCharacters: true,
     loader: () => import('./BattleBar.vue'),
   },
@@ -18,7 +18,7 @@ const battleComponents = {
     labelKey: 'uiComponents.userBoard.battleVersus.label',
     descriptionKey: 'uiComponents.userBoard.battleVersus.description',
     hasLimit: false,
-    hasTeamCount: false, // 2 チーム固定
+    teamMode: 'fixed2', // 2 チーム固定
     hasTeamCharacters: true,
     loader: () => import('./BattleVersus.vue'),
   },

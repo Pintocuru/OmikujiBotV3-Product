@@ -36,7 +36,7 @@ export const UserBoardSchema = z.object({
   component: z.string().min(1).default('ranking').catch('ranking'), // 表示するコンポーネント(保存データは文字列。未同梱の ID も保持する。空文字は ranking に戻す)
   color: normalizedObject(CharacterColorSchema, 'ui.UserBoard.color'),
   limit: z.number().min(1).max(30).default(10).catch(10), // ranking の表示件数
-  teamCount: z.number().int().min(1).max(8).default(2).catch(2), // チームランキングの表示チーム数
+  // チーム数はここでは持たない。コンソールのチーム設定 (サーバーの TeamSettings.teamCount) が正で、表示はそれに従う
   characters: z.array(UserBoardCharacterSchema).max(8).default([]), // チームのキャラクター(チーム色の順 = TEAM_COLOR_ORDER に割り当てる。未設定のチームは色ドット)
 })
 export type UserBoardType = z.infer<typeof UserBoardSchema>

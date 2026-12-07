@@ -7,6 +7,7 @@
       :users="users"
       :winner="winner"
       :teamScores="teamScores"
+      v-bind="teamCountProps"
       :settings="settings"
     />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
@@ -21,7 +22,7 @@
   import { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import type { UserBoardType } from '@product/types/ui'
-  import { getUserBoardComponent } from './UserBoardRegistry'
+  import { getUserBoardComponent, type UserBoardComponent } from './UserBoardRegistry'
   import { notifyUserBoardComponentIssue } from './notifyUserBoardComponentIssue'
   import { teamCharactersKey, type TeamCharacterMap } from './composables/teamCharacters'
 
@@ -32,10 +33,11 @@
       fontFamily?: FontFamilyType
       winner?: WinnerType | null
       teamScores?: TeamScoresType // チーム自体の得点 (なければメンバー合計だけ)
+      teamCount?: number // サーバーのチーム数 (teamMode が server の表示だけに渡す)
       teamCharacters?: TeamCharacterMap // チームのキャラクター (解決済み)。なければ全チーム色ドット
       editorPreview?: boolean
     }>(),
-    { editorPreview: false, teamScores: () => ({}), teamCharacters: () => ({}) }
+    { editorPreview: false, teamScores: () => ({}), teamCount: 0, teamCharacters: () => ({}) }
   )
 
   // 表示コンポーネントの props を増やさないよう、provide で渡す (TeamCharacter が受け取る)
@@ -46,7 +48,13 @@
 
   // 未登録・読み込み失敗のときは null のまま(配信画面は無表示。わんコメへ一度だけ通知する)
   const currentComponent = shallowRef<Component | null>(null)
+  const currentDefinition = shallowRef<UserBoardComponent | undefined>(undefined)
   const loadError = shallowRef<{ key: string; id: string } | null>(null)
+
+  // チーム数は、サーバーのチーム数を使う表示 (teamMode: server) にだけ渡す
+  const teamCountProps = computed(() =>
+    currentDefinition.value?.teamMode === 'server' ? { teamCount: props.teamCount } : {}
+  )
 
   watch(
     () => props.settings.component,
@@ -55,6 +63,7 @@
       loadError.value = null
 
       const definition = getUserBoardComponent(id)
+      currentDefinition.value = definition
       if (!definition) {
         loadError.value = { key: 'uiSettings.common.loadError.unregistered', id }
         if (!props.editorPreview) {

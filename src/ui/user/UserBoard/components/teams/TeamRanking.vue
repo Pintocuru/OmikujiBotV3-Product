@@ -94,8 +94,9 @@
       settings: UserBoardType
       winner?: WinnerType | null
       teamScores?: TeamScoresType
+      teamCount?: number // サーバーのチーム数 (表示チーム数の下限)
     }>(),
-    { winner: null, teamScores: () => ({}) }
+    { winner: null, teamScores: () => ({}), teamCount: 0 }
   )
 
   const root = ref<HTMLElement | null>(null)
@@ -105,7 +106,7 @@
   const teams = computed(() =>
     buildTeamBars(
       props.users,
-      props.settings.teamCount,
+      props.teamCount,
       props.winner?.team ? [props.winner.team] : [],
       props.teamScores
     )
@@ -144,5 +145,5 @@
     color: 'var(--rk-text)',
   }))
 
-  watch(() => [props.settings.teamCount, props.settings.limit], resetScrollAreas, { deep: true })
+  watch(() => [props.teamCount, props.settings.limit], resetScrollAreas, { deep: true })
 </script>

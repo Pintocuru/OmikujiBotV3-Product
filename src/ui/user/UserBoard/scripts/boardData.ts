@@ -53,7 +53,8 @@ export interface TeamBar {
 /**
  * チーム合計: 表示するチームごとに、所属ユーザーの得点とチーム自体の得点 (teamScores) を足す
  * (コンソールのチーム合計と同じ定義。チーム得点だけのチームも表示チームに入る)
- * 表示チーム = TEAM_COLOR_ORDER の先頭 teamCount 色 + メンバーがいる色 + チーム得点がある色 + extraTeams
+ * teamCount はサーバーのチーム数 (コンソールのチーム設定)。表示チーム = TEAM_COLOR_ORDER の先頭 teamCount 色 +
+ * メンバーがいる色 + チーム得点がある色 + extraTeams (範囲外でも実データのあるチームは消さない)
  * 並びは合計が高い順 (同点は TEAM_COLOR_ORDER の順)
  */
 export function buildTeamBars(
@@ -132,24 +133,17 @@ export function pickAvatarMembers(
 
 /**
  * 設定画面のプレビュー用のダミー (実際の配信では使わない)
- * 本体の MockUser で統計情報を生成し、8 チームに均等に割り当てる
+ * 本体の MockUser で統計情報を生成し、TEAM_COLOR_ORDER の先頭 teamCount チームに均等に割り当てる
+ * (teamCount はプレビュー用の数で、本番のチーム数はサーバーのチーム設定が決める。0 のときは全員チームなし)
  */
-export function buildPreviewUsers(): UserStatsRecord[] {
-  const previewTeams: DaisyUIColorType[] = [
-    'primary',
-    'secondary',
-    'accent',
-    'neutral',
-    'info',
-    'success',
-    'warning',
-    'error',
-  ]
+export function buildPreviewUsers(teamCount = TEAM_COLOR_ORDER.length): UserStatsRecord[] {
+  const count = Math.min(Math.max(Math.trunc(teamCount) || 0, 0), TEAM_COLOR_ORDER.length)
+  const previewTeams = TEAM_COLOR_ORDER.slice(0, count)
   const membersPerTeam = 12
-  const users = generateDummyUserStats(previewTeams.length * membersPerTeam)
+  const users = generateDummyUserStats(Math.max(previewTeams.length, 1) * membersPerTeam)
 
   return users.map((user, index) => ({
     ...user,
-    team: previewTeams[Math.floor(index / membersPerTeam)],
+    team: previewTeams[Math.floor(index / membersPerTeam)] ?? null,
   }))
 }

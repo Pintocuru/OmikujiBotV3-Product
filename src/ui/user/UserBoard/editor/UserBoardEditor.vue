@@ -4,6 +4,8 @@
   <HudPreview>
     <UserBoardSelector
       :users="previewUsers"
+      :teamScores="previewTeamScores"
+      :teamCount="previewTeamCount"
       :settings="board"
       :teamCharacters="teamCharacters"
       :fontFamily="fontFamily"
@@ -25,11 +27,11 @@
     <ColorPicker :modelValue="board.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>
 
-  <!-- チーム数 -->
+  <!-- プレビュー用チーム数 (保存しない。本番のチーム数はコンソールのチーム設定が決める) -->
   <SettingItem
-    v-if="currentDefinition?.hasTeamCount"
-    labelKey="uiSettings.userBoard.teamCount.label"
-    descriptionKey="uiSettings.userBoard.teamCount.description"
+    v-if="currentDefinition?.teamMode === 'server'"
+    labelKey="uiSettings.userBoard.previewTeamCount.label"
+    descriptionKey="uiSettings.userBoard.previewTeamCount.description"
   >
     <div class="flex items-center gap-2">
       <input
@@ -38,8 +40,8 @@
         max="8"
         step="1"
         class="range range-primary w-48"
-        :value="board.teamCount"
-        @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
+        :value="previewTeamCount"
+        @input="(e) => (previewTeamCountOverride = Number((e.target as HTMLInputElement).value))"
       />
       <input
         type="number"
@@ -47,10 +49,13 @@
         max="8"
         step="1"
         class="input input-bordered w-16"
-        :value="board.teamCount"
-        @input="(e) => update('teamCount', Number((e.target as HTMLInputElement).value))"
+        :value="previewTeamCount"
+        @input="(e) => (previewTeamCountOverride = Number((e.target as HTMLInputElement).value))"
       />
     </div>
+    <p v-if="teamSettingsReady && serverTeamCount === 0" class="mt-1 text-sm opacity-70">
+      {{ t('uiSettings.userBoard.previewTeamCount.zeroNote') }}
+    </p>
   </SettingItem>
 
   <!-- チームのキャラクター(チーム色の順に割り当て。未設定のチームは色ドット) -->
@@ -90,7 +95,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { UserBoardCharacterSchema, UserBoardSchema, type UserBoardType } from '@product/types/ui'
@@ -104,7 +109,9 @@
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import UserBoardSelector from '@product/ui/user/UserBoard/UserBoardSelector.vue'
   import { buildPreviewUsers } from '@product/ui/user/UserBoard/scripts/boardData'
+  import { buildPreviewTeamScores } from '@product/ui/user/UserBoard/scripts/battleData'
   import { resolveTeamCharacters } from '@product/ui/user/UserBoard/composables/teamCharacters'
+  import { useTeamSettings } from '@product/ui/user/UserBoard/composables/useTeamNames'
 
   const { t } = useI18n()
 
@@ -114,14 +121,27 @@
   const fontFamily = computed(() => data.value.ui.fontFamily)
 
   const board = computed(() => UserBoardSchema.parse(data.value.ui.settings.userBoard ?? {}))
-  const previewUsers = buildPreviewUsers()
+  const currentDefinition = computed(() => getUserBoardComponent(board.value.component))
+
+  // チーム数はコンソールのチーム設定 (サーバー) が正。プレビューは、サーバー値を初期値にした保存しない数で見え方を確認する
+  const { teamCount: serverTeamCount, ready: teamSettingsReady } = useTeamSettings()
+  const previewTeamCountOverride = ref<number | null>(null)
+  const previewTeamCount = computed(() => {
+    if (currentDefinition.value?.teamMode === 'fixed2') return 2
+    if (currentDefinition.value?.teamMode !== 'server') return 8
+    if (previewTeamCountOverride.value !== null) return previewTeamCountOverride.value
+    return teamSettingsReady.value && serverTeamCount.value > 0 ? serverTeamCount.value : 2
+  })
+  const previewUsers = computed(() => buildPreviewUsers(previewTeamCount.value))
+  const previewTeamScores = computed(() =>
+    currentDefinition.value?.teamMode === 'fixed2' ? buildPreviewTeamScores() : {}
+  )
 
   // エディターでは、編集中のデータのキャラクターを使う
   const characterLookup = useCharacterLookup()
   const teamCharacters = computed(() => resolveTeamCharacters(board.value.characters, characterLookup))
 
   // 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
-  const currentDefinition = computed(() => getUserBoardComponent(board.value.component))
   const componentOptions = computed(() => {
     const options: Record<string, { label: string; invalid?: boolean }> = {}
     const currentId = board.value.component
@@ -134,7 +154,12 @@
   })
 
   // ---- characters 更新 ----
-  const characterSlots = computed(() => Array.from({ length: board.value.teamCount }, (_, index) => index))
+  // 枠数はサーバーのチーム数に合わせる (読み込み前は出さない。2 チーム固定の表示は 2 枠)
+  const characterSlotCount = computed(() => {
+    if (!teamSettingsReady.value) return 0
+    return currentDefinition.value?.teamMode === 'fixed2' ? 2 : serverTeamCount.value
+  })
+  const characterSlots = computed(() => Array.from({ length: characterSlotCount.value }, (_, index) => index))
   const characterAt = (index: number) => board.value.characters[index] ?? UserBoardCharacterSchema.parse({})
 
   // 指定の番号まで空で埋めて、その番号だけ差し替える

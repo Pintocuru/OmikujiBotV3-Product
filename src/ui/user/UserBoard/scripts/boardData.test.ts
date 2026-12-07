@@ -233,6 +233,17 @@ describe('buildPreviewUsers', () => {
     expect(bars).toHaveLength(8)
     expect(bars.every((b) => b.memberCount > 0)).toBe(true)
   })
+
+  it('指定したチーム数だけ、TEAM_COLOR_ORDER の先頭色に割り当てる', () => {
+    const users = buildPreviewUsers(2)
+    expect(new Set(users.map((u) => u.team))).toEqual(new Set(TEAM_COLOR_ORDER.slice(0, 2)))
+    expect(buildTeamBars(users, 2)).toHaveLength(2)
+  })
+
+  it('チーム数 0 では全員チームなし。範囲外の数は 0〜8 に丸める', () => {
+    expect(buildPreviewUsers(0).every((u) => u.team === null)).toBe(true)
+    expect(new Set(buildPreviewUsers(99).map((u) => u.team))).toEqual(new Set(TEAM_COLOR_ORDER))
+  })
 })
 
 describe('buildTeamBars: チーム自体の得点 (teamScores)', () => {
