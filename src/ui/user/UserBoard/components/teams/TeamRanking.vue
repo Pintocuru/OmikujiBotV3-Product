@@ -34,6 +34,7 @@
           <div
             v-for="row in rankingRows(bar.team)"
             :key="row.user.userId"
+            data-real-row
             class="flex min-h-9 items-center gap-1 rounded-lg p-1"
             :style="getRowStyle(row.rank, row.user.userId)"
           >
@@ -163,7 +164,14 @@
     scrollTimer = setInterval(() => {
       const now = Date.now()
       root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
-        const maxScroll = area.scrollHeight - area.clientHeight
+        // スクロール範囲は実メンバー行の末尾まで。プレースホルダ行 (limit に足りない分の高さ確保) は
+        // スクロール対象にしない (メンバーが少ないチームが、空の行を延々とスクロールしないようにする)
+        const realRows = area.querySelectorAll<HTMLElement>('[data-real-row]')
+        const lastRealRow = realRows[realRows.length - 1]
+        const inner = area.firstElementChild
+        const realHeight =
+          lastRealRow && inner ? lastRealRow.getBoundingClientRect().bottom - inner.getBoundingClientRect().top : 0
+        const maxScroll = Math.max(0, realHeight - area.clientHeight)
         if (maxScroll <= 1) {
           scrollPositions.set(area, 0)
           area.scrollTop = 0
