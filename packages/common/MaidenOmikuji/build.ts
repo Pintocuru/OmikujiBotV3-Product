@@ -15,7 +15,10 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withEditor: true,
     jsonFileName: 'MaidenOmikuji.json',
-    extraFiles: [{ from: 'assets/images/2026-Q4/MaidenOmikuji/', to: 'images/MaidenOmikuji/' }],
+    extraFiles: [
+      { from: 'assets/images/2026-Q4/MaidenOmikuji/', to: 'images/MaidenOmikuji/' },
+      { from: 'products/packages/common/MaidenOmikuji/sounds/MaidenOmikuji/', to: 'sounds/MaidenOmikuji/' },
+    ],
   },
 ]
 

@@ -28,6 +28,7 @@ const extraFiles = [
   { from: 'packages/HondaJanken/images/honda/', to: 'images/honda/' },
   // 巫女さん
   { from: 'products/packages/common/MaidenOmikuji/images/omikuji/', to: 'images/omikuji/' },
+  { from: 'products/packages/common/MaidenOmikuji/sounds/MaidenOmikuji/', to: 'sounds/MaidenOmikuji/' },
 ]
 
 const VARIANTS: PackageVariant[] = [
