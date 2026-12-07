@@ -11,25 +11,35 @@
             width: `${bar.ratio * 100}%`,
             backgroundColor: teamColor(bar.team),
             color: teamContentColor(bar.team),
+            ...(isWinner(bar.team) ? winnerRowStyle() : {}),
           }"
         >
           <span class="whitespace-nowrap">{{ formatScore(bar.totalScore) }}</span>
         </div>
       </div>
       <span class="w-12 shrink-0 text-right text-sm">{{ bar.memberCount }}人</span>
+      <!-- 優勝バッジ -->
+      <WinnerBadge v-if="isWinner(bar.team)" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import type { UserStatsRecord } from '@/types/api'
+  import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildTeamBars } from '../../scripts/boardData'
-  import { boardRootStyle, mix, teamColor, teamContentColor } from '../../parts/boardStyle'
+  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRowStyle } from '../../parts/boardStyle'
+  import WinnerBadge from '../../parts/WinnerBadge.vue'
 
-  const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
+  const props = withDefaults(
+    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
+    { winner: null }
+  )
 
-  const bars = computed(() => buildTeamBars(props.users))
+  const bars = computed(() =>
+    buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : [])
+  )
+  const isWinner = (team: UserStatsRecord['team']) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 </script>

@@ -192,6 +192,9 @@ export const uiComponentMessages = {
         label: 'チーム別ランキング',
         description: 'チームの合計得点と、チームごとの個人ランキングを表示します',
       },
+      winner: {
+        label: '優勝'
+      },
     },
     labelMaker: {
       userList: {

@@ -11,7 +11,7 @@
         v-for="row in rows"
         :key="row.user.userId"
         class="flex items-center gap-1.5 rounded-lg p-1 transition-all"
-        :style="getRowStyle(row.rank)"
+        :style="getRowStyle(row.rank, row.user.userId)"
       >
         <!-- 順位 -->
         <div
@@ -32,6 +32,9 @@
 
         <!-- 名前 -->
         <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ row.user.userName }}</span>
+
+        <!-- 優勝バッジ -->
+        <WinnerBadge v-if="isWinner(row.user.userId)" />
 
         <!-- 得点 -->
         <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle">
@@ -61,13 +64,16 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import type { UserStatsRecord } from '@/types/api'
+  import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildRanking } from '../../scripts/boardData'
-  import { boardRootStyle, mix, teamColor } from '../../parts/boardStyle'
+  import { boardRootStyle, mix, teamColor, winnerRowStyle } from '../../parts/boardStyle'
   import UserAvatar from '../../parts/UserAvatar.vue'
+  import WinnerBadge from '../../parts/WinnerBadge.vue'
 
-  const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
+  const props = withDefaults(defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(), {
+    winner: null,
+  })
 
   const rows = computed(() => buildRanking(props.users, props.settings.limit))
   const emptyRanks = computed(() =>
@@ -76,9 +82,13 @@
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
+  // 優勝ユーザーの行は、金色のリングで強調する (優勝でない行は通常表示のまま)
+  const isWinner = (userId: string) => props.winner?.userId === userId
+
   // 上位3位の行の背景(accent の濃淡で表現)
   const RANK_ROW_ALPHA = [70, 45, 25] as const
-  const getRowStyle = (rank: number) => {
+  const getRowStyle = (rank: number, userId?: string) => {
+    if (userId && isWinner(userId)) return winnerRowStyle()
     const alpha = RANK_ROW_ALPHA[rank - 1]
     return alpha ? { backgroundColor: mix('var(--rk-accent)', alpha) } : {}
   }

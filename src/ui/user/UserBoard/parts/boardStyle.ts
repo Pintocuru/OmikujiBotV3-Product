@@ -19,3 +19,14 @@ export const mix = (color: string, percent: number) => `color-mix(in srgb, ${col
 /** チーム色 (DaisyUI のテーマ色) */
 export const teamColor = (team: DaisyUIColorType) => `var(--color-${team})`
 export const teamContentColor = (team: DaisyUIColorType) => `var(--color-${team}-content)`
+
+/** 優勝の強調 (金色のリングと影。優勝でない側は、通常表示のまま) */
+export const winnerRingStyle = () => ({
+  boxShadow: '0 0 0 3px rgba(250, 204, 21, 0.9), 0 0 18px rgba(250, 204, 21, 0.45)',
+})
+
+/** 優勝の強調 (行ごと。リングに加えて、うっすら金色の背景を重ねる) */
+export const winnerRowStyle = () => ({
+  ...winnerRingStyle(),
+  backgroundColor: 'rgba(250, 204, 21, 0.12)',
+})

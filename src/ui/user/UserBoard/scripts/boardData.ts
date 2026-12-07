@@ -37,7 +37,10 @@ export interface TeamBar {
  * チーム合計: チームが割り当てられたユーザーの得点を、チームごとに足す (合計が高い順)
  * マイナスの合計や、0 点のチームも、バーが見えるよう ratio の下限を設ける
  */
-export function buildTeamBars(users: UserStatsRecord[]): TeamBar[] {
+export function buildTeamBars(
+  users: UserStatsRecord[],
+  extraTeams: readonly DaisyUIColorType[] = []
+): TeamBar[] {
   const map = new Map<DaisyUIColorType, { totalScore: number; memberCount: number }>()
   for (const user of users) {
     if (user.team === null) continue
@@ -46,6 +49,9 @@ export function buildTeamBars(users: UserStatsRecord[]): TeamBar[] {
     total.memberCount += 1
     map.set(user.team, total)
   }
+
+  // 優勝チームが表示対象に含まれないときは、メンバー 0 人で加える (宣言したチームが画面に出ない事態を避ける)
+  for (const team of extraTeams) if (!map.has(team)) map.set(team, { totalScore: 0, memberCount: 0 })
 
   const bars = [...map].map(([team, total]) => ({ team, ...total }))
   bars.sort((a, b) => b.totalScore - a.totalScore || a.team.localeCompare(b.team))

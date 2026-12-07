@@ -16,9 +16,15 @@
       <!-- チーム合計得点: スクロール領域の外に固定 -->
       <header
         class="flex shrink-0 items-center justify-between gap-2 rounded-lg px-2 py-1.5"
-        :style="{ backgroundColor: teamColor(bar.team), color: teamContentColor(bar.team) }"
+        :style="{
+          backgroundColor: teamColor(bar.team),
+          color: teamContentColor(bar.team),
+          ...(isWinnerTeam(bar.team) ? winnerRingStyle() : {}),
+        }"
       >
         <span class="min-w-0 truncate text-sm font-bold">{{ bar.team }}</span>
+        <!-- 優勝バッジ -->
+        <WinnerBadge v-if="isWinnerTeam(bar.team)" />
         <span class="shrink-0 text-lg leading-none font-bold">{{ formatScore(bar.totalScore) }}</span>
       </header>
 
@@ -34,7 +40,7 @@
               v-for="row in rankingRows(bar.team)"
               :key="row.user.userId"
               class="flex min-h-9 items-center gap-1 rounded-lg p-1"
-              :style="getRowStyle(row.rank)"
+              :style="getRowStyle(row.rank, row.user.userId)"
             >
               <div
                 class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold"
@@ -46,6 +52,8 @@
               <span class="min-w-0 grow truncate text-sm font-bold" :style="{ color: 'var(--rk-name)' }">
                 {{ row.user.userName }}
               </span>
+              <!-- 優勝バッジ -->
+              <WinnerBadge v-if="isWinnerUser(row.user.userId)" />
               <span
                 class="shrink-0 rounded-md px-1.5 py-1 text-sm font-bold"
                 :style="scoreBadgeStyle"
@@ -79,16 +87,23 @@
 
 <script setup lang="ts">
   import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-  import type { UserStatsRecord } from '@/types/api'
+  import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildRanking, buildTeamBars } from '../../scripts/boardData'
-  import { boardRootStyle, mix, teamColor, teamContentColor } from '../../parts/boardStyle'
+  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
   import UserAvatar from '../../parts/UserAvatar.vue'
+  import WinnerBadge from '../../parts/WinnerBadge.vue'
 
-  const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
+  const props = withDefaults(
+    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
+    { winner: null }
+  )
 
   const root = ref<HTMLElement | null>(null)
-  const teams = computed(() => buildTeamBars(props.users).slice(0, props.settings.teamCount))
+  // 優勝チームが表示対象 (先頭 teamCount 色) に含まれないときは、表示対象に加える
+  const teams = computed(() =>
+    buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : []).slice(0, props.settings.teamCount)
+  )
   const emptyRanks = computed(() => Array.from({ length: props.settings.limit }, (_, index) => index + 1))
   const teamAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount})`)
   const rankingAreaMaxHeight = computed(() => `calc(80vh / ${props.settings.teamCount} - 3rem)`)
@@ -101,8 +116,13 @@
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
+  // 優勝の強調 (チームの見出しと、優勝ユーザーの行)
+  const isWinnerTeam = (team: UserStatsRecord['team']) => props.winner?.team === team
+  const isWinnerUser = (userId: string) => props.winner?.userId === userId
+
   const RANK_ROW_ALPHA = [70, 45, 25] as const
-  const getRowStyle = (rank: number) => {
+  const getRowStyle = (rank: number, userId?: string) => {
+    if (userId && isWinnerUser(userId)) return winnerRingStyle()
     const alpha = RANK_ROW_ALPHA[rank - 1]
     return alpha ? { backgroundColor: mix('var(--rk-accent)', alpha) } : {}
   }

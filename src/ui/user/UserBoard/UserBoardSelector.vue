@@ -1,7 +1,7 @@
 <!-- products/src/ui/user/UserBoard/UserBoardSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
-    <component :is="currentComponent" v-if="currentComponent" :users="users" :settings="settings" />
+    <component :is="currentComponent" v-if="currentComponent" :users="users" :winner="winner" :settings="settings" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>
@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
-  import type { UserStatsRecord } from '@/types/api'
+  import type { UserStatsRecord, WinnerType } from '@/types/api'
   import { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import type { UserBoardType } from '@product/types/ui'
@@ -22,6 +22,7 @@
       users: UserStatsRecord[]
       settings: UserBoardType
       fontFamily?: FontFamilyType
+      winner?: WinnerType | null
       editorPreview?: boolean
     }>(),
     { editorPreview: false }

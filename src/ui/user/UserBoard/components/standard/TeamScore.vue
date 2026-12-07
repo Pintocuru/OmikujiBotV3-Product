@@ -12,8 +12,11 @@
         color: teamContentColor(bar.team),
         '--tw-ring-color': 'var(--rk-accent)',
         '--tw-ring-offset-color': 'var(--rk-bg)',
+        ...(isWinner(bar.team) ? winnerRingStyle() : {}),
       }"
     >
+      <!-- 優勝バッジ -->
+      <WinnerBadge v-if="isWinner(bar.team)" />
       <!-- 得点 -->
       <span class="text-4xl leading-none font-bold whitespace-nowrap">{{ formatScore(bar.totalScore) }}</span>
       <!-- 人数 -->
@@ -24,14 +27,21 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import type { UserStatsRecord } from '@/types/api'
+  import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildTeamBars, type TeamBar } from '../../scripts/boardData'
-  import { boardRootStyle, teamColor, teamContentColor } from '../../parts/boardStyle'
+  import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
+  import WinnerBadge from '../../parts/WinnerBadge.vue'
 
-  const props = defineProps<{ users: UserStatsRecord[]; settings: UserBoardType }>()
+  const props = withDefaults(
+    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
+    { winner: null }
+  )
 
-  const bars = computed(() => buildTeamBars(props.users))
+  const bars = computed(() =>
+    buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : [])
+  )
+  const isWinner = (bar: TeamBar) => props.winner?.team === bar.team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
   // 1位のチーム (得点が 0 以下のときは、だれも強調しない。同点は、すべて強調する)
