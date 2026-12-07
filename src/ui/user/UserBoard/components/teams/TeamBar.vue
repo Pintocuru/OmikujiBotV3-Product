@@ -1,10 +1,10 @@
 <!-- products/src/ui/user/UserBoard/components/teams/TeamBar.vue -->
 <!-- チームの得点の割合 (積み上げ割合バー 1 本 + チーム別の一覧) -->
 <template>
-  <div class="flex flex-col gap-3 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">
+  <div class="flex flex-col gap-3 rounded-2xl shadow-xl" :style="boardRootStyle(settings)">
     <!-- 積み上げ割合バー: 区間の幅は割合に比例 (最小幅あり) -->
     <div
-      class="flex h-10 w-full gap-0.5 overflow-hidden rounded-lg"
+      class="flex h-5 w-full gap-0.5 overflow-hidden rounded-lg"
       :style="{ backgroundColor: mix('var(--rk-text)', 12) }"
     >
       <div
@@ -20,32 +20,6 @@
         }"
       >
         <span v-if="showSegmentScore(bar.share)" class="px-1 whitespace-nowrap">{{ formatScore(bar.totalScore) }}</span>
-      </div>
-    </div>
-
-    <!-- チーム別の一覧: 優勝バッジの分は、常に幅を確保して行の高さを変えない -->
-    <div class="flex flex-col gap-1">
-      <div
-        v-for="bar in bars"
-        :key="bar.team"
-        class="flex h-9 items-center gap-2 rounded-lg px-2"
-        :style="isWinner(bar.team) ? winnerRowStyle() : {}"
-      >
-        <span
-          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
-          :style="{ backgroundColor: teamColor(bar.team), color: teamContentColor(bar.team) }"
-        >
-          <component :is="teamIcon(bar.team)" class="h-4 w-4" aria-hidden="true" />
-        </span>
-        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{
-          teamName(bar.team)
-        }}</span>
-        <span class="shrink-0 text-lg font-bold whitespace-nowrap tabular-nums">{{ formatScore(bar.totalScore) }}</span>
-        <span class="w-16 shrink-0 text-right text-sm tabular-nums">{{ formatShare(bar.share) }}</span>
-        <span class="w-12 shrink-0 text-right text-sm tabular-nums">{{ bar.memberCount }}人</span>
-        <span class="flex w-16 shrink-0 justify-end">
-          <WinnerBadge v-if="isWinner(bar.team)" />
-        </span>
       </div>
     </div>
   </div>
