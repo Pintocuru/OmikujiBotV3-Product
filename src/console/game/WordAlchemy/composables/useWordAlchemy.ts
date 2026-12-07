@@ -4,7 +4,7 @@ import { onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vu
 import { nanoid } from 'nanoid'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { createStreamId } from '@/console/common/scripts/streamId'
+import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { createMockUserPool, pickTestComment, type MockUserPool } from '@/common/MockUser'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
