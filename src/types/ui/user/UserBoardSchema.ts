@@ -13,6 +13,7 @@ import { z } from 'zod'
 export const boardComponentSets = {
   standard: ['ranking'],
   teams: ['teamBar', 'teamScore', 'teamRanking'],
+  battle: ['battleBar', 'battleVersus'],
 } as const
 
 export type BoardComponentSets = typeof boardComponentSets
