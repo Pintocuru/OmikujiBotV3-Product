@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import { createStreamId } from '@/console/common/scripts/streamId'
+import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { createMockUserPool, pickTestComment, type MockUserPool } from '@/common/MockUser'
