@@ -3,9 +3,25 @@ import type { BoardComponentOf } from '@product/types/ui'
 import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
 
 /**
- * UserBoard チーム別ランキングセット
+ * UserBoard チームセット (チームの得点・チーム別ランキング)
  */
 const teamsComponents = {
+  teamBar: {
+    labelKey: 'uiComponents.userBoard.teamBar.label',
+    descriptionKey: 'uiComponents.userBoard.teamBar.description',
+    hasLimit: false,
+    hasTeamCount: true,
+    hasTeamCharacters: false,
+    loader: () => import('./TeamBar.vue'),
+  },
+  teamScore: {
+    labelKey: 'uiComponents.userBoard.teamScore.label',
+    descriptionKey: 'uiComponents.userBoard.teamScore.description',
+    hasLimit: false,
+    hasTeamCount: true,
+    hasTeamCharacters: false,
+    loader: () => import('./TeamScore.vue'),
+  },
   teamRanking: {
     labelKey: 'uiComponents.userBoard.teamRanking.label',
     descriptionKey: 'uiComponents.userBoard.teamRanking.description',

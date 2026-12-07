@@ -8,11 +8,11 @@ import { z } from 'zod'
  * LiveConsole で操作した、ユーザーの得点・チームを表示する
  */
 // UserBoard のコンポーネントセット
-// - standard: 個人ランキング・チーム得点
-// - teams: チームごとの合計得点と個人ランキング
+// - standard: 個人ランキング
+// - teams: チームの得点・チーム別ランキング
 export const boardComponentSets = {
-  standard: ['ranking', 'teamBar', 'teamScore'],
-  teams: ['teamRanking'],
+  standard: ['ranking'],
+  teams: ['teamBar', 'teamScore', 'teamRanking'],
 } as const
 
 export type BoardComponentSets = typeof boardComponentSets

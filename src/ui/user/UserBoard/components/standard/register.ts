@@ -3,7 +3,7 @@ import type { BoardComponentOf } from '@product/types/ui'
 import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
 
 /**
- * UserBoard 標準セット
+ * UserBoard 標準セット (個人ランキング)
  */
 const standardComponents = {
   ranking: {
@@ -13,22 +13,6 @@ const standardComponents = {
     hasTeamCount: false,
     hasTeamCharacters: false,
     loader: () => import('./Ranking.vue'),
-  },
-  teamBar: {
-    labelKey: 'uiComponents.userBoard.teamBar.label',
-    descriptionKey: 'uiComponents.userBoard.teamBar.description',
-    hasLimit: false,
-    hasTeamCount: true,
-    hasTeamCharacters: false,
-    loader: () => import('./TeamBar.vue'),
-  },
-  teamScore: {
-    labelKey: 'uiComponents.userBoard.teamScore.label',
-    descriptionKey: 'uiComponents.userBoard.teamScore.description',
-    hasLimit: false,
-    hasTeamCount: true,
-    hasTeamCharacters: false,
-    loader: () => import('./TeamScore.vue'),
   },
 } satisfies Record<BoardComponentOf<'standard'>, UserBoardComponent>
 
