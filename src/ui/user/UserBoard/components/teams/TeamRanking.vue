@@ -1,3 +1,4 @@
+<!-- products/src/ui/user/UserBoard/components/teams/TeamRanking.vue -->
 <!-- チーム別の合計得点と、チームごとの個人ランキング -->
 <template>
   <div

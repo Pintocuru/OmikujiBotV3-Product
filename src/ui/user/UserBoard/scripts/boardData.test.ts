@@ -2,7 +2,17 @@
 import { describe, expect, it } from 'vitest'
 import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import { buildPlaceholderRanks, buildPreviewUsers, buildRanking, buildTeamBars, formatShare, pickAvatarMembers, scoreFontClass, selectRankingRows, showSegmentScore } from './boardData'
+import {
+  buildPlaceholderRanks,
+  buildPreviewUsers,
+  buildRanking,
+  buildTeamBars,
+  formatShare,
+  pickAvatarMembers,
+  scoreFontClass,
+  selectRankingRows,
+  showSegmentScore,
+} from './boardData'
 
 const user = (userId: string, score = 0, team: DaisyUIColorType | null = null, userName = userId): UserStatsRecord =>
   ({ userId, userName, score, team }) as UserStatsRecord
@@ -117,10 +127,7 @@ describe('buildTeamBars', () => {
   })
 
   it('members は得点の高い順、同点は名前順', () => {
-    const [bar] = buildTeamBars(
-      [user('1', 1, 'error', 'b'), user('2', 9, 'error', 'c'), user('3', 1, 'error', 'a')],
-      1
-    )
+    const [bar] = buildTeamBars([user('1', 1, 'error', 'b'), user('2', 9, 'error', 'c'), user('3', 1, 'error', 'a')], 1)
     expect(bar.members.map((m) => m.userName)).toEqual(['c', 'a', 'b'])
     expect(bar.totalScore).toBe(11)
     expect(bar.memberCount).toBe(3)
@@ -230,12 +237,7 @@ describe('buildPreviewUsers', () => {
 
 describe('buildTeamBars: チーム自体の得点 (teamScores)', () => {
   it('チーム合計はメンバーの合計 + チーム得点になる', () => {
-    const bars = buildTeamBars(
-      [user('a', 120, 'success')],
-      2,
-      [],
-      { success: 30 }
-    )
+    const bars = buildTeamBars([user('a', 120, 'success')], 2, [], { success: 30 })
     expect(bars.find((b) => b.team === 'success')?.totalScore).toBe(150)
   })
 

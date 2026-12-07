@@ -24,7 +24,13 @@ describe('useTeamScores', () => {
 
   it('appStore があるときは、userStatsSync.teamScores を返す (変わると追従する)', () => {
     const store = shallowReactive<{ current: Record<string, number> }>({ current: {} })
-    appStoreState.store = { userStatsSync: { get teamScores() { return store.current } } }
+    appStoreState.store = {
+      userStatsSync: {
+        get teamScores() {
+          return store.current
+        },
+      },
+    }
 
     const teamScores = useTeamScores()
     expect(teamScores.value).toEqual({})

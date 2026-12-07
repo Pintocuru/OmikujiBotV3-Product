@@ -3,7 +3,10 @@
 <template>
   <div class="flex flex-col gap-3 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">
     <!-- 積み上げ割合バー: 区間の幅は割合に比例 (最小幅あり) -->
-    <div class="flex h-10 w-full gap-0.5 overflow-hidden rounded-lg" :style="{ backgroundColor: mix('var(--rk-text)', 12) }">
+    <div
+      class="flex h-10 w-full gap-0.5 overflow-hidden rounded-lg"
+      :style="{ backgroundColor: mix('var(--rk-text)', 12) }"
+    >
       <div
         v-for="bar in bars"
         :key="bar.team"
@@ -34,7 +37,9 @@
         >
           <component :is="teamIcon(bar.team)" class="h-4 w-4" aria-hidden="true" />
         </span>
-        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ teamName(bar.team) }}</span>
+        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{
+          teamName(bar.team)
+        }}</span>
         <span class="shrink-0 text-lg font-bold whitespace-nowrap tabular-nums">{{ formatScore(bar.totalScore) }}</span>
         <span class="w-16 shrink-0 text-right text-sm tabular-nums">{{ formatShare(bar.share) }}</span>
         <span class="w-12 shrink-0 text-right text-sm tabular-nums">{{ bar.memberCount }}人</span>
@@ -50,12 +55,7 @@
   import { computed } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
-  import {
-    buildTeamBars,
-    formatShare,
-    SEGMENT_MIN_WIDTH_PERCENT,
-    showSegmentScore,
-  } from '../../scripts/boardData'
+  import { buildTeamBars, formatShare, SEGMENT_MIN_WIDTH_PERCENT, showSegmentScore } from '../../scripts/boardData'
   import { useTeamNames } from '../../composables/useTeamNames'
   import { boardRootStyle, mix, teamColor, teamContentColor, winnerRowStyle } from '../../parts/boardStyle'
   import { teamIcon } from '../../parts/teamIcons'
@@ -73,7 +73,12 @@
 
   const { teamName } = useTeamNames()
   const bars = computed(() =>
-    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
+    buildTeamBars(
+      props.users,
+      props.settings.teamCount,
+      props.winner?.team ? [props.winner.team] : [],
+      props.teamScores
+    )
   )
   const isWinner = (team: UserStatsRecord['team']) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })

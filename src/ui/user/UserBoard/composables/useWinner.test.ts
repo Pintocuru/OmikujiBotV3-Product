@@ -25,7 +25,13 @@ describe('useWinner', () => {
   it('appStore があるときは、userStatsSync.winner を返す (変わると追従する)', () => {
     const winnerValue = { team: 'success', userId: null, declaredAt: 1000 }
     const store = shallowReactive<{ current: typeof winnerValue | null }>({ current: null })
-    appStoreState.store = { userStatsSync: { get winner() { return store.current } } }
+    appStoreState.store = {
+      userStatsSync: {
+        get winner() {
+          return store.current
+        },
+      },
+    }
 
     const winner = useWinner()
     expect(winner.value).toBeNull()

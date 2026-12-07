@@ -22,9 +22,9 @@ export default [
   /**
    * Common
    */
-  // GreedyChocolate,
+  GreedyChocolate,
   // CookieCounterPetit,
-  UserBoardRanking,
+  // UserBoardRanking,
 
   /**
    * WIP

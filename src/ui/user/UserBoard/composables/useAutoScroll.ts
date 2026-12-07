@@ -1,3 +1,4 @@
+// products/src/ui/user/UserBoard/composables/useAutoScroll.ts
 import { nextTick, onBeforeUnmount, onMounted, type Ref } from 'vue'
 
 // はみ出すランキングだけを、上から下・下から上へゆっくり往復させる

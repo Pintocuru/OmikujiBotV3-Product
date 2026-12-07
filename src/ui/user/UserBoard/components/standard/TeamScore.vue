@@ -77,7 +77,12 @@
   )
 
   const bars = computed(() =>
-    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
+    buildTeamBars(
+      props.users,
+      props.settings.teamCount,
+      props.winner?.team ? [props.winner.team] : [],
+      props.teamScores
+    )
   )
   const isWinner = (team: DaisyUIColorType) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })

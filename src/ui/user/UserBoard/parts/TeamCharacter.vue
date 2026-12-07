@@ -11,7 +11,12 @@
   <span
     v-else
     class="inline-block shrink-0 rounded-full"
-    :style="{ width: `${dotSize}px`, height: `${dotSize}px`, margin: `${(size - dotSize) / 2}px`, backgroundColor: teamColor(team) }"
+    :style="{
+      width: `${dotSize}px`,
+      height: `${dotSize}px`,
+      margin: `${(size - dotSize) / 2}px`,
+      backgroundColor: teamColor(team),
+    }"
     aria-hidden="true"
   />
 </template>

@@ -34,7 +34,10 @@ describe('resolveTeamCharacters', () => {
   })
 
   it('8 件目 (neutral) まで割り当てる', () => {
-    const map = resolveTeamCharacters(Array.from({ length: 8 }, (_, i) => setting(`k${i}`)), resolver)
+    const map = resolveTeamCharacters(
+      Array.from({ length: 8 }, (_, i) => setting(`k${i}`)),
+      resolver
+    )
     expect(map.neutral?.key).toBe('k7')
   })
 })

@@ -27,7 +27,9 @@
         />
 
         <!-- 名前 -->
-        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ row.user.userName }}</span>
+        <span class="min-w-0 grow truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{
+          row.user.userName
+        }}</span>
 
         <!-- 優勝バッジ -->
         <WinnerBadge v-if="isWinner(row.user.userId)" />
@@ -66,17 +68,16 @@
   import UserAvatar from '../../parts/UserAvatar.vue'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
-  const props = withDefaults(defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(), {
-    winner: null,
-  })
+  const props = withDefaults(
+    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
+    {
+      winner: null,
+    }
+  )
 
   // 圏外の優勝者を末尾に足せるよう、切り捨てなしの順位から表示行を選ぶ
   const rows = computed(() =>
-    selectRankingRows(
-      buildRanking(props.users, Number.POSITIVE_INFINITY),
-      props.settings.limit,
-      props.winner?.userId
-    )
+    selectRankingRows(buildRanking(props.users, Number.POSITIVE_INFINITY), props.settings.limit, props.winner?.userId)
   )
   const emptyRanks = computed(() => buildPlaceholderRanks(rows.value.length, props.settings.limit))
 
