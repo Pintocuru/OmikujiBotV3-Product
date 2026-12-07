@@ -3,6 +3,8 @@
 export const uiSettingsCore = {
   uiSettings: {
     common: {
+      characterSlots: { summary: '設定済み {count} / {total}', edit: '設定', close: '閉じる' },
+
       color: {
         label: 'カラー設定',
         description: '表示カラー',

@@ -48,20 +48,14 @@
   </SettingItem>
 
   <!-- チームのキャラクター(チーム色の順に割り当て。未設定のチームは色ドット) -->
-  <div v-if="currentDefinition?.hasTeamCharacters" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-    <SettingItem
-      v-for="index in characterSlots"
-      :key="index"
-      :label="t('uiSettings.userBoard.character.label', { n: index + 1 })"
-      layout="vertical"
-    >
-      <CharacterIconPicker
-        :character-key="characterAt(index).characterKey"
-        :icon-key="characterAt(index).iconKey"
-        @select="(payload) => setCharacter(index, payload)"
-      />
-    </SettingItem>
-  </div>
+  <CharacterSlotsDialog
+    v-if="currentDefinition?.hasTeamCharacters && characterSlotCount > 0"
+    class="mt-4"
+    :title="t('uiSettings.userBoard.character.title')"
+    :characters="characterSlots.map(characterAt)"
+    :slot-label="(n) => t('uiSettings.userBoard.character.label', { n })"
+    @select="setCharacter"
+  />
 
   <!-- 表示件数 -->
   <SettingItem
@@ -92,7 +86,7 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
-  import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
+  import CharacterSlotsDialog from '@product/ui/common/CharacterSlotsDialog.vue'
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'

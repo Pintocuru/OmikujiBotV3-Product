@@ -25,20 +25,14 @@
   <CounterColorEditor :colors="cookieCounter.color" @update:colors="(v) => updateField('color', v)" />
 
   <!-- キャラクター指定（maxCharacters が 1 以上のコンポーネントのみ。リセットで未選択に戻る） -->
-  <div v-if="characterSlots.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-    <SettingItem
-      v-for="index in characterSlots"
-      :key="index"
-      :label="t('uiSettings.cookieCounter.character.label', { n: index + 1 })"
-      layout="vertical"
-    >
-      <CharacterIconPicker
-        :character-key="characterAt(index).characterKey"
-        :icon-key="characterAt(index).iconKey"
-        @select="(payload) => setCharacter(index, payload)"
-      />
-    </SettingItem>
-  </div>
+  <CharacterSlotsDialog
+    v-if="characterSlots.length > 0"
+    class="mt-4"
+    :title="t('uiSettings.cookieCounter.character.title')"
+    :characters="characterSlots.map(characterAt)"
+    :slot-label="(n) => t('uiSettings.cookieCounter.character.label', { n })"
+    @select="setCharacter"
+  />
 </template>
 
 <script setup lang="ts">
@@ -56,12 +50,12 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CounterColorEditor from './CounterColorEditor.vue'
-  import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
+
+  import CharacterSlotsDialog from '@product/ui/common/CharacterSlotsDialog.vue'
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
 
   import CounterSelectorPanel from './CounterSelector/CounterSelectorPanel.vue'
   import type { CounterItem } from './CounterSelector/counterTypes'
-  import SettingItem from '@/editor/parts/SettingItem.vue'
 
   const { data } = storeToRefs(useOmikujiStore())
   const { t } = useI18n()
