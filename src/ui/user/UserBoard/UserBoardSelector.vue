@@ -1,7 +1,7 @@
 <!-- products/src/ui/user/UserBoard/UserBoardSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
-    <component :is="currentComponent" v-if="currentComponent" :users="users" :winner="winner" :settings="settings" />
+    <component :is="currentComponent" v-if="currentComponent" :users="users" :winner="winner" :teamScores="teamScores" :settings="settings" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>
@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
   import { computed, provide, shallowRef, watch, type Component } from 'vue'
-  import type { UserStatsRecord, WinnerType } from '@/types/api'
+  import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import type { UserBoardType } from '@product/types/ui'
@@ -24,10 +24,11 @@ import { teamCharactersKey, type TeamCharacterMap } from './composables/teamChar
       settings: UserBoardType
       fontFamily?: FontFamilyType
       winner?: WinnerType | null
+      teamScores?: TeamScoresType // チーム自体の得点 (なければメンバー合計だけ)
       teamCharacters?: TeamCharacterMap // チームのキャラクター (解決済み)。なければ全チーム色ドット
       editorPreview?: boolean
     }>(),
-    { editorPreview: false, teamCharacters: () => ({}) }
+    { editorPreview: false, teamScores: () => ({}), teamCharacters: () => ({}) }
   )
 
   // 表示コンポーネントの props を増やさないよう、provide で渡す (TeamCharacter が受け取る)

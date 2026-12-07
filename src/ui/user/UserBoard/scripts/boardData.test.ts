@@ -227,3 +227,23 @@ describe('buildPreviewUsers', () => {
     expect(bars.every((b) => b.memberCount > 0)).toBe(true)
   })
 })
+
+describe('buildTeamBars: チーム自体の得点 (teamScores)', () => {
+  it('チーム合計はメンバーの合計 + チーム得点になる', () => {
+    const bars = buildTeamBars(
+      [user('a', 120, 'success')],
+      2,
+      [],
+      { success: 30 }
+    )
+    expect(bars.find((b) => b.team === 'success')?.totalScore).toBe(150)
+  })
+
+  it('メンバーがいなくてもチーム得点のあるチームは表示され、割合にも入る', () => {
+    const bars = buildTeamBars([user('a', 10, 'error')], 1, [], { success: 30 })
+    const success = bars.find((b) => b.team === 'success')
+    expect(success?.totalScore).toBe(30)
+    expect(success?.memberCount).toBe(0)
+    expect(success?.share).toBeCloseTo(30 / 40)
+  })
+})

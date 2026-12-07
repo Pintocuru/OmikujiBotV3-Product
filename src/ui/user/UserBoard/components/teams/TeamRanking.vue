@@ -81,7 +81,7 @@
 
 <script setup lang="ts">
   import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-  import type { UserStatsRecord, WinnerType } from '@/types/api'
+  import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '../../scripts/boardData'
   import { useTeamNames } from '../../composables/useTeamNames'
@@ -91,14 +91,19 @@
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
   const props = withDefaults(
-    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
-    { winner: null }
+    defineProps<{
+      users: UserStatsRecord[]
+      settings: UserBoardType
+      winner?: WinnerType | null
+      teamScores?: TeamScoresType
+    }>(),
+    { winner: null, teamScores: () => ({}) }
   )
 
   const root = ref<HTMLElement | null>(null)
   // 表示チーム = 先頭 teamCount 色 + メンバーがいる色 + 優勝チーム (teamCount は表示チーム数の下限)
   const teams = computed(() =>
-    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [])
+    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
   )
   const { teamName } = useTeamNames()
   // teamCount を超えてメンバーのいるチームがあっても、全チームが 80vh に収まるよう、表示チーム数で割る

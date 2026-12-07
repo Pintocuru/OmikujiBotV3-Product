@@ -1,7 +1,7 @@
 // products/src/ui/user/UserBoard/scripts/boardData.ts
 // ユーザーボードの表示データを作る (純粋関数)
 import { generateDummyUserStats } from '@/common/MockUser'
-import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
+import { TEAM_COLOR_ORDER, type TeamScoresType, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 
 const byName = (a: UserStatsRecord, b: UserStatsRecord) => a.userName.localeCompare(b.userName, 'ja')
@@ -51,14 +51,16 @@ export interface TeamBar {
 }
 
 /**
- * チーム合計: 表示するチームごとに、所属ユーザーの得点を足す
- * 表示チーム = TEAM_COLOR_ORDER の先頭 teamCount 色 + メンバーがいる色 + extraTeams (メンバー 0 人でも載せる)
+ * チーム合計: 表示するチームごとに、所属ユーザーの得点とチーム自体の得点 (teamScores) を足す
+ * (コンソールのチーム合計と同じ定義。チーム得点だけのチームも表示チームに入る)
+ * 表示チーム = TEAM_COLOR_ORDER の先頭 teamCount 色 + メンバーがいる色 + チーム得点がある色 + extraTeams
  * 並びは合計が高い順 (同点は TEAM_COLOR_ORDER の順)
  */
 export function buildTeamBars(
   users: UserStatsRecord[],
   teamCount: number,
-  extraTeams: readonly DaisyUIColorType[] = []
+  extraTeams: readonly DaisyUIColorType[] = [],
+  teamScores: TeamScoresType = {}
 ): TeamBar[] {
   const count = Math.min(Math.max(Math.trunc(teamCount) || 0, 0), TEAM_COLOR_ORDER.length)
   const teams = new Set<DaisyUIColorType>([...TEAM_COLOR_ORDER.slice(0, count), ...extraTeams])
@@ -75,11 +77,12 @@ export function buildTeamBars(
     const index = TEAM_COLOR_ORDER.indexOf(team)
     return index === -1 ? TEAM_COLOR_ORDER.length : index
   }
+  for (const team of Object.keys(teamScores) as DaisyUIColorType[]) teams.add(team)
   const bars = [...teams].map((team) => {
     const members = [...(membersOf.get(team) ?? [])].sort((a, b) => b.score - a.score || byName(a, b))
     return {
       team,
-      totalScore: members.reduce((sum, user) => sum + user.score, 0),
+      totalScore: members.reduce((sum, user) => sum + user.score, 0) + (teamScores[team] ?? 0),
       memberCount: members.length,
       members,
     }

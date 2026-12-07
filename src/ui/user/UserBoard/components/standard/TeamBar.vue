@@ -48,7 +48,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import type { UserStatsRecord, WinnerType } from '@/types/api'
+  import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import {
     buildTeamBars,
@@ -62,13 +62,18 @@
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
   const props = withDefaults(
-    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
-    { winner: null }
+    defineProps<{
+      users: UserStatsRecord[]
+      settings: UserBoardType
+      winner?: WinnerType | null
+      teamScores?: TeamScoresType
+    }>(),
+    { winner: null, teamScores: () => ({}) }
   )
 
   const { teamName } = useTeamNames()
   const bars = computed(() =>
-    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [])
+    buildTeamBars(props.users, props.settings.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
   )
   const isWinner = (team: UserStatsRecord['team']) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })

@@ -4,6 +4,7 @@
   <UserBoardSelector
     :users="users"
     :winner="winner"
+    :teamScores="teamScores"
     :settings="settings"
     :teamCharacters="teamCharacters"
     :fontFamily="appStore.data.ui.fontFamily"
@@ -18,11 +19,13 @@
   import UserBoardSelector from './UserBoardSelector.vue'
   import { resolveTeamCharacters } from './composables/teamCharacters'
   import { useUserStatsList } from './composables/useUserStatsList'
+  import { useTeamScores } from './composables/useTeamScores'
   import { useWinner } from './composables/useWinner'
 
   const appStore = useAppStore()
   const users = useUserStatsList()
   const winner = useWinner()
+  const teamScores = useTeamScores()
 
   const settings = computed(() => UserBoardSchema.parse(appStore.data.ui?.settings?.userBoard ?? {}))
 
