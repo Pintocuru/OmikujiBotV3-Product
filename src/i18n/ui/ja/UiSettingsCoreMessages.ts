@@ -29,7 +29,6 @@ export const uiSettingsCore = {
     userBoard: {
       previewTeamCount: {
         label: 'プレビュー用チーム数',
-        description: 'プレビューの見え方確認用(1〜8)。保存されません。実際のチーム数はコンソールのチーム設定に従います',
         zeroNote: 'コンソールのチーム数が0(チーム区分なし)のため、本番ではチーム表示は出ません',
       },
       character: {

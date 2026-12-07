@@ -11,6 +11,26 @@
       :fontFamily="fontFamily"
       editorPreview
     />
+    <!-- プレビュー用チーム数 (保存しない。本番のチーム数はコンソールのチーム設定が決める) -->
+    <template v-if="currentDefinition?.teamMode === 'server'" #hudLeft>
+      <div class="flex items-center gap-2">
+        <div class="text-xs text-white bg-black/50 px-1 rounded">
+          {{ t('uiSettings.userBoard.previewTeamCount.label') }} {{ previewTeamCount }}
+        </div>
+        <input
+          type="range"
+          min="1"
+          max="8"
+          step="1"
+          class="range range-xs w-24"
+          :value="previewTeamCount"
+          @input="(e) => (previewTeamCountOverride = Number((e.target as HTMLInputElement).value))"
+        />
+      </div>
+      <div v-if="teamSettingsReady && serverTeamCount === 0" class="text-xs text-white bg-black/50 px-1 rounded">
+        {{ t('uiSettings.userBoard.previewTeamCount.zeroNote') }}
+      </div>
+    </template>
   </HudPreview>
 
   <p class="text-sm opacity-70">{{ t('uiSettings.userBoard.liveConsoleNote') }}</p>
@@ -25,37 +45,6 @@
   <!-- カラー設定 -->
   <SettingItem labelKey="uiSettings.userBoard.color.label" descriptionKey="uiSettings.userBoard.color.description">
     <ColorPicker :modelValue="board.color" @update:modelValue="(val) => update('color', val)" />
-  </SettingItem>
-
-  <!-- プレビュー用チーム数 (保存しない。本番のチーム数はコンソールのチーム設定が決める) -->
-  <SettingItem
-    v-if="currentDefinition?.teamMode === 'server'"
-    labelKey="uiSettings.userBoard.previewTeamCount.label"
-    descriptionKey="uiSettings.userBoard.previewTeamCount.description"
-  >
-    <div class="flex items-center gap-2">
-      <input
-        type="range"
-        min="1"
-        max="8"
-        step="1"
-        class="range range-primary w-48"
-        :value="previewTeamCount"
-        @input="(e) => (previewTeamCountOverride = Number((e.target as HTMLInputElement).value))"
-      />
-      <input
-        type="number"
-        min="1"
-        max="8"
-        step="1"
-        class="input input-bordered w-16"
-        :value="previewTeamCount"
-        @input="(e) => (previewTeamCountOverride = Number((e.target as HTMLInputElement).value))"
-      />
-    </div>
-    <p v-if="teamSettingsReady && serverTeamCount === 0" class="mt-1 text-sm opacity-70">
-      {{ t('uiSettings.userBoard.previewTeamCount.zeroNote') }}
-    </p>
   </SettingItem>
 
   <!-- チームのキャラクター(チーム色の順に割り当て。未設定のチームは色ドット) -->
