@@ -2,12 +2,12 @@
 <template>
   <!-- 画像 -->
   <CharacterStage />
+  <!-- フキダシ -->
+  <CommentBubble />
   <!-- おみくじパネル -->
   <div class="h-screen w-full flex items-center justify-center">
     <KujibikiPanel />
   </div>
-  <!-- フキダシ -->
-  <CommentBubble />
 </template>
 
 <script setup lang="ts">

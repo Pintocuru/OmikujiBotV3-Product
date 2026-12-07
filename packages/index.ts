@@ -2,7 +2,7 @@
 // ビルドするパッケージの一覧。不要なものはコメントアウトして絞る
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import LifeHourglass from './2026-Q4/LifeHourglass/build'
-import MaidenOmikuji from './2026-Q4/MaidenOmikuji/build'
+import MaidenOmikuji from './common/MaidenOmikuji/build'
 import LiverBingo from './2026-Q4/LiverBingo/build'
 import BigBangFortune from './2026-Q4/BigBangFortune/build'
 import OshikuraChain from './wip/OshikuraChain/build'
