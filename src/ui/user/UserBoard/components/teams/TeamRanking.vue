@@ -29,7 +29,7 @@
       </header>
 
       <!-- 個人ランキング: 領域を超えた場合のみ自動スクロール -->
-      <div class="min-h-0 overflow-hidden">
+      <div class="min-h-0 overflow-hidden" data-team-scroll>
         <div class="flex flex-col gap-1 pt-1">
           <div
             v-for="row in rankingRows(bar.team)"
@@ -141,14 +141,18 @@
   }))
 
   // はみ出すランキングだけを、上から下・下から上へゆっくり往復させる
+  // scrollTop はブラウザ側で整数化されるため、1px 未満の刻みを scrollTop の読み書きで積むと 0 に戻り続けて動かない。
+  // 位置は JS 側で小数で積算し、scrollTop へ代入する (表示は整数化されても、位置は進む)
   let scrollTimer: ReturnType<typeof setInterval> | undefined
   const SCROLL_STEP = 0.45
   const TICK_MS = 30
   const TOP_PAUSE_MS = 1800
   const BOTTOM_PAUSE_MS = 1500
+  const scrollPositions = new Map<HTMLElement, number>()
 
   const resetScrollAreas = () => {
     root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
+      scrollPositions.set(area, 0)
       area.scrollTop = 0
       delete area.dataset.scrollMode
       delete area.dataset.pauseUntil
@@ -161,6 +165,7 @@
       root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
         const maxScroll = area.scrollHeight - area.clientHeight
         if (maxScroll <= 1) {
+          scrollPositions.set(area, 0)
           area.scrollTop = 0
           delete area.dataset.scrollMode
           return
@@ -178,8 +183,10 @@
           return
         }
         if (mode === 'down') {
-          area.scrollTop = Math.min(area.scrollTop + SCROLL_STEP, maxScroll)
-          if (area.scrollTop >= maxScroll) {
+          const pos = Math.min((scrollPositions.get(area) ?? area.scrollTop) + SCROLL_STEP, maxScroll)
+          scrollPositions.set(area, pos)
+          area.scrollTop = pos
+          if (pos >= maxScroll) {
             area.dataset.scrollMode = 'bottomPause'
             area.dataset.pauseUntil = String(now + BOTTOM_PAUSE_MS)
           }
@@ -190,8 +197,10 @@
           return
         }
 
-        area.scrollTop = Math.max(area.scrollTop - SCROLL_STEP, 0)
-        if (area.scrollTop <= 0) {
+        const pos = Math.max((scrollPositions.get(area) ?? area.scrollTop) - SCROLL_STEP, 0)
+        scrollPositions.set(area, pos)
+        area.scrollTop = pos
+        if (pos <= 0) {
           area.dataset.scrollMode = 'topPause'
           area.dataset.pauseUntil = String(now + TOP_PAUSE_MS)
         }
