@@ -29,6 +29,7 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
+  import type { DaisyUIColorType } from '@/types/core'
   import { buildTeamBars, type TeamBar } from '../../scripts/boardData'
   import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
@@ -41,7 +42,7 @@
   const bars = computed(() =>
     buildTeamBars(props.users, props.winner?.team ? [props.winner.team] : [])
   )
-  const isWinner = (bar: TeamBar) => props.winner?.team === bar.team
+  const isWinner = (team: DaisyUIColorType) => props.winner?.team === team
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
   // 1位のチーム (得点が 0 以下のときは、だれも強調しない。同点は、すべて強調する)
