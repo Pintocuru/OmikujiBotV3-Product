@@ -8,7 +8,7 @@ import type { WinnerType } from '@/types/api'
  * 優勝は LiveConsole の手動宣言なので、得点の値からは分からない。サーバーの応答 (winner) をそのまま使う
  * Editor プレビューでは appStore がないため、null を返す (useUserStatsList と同じ分岐)
  */
-export function useWinner(): { value: WinnerType | null } {
+export function useWinner() {
   try {
     const { userStatsSync } = useAppStore()
     return computed(() => userStatsSync.winner ?? null)
