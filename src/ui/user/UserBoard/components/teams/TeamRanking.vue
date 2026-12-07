@@ -1,4 +1,3 @@
-<!-- products/src/ui/user/UserBoard/components/teams/TeamRanking.vue -->
 <!-- チーム別の合計得点と、チームごとの個人ランキング -->
 <template>
   <div
@@ -77,10 +76,11 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '../../scripts/boardData'
+  import { useAutoScroll } from '../../composables/useAutoScroll'
   import { useTeamNames } from '../../composables/useTeamNames'
   import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
   import TeamCharacter from '../../parts/TeamCharacter.vue'
@@ -98,6 +98,8 @@
   )
 
   const root = ref<HTMLElement | null>(null)
+  const { reset: resetScrollAreas } = useAutoScroll(root)
+
   // 表示チーム = 先頭 teamCount 色 + メンバーがいる色 + 優勝チーム (teamCount は表示チーム数の下限)
   const teams = computed(() =>
     buildTeamBars(
@@ -108,9 +110,9 @@
     )
   )
   const { teamName } = useTeamNames()
-  // teamCount を超えてメンバーのいるチームがあっても、全チームが 80vh に収まるよう、表示チーム数で割る
+  // teamCount を超えてメンバーのいるチームがあっても、全チームが 85vh に収まるよう、表示チーム数で割る
   const areaCount = computed(() => Math.max(teams.value.length, 1))
-  const teamAreaMaxHeight = computed(() => `calc((80vh - 1rem - 0.5rem * ${areaCount.value - 1}) / ${areaCount.value})`)
+  const teamAreaMaxHeight = computed(() => `calc((85vh - 1rem - 0.5rem * ${areaCount.value - 1}) / ${areaCount.value})`)
 
   const rankingRows = (team: UserStatsRecord['team']) =>
     buildRanking(
@@ -141,91 +143,5 @@
     color: 'var(--rk-text)',
   }))
 
-  // はみ出すランキングだけを、上から下・下から上へゆっくり往復させる
-  // scrollTop はブラウザ側で整数化されるため、1px 未満の刻みを scrollTop の読み書きで積むと 0 に戻り続けて動かない。
-  // 位置は JS 側で小数で積算し、scrollTop へ代入する (表示は整数化されても、位置は進む)
-  let scrollTimer: ReturnType<typeof setInterval> | undefined
-  const SCROLL_STEP = 0.45
-  const TICK_MS = 30
-  const TOP_PAUSE_MS = 1800
-  const BOTTOM_PAUSE_MS = 1500
-  const scrollPositions = new Map<HTMLElement, number>()
-
-  const resetScrollAreas = () => {
-    root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
-      scrollPositions.set(area, 0)
-      area.scrollTop = 0
-      delete area.dataset.scrollMode
-      delete area.dataset.pauseUntil
-    })
-  }
-
-  onMounted(() => {
-    scrollTimer = setInterval(() => {
-      const now = Date.now()
-      root.value?.querySelectorAll<HTMLElement>('[data-team-scroll]').forEach((area) => {
-        // スクロール範囲は実メンバー行の末尾まで。プレースホルダ行 (limit に足りない分の高さ確保) は
-        // スクロール対象にしない (メンバーが少ないチームが、空の行を延々とスクロールしないようにする)
-        const realRows = area.querySelectorAll<HTMLElement>('[data-real-row]')
-        const lastRealRow = realRows[realRows.length - 1]
-        const inner = area.firstElementChild
-        const realHeight =
-          lastRealRow && inner ? lastRealRow.getBoundingClientRect().bottom - inner.getBoundingClientRect().top : 0
-        const maxScroll = Math.max(0, realHeight - area.clientHeight)
-        if (maxScroll <= 1) {
-          scrollPositions.set(area, 0)
-          area.scrollTop = 0
-          delete area.dataset.scrollMode
-          return
-        }
-
-        const mode = area.dataset.scrollMode
-        if (!mode) {
-          area.dataset.scrollMode = 'topPause'
-          area.dataset.pauseUntil = String(now + TOP_PAUSE_MS)
-          return
-        }
-
-        if (mode === 'topPause') {
-          if (now >= Number(area.dataset.pauseUntil)) area.dataset.scrollMode = 'down'
-          return
-        }
-        if (mode === 'down') {
-          const pos = Math.min((scrollPositions.get(area) ?? area.scrollTop) + SCROLL_STEP, maxScroll)
-          scrollPositions.set(area, pos)
-          area.scrollTop = pos
-          if (pos >= maxScroll) {
-            area.dataset.scrollMode = 'bottomPause'
-            area.dataset.pauseUntil = String(now + BOTTOM_PAUSE_MS)
-          }
-          return
-        }
-        if (mode === 'bottomPause') {
-          if (now >= Number(area.dataset.pauseUntil)) area.dataset.scrollMode = 'up'
-          return
-        }
-
-        const pos = Math.max((scrollPositions.get(area) ?? area.scrollTop) - SCROLL_STEP, 0)
-        scrollPositions.set(area, pos)
-        area.scrollTop = pos
-        if (pos <= 0) {
-          area.dataset.scrollMode = 'topPause'
-          area.dataset.pauseUntil = String(now + TOP_PAUSE_MS)
-        }
-      })
-    }, TICK_MS)
-  })
-
-  watch(
-    () => [props.settings.teamCount, props.settings.limit],
-    async () => {
-      await nextTick()
-      resetScrollAreas()
-    },
-    { deep: true }
-  )
-
-  onBeforeUnmount(() => {
-    if (scrollTimer !== undefined) clearInterval(scrollTimer)
-  })
+  watch(() => [props.settings.teamCount, props.settings.limit], resetScrollAreas, { deep: true })
 </script>
