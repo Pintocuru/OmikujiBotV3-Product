@@ -30,7 +30,6 @@
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
   import type { DaisyUIColorType } from '@/types/core'
-  import type { DaisyUIColorType } from '@/types/core'
   import { buildTeamBars, type TeamBar } from '../../scripts/boardData'
   import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
