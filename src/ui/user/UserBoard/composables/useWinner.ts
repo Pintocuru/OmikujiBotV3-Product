@@ -1,7 +1,6 @@
 // products/src/ui/user/UserBoard/composables/useWinner.ts
 import { computed } from 'vue'
 import { useAppStore } from '@/generator/stores/useAppStore'
-import type { WinnerType } from '@/types/api'
 
 /**
  * 現在の優勝状態 (優勝がなければ null) を、変わると再描画される形で返す
