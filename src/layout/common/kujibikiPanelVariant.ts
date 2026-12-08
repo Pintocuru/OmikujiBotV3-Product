@@ -4,6 +4,9 @@ import { defineLayout } from '@/register/define/defineLayout'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
+import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/standard/register'
+import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
+import { registerSpecialKujibikiComponents } from '@product/ui/bot/KujibikiPanel/components/special/register'
 
 export const defineKujibikiPanelLayout = (registerComponents: (select: ReadonlySet<string>) => void) =>
   defineLayout({
@@ -16,3 +19,18 @@ export const defineKujibikiPanelLayout = (registerComponents: (select: ReadonlyS
       characterStageRuntime,
     ],
   })
+
+// 全セット(standard + fortune + special)を登録する runtime / レイアウト(devManifest と、これを使うレイアウトが共有する)
+export const kujibikiPanelProductRuntime = {
+  ...kujibikiPanelRuntime,
+  registerComponents: (select: ReadonlySet<string>) => {
+    registerStandardKujibikiComponents(select)
+    registerFortuneKujibikiComponents(select)
+    registerSpecialKujibikiComponents(select)
+  },
+}
+
+export const kujibikiPanelProductLayout = defineLayout({
+  ...kujibikiPanelLayout,
+  uis: [kujibikiPanelProductRuntime, characterStageRuntime],
+})

@@ -9,6 +9,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 import { registerAllPrivate } from '@product/register/registerPrivate'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { getRegisteredUiKinds } from '@/ui/uiRegistry'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 import { getConsoleViewKeys } from '@/console/consoleRegistry'
 
@@ -60,5 +61,14 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'wordAlchemy',
       'rollPlay',
     ])
+  })
+
+  it('Product の messageBoard / special セットが登録されている', () => {
+    const bubbleSets = getUiComponentSets('commentBubble')
+    expect(Object.keys(bubbleSets)).toContain('messageBoard')
+    expect(Object.keys(bubbleSets.messageBoard).sort()).toEqual(['chalkBoard', 'rpgWindow', 'woodBoard'])
+    const kujibikiSets = getUiComponentSets('kujibikiPanel')
+    expect(Object.keys(kujibikiSets)).toContain('special')
+    expect(Object.keys(kujibikiSets.special)).toEqual(['faceCutout'])
   })
 })

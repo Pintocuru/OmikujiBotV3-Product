@@ -6,13 +6,11 @@ import { defineLayout } from '@/register/define/defineLayout'
 import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
 import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
-import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 import { gameRankingLayout } from '@/layout/gameRanking.layout'
-import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
-import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
-import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import { gameRankingRuntime } from '@/ui/game/GameRanking/definition'
+import { commentBubbleProductLayout, commentBubbleProductRuntime } from '@product/layout/common/commentBubbleVariant'
+import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@product/layout/common/kujibikiPanelVariant'
 import { greedyChocolateLayout } from '@product/layout/common/greedyChocolate.layout'
 import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layout'
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
@@ -52,13 +50,13 @@ const sesupinTestLayout = defineLayout({
   loader: () => import('@product/layout/common/SesupinTest.vue'),
   uis: [
     characterStageRuntime,
-    commentBubbleRuntime,
+    commentBubbleProductRuntime,
     cookieCounterUi,
     deadAirUi,
     flightSeatUi,
     flashBannerUi,
     gameRankingRuntime,
-    kujibikiPanelRuntime,
+    kujibikiPanelProductRuntime,
     labelMakerUi,
     lifeHourglassRuntime,
     liveClockUi,
@@ -83,9 +81,9 @@ const privateGames: GameScriptDefinition[] = [
 
 export const devManifest = defineManifest({
   layouts: [
-    commentBubbleLayout,
+    commentBubbleProductLayout,
     gameRankingLayout,
-    kujibikiPanelLayout,
+    kujibikiPanelProductLayout,
     lifeHourglassLayout,
     liverBingoLayout,
     greedyChocolateLayout,
@@ -96,6 +94,8 @@ export const devManifest = defineManifest({
   games: [...(coreManifest.games ?? []), ...privateGames],
   componentSets: {
     ...coreManifest.componentSets,
+    commentBubble: ['bubble', 'messageBoard'],
+    kujibikiPanel: ['standard', 'fortune', 'special'],
     cookieCounter: ['standard', 'cookie', 'mini'],
     deadAir: ['standard'],
     flashBanner: ['standard'],
