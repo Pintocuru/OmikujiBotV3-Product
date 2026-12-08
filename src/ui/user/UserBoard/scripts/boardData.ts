@@ -42,6 +42,26 @@ export function buildPlaceholderRanks(rowCount: number, limit: number): number[]
   return Array.from({ length: Math.max(limit - rowCount, 0) }, (_, index) => rowCount + index + 1)
 }
 
+/** 個人の得点の表記 (桁区切り。小数は 2 桁まで) */
+export const formatScore = (score: number): string => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
+
+/** 表彰台に立つ人数 */
+export const PODIUM_SIZE = 3
+
+export interface PodiumSlot {
+  place: number // 表彰台の位置 (1 = 中央)。同点でも位置は 1〜3 で、実際の順位は row.rank
+  row: RankingRow | null // ユーザーがいない位置は null
+}
+
+/**
+ * 表彰台の並び: 左から 2 位・1 位・3 位の位置
+ * rows は selectRankingRows(…, PODIUM_SIZE, winnerUserId) の結果 (先頭 3 件が表彰台、4 件目は圏外の優勝者 = extra)
+ */
+export function buildPodium(rows: RankingRow[]): { slots: PodiumSlot[]; extra: RankingRow | null } {
+  const slots = [2, 1, 3].map((place) => ({ place, row: rows[place - 1] ?? null }))
+  return { slots, extra: rows[PODIUM_SIZE] ?? null }
+}
+
 export interface TeamBar {
   team: DaisyUIColorType
   totalScore: number

@@ -180,6 +180,14 @@ export const uiComponentMessages = {
         label: '個人の得点リスト',
         description: '得点の高い順に、ユーザーを表示します',
       },
+      podium: {
+        label: '個人の得点(表彰台)',
+        description: '得点の上位3名を、表彰台の形で表示します',
+      },
+      rankingStrip: {
+        label: '個人の得点(横一列)',
+        description: '得点の高い順に、ユーザーを横一列に並べて表示します。画面の上端や下端に置くのに向いています',
+      },
       teamBar: {
         label: 'チームの得点(バー)',
         description: 'チーム色ごとの合計得点を、バーの長さで比べられるように表示します',

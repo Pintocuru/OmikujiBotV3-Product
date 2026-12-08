@@ -7,12 +7,12 @@
         v-for="row in rows"
         :key="row.user.userId"
         class="flex items-center gap-1.5 rounded-lg p-1 transition-all"
-        :style="getRowStyle(row.rank, row.user.userId)"
+        :style="rowStyle(row.rank, row.user.userId)"
       >
         <!-- 順位 -->
         <div
           class="ml-1 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold"
-          :style="getRankBadgeStyle(row.rank)"
+          :style="rankBadgeStyle(row.rank)"
         >
           {{ row.rank }}
         </div>
@@ -35,7 +35,7 @@
         <WinnerBadge v-if="isWinner(row.user.userId)" />
 
         <!-- 得点 -->
-        <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle">
+        <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle()">
           {{ formatScore(row.user.score) }}
         </span>
       </div>
@@ -46,11 +46,11 @@
       v-for="rank in emptyRanks"
       :key="rank"
       class="flex min-h-10 items-center gap-1.5 rounded-lg p-1"
-      :style="getRowStyle(rank)"
+      :style="rowStyle(rank)"
     >
       <div
         class="ml-1 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold"
-        :style="getRankBadgeStyle(rank)"
+        :style="rankBadgeStyle(rank)"
       >
         {{ rank }}
       </div>
@@ -63,8 +63,16 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@product/types/ui'
-  import { buildPlaceholderRanks, buildRanking, selectRankingRows } from '../../scripts/boardData'
-  import { boardRootStyle, mix, teamColor, winnerRowStyle } from '../../parts/boardStyle'
+  import { buildPlaceholderRanks, buildRanking, formatScore, selectRankingRows } from '../../scripts/boardData'
+  import {
+    boardRootStyle,
+    mix,
+    rankBadgeStyle,
+    rankRowStyle,
+    scoreBadgeStyle,
+    teamColor,
+    winnerRowStyle,
+  } from '../../parts/boardStyle'
   import UserAvatar from '../../parts/UserAvatar.vue'
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
@@ -81,22 +89,9 @@
   )
   const emptyRanks = computed(() => buildPlaceholderRanks(rows.value.length, props.settings.limit))
 
-  const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
-
   // 優勝ユーザーの行は、金色のリングで強調する (優勝でない行は通常表示のまま)
   const isWinner = (userId: string) => props.winner?.userId === userId
 
-  // 上位3位の行の背景(accent の濃淡で表現)
-  const RANK_ROW_ALPHA = [70, 45, 25] as const
-  const getRowStyle = (rank: number, userId?: string) => {
-    if (userId && isWinner(userId)) return winnerRowStyle()
-    const alpha = RANK_ROW_ALPHA[rank - 1]
-    return alpha ? { backgroundColor: mix('var(--rk-accent)', alpha) } : {}
-  }
-  const getRankBadgeStyle = (rank: number) =>
-    rank <= RANK_ROW_ALPHA.length
-      ? { backgroundColor: 'var(--rk-accent)', color: 'var(--rk-bg)' }
-      : { backgroundColor: mix('var(--rk-text)', 15), color: 'var(--rk-text)' }
-
-  const scoreBadgeStyle = computed(() => ({ backgroundColor: mix('var(--rk-accent)', 25), color: 'var(--rk-text)' }))
+  const rowStyle = (rank: number, userId?: string) =>
+    userId && isWinner(userId) ? winnerRowStyle() : rankRowStyle(rank)
 </script>

@@ -4,9 +4,11 @@ import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import {
   buildPlaceholderRanks,
+  buildPodium,
   buildPreviewUsers,
   buildRanking,
   buildTeamBars,
+  formatScore,
   formatShare,
   pickAvatarMembers,
   scoreFontClass,
@@ -91,6 +93,54 @@ describe('buildPlaceholderRanks', () => {
   it('足りている (または超えている) ときは空', () => {
     expect(buildPlaceholderRanks(5, 5)).toEqual([])
     expect(buildPlaceholderRanks(6, 5)).toEqual([])
+  })
+})
+
+describe('buildPodium', () => {
+  const rank = (users: UserStatsRecord[], limit = 3, winner?: string) =>
+    selectRankingRows(buildRanking(users, Number.POSITIVE_INFINITY), limit, winner)
+
+  it('左から 2位・1位・3位の位置に並べる', () => {
+    const { slots, extra } = buildPodium(rank([user('a', 5), user('b', 4), user('c', 3), user('d', 2)]))
+    expect(slots.map((s) => [s.place, s.row?.user.userId])).toEqual([
+      [2, 'b'],
+      [1, 'a'],
+      [3, 'c'],
+    ])
+    expect(extra).toBeNull()
+  })
+
+  it('同点でも位置は 1〜3 のまま、順位は同順位になる', () => {
+    const { slots } = buildPodium(rank([user('a', 5), user('b', 5), user('c', 1)]))
+    expect(slots.map((s) => [s.place, s.row?.rank])).toEqual([
+      [2, 1],
+      [1, 1],
+      [3, 3],
+    ])
+  })
+
+  it('ユーザーが 3 名未満なら、いない位置は null', () => {
+    const { slots, extra } = buildPodium(rank([user('a', 5)]))
+    expect(slots.map((s) => s.row?.user.userId ?? null)).toEqual([null, 'a', null])
+    expect(extra).toBeNull()
+  })
+
+  it('圏外の優勝者は、実際の順位のまま extra に入る', () => {
+    const { slots, extra } = buildPodium(rank([user('a', 5), user('b', 4), user('c', 3), user('d', 2)], 3, 'd'))
+    expect(slots.map((s) => s.row?.user.userId)).toEqual(['b', 'a', 'c'])
+    expect([extra?.user.userId, extra?.rank]).toEqual(['d', 4])
+  })
+
+  it('圏内の優勝者は、extra にしない', () => {
+    expect(buildPodium(rank([user('a', 5), user('b', 4), user('c', 3), user('d', 2)], 3, 'c')).extra).toBeNull()
+  })
+})
+
+describe('formatScore', () => {
+  it('桁区切りで表記し、小数は 2 桁までにする', () => {
+    expect(formatScore(1234567)).toBe('1,234,567')
+    expect(formatScore(1.2345)).toBe('1.23')
+    expect(formatScore(-5)).toBe('-5')
   })
 })
 

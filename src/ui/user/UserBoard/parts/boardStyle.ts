@@ -30,3 +30,18 @@ export const winnerRowStyle = () => ({
   ...winnerRingStyle(),
   backgroundColor: 'rgba(250, 204, 21, 0.12)',
 })
+
+/** 上位3位の背景 (accent の濃淡で表現。1位が最も濃い) */
+export const RANK_ROW_ALPHA = [70, 45, 25] as const
+
+export const rankRowStyle = (rank: number) => {
+  const alpha = RANK_ROW_ALPHA[rank - 1]
+  return alpha ? { backgroundColor: mix('var(--rk-accent)', alpha) } : {}
+}
+
+export const rankBadgeStyle = (rank: number) =>
+  rank <= RANK_ROW_ALPHA.length
+    ? { backgroundColor: 'var(--rk-accent)', color: 'var(--rk-bg)' }
+    : { backgroundColor: mix('var(--rk-text)', 15), color: 'var(--rk-text)' }
+
+export const scoreBadgeStyle = () => ({ backgroundColor: mix('var(--rk-accent)', 25), color: 'var(--rk-text)' })
