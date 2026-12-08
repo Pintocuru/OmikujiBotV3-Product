@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/main.ts
+// products/packages/common/MaidenOmikuji/main.ts
 import App from '@/generator/App.vue'
 import { startGenerator } from '@/register/start/startGenerator'
 import { manifest } from './manifest'

@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/manifest.ts
+// products/packages/common/MaidenOmikuji/manifest.ts
 // このパッケージが使うもの(ここに書いたものだけが登録・同梱される)
 import { defineManifest } from '@/register/manifest/defineManifest'
 import { defineKujibikiPanelLayout } from '@product/layout/common/kujibikiPanelVariant'

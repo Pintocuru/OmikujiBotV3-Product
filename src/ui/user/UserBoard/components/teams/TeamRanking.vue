@@ -104,12 +104,7 @@
 
   // 表示チーム = 先頭 teamCount 色 + メンバーがいる色 + 優勝チーム (teamCount は表示チーム数の下限)
   const teams = computed(() =>
-    buildTeamBars(
-      props.users,
-      props.teamCount,
-      props.winner?.team ? [props.winner.team] : [],
-      props.teamScores
-    )
+    buildTeamBars(props.users, props.teamCount, props.winner?.team ? [props.winner.team] : [], props.teamScores)
   )
   const { teamName } = useTeamNames()
   // teamCount を超えてメンバーのいるチームがあっても、全チームが 85vh に収まるよう、表示チーム数で割る

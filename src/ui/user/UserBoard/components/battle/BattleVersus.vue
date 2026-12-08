@@ -20,7 +20,11 @@
           :class="side.gaugeCol"
           :style="{ backgroundColor: mix('var(--rk-text)', 15), clipPath: side.clip }"
         >
-          <div class="battle-lag absolute inset-y-0" :class="side.anchor" :style="{ width: side.width, backgroundColor: LAG_COLOR }" />
+          <div
+            class="battle-lag absolute inset-y-0"
+            :class="side.anchor"
+            :style="{ width: side.width, backgroundColor: LAG_COLOR }"
+          />
           <div
             class="battle-fill absolute inset-y-0"
             :class="[side.anchor, { 'battle-pinch': side.pinch }]"
@@ -38,7 +42,9 @@
           :class="[side.gaugeCol, side.infoDirection]"
         >
           <span class="flex min-w-0 items-center gap-1">
-            <span class="min-w-0 truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{ teamName(side.team) }}</span>
+            <span class="min-w-0 truncate font-bold" :style="{ color: 'var(--rk-name)' }">{{
+              teamName(side.team)
+            }}</span>
             <WinnerBadge v-if="isWinner(side.team)" />
           </span>
           <span class="shrink-0 text-2xl leading-none font-bold tabular-nums">{{ formatScore(side.score) }}</span>
@@ -119,7 +125,9 @@
   })
 
   // 得点差: リードしている側のチーム色。同点は「互角」
-  const leaderTeam = computed(() => (versus.value.leader === 'left' ? leftTeam : versus.value.leader === 'right' ? rightTeam : null))
+  const leaderTeam = computed(() =>
+    versus.value.leader === 'left' ? leftTeam : versus.value.leader === 'right' ? rightTeam : null
+  )
   const diffLabel = computed(() => (leaderTeam.value ? `+${formatScore(versus.value.diff)}` : '互角'))
   const diffStyle = computed(() =>
     leaderTeam.value

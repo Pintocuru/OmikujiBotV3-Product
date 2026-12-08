@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/MaidenOmikuji/build.ts
+// products/packages/common/MaidenOmikuji/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
