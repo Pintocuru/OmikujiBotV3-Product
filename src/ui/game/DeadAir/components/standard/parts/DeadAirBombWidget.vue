@@ -55,10 +55,10 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import type { DeadAirPhase } from '../../../composables/useDeadAirLogic'
+  import type { DeadAirDisplayPhase } from '@product/types/ui'
 
   const props = defineProps<{
-    phase: DeadAirPhase
+    phase: DeadAirDisplayPhase
     formattedTime: string
     isWarning: boolean
     isCritical: boolean

@@ -1,30 +1,49 @@
 // products/src/ui/game/DeadAir/editor/useDeadAirPreview.ts
-import { reactive, ref, type Ref } from 'vue'
-import type { DeadAirType } from '@product/types/ui'
-import { useDeadAirLogic } from '../composables/useDeadAirLogic'
+import { computed, ref } from 'vue'
+import { DEAD_AIR_STATE_VERSION, type DeadAirStateType } from '@product/types/ui'
+import { toDeadAirView } from '../composables/deadAirView'
 
-/** プレビューで選べる倍速 */
-export const DEAD_AIR_PREVIEW_SPEEDS = [1, 10] as const
+/** プレビューの設定 (ゲームのルールは Console にあるので、見た目の確認用に、固定の値を使う) */
+export const DEAD_AIR_PREVIEW_MAX_SECONDS = 300
+export const DEAD_AIR_PREVIEW_MAX_LIVES = 5
 
 /**
- * エディタのプレビュー用。本番と同じ useDeadAirLogic を、仮のカウンターと倍速つきで動かす。
- * 本番のストアやカウンターには触れない。
+ * エディタのプレビュー用。ゲームは進めず、操作した値をそのまま、表示コンポーネントへ渡す
+ * (本番と同じ toDeadAirView を通すので、警告・危険・ゲームオーバーの見た目を、そのまま確認できる)
+ * 本番の共有ステートには触れない。
  */
-export function useDeadAirPreview(settings: Ref<DeadAirType>) {
-  const speed = ref<number>(DEAD_AIR_PREVIEW_SPEEDS[0])
-  const counters = reactive<Record<string, number>>({})
-  const logic = useDeadAirLogic(settings, counters, speed)
+export function useDeadAirPreview() {
+  const remainSeconds = ref(DEAD_AIR_PREVIEW_MAX_SECONDS)
+  const lives = ref(DEAD_AIR_PREVIEW_MAX_LIVES)
+  const bonusEnabled = ref(true)
+  const bonusPercent = ref(40)
+  const counterVisible = ref(true)
 
-  /** 仮カウンターを amount だけ増やす(イベントルールの動作確認用) */
-  const bump = (key: string, amount: number) => {
-    counters[key] = (counters[key] ?? 0) + amount
+  const view = computed(() => {
+    const state: DeadAirStateType = {
+      v: DEAD_AIR_STATE_VERSION,
+      sessionId: 'preview',
+      seq: 0,
+      // ライフ 0 でゲームオーバー (残り時間も 0 として見せる)
+      phase: lives.value <= 0 ? 'gameOver' : 'paused',
+      remainSeconds: lives.value <= 0 ? 0 : remainSeconds.value,
+      speed: 1,
+      lives: lives.value,
+      initialLives: DEAD_AIR_PREVIEW_MAX_LIVES,
+      bonusEnabled: bonusEnabled.value,
+      bonusFraction: bonusPercent.value / 100,
+      optional: counterVisible.value ? { label: '視聴者', value: 123 } : null,
+    }
+    return toDeadAirView(state, 0)
+  })
+
+  const reset = () => {
+    remainSeconds.value = DEAD_AIR_PREVIEW_MAX_SECONDS
+    lives.value = DEAD_AIR_PREVIEW_MAX_LIVES
+    bonusEnabled.value = true
+    bonusPercent.value = 40
+    counterVisible.value = true
   }
 
-  /** 最初からやり直す(仮カウンターも 0 に戻す) */
-  const restart = () => {
-    for (const key of Object.keys(counters)) delete counters[key]
-    logic.reset()
-  }
-
-  return { speed, counters, bump, restart, ...logic }
+  return { remainSeconds, lives, bonusEnabled, bonusPercent, counterVisible, view, reset }
 }

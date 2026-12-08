@@ -38,6 +38,7 @@ import { fortuneRankingGame } from '@product/games/scripts/tool/FortuneRanking/d
 import { snipeTimerGame } from '@product/games/scripts/tool/SnipeTimer/definition'
 import { bingoConsoleView } from '@product/console/control/BingoConsole/definition'
 import { amidakujiView } from '@product/console/control/Amidakuji/definition'
+import { deadAirView } from '@product/console/control/DeadAir/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
@@ -115,6 +116,7 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   ...coreConsoleViews,
   bingoConsoleView,
   amidakujiView,
+  deadAirView,
   oshikuraChainView,
   wordAlchemyView,
   rollPlayView,

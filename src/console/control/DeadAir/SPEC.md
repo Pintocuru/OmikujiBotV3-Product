@@ -48,7 +48,7 @@ console の状態は、4つ。
 | `paused`   | 一時停止                           | 止まる   |
 | `gameOver` | ライフ 0                           | 止まる   |
 
-- 既存の表示コンポーネントは、`running` / `gameOver` の2値の `phase` を受け取る。UI は、`ready` と `paused` を `running`(時間が止まった状態)として渡す。**components の変更は不要**。【決定】
+- 既存の表示コンポーネントは、`running` / `gameOver` の2値の `phase` を受け取る。UI は、`ready` と `paused` を `running`(時間が止まった状態)として渡す。型は `DeadAirDisplayPhase`(`DeadAirState.ts`)。components は、この型の import 元だけが変わる。【決定】
 
 ## 操作
 
@@ -80,7 +80,7 @@ console の状態は、4つ。
 - `counterKey` と `optionalCounterKey` に選べるのは、**`viewer` / `upVote` / `follower` / `reaction`** の4つだけ(`DEAD_AIR_COUNTER_KEYS`)。【決定】
 - 保存データに知らないキーが入っていたら、そのルールは捨てる(読み込み時に警告を出す)。
 - 設定は、`ready` のときだけ編集できる(進行中に、ルールが変わらないようにする)。【暫定】
-- 自動ルールの意味: カウンターが `threshold` 増えるたびに、`effect` を `value` ぶん適用する。
+- 自動ルールの意味: カウンターが、**開始時点の値から** `threshold` 増えるたびに、`effect` を `value` ぶん適用する(generator 版の「閾値の倍数をまたいだら」とは違い、基準値からの増加で数える)。
 
 ## カウンター
 
@@ -126,7 +126,7 @@ console は、状態を、汎用の共有ステート API(`liveStateApi`。`deve
 
 - **送るタイミング**: 状態が変わったとき(フェーズ・ライフ・時間加算・倍速・ボーナス)と、**約 5 秒ごとのハートビート**(`seq` だけ進める)。毎秒は送らない。【暫定】
 - **UI の補間**: `running` のとき、`remainSeconds` を受け取った時刻から、手元の実時間 × `speed` ぶん引いて表示する(時計のずれに左右されない)。警告・危険の判定(30 秒以下・10 秒以下)も、補間した値で行う。UI が共有ステートを読む間隔(約 1 秒)ぶん、変化の表示が遅れる。【決定】
-- **途絶**: ハートビートの `seq` が、一定時間(15 秒)進まなければ、補間を止めて、最後の値で固定する(console が閉じられたときに、タイマーが暴走しないように)。【暫定】
+- **途絶**: 新しい値を一定時間(15 秒)受け取らなければ、補間を止める。止まるのは、最後の受信から 15 秒ぶん進んだ値(console が閉じられたときに、タイマーが暴走しないように)。【暫定】
 - **state がない間**(console が一度も開かれていない): 表示しない。
 - 送信に失敗したときは、console の上部に「OBS への送信に失敗」と表示する(Amidakuji に準拠)。サーバーを再起動すると、預けた値は消える(次の送信で、最新の状態が送られる)。
 - 共有ステートの上限(64KB)に、十分収まる大きさ(固定長の項目だけ)。
@@ -136,18 +136,20 @@ console は、状態を、汎用の共有ステート API(`liveStateApi`。`deve
 - 上部の行: フェーズ・送信エラー・カウンターの取得状態。
 - 左: 状態(残り時間・ライフ・ボーナスの表示)と、操作ボタン(開始 / 一時停止 / 復活 / ミス / ライフ +1 / 時間 ±1分 / 最初から)。
 - 右: カウンターの現在値(4種)と、設定(ルール)。進行中は、設定を触れない状態にする。
-- 文言は、他の console 画面と同じ方式(i18n)にする。【保留】
+- 文言は OshikuraChain と同じ方式(i18n)。`src/i18n/console/{ja,en}/deadAir.ts` に置く(英訳は生成 AI によるもの)。【決定】
 
 ## OBS 側の UI(`src/ui/game/DeadAir/`)の変更
 
 - `DeadAir.vue` は、`useLiveState` で共有ステートを読み、補間した値を `DeadAirSelector` に渡すだけ。`useStreamCounters` と `useAppStore` のカウンター・メタの利用はやめる(表示設定の `component` / `obstacle` と、フォントは、これまでどおり `useAppStore` から読む)。
 - `DeadAirSelector.vue` の props を変える: `settings`(`component` と `obstacle` だけ)に加えて、`bonusEnabled` と `optionalLabel` を別の props で受け取る。**`components/` 配下の表示コンポーネントは変更しない**(受け取る props は、今と同じ)。
-- `useDeadAirLogic.ts` は廃止する。`collectDeadAirCounterKeys` / `toDeadAirVariableLabelMap` も、変数カウンターをやめるので不要。`DeadAirPhase` の型は、`DeadAirState.ts` へ移す。
+- `useDeadAirLogic.ts` は廃止する。`collectDeadAirCounterKeys` / `toDeadAirVariableLabelMap` も、変数カウンターをやめるので不要。表示用の型・定数・関数(`DeadAirDisplayPhase`・`formatDeadAirTime`・警告の境目)は、console と UI が共有するため `DeadAirState.ts` へ移す。
+- 表示値の組み立ては、純粋関数 `composables/deadAirView.ts`(テストあり)と、補間つきの `useDeadAirView.ts` に分ける。
 
 ## editor の変更
 
 - `DeadAirEditor.vue` は、表示設定(表示コンポーネントの選択・背景色)と、プレビューだけにする。ルール系の入力欄と、カウンターキーの候補(`datalist`)は、削除する。
-- プレビューは、本番と同じロジックを動かすのをやめ、**状態を直接動かす操作式**にする(残り時間・ライフ・ボーナス・ゲームオーバー・表示カウンターの値)。【保留】
+- プレビューは、本番と同じロジックを動かすのをやめ、**状態を直接動かす操作式**にする(残り時間・ライフ・ボーナス・表示カウンターの有無。ライフ 0 でゲームオーバー)。本番と同じ `toDeadAirView` を通すので、警告・危険・ゲームオーバーの見た目を、そのまま確認できる。【決定】
+- 編集画面には、ルールと操作がコンソールにある旨を、1 行で案内する。
 - `DeadAirSchema`(`src/types/ui/game/DeadAirSchema.ts`)は、`component` と `obstacle` だけにする。`DEAD_AIR_BUILTIN_COUNTER_KEYS` と `DeadAirEventRuleSchema` は、console 側(`DEAD_AIR_COUNTER_KEYS` と `DeadAirConfigSchema`)へ移す。α 版なので、保存済みの旧データのマイグレーションはしない(知らない項目は、スキーマが無視する)。
 
 ## 画面の登録
@@ -164,24 +166,26 @@ DeadAir/
 ├─ SPEC.md                  この仕様
 ├─ definition.ts
 ├─ components/
+│  ├─ DeadAirStatusBar.vue     フェーズ・接続・送信エラーの表示
 │  ├─ DeadAirStatusPanel.vue   状態の表示 (残り時間・ライフ・ボーナス)
 │  ├─ DeadAirControls.vue      操作ボタン
 │  ├─ DeadAirCounters.vue      カウンターの現在値と取得状態
-│  └─ setup/                   ルールの設定
+│  └─ setup/DeadAirSettings.vue  ルールの設定
 ├─ composables/
-│  ├─ useDeadAir.ts            状態・操作・タイマー
-│  ├─ useDeadAirCounters.ts    ServiceMetaWatcher / GetReactions の購読、ピーク・累計の管理
+│  ├─ useDeadAir.ts            状態・操作・タイマー・自動ルール
+│  ├─ useDeadAirCounters.ts    ServiceMetaWatcher / GetReactions の購読
 │  ├─ useDeadAirConfig.ts      設定の読み込み・編集・保存 (gameConfigApi)
 │  ├─ useDeadAirSync.ts        共有ステートへの送信 (変化時 + ハートビート)
 │  └─ useDeadAirContext.ts     状態を作り、子へ provide / inject で渡す
 └─ scripts/                 純粋関数 (テストあり)
-   ├─ deadAirConstants.ts   DEAD_AIR_COUNTER_KEYS / tick 間隔 / ハートビート間隔
-   ├─ deadAirConfig.ts      DeadAirConfigSchema・既定値・読み込み時の検証
+   ├─ deadAirConstants.ts   DEAD_AIR_COUNTER_KEYS / tick 間隔 / ハートビート間隔 / 範囲
+   ├─ deadAirConfig.ts      ルール設定の型・既定値・読み込み時の検証
    ├─ deadAirEngine.ts      tick・ミス・時間加算(ボーナス)・ライフ・復活
-   ├─ counterRules.ts       ピーク / 累計の増加分から、ルールの発動回数を出す
+   ├─ counterRules.ts       基準からの増加 (ピーク) から、ルールの発動回数を出す
    └─ state.ts              共有ステートの値の組み立て
 
-src/types/ui/game/DeadAirState.ts   共有ステートのキー・スキーマ (console と UI が共有)
+src/types/ui/game/DeadAirState.ts   共有ステートのキー・スキーマ、表示まわりの共有定数・関数
+src/ui/game/DeadAir/composables/    deadAirView.ts (表示値の組み立て) / useDeadAirView.ts (補間)
 ```
 
 ## テスト
@@ -208,5 +212,5 @@ src/types/ui/game/DeadAirState.ts   共有ステートのキー・スキーマ (
 | 倍速の操作                                                 | 保留                                                                   |
 | console のリロードで、進行中の状態が消える                 | 保留(Amidakuji と同じ。配信中のリロード対策は、実機で様子を見て決める) |
 | console ウィンドウを隠したときの、ブラウザのタイマー間引き | 保留(実機で確認。配信中は、ウィンドウを隠さない運用が前提)             |
-| プレビューの操作内容                                       | 保留                                                                   |
-| ウィンドウサイズ・文言(i18n)・効果音                       | 保留                                                                   |
+| プレビューの操作内容                                       | 決定(操作式)                                                           |
+| ウィンドウサイズ・効果音                                   | 保留(サイズは 720×760 で仮置き)                                        |

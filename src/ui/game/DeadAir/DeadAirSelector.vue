@@ -14,11 +14,11 @@
       :is-warning="isWarning"
       :is-critical="isCritical"
       :current-lives="currentLives"
-      :bonus-enabled="settings.bonusEnabled"
+      :bonus-enabled="bonusEnabled"
       :bonus-fraction="bonusFraction"
       :life-fraction="lifeFraction"
       :optional-value="optionalValue"
-      :optional-label="settings.optionalCounterKey ?? ''"
+      :optional-label="optionalLabel"
       :editor-preview="editorPreview"
     />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
@@ -29,24 +29,25 @@
 
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
-  import type { DeadAirType } from '@product/types/ui'
+  import type { DeadAirDisplayPhase, DeadAirType } from '@product/types/ui'
   import type { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
-  import type { DeadAirPhase } from './composables/useDeadAirLogic'
   import { getDeadAirComponent } from './DeadAirRegistry'
   import { notifyDeadAirComponentIssue } from './notifyDeadAirComponentIssue'
 
   const props = withDefaults(
     defineProps<{
       settings: DeadAirType
-      phase: DeadAirPhase
+      phase: DeadAirDisplayPhase
       formattedTime: string
       isWarning: boolean
       isCritical: boolean
       currentLives: number
+      bonusEnabled: boolean
       bonusFraction: number
       lifeFraction: number
       optionalValue: number | null
+      optionalLabel: string
       editorPreview?: boolean
       fontFamily?: FontFamilyType
     }>(),

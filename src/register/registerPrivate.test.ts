@@ -55,6 +55,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'scoreRecords',
       'bingoConsole',
       'amidakuji',
+      'deadAir',
       'oshikuraChain',
       'wordAlchemy',
       'rollPlay',

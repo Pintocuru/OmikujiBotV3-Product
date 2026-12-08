@@ -1,22 +1,31 @@
 <!-- products/src/ui/game/DeadAir/editor/DeadAirEditor.vue -->
 <template>
-  <!-- プレビュー -->
+  <!-- プレビュー (ゲームは進めず、操作した値をそのまま表示する) -->
   <HudPreview>
     <DeadAirSelector
       :settings="deadAir"
-      :phase="phase"
-      :formatted-time="formattedTime"
-      :is-warning="isWarning"
-      :is-critical="isCritical"
-      :current-lives="currentLives"
-      :bonus-fraction="bonusFraction"
-      :life-fraction="lifeFraction"
-      :optional-value="optionalValue"
+      :phase="view.phase"
+      :formatted-time="view.formattedTime"
+      :is-warning="view.isWarning"
+      :is-critical="view.isCritical"
+      :current-lives="view.currentLives"
+      :bonus-enabled="view.bonusEnabled"
+      :bonus-fraction="view.bonusFraction"
+      :life-fraction="view.lifeFraction"
+      :optional-value="view.optionalValue"
+      :optional-label="view.optionalLabel"
       :font-family="fontFamily"
       editorPreview
     />
     <template #hud>
-      <DeadAirPreviewControls v-model:speed="speed" :counterKeys="previewCounterKeys" @bump="bump" @restart="restart" />
+      <DeadAirPreviewControls
+        v-model:remain-seconds="remainSeconds"
+        v-model:lives="lives"
+        v-model:bonus-enabled="bonusEnabled"
+        v-model:bonus-percent="bonusPercent"
+        v-model:counter-visible="counterVisible"
+        @reset="reset"
+      />
     </template>
   </HudPreview>
 
@@ -39,119 +48,8 @@
     </select>
   </SettingItem>
 
-  <!-- 初期の残り時間(分) -->
-  <SettingItem
-    labelKey="uiSettings.deadAir.initialMinutes.label"
-    descriptionKey="uiSettings.deadAir.initialMinutes.description"
-  >
-    <input
-      type="number"
-      min="1"
-      max="60"
-      class="input input-bordered input-sm w-24"
-      :value="deadAir.initialMinutes"
-      @change="(e) => update('initialMinutes', toNumber(e, 1, 60, deadAir.initialMinutes))"
-    />
-  </SettingItem>
-
-  <!-- 初期のライフ -->
-  <SettingItem
-    labelKey="uiSettings.deadAir.initialLives.label"
-    descriptionKey="uiSettings.deadAir.initialLives.description"
-  >
-    <input
-      type="number"
-      min="3"
-      max="10"
-      class="input input-bordered input-sm w-24"
-      :value="deadAir.initialLives"
-      @change="(e) => update('initialLives', toNumber(e, 3, 10, deadAir.initialLives))"
-    />
-  </SettingItem>
-
-  <!-- ボーナス -->
-  <SettingItem labelKey="uiSettings.deadAir.bonus.label" descriptionKey="uiSettings.deadAir.bonus.description">
-    <input
-      type="checkbox"
-      class="toggle toggle-primary"
-      :checked="deadAir.bonusEnabled"
-      @change="(e) => update('bonusEnabled', (e.target as HTMLInputElement).checked)"
-    />
-  </SettingItem>
-
-  <!-- 表示だけするカウンター -->
-  <SettingItem
-    labelKey="uiSettings.deadAir.optionalCounter.label"
-    descriptionKey="uiSettings.deadAir.optionalCounter.description"
-  >
-    <input
-      type="text"
-      list="deadAirCounterKeys"
-      class="input input-bordered input-sm w-40"
-      :value="deadAir.optionalCounterKey ?? ''"
-      @change="(e) => update('optionalCounterKey', (e.target as HTMLInputElement).value.trim() || null)"
-    />
-  </SettingItem>
-
-  <!-- イベントルール -->
-  <SettingItem
-    labelKey="uiSettings.deadAir.eventRules.label"
-    descriptionKey="uiSettings.deadAir.eventRules.description"
-  >
-    <div class="flex flex-col gap-1">
-      <div v-for="(rule, i) in deadAir.eventRules" :key="i" class="flex flex-wrap items-center gap-1">
-        <input
-          type="text"
-          list="deadAirCounterKeys"
-          class="input input-bordered input-xs w-28"
-          :value="rule.counterKey"
-          @change="(e) => updateRule(i, { counterKey: (e.target as HTMLInputElement).value.trim() })"
-        />
-        <span class="text-xs">{{ $t('uiSettings.deadAir.eventRules.every') }}</span>
-        <input
-          type="number"
-          min="1"
-          class="input input-bordered input-xs w-16"
-          :value="rule.threshold"
-          @change="(e) => updateRule(i, { threshold: toNumber(e, 1, Infinity, rule.threshold) })"
-        />
-        <span class="text-xs">{{ $t('uiSettings.deadAir.eventRules.then') }}</span>
-        <select
-          class="select select-bordered select-xs"
-          :value="rule.effect"
-          @change="
-            (e) => updateRule(i, { effect: (e.target as HTMLSelectElement).value as DeadAirEventRuleType['effect'] })
-          "
-        >
-          <option value="timer">{{ $t('uiSettings.deadAir.eventRules.timer') }}</option>
-          <option value="life">{{ $t('uiSettings.deadAir.eventRules.life') }}</option>
-        </select>
-        <input
-          type="number"
-          min="1"
-          max="10"
-          class="input input-bordered input-xs w-14"
-          :value="rule.value"
-          @change="(e) => updateRule(i, { value: toNumber(e, 1, 10, rule.value) })"
-        />
-        <button
-          class="btn btn-xs btn-ghost"
-          :aria-label="$t('uiSettings.deadAir.eventRules.remove')"
-          @click="removeRule(i)"
-        >
-          ✕
-        </button>
-      </div>
-      <div>
-        <button class="btn btn-xs" @click="addRule">{{ $t('uiSettings.deadAir.eventRules.add') }}</button>
-      </div>
-    </div>
-  </SettingItem>
-
-  <!-- カウンターキーの候補(組み込みのもの。変数名も自由に入力できる) -->
-  <datalist id="deadAirCounterKeys">
-    <option v-for="key in DEAD_AIR_BUILTIN_COUNTER_KEYS" :key="key" :value="key" />
-  </datalist>
+  <!-- ゲームのルールと操作は、コンソールで行う -->
+  <p class="text-xs opacity-70">{{ $t('uiSettings.deadAir.consoleNote') }}</p>
 </template>
 
 <script setup lang="ts">
@@ -159,12 +57,7 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import {
-    DEAD_AIR_BUILTIN_COUNTER_KEYS,
-    DeadAirSchema,
-    type DeadAirEventRuleType,
-    type DeadAirType,
-  } from '@product/types/ui'
+  import { DeadAirSchema, type DeadAirType } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
@@ -182,32 +75,8 @@
 
   const deadAir = computed(() => DeadAirSchema.parse(data.value.ui.settings.deadAir ?? {}))
 
-  // プレビュー(本番と同じロジックを、仮のカウンターと倍速つきで動かす)
-  const {
-    speed,
-    phase,
-    formattedTime,
-    isWarning,
-    isCritical,
-    currentLives,
-    bonusFraction,
-    lifeFraction,
-    optionalValue,
-    bump,
-    restart,
-  } = useDeadAirPreview(deadAir)
-
-  // プレビューで増やせるカウンター。1 回の増分は、そのキーのルールの最小しきい値
-  const previewCounterKeys = computed(() => {
-    const steps = new Map<string, number>()
-    for (const rule of deadAir.value.eventRules) {
-      if (!rule.counterKey) continue
-      steps.set(rule.counterKey, Math.min(steps.get(rule.counterKey) ?? Infinity, rule.threshold))
-    }
-    const optional = deadAir.value.optionalCounterKey
-    if (optional && !steps.has(optional)) steps.set(optional, 1)
-    return [...steps].map(([key, step]) => ({ key, step }))
-  })
+  // プレビュー(ゲームは進めず、操作した値をそのまま表示する)
+  const { remainSeconds, lives, bonusEnabled, bonusPercent, counterVisible, view, reset } = useDeadAirPreview()
 
   // 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
   const componentOptions = computed(() => {
@@ -221,34 +90,8 @@
     return options
   })
 
-  // 数値入力を範囲内に収める(空・不正なら元の値のまま)
-  const toNumber = (e: Event, min: number, max: number, fallback: number): number => {
-    const n = Number((e.target as HTMLInputElement).value)
-    return Number.isFinite(n) && n !== 0 ? Math.min(Math.max(Math.round(n), min), max) : fallback
-  }
-
   // 更新関数
   const update = <K extends keyof DeadAirType>(field: K, value: DeadAirType[K]) => {
     updateItemSettings('deadAir', { [field]: value })
-  }
-
-  // イベントルールの編集(配列ごと保存する)
-  const updateRule = (index: number, patch: Partial<DeadAirEventRuleType>) => {
-    update(
-      'eventRules',
-      deadAir.value.eventRules.map((rule, i) => (i === index ? { ...rule, ...patch } : rule))
-    )
-  }
-  const addRule = () => {
-    update('eventRules', [
-      ...deadAir.value.eventRules,
-      { counterKey: 'totalComments', effect: 'timer', value: 1, threshold: 10 },
-    ])
-  }
-  const removeRule = (index: number) => {
-    update(
-      'eventRules',
-      deadAir.value.eventRules.filter((_, i) => i !== index)
-    )
   }
 </script>

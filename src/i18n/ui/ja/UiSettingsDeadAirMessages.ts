@@ -9,36 +9,14 @@ export const uiSettingsDeadAir = {
         black: '黒',
         white: '白',
       },
-      initialMinutes: {
-        label: '残り時間(分)',
-        description: '時間が0になるとライフが1減り、残り時間が元に戻ります',
-      },
-      initialLives: {
-        label: 'ライフ',
-        description: 'ライフが0になるとゲームオーバーです',
-      },
-      bonus: {
-        label: 'ボーナス',
-        description: '上限を超えて回復した時間を貯め、満タンでライフを1回復します',
-      },
-      optionalCounter: {
-        label: '表示するカウンター',
-        description: '爆弾に表示するカウンターのキーです(空欄で非表示)',
-      },
-      eventRules: {
-        label: '回復ルール',
-        description: 'カウンターが増えたときの回復を決めます',
-        every: 'が',
-        then: '増えるごとに',
-        timer: '時間(分)を延ばす',
-        life: 'ライフを回復',
-        add: 'ルールを追加',
-        remove: 'ルールを削除',
-      },
+      consoleNote:
+        'ゲームのルール(残り時間・ライフ・回復ルールなど)と操作は、コンソールの「デッドエア」で行います。コンソールを開くと、この表示が動きます',
       preview: {
-        speed: '速度',
+        time: '残り時間',
+        lives: 'ライフ',
+        bonus: 'ボーナス',
         counter: 'カウンター',
-        restart: '最初から',
+        reset: '元に戻す',
       },
     },
   },
