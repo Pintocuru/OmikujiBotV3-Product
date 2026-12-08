@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="rpg-window h-60 w-[460px]">
+    <div class="rpg-window h-60 w-115">
       <div class="h-full px-5 py-4">
         <BoardLines
           :displayed-comments="displayedComments"
