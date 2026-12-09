@@ -29,9 +29,20 @@
   import { computed } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildTeamBars, formatShare, SEGMENT_MIN_WIDTH_PERCENT, showSegmentScore } from '@/ui/user/UserBoard/scripts/boardData'
+  import {
+    buildTeamBars,
+    formatShare,
+    SEGMENT_MIN_WIDTH_PERCENT,
+    showSegmentScore,
+  } from '@/ui/user/UserBoard/scripts/boardData'
   import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
-  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRowStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import {
+    boardRootStyle,
+    mix,
+    teamColor,
+    teamContentColor,
+    winnerRowStyle,
+  } from '@/ui/user/UserBoard/parts/boardStyle'
   import { teamIcon } from '@/ui/user/UserBoard/parts/teamIcons'
   import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
