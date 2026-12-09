@@ -68,6 +68,8 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(bubbleSets)).toContain('messageBoard')
     expect(Object.keys(bubbleSets.messageBoard).sort()).toEqual(['chalkBoard', 'rpgWindow', 'woodBoard'])
     const kujibikiSets = getUiComponentSets('kujibikiPanel')
+    expect(Object.keys(kujibikiSets)).toContain('fortune')
+    expect(Object.keys(kujibikiSets.fortune ?? {}).sort()).toEqual(['bigBang', 'flower'])
     expect(Object.keys(kujibikiSets)).toContain('special')
     expect(Object.keys(kujibikiSets.special)).toEqual(['faceCutout'])
   })

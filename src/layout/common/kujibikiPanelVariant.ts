@@ -5,7 +5,7 @@ import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
 import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/standard/register'
-import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
+import { registerFortuneKujibikiComponents } from '@product/ui/bot/KujibikiPanel/components/fortune/register'
 import { registerSpecialKujibikiComponents } from '@product/ui/bot/KujibikiPanel/components/special/register'
 
 export const defineKujibikiPanelLayout = (registerComponents: (select: ReadonlySet<string>) => void) =>
