@@ -1,5 +1,8 @@
 // products/src/types/ui/index.ts
-export * from '@/types/ui'
+export * from '@/types/ui/bot'
+export * from '@/types/ui/game'
+export * from '@/types/ui/counter'
+export * from '@/types/ui/comment'
 export * from './common'
 export * from './bot'
 export * from './counter'
