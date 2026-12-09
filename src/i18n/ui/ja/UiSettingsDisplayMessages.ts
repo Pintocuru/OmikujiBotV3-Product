@@ -1,5 +1,5 @@
 // products/src/i18n/ui/ja/UiSettingsDisplayMessages.ts
-// UI 設定の翻訳: userBoard / toastWidgets / commentBubble / counterSelector / liveClock
+// UI 設定の翻訳: toastWidgets / commentBubble / counterSelector / liveClock
 export const uiSettingsDisplay = {
   uiSettings: {
     toastWidgets: {
