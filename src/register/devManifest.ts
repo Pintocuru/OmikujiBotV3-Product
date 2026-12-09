@@ -112,7 +112,7 @@ export const devManifest = defineManifest({
     amidakujiUi: ['standard'],
     snipeTimer: ['standard'],
     toastWidgets: ['standard'],
-    userBoard: ['standard', 'teams', 'battle'],
+    userBoard: ['standard', 'teams', 'battle', 'motif'],
   },
 })
 

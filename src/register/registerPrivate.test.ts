@@ -86,6 +86,12 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(rankingSets.grid)).toEqual(['iconGrid'])
   })
 
+  it('UserBoard の motif セットが登録されている', () => {
+    const boardSets = getUiComponentSets('userBoard')
+    expect(Object.keys(boardSets)).toContain('motif')
+    expect(Object.keys(boardSets.motif ?? {}).sort()).toEqual(['ekiden', 'zabuton'])
+  })
+
   it('CookieCounter は本体 standard と Product cookie / mini セットを合成して登録する', () => {
     const cookieSets = getUiComponentSets('cookieCounter')
     expect(Object.keys(cookieSets).sort()).toEqual(['cookie', 'mini', 'standard'])
