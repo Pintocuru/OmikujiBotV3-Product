@@ -173,6 +173,14 @@ export const uiComponentMessages = {
       },
     },
     userBoard: {
+      battleBar: {
+        label: 'チーム対戦(バー)',
+        description: '2チームの得点をバーで比較して表示します',
+      },
+      battleVersus: {
+        label: 'チーム対戦(対決)',
+        description: '2チームの得点や状況を対戦形式で表示します',
+      },
       teamBar: {
         label: 'チームの得点(バー)',
         description: 'チーム色ごとの合計得点を、バーの長さで比べられるように表示します',
