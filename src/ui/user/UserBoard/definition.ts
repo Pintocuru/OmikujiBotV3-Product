@@ -3,6 +3,7 @@ import { defineUi } from '@/register/define/defineUi'
 import { registerStandardBoardComponents } from '@product/ui/user/UserBoard/components/standard/register'
 import { registerTeamsBoardComponents } from '@product/ui/user/UserBoard/components/teams/register'
 import { registerBattleBoardComponents } from './components/battle/register'
+import { registerMotifBoardComponents } from './components/motif/register'
 
 export const userBoardUi = defineUi({
   kind: 'userBoard',
@@ -14,5 +15,6 @@ export const userBoardUi = defineUi({
     registerStandardBoardComponents(select)
     registerTeamsBoardComponents(select)
     registerBattleBoardComponents(select)
+    registerMotifBoardComponents(select)
   },
 })

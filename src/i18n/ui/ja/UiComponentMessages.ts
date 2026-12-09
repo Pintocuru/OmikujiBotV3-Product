@@ -186,6 +186,14 @@ export const uiComponentMessages = {
         label: 'チーム別ランキング',
         description: 'チームの合計得点と、チームごとの個人ランキングを表示します',
       },
+      ekiden: {
+        label: '駅伝(順位が入れ替わる)',
+        description: '得点の高い順にアイコンを横に並べます。先頭は右端で、順位が入れ替わるとスライドします',
+      },
+      zabuton: {
+        label: '座布団(得点の数だけ積み上げる)',
+        description: '得点1点につき座布団を1枚、ユーザーごとに積み上げます。高い順に左から並び、積みきれない分は上へはみ出します',
+      },
       winner: {
         label: '優勝',
       },
