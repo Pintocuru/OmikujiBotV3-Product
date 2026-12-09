@@ -1,6 +1,6 @@
 // products/src/ui/user/UserBoard/scripts/versusData.test.ts
 import { describe, expect, it } from 'vitest'
-import { BATTLE_TEAMS } from './battleData'
+import { BATTLE_TEAMS } from '@/ui/user/UserBoard/scripts/battleData'
 import { buildVersus } from './versusData'
 
 const [LEFT, RIGHT] = BATTLE_TEAMS
