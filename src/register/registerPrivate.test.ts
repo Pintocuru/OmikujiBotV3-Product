@@ -63,6 +63,12 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     ])
   })
 
+  it('UserComment は本体の standard セットが登録されている', () => {
+    const sets = getUiComponentSets('userComment')
+    expect(Object.keys(sets)).toEqual(['standard'])
+    expect(Object.keys(sets.standard ?? {})).toEqual(['standard'])
+  })
+
   it('Product の messageBoard / special セットが登録されている', () => {
     const bubbleSets = getUiComponentSets('commentBubble')
     expect(Object.keys(bubbleSets)).toContain('messageBoard')
