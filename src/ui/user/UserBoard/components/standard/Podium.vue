@@ -3,7 +3,11 @@
 <template>
   <div class="flex flex-col gap-2 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">
     <div class="flex items-end justify-center gap-2">
-      <div v-for="slot in podium.slots" :key="slot.place" class="flex min-w-0 flex-1 basis-0 flex-col items-center gap-1">
+      <div
+        v-for="slot in podium.slots"
+        :key="slot.place"
+        class="flex min-w-0 flex-1 basis-0 flex-col items-center gap-1"
+      >
         <!-- ユーザー (いない位置は、プレースホルダで高さと幅を確保する) -->
         <template v-if="slot.row">
           <UserAvatar
@@ -22,14 +26,21 @@
             }}</span>
             <WinnerBadge v-if="isWinner(slot.row.user.userId)" />
           </div>
-          <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle()">
+          <span
+            class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold"
+            :style="scoreBadgeStyle()"
+          >
             {{ formatScore(slot.row.user.score) }}
           </span>
         </template>
         <template v-else>
           <div
             class="shrink-0 rounded-full"
-            :style="{ width: `${avatarSize(slot.place)}px`, height: `${avatarSize(slot.place)}px`, ...placeholderStyle }"
+            :style="{
+              width: `${avatarSize(slot.place)}px`,
+              height: `${avatarSize(slot.place)}px`,
+              ...placeholderStyle,
+            }"
           />
           <div class="h-2 w-2/3 rounded-full" :style="placeholderStyle" />
           <div class="h-8" />
@@ -38,7 +49,10 @@
         <!-- 台 (高さは順位で決まる。同点は同じ高さ) -->
         <div
           class="flex w-full items-start justify-center rounded-t-lg pt-1"
-          :style="{ height: `${pedestalHeight(slot.row?.rank ?? slot.place)}px`, ...rankRowStyle(slot.row?.rank ?? slot.place) }"
+          :style="{
+            height: `${pedestalHeight(slot.row?.rank ?? slot.place)}px`,
+            ...rankRowStyle(slot.row?.rank ?? slot.place),
+          }"
         >
           <div
             class="inline-flex h-6 min-w-6 items-center justify-center rounded-lg px-2 text-sm font-bold"
@@ -51,11 +65,7 @@
     </div>
 
     <!-- 4位以下の優勝者は、実際の順位のまま下に1行だけ添える -->
-    <div
-      v-if="podium.extra"
-      class="flex items-center gap-1.5 rounded-lg p-1"
-      :style="winnerRowStyle()"
-    >
+    <div v-if="podium.extra" class="flex items-center gap-1.5 rounded-lg p-1" :style="winnerRowStyle()">
       <div
         class="ml-1 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-bold"
         :style="rankBadgeStyle(podium.extra.rank)"

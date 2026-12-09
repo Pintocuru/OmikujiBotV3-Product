@@ -1,5 +1,8 @@
 // products/src/ui/counter/CookieCounter/components/mini/register.ts
-import { registerCookieCounterComponents, type CookieCounterComponent } from '@/ui/counter/CookieCounter/CookieCounterRegistry'
+import {
+  registerCookieCounterComponents,
+  type CookieCounterComponent,
+} from '@/ui/counter/CookieCounter/CookieCounterRegistry'
 
 const miniComponents: Record<string, CookieCounterComponent> = {
   miniColumn: {

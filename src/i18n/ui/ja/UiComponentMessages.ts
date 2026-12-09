@@ -203,7 +203,8 @@ export const uiComponentMessages = {
       },
       zabuton: {
         label: '座布団(得点の数だけ積み上げる)',
-        description: '得点1点につき座布団を1枚、ユーザーごとに積み上げます。高い順に左から並び、積みきれない分は上へはみ出します',
+        description:
+          '得点1点につき座布団を1枚、ユーザーごとに積み上げます。高い順に左から並び、積みきれない分は上へはみ出します',
       },
       winner: {
         label: '優勝',

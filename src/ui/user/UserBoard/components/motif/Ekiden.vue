@@ -3,7 +3,11 @@
 <template>
   <div class="flex items-center gap-2 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">
     <TransitionGroup name="ekiden" tag="div" class="flex min-w-0 flex-1 items-end gap-1">
-      <div v-for="(lane, index) in runners" :key="lane.key" class="flex min-w-0 flex-1 basis-0 flex-col items-center gap-1">
+      <div
+        v-for="(lane, index) in runners"
+        :key="lane.key"
+        class="flex min-w-0 flex-1 basis-0 flex-col items-center gap-1"
+      >
         <!-- 順位 -->
         <div
           class="inline-flex h-6 min-w-6 items-center justify-center rounded-lg px-1.5 text-sm font-bold"
@@ -54,9 +58,7 @@
   )
 
   // 順位順のレーンを逆にして、先頭を右端 (ゴール側) に置く
-  const runners = computed(() =>
-    [...buildLanes(props.users, props.settings.limit, props.winner?.userId)].reverse()
-  )
+  const runners = computed(() => [...buildLanes(props.users, props.settings.limit, props.winner?.userId)].reverse())
 
   const isWinner = (userId: string) => props.winner?.userId === userId
 

@@ -1,5 +1,8 @@
 // products/src/ui/bot/CommentBubble/components/messageBoard/register.ts
-import { registerCommentBubbleComponents, type CommentBubbleComponent } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
+import {
+  registerCommentBubbleComponents,
+  type CommentBubbleComponent,
+} from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
 
 /**
  * CommentBubble メッセージボードセット(常時表示)

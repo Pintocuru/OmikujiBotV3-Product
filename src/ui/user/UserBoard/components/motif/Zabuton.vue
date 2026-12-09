@@ -20,7 +20,10 @@
     </TransitionGroup>
 
     <!-- 地面 -->
-    <div class="absolute inset-x-0 bottom-0 h-2 rounded-full" :style="{ backgroundColor: mix('var(--rk-accent)', 40) }" />
+    <div
+      class="absolute inset-x-0 bottom-0 h-2 rounded-full"
+      :style="{ backgroundColor: mix('var(--rk-accent)', 40) }"
+    />
   </div>
 </template>
 

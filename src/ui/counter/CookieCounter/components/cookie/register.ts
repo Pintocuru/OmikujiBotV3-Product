@@ -1,5 +1,8 @@
 // products/src/ui/counter/CookieCounter/components/cookie/register.ts
-import { registerCookieCounterComponents, type CookieCounterComponent } from '@/ui/counter/CookieCounter/CookieCounterRegistry'
+import {
+  registerCookieCounterComponents,
+  type CookieCounterComponent,
+} from '@/ui/counter/CookieCounter/CookieCounterRegistry'
 
 const cookieComponents: Record<string, CookieCounterComponent> = {
   block3d: {

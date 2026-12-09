@@ -8,7 +8,9 @@
         class="inline-block h-3 w-3 shrink-0 rounded-full"
         :style="{ backgroundColor: teamColor(user.team) }"
       />
-      <span class="min-w-0 truncate text-center font-bold" :style="{ color: 'var(--rk-name)' }">{{ user.userName }}</span>
+      <span class="min-w-0 truncate text-center font-bold" :style="{ color: 'var(--rk-name)' }">{{
+        user.userName
+      }}</span>
       <WinnerBadge v-if="winner" />
     </div>
     <span class="inline-flex h-7 shrink-0 items-center rounded-lg px-2 font-bold" :style="scoreBadgeStyle()">

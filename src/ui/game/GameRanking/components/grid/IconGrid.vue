@@ -2,12 +2,7 @@
 <!-- アイコングリッド: アイコンを大きくしたカードを 5 列の格子状に並べる(順位入れ替えの移動アニメーションはなし) -->
 <template>
   <div v-if="settings" class="icon-grid" :style="rootStyle">
-    <div
-      v-for="(row, index) in rows"
-      :key="row.key"
-      class="grid-card"
-      :class="{ 'is-placeholder': row.placeholder }"
-    >
+    <div v-for="(row, index) in rows" :key="row.key" class="grid-card" :class="{ 'is-placeholder': row.placeholder }">
       <!-- 順位バッジ(スコア順のときだけ表示) -->
       <div v-if="showRank" class="rank-badge" :style="getRankBadgeStyle(index)">{{ index + 1 }}</div>
 

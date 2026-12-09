@@ -35,7 +35,10 @@
         <WinnerBadge v-if="isWinner(row.user.userId)" />
 
         <!-- 得点 -->
-        <span class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold" :style="scoreBadgeStyle()">
+        <span
+          class="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-lg font-bold"
+          :style="scoreBadgeStyle()"
+        >
           {{ formatScore(row.user.score) }}
         </span>
       </div>

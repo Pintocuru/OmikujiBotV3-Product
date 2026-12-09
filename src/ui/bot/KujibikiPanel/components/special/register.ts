@@ -1,5 +1,8 @@
 // products/src/ui/bot/KujibikiPanel/components/special/register.ts
-import { registerKujibikiPanelComponents, type KujibikiPanelComponent } from '@/ui/bot/KujibikiPanel/KujibikiPanelRegistry'
+import {
+  registerKujibikiPanelComponents,
+  type KujibikiPanelComponent,
+} from '@/ui/bot/KujibikiPanel/KujibikiPanelRegistry'
 
 /**
  * KujibikiPanel 特殊セット
