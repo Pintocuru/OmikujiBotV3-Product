@@ -15,7 +15,6 @@ import { amidakujiUiUi } from '@product/ui/user/AmidakujiUi/definition'
 import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
 import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
 import { userBoardUi } from '@product/ui/user/UserBoard/definition'
-import { userCommentUi } from '@product/ui/comment/UserComment/definition'
 
 // Product 固有 UI のエディターを、UI 定義から添付表に登録する
 const productUis = [
@@ -30,7 +29,6 @@ const productUis = [
   snipeTimerUi,
   toastWidgetsUi,
   userBoardUi,
-  userCommentUi,
 ]
 
 for (const ui of productUis) registerUiEditorAttachment(ui.kind, ui.editor)
