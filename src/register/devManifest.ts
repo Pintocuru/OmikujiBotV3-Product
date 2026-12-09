@@ -6,9 +6,8 @@ import { defineLayout } from '@/register/define/defineLayout'
 import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
 import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
-import { gameRankingLayout } from '@/layout/gameRanking.layout'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
-import { gameRankingRuntime } from '@/ui/game/GameRanking/definition'
+import { gameRankingProductLayout, gameRankingProductRuntime } from '@product/layout/common/gameRankingVariant'
 import { commentBubbleProductLayout, commentBubbleProductRuntime } from '@product/layout/common/commentBubbleVariant'
 import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@product/layout/common/kujibikiPanelVariant'
 import { greedyChocolateLayout } from '@product/layout/common/greedyChocolate.layout'
@@ -55,7 +54,7 @@ const sesupinTestLayout = defineLayout({
     deadAirUi,
     flightSeatUi,
     flashBannerUi,
-    gameRankingRuntime,
+    gameRankingProductRuntime,
     kujibikiPanelProductRuntime,
     labelMakerUi,
     lifeHourglassRuntime,
@@ -82,7 +81,7 @@ const privateGames: GameScriptDefinition[] = [
 export const devManifest = defineManifest({
   layouts: [
     commentBubbleProductLayout,
-    gameRankingLayout,
+    gameRankingProductLayout,
     kujibikiPanelProductLayout,
     lifeHourglassLayout,
     liverBingoLayout,
@@ -96,6 +95,7 @@ export const devManifest = defineManifest({
     ...coreManifest.componentSets,
     commentBubble: ['bubble', 'messageBoard'],
     kujibikiPanel: ['standard', 'fortune', 'special'],
+    gameRanking: ['standard', 'grid'],
     cookieCounter: ['standard', 'cookie', 'mini'],
     deadAir: ['standard'],
     flashBanner: ['standard'],

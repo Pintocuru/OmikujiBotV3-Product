@@ -71,4 +71,10 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(kujibikiSets)).toContain('special')
     expect(Object.keys(kujibikiSets.special)).toEqual(['faceCutout'])
   })
+
+  it('Product の grid セットが登録されている', () => {
+    const rankingSets = getUiComponentSets('gameRanking')
+    expect(Object.keys(rankingSets)).toContain('grid')
+    expect(Object.keys(rankingSets.grid)).toEqual(['iconGrid'])
+  })
 })

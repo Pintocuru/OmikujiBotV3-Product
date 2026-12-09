@@ -76,6 +76,9 @@ export const uiComponentMessages = {
       suikaGame: {
         label: 'スイカゲーム風ランキング',
       },
+      iconGrid: {
+        label: 'アイコングリッド',
+      },
     },
     kujibikiPanel: {
       tarot: {
