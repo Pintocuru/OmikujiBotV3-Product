@@ -87,10 +87,6 @@ export const uiMapMessages = {
         label: 'ニュースフラッシュ',
         description: '速報風のバナーにメッセージを流す',
       },
-      userComment: {
-        label: 'ユーザーコメント',
-        description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
-      },
       amidakujiUi: {
         label: 'リスナー抽選機',
         description:
