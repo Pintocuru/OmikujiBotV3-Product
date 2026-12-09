@@ -52,6 +52,17 @@ export const uiComponentMessages = {
         label: '爆弾',
       },
     },
+    cookieCounter: {
+      block3d: {
+        label: 'ブロックツイン',
+      },
+      miniColumn: {
+        label: 'ミニ(縦)',
+      },
+      miniRow: {
+        label: 'ミニ(横)',
+      },
+    },
     gameRanking: {
       standard: {
         label: 'スタンダード',

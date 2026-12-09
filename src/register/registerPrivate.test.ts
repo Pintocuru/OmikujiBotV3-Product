@@ -84,7 +84,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     const cookieSets = getUiComponentSets('cookieCounter')
     expect(Object.keys(cookieSets).sort()).toEqual(['cookie', 'mini', 'standard'])
     expect(Object.keys(cookieSets.standard).sort()).toEqual(['pixelBadge', 'sakura'])
-    expect(Object.keys(cookieSets.cookie).sort()).toEqual(['block3d', 'sakura'])
+    expect(Object.keys(cookieSets.cookie).sort()).toEqual(['block3d'])
     expect(Object.keys(cookieSets.mini).sort()).toEqual(['miniColumn', 'miniRow'])
   })
 })
