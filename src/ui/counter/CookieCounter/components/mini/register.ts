@@ -1,8 +1,7 @@
 // products/src/ui/counter/CookieCounter/components/mini/register.ts
-import type { CookieComponentOf } from '@product/types/ui'
-import { registerCookieCounterComponents, type CookieCounterComponent } from '../../CookieCounterRegistry'
+import { registerCookieCounterComponents, type CookieCounterComponent } from '@/ui/counter/CookieCounter/CookieCounterRegistry'
 
-const miniComponents = {
+const miniComponents: Record<string, CookieCounterComponent> = {
   miniColumn: {
     labelKey: 'uiComponents.cookieCounter.miniColumn.label',
     maxCounters: 8,
@@ -17,7 +16,7 @@ const miniComponents = {
     maxCharacters: 0,
     loader: () => import('../miniRow/MiniRow.vue'),
   },
-} satisfies Record<CookieComponentOf<'mini'>, CookieCounterComponent>
+}
 
 export const registerMiniCookieComponents = (select: ReadonlySet<string>) =>
   registerCookieCounterComponents({ mini: miniComponents }, select)

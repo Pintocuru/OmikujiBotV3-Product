@@ -55,10 +55,6 @@ export const uiMapMessages = {
         label: 'ゲームランキング',
         description: 'スイカゲームなどの結果をランキング形式で表示',
       },
-      cookieCounter: {
-        label: 'ライバーカウンター',
-        description: '同時接続数や高評価数などを表示',
-      },
       deadAir: {
         label: '15分後に初見が来ないと',
         description: '条件未達成で爆発する爆弾タイマー。コメントや配信の数値で時間を回復できます',

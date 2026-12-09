@@ -13,7 +13,6 @@ import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@produc
 import { greedyChocolateLayout } from '@product/layout/common/greedyChocolate.layout'
 import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layout'
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
-import { cookieCounterUi } from '@product/ui/counter/CookieCounter/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
@@ -39,8 +38,12 @@ import { deadAirView } from '@product/console/control/DeadAir/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
-import { cookieCounterPetitLayout } from '@product/layout/common/cookieCounterPetit.layout'
 import { userBoardLayout } from '@product/layout/common/userBoard.layout'
+import {
+  cookieCounterProductLayout,
+  cookieCounterProductRuntime,
+  cookieCounterPetitLayout,
+} from '@product/layout/common/cookieCounterVariant'
 
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
 // 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
@@ -50,7 +53,7 @@ const sesupinTestLayout = defineLayout({
   uis: [
     characterStageRuntime,
     commentBubbleProductRuntime,
-    cookieCounterUi,
+    cookieCounterProductRuntime,
     deadAirUi,
     flightSeatUi,
     flashBannerUi,
@@ -86,6 +89,7 @@ export const devManifest = defineManifest({
     lifeHourglassLayout,
     liverBingoLayout,
     greedyChocolateLayout,
+    cookieCounterProductLayout,
     cookieCounterPetitLayout,
     userBoardLayout,
     sesupinTestLayout,

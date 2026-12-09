@@ -6,6 +6,6 @@
 </template>
 
 <script setup lang="ts">
-  import CookieCounter from '@product/ui/counter/CookieCounter/CookieCounter.vue'
+  import CookieCounter from '@/ui/counter/CookieCounter/CookieCounter.vue'
   import LayoutPosition from '@/layout/LayoutPosition.vue'
 </script>

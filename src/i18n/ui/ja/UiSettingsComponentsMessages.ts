@@ -1,5 +1,5 @@
 // products/src/i18n/ui/ja/UiSettingsComponentsMessages.ts
-// UI 設定の翻訳: kujibikiPanel / gameRanking / cookieCounter / fontFamily / layout / unused / editorSections
+// UI 設定の翻訳: kujibikiPanel / gameRanking / fontFamily / layout / unused / editorSections
 export const uiSettingsComponents = {
   uiSettings: {
     kujibikiPanel: {
@@ -41,17 +41,6 @@ export const uiSettingsComponents = {
       preview: {
         add: 'ダミーのデータを1件追加',
         clear: 'データを空にする(未記録の表示を確認)',
-      },
-    },
-    cookieCounter: {
-      incrementAll: '🎲 全て +1',
-      character: {
-        label: 'キャラクター{n}',
-        description: '表示するキャラクターと表情。回転などの動きは表情の設定に従います',
-      },
-      color: {
-        add: '色を追加',
-        remove: 'この色を削除',
       },
     },
     fontFamily: {

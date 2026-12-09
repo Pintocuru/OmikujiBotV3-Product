@@ -77,4 +77,12 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(rankingSets)).toContain('grid')
     expect(Object.keys(rankingSets.grid)).toEqual(['iconGrid'])
   })
+
+  it('CookieCounter は本体 standard と Product cookie / mini セットを合成して登録する', () => {
+    const cookieSets = getUiComponentSets('cookieCounter')
+    expect(Object.keys(cookieSets).sort()).toEqual(['cookie', 'mini', 'standard'])
+    expect(Object.keys(cookieSets.standard).sort()).toEqual(['pixelBadge', 'sakura'])
+    expect(Object.keys(cookieSets.cookie).sort()).toEqual(['block3d', 'sakura'])
+    expect(Object.keys(cookieSets.mini).sort()).toEqual(['miniColumn', 'miniRow'])
+  })
 })

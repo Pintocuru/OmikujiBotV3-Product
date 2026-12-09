@@ -52,23 +52,6 @@ export const uiComponentMessages = {
         label: '爆弾',
       },
     },
-    cookieCounter: {
-      sakura: {
-        label: 'さくらツイン🌸',
-      },
-      block3d: {
-        label: 'ブロックツイン',
-      },
-      pixelBadge: {
-        label: 'ピクセルバッジ',
-      },
-      miniColumn: {
-        label: 'ミニ(縦)',
-      },
-      miniRow: {
-        label: 'ミニ(横)',
-      },
-    },
     gameRanking: {
       standard: {
         label: 'スタンダード',

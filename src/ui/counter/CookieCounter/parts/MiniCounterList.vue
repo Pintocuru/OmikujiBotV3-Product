@@ -25,8 +25,8 @@
 <script setup lang="ts">
   import { computed, ref, toRef } from 'vue'
   import type { CharacterColorType } from '@/types/OmikujiData/'
-  import { formatCounterValue, pickCounterColor } from '../composables/useStreamCounterDisplay'
-  import { useLabelResolver, type LabelStyle } from '../composables/useLiverLabelResolver'
+  import { formatCounterValue, pickCounterColor } from '@/ui/counter/CookieCounter/composables/useStreamCounterDisplay'
+  import { useLabelResolver, type LabelStyle } from '@/ui/counter/CookieCounter/composables/useLiverLabelResolver'
 
   const props = defineProps<{
     direction: 'column' | 'row'
