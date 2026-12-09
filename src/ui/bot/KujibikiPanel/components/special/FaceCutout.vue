@@ -1,8 +1,13 @@
 <!-- products/src/ui/bot/KujibikiPanel/components/special/FaceCutout.vue -->
 <template>
   <div class="relative flex items-center justify-center">
-    <!-- フレーム画像 -->
-    <img v-if="imagePath" :src="imagePath" class="max-w-full h-auto block" alt="frame" />
+    <!-- フレーム(キャラクター画像) -->
+    <LayerImage
+      v-if="character"
+      :layers="character.layers"
+      :animation="character.animation"
+      class="max-w-full h-auto block"
+    />
 
     <!-- 中央アイコン（存在する時だけ中央揃え） -->
     <img
@@ -11,7 +16,7 @@
       :style="{ width: iconSize + 'px', height: iconSize + 'px' }"
       :class="[
         'rounded-full object-cover',
-        imagePath ? 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' : '',
+        character ? 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' : '',
       ]"
     />
   </div>
@@ -20,13 +25,14 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { BotMessageBubbleType } from '@/types/generator'
-  import { getImagePath } from '@/common/AppEnv'
+  import type { ShownCharacter } from '@/types/ui'
+  import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
     label: string
-    imagePath?: string
+    character?: ShownCharacter | null
     iconSize?: number
   }>()
 
@@ -37,7 +43,4 @@
 
   // アイコンサイズ（デフォルト128）
   const iconSize = computed(() => props.iconSize ?? 128)
-
-  // フレーム画像
-  const imagePath = computed(() => getImagePath(props.imagePath))
 </script>

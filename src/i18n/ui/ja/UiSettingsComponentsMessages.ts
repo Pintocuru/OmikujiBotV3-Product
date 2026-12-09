@@ -11,9 +11,10 @@ export const uiSettingsComponents = {
         label: '表示時間（秒）',
         description: '0なら常時表示します',
       },
-      imagePath: {
-        label: '画像パス',
-        description: '顔ハメ看板のフレーム画像を指定します',
+      character: {
+        title: 'フレームキャラクター',
+        label: 'キャラクター{n}',
+        description: '顔ハメ看板のフレームに使うキャラクターと表情を指定します',
       },
       iconSize: {
         label: 'アイコンサイズ',
