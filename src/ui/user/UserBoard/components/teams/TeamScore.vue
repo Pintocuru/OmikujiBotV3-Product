@@ -59,12 +59,12 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
-  import type { UserBoardType } from '@product/types/ui'
+  import type { UserBoardType } from '@/types/ui/user'
   import type { DaisyUIColorType } from '@/types/core'
-  import { buildTeamBars, pickAvatarMembers, scoreFontClass, type TeamBar } from '../../scripts/boardData'
-  import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  import { buildTeamBars, pickAvatarMembers, scoreFontClass, type TeamBar } from '@/ui/user/UserBoard/scripts/boardData'
+  import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

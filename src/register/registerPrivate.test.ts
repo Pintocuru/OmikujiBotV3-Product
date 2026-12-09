@@ -86,6 +86,14 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(rankingSets.grid)).toEqual(['iconGrid'])
   })
 
+  it('UserBoard は本体 standard と Product teams / battle / motif セットを登録する', () => {
+    const boardSets = getUiComponentSets('userBoard')
+    expect(Object.keys(boardSets).sort()).toEqual(['battle', 'motif', 'standard', 'teams'])
+    expect(Object.keys(boardSets.standard ?? {}).sort()).toEqual(['podium', 'ranking', 'rankingStrip'])
+    expect(Object.keys(boardSets.teams ?? {}).sort()).toEqual(['teamBar', 'teamRanking', 'teamScore'])
+    expect(Object.keys(boardSets.battle ?? {}).sort()).toEqual(['battleBar', 'battleVersus'])
+  })
+
   it('UserBoard の motif セットが登録されている', () => {
     const boardSets = getUiComponentSets('userBoard')
     expect(Object.keys(boardSets)).toContain('motif')

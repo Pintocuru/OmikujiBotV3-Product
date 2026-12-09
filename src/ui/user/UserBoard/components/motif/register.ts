@@ -1,6 +1,5 @@
 // products/src/ui/user/UserBoard/components/motif/register.ts
-import type { BoardComponentOf } from '@product/types/ui'
-import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
+import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
 
 /**
  * UserBoard 見立てセット (個人の得点を、物や動きに見立てて見せる。アニメーション重視)
@@ -22,7 +21,7 @@ const motifComponents = {
     hasTeamCharacters: false,
     loader: () => import('./Zabuton.vue'),
   },
-} satisfies Record<BoardComponentOf<'motif'>, UserBoardComponent>
+} satisfies Record<string, UserBoardComponent>
 
 export const registerMotifBoardComponents = (select: ReadonlySet<string>) =>
   registerUserBoardComponents({ motif: motifComponents }, select)

@@ -37,10 +37,7 @@ export const uiMapMessages = {
         description: 'CookieCounter の mini コンポーネントを使用する、カウンター動作確認用のシンプルなパッケージ',
       },
 
-      userBoard: {
-        label: 'ユーザーボード',
-        description: 'ユーザーの得点・チームをリストやスコアボードで表示',
-      },
+
     },
     uiKind: {
       characterStage: {

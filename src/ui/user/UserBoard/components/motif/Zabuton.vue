@@ -30,11 +30,11 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
-  import type { UserBoardType } from '@product/types/ui'
+  import type { UserBoardType } from '@/types/ui/user'
   import { buildLanes, cushionCount } from '../../scripts/laneData'
-  import { boardRootStyle, mix, winnerRingStyle } from '../../parts/boardStyle'
+  import { boardRootStyle, mix, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
   import LaneCaption from '../../parts/LaneCaption.vue'
-  import UserAvatar from '../../parts/UserAvatar.vue'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
 
   const props = withDefaults(
     defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),

@@ -1,6 +1,5 @@
 // products/src/ui/user/UserBoard/components/teams/register.ts
-import type { BoardComponentOf } from '@product/types/ui'
-import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
+import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
 
 /**
  * UserBoard チームセット (チームの得点・チーム別ランキング)
@@ -30,7 +29,7 @@ const teamsComponents = {
     hasTeamCharacters: true,
     loader: () => import('./TeamRanking.vue'),
   },
-} satisfies Record<BoardComponentOf<'teams'>, UserBoardComponent>
+} satisfies Record<string, UserBoardComponent>
 
 export const registerTeamsBoardComponents = (select: ReadonlySet<string>) =>
   registerUserBoardComponents({ teams: teamsComponents }, select)

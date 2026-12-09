@@ -1,6 +1,5 @@
 // products/src/ui/user/UserBoard/components/battle/register.ts
-import type { BoardComponentOf } from '@product/types/ui'
-import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
+import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
 
 /**
  * UserBoard チーム対戦セット (1 vs 1)
@@ -22,7 +21,7 @@ const battleComponents = {
     hasTeamCharacters: true,
     loader: () => import('./BattleVersus.vue'),
   },
-} satisfies Record<BoardComponentOf<'battle'>, UserBoardComponent>
+} satisfies Record<string, UserBoardComponent>
 
 export const registerBattleBoardComponents = (select: ReadonlySet<string>) =>
   registerUserBoardComponents({ battle: battleComponents }, select)

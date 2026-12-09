@@ -79,14 +79,14 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
-  import type { UserBoardType } from '@product/types/ui'
-  import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '../../scripts/boardData'
+  import type { UserBoardType } from '@/types/ui/user'
+  import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '@/ui/user/UserBoard/scripts/boardData'
   import { useAutoScroll } from '../../composables/useAutoScroll'
-  import { useTeamNames } from '../../composables/useTeamNames'
-  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
-  import TeamCharacter from '../../parts/TeamCharacter.vue'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
+  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

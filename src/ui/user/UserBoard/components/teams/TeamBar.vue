@@ -28,12 +28,12 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
-  import type { UserBoardType } from '@product/types/ui'
-  import { buildTeamBars, formatShare, SEGMENT_MIN_WIDTH_PERCENT, showSegmentScore } from '../../scripts/boardData'
-  import { useTeamNames } from '../../composables/useTeamNames'
-  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRowStyle } from '../../parts/boardStyle'
-  import { teamIcon } from '../../parts/teamIcons'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  import type { UserBoardType } from '@/types/ui/user'
+  import { buildTeamBars, formatShare, SEGMENT_MIN_WIDTH_PERCENT, showSegmentScore } from '@/ui/user/UserBoard/scripts/boardData'
+  import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
+  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRowStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import { teamIcon } from '@/ui/user/UserBoard/parts/teamIcons'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

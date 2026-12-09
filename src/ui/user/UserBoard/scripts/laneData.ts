@@ -1,7 +1,7 @@
 // products/src/ui/user/UserBoard/scripts/laneData.ts
 // motif セット (ekiden / zabuton) の「1 ユーザー = 1 レーン」の並びを作る (純粋関数)
 import type { UserStatsRecord } from '@/types/api'
-import { buildPlaceholderRanks, buildRanking, selectRankingRows } from './boardData'
+import { buildPlaceholderRanks, buildRanking, selectRankingRows } from '@/ui/user/UserBoard/scripts/boardData'
 
 export interface Lane {
   key: string // v-for のキー (ユーザーなしのレーンは empty-<順位>)

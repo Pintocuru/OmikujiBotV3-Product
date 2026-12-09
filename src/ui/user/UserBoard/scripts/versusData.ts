@@ -1,7 +1,7 @@
 // products/src/ui/user/UserBoard/scripts/versusData.ts
 // battleVersus (格闘ゲーム風の体力ゲージ) の表示データを作る (純粋関数)
 import type { TeamScoresType } from '@/types/api'
-import { BATTLE_TEAMS } from './battleData'
+import { BATTLE_TEAMS } from '@/ui/user/UserBoard/scripts/battleData'
 
 /** 残量がこの割合を下回ると、ピンチ (ゲージの点滅) にする */
 export const PINCH_RATIO = 0.25

@@ -66,13 +66,13 @@
   import { computed, watch } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
-  import type { UserBoardType } from '@product/types/ui'
-  import { BATTLE_TEAMS } from '../../scripts/battleData'
+  import type { UserBoardType } from '@/types/ui/user'
+  import { BATTLE_TEAMS } from '@/ui/user/UserBoard/scripts/battleData'
   import { buildVersus } from '../../scripts/versusData'
-  import { useTeamNames } from '../../composables/useTeamNames'
-  import { boardRootStyle, mix, teamColor, teamContentColor } from '../../parts/boardStyle'
-  import TeamCharacter from '../../parts/TeamCharacter.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
+  import { boardRootStyle, mix, teamColor, teamContentColor } from '@/ui/user/UserBoard/parts/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{
