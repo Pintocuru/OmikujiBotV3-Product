@@ -7,6 +7,8 @@ import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
 import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
+import { userCommentRuntime } from '@/ui/comment/UserComment/definition'
+import { userCommentLayout } from '@/layout/userComment.layout'
 import { gameRankingProductLayout, gameRankingProductRuntime } from '@product/layout/common/gameRankingVariant'
 import { commentBubbleProductLayout, commentBubbleProductRuntime } from '@product/layout/common/commentBubbleVariant'
 import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@product/layout/common/kujibikiPanelVariant'
@@ -24,7 +26,6 @@ import { amidakujiUiUi } from '@product/ui/user/AmidakujiUi/definition'
 import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
 import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
 import { userBoardUi } from '@product/ui/user/UserBoard/definition'
-import { userCommentUi } from '@product/ui/comment/UserComment/definition'
 import { bomberSpinGame } from '@product/games/scripts/game/BomberSpin/definition'
 import { dwarfBombGame } from '@product/games/scripts/game/DwarfBomb/definition'
 import { multiplyBonanzaGame } from '@product/games/scripts/game/MultiplyBonanza/definition'
@@ -67,7 +68,7 @@ const sesupinTestLayout = defineLayout({
     snipeTimerUi,
     toastWidgetsUi,
     userBoardUi,
-    userCommentUi,
+    userCommentRuntime,
   ],
 })
 
@@ -92,6 +93,7 @@ export const devManifest = defineManifest({
     cookieCounterProductLayout,
     cookieCounterPetitLayout,
     userBoardLayout,
+    userCommentLayout,
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
@@ -111,7 +113,6 @@ export const devManifest = defineManifest({
     snipeTimer: ['standard'],
     toastWidgets: ['standard'],
     userBoard: ['standard', 'teams', 'battle'],
-    userComment: ['standard'],
   },
 })
 
