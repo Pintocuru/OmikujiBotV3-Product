@@ -14,7 +14,9 @@
       />
     </div>
     <template #hudLeft>
-      <div class="rounded bg-black/50 px-1 text-xs text-white">{{ t('uiSettings.flashBanner.previewHint') }}</div>
+      <div class="rounded bg-black/50 px-1 text-xs text-white">
+        {{ t("uiSettings.flashBanner.previewHint") }}
+      </div>
     </template>
   </HudPreview>
 
@@ -27,8 +29,14 @@
 
   <!-- カラー設定(キャラがいないとき) -->
   <!-- TODO:これは要らない。 -->
-  <SettingItem labelKey="uiSettings.flashBanner.color.label" descriptionKey="uiSettings.flashBanner.color.description">
-    <ColorPicker :modelValue="flashBanner.color" @update:modelValue="(val) => update('color', val)" />
+  <SettingItem
+    labelKey="uiSettings.flashBanner.color.label"
+    descriptionKey="uiSettings.flashBanner.color.description"
+  >
+    <ColorPicker
+      :modelValue="flashBanner.color"
+      @update:modelValue="(val) => update('color', val)"
+    />
   </SettingItem>
 
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -48,19 +56,25 @@
     </SettingItem>
 
     <!-- ラベル・アイコンを右側にするか -->
-    <SettingItem
-      labelKey="uiSettings.flashBanner.showItemOnRight.label"
-      descriptionKey="uiSettings.flashBanner.showItemOnRight.description"
-    >
+    <SettingItem labelKey="uiSettings.flashBanner.showItemOnRight.label">
       <label class="flex cursor-pointer items-center">
         <input
           type="checkbox"
           class="toggle toggle-primary"
           :checked="flashBanner.showItemOnRight"
-          @change="(e) => update('showItemOnRight', (e.target as HTMLInputElement).checked)"
+          @change="
+            (e) =>
+              update('showItemOnRight', (e.target as HTMLInputElement).checked)
+          "
         />
         <span class="ml-2">
-          {{ t(flashBanner.showItemOnRight ? 'uiSettings.flashBanner.right' : 'uiSettings.flashBanner.left') }}
+          {{
+            t(
+              flashBanner.showItemOnRight
+                ? "uiSettings.flashBanner.right"
+                : "uiSettings.flashBanner.left",
+            )
+          }}
         </span>
       </label>
     </SettingItem>
@@ -81,7 +95,10 @@
         step="2"
         class="range range-primary flex-1"
         :value="flashBanner.iconSize"
-        @input="(e) => update('iconSize', Number((e.target as HTMLInputElement).value))"
+        @input="
+          (e) =>
+            update('iconSize', Number((e.target as HTMLInputElement).value))
+        "
       />
       <div class="w-16 text-right">{{ flashBanner.iconSize * 4 }}px</div>
     </div>
@@ -90,7 +107,6 @@
   <!-- スクロール速度 -->
   <SettingItem
     labelKey="uiSettings.flashBanner.scrollSpeed.label"
-    descriptionKey="uiSettings.flashBanner.scrollSpeed.description"
     :showReset="true"
     @reset="resetField('scrollSpeed')"
   >
@@ -102,10 +118,17 @@
         step="10"
         class="range range-primary flex-1"
         :value="flashBanner.scrollSpeed"
-        @input="(e) => update('scrollSpeed', Number((e.target as HTMLInputElement).value))"
+        @input="
+          (e) =>
+            update('scrollSpeed', Number((e.target as HTMLInputElement).value))
+        "
       />
       <div class="w-24 text-right">
-        {{ t('uiSettings.flashBanner.scrollSpeed.unit', { speed: flashBanner.scrollSpeed }) }}
+        {{
+          t("uiSettings.flashBanner.scrollSpeed.unit", {
+            speed: flashBanner.scrollSpeed,
+          })
+        }}
       </div>
     </div>
   </SettingItem>
@@ -119,7 +142,11 @@
     @reset="resetField('scrollReturnMode')"
   >
     <div class="flex gap-4">
-      <label v-for="mode in flashBannerReturnModes" :key="mode" class="flex cursor-pointer items-center gap-2">
+      <label
+        v-for="mode in flashBannerReturnModes"
+        :key="mode"
+        class="flex cursor-pointer items-center gap-2"
+      >
         <input
           type="radio"
           name="flashBannerScrollReturnMode"
@@ -128,9 +155,13 @@
           @change="update('scrollReturnMode', mode)"
         />
         <span class="flex flex-col">
-          <span class="font-medium">{{ t(`uiSettings.flashBanner.scrollReturnMode.${mode}.label`) }}</span>
+          <span class="font-medium">{{
+            t(`uiSettings.flashBanner.scrollReturnMode.${mode}.label`)
+          }}</span>
           <span class="text-base-content/60 text-xs">
-            {{ t(`uiSettings.flashBanner.scrollReturnMode.${mode}.description`) }}
+            {{
+              t(`uiSettings.flashBanner.scrollReturnMode.${mode}.description`)
+            }}
           </span>
         </span>
       </label>
@@ -139,66 +170,86 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onUnmounted, ref, watch } from 'vue'
-  import { useI18n } from 'vue-i18n'
-  import { storeToRefs } from 'pinia'
-  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import {
-    FLASH_BANNER_ICON_SIZE,
-    FLASH_BANNER_SCROLL_SPEED,
-    FlashBannerSchema,
-    flashBannerReturnModes,
-    type FlashBannerType,
-  } from '@product/types/ui'
-  import SettingItem from '@/editor/parts/SettingItem.vue'
-  import HudPreview from '@/editor/parts/HudPreview.vue'
-  import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
-  import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
-  import FlashBannerSelector from '../FlashBannerSelector.vue'
-  import { getFlashBannerComponent, getFlashBannerComponentSets } from '../FlashBannerRegistry'
-  import { useDelayedBlink } from '../composables/useDelayedBlink'
+import { computed, onUnmounted, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { storeToRefs } from "pinia";
+import { useOmikujiStore } from "@/editor/stores/useOmikujiStore";
+import {
+  FLASH_BANNER_ICON_SIZE,
+  FLASH_BANNER_SCROLL_SPEED,
+  FlashBannerSchema,
+  flashBannerReturnModes,
+  type FlashBannerType,
+} from "@product/types/ui";
+import SettingItem from "@/editor/parts/SettingItem.vue";
+import HudPreview from "@/editor/parts/HudPreview.vue";
+import ColorPicker from "@/editor/parts/ColorPicker/ColorPicker.vue";
+import DisplayStyleSelector from "@/ui/common/DisplayStyleSelector.vue";
+import FlashBannerSelector from "../FlashBannerSelector.vue";
+import {
+  getFlashBannerComponent,
+  getFlashBannerComponentSets,
+} from "../FlashBannerRegistry";
+import { useDelayedBlink } from "../composables/useDelayedBlink";
 
-  const { t } = useI18n()
+const { t } = useI18n();
 
-  const omikujiStore = useOmikujiStore()
-  const { data } = storeToRefs(omikujiStore)
-  const { updateItemSettings } = omikujiStore
+const omikujiStore = useOmikujiStore();
+const { data } = storeToRefs(omikujiStore);
+const { updateItemSettings } = omikujiStore;
 
-  const fontFamily = computed(() => data.value.ui.fontFamily)
-  const flashBanner = computed(() => FlashBannerSchema.parse(data.value.ui.settings.flashBanner ?? {}))
+const fontFamily = computed(() => data.value.ui.fontFamily);
+const flashBanner = computed(() =>
+  FlashBannerSchema.parse(data.value.ui.settings.flashBanner ?? {}),
+);
 
-  // プレビューの文言(クリックで長文に切り替えて、スクロールを確かめる)
-  const isLong = ref(false)
-  const sampleMessage = computed(() =>
-    t(isLong.value ? 'uiSettings.flashBanner.sampleLong' : 'uiSettings.flashBanner.sampleShort')
-  )
+// プレビューの文言(クリックで長文に切り替えて、スクロールを確かめる)
+const isLong = ref(false);
+const sampleMessage = computed(() =>
+  t(
+    isLong.value
+      ? "uiSettings.flashBanner.sampleLong"
+      : "uiSettings.flashBanner.sampleShort",
+  ),
+);
 
-  // 切り替え時のラベル点滅(文言が変わったとき)
-  const { blinkClass, triggerBlink, stopBlink } = useDelayedBlink()
-  watch(isLong, () => triggerBlink(true))
-  onUnmounted(stopBlink)
+// 切り替え時のラベル点滅(文言が変わったとき)
+const { blinkClass, triggerBlink, stopBlink } = useDelayedBlink();
+watch(isLong, () => triggerBlink(true));
+onUnmounted(stopBlink);
 
-  // 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
-  const componentOptions = computed(() => {
-    const options: Record<string, { label: string; invalid?: boolean }> = {}
-    const currentId = flashBanner.value.component
-    if (!getFlashBannerComponent(currentId))
-      options[currentId] = { label: t('uiSettings.common.unregistered', { id: currentId }), invalid: true }
-    for (const set of Object.values(getFlashBannerComponentSets())) {
-      for (const [id, definition] of Object.entries(set)) options[id] = { label: t(definition.labelKey) }
-    }
-    return options
-  })
-
-  // 往復スクロール(scrollReturnMode)を使うタイプか(未登録の ID は使わない扱い)
-  const usesScrollReturn = computed(() => getFlashBannerComponent(flashBanner.value.component)?.isScrollReturn ?? false)
-
-  // 更新関数
-  const update = <K extends keyof FlashBannerType>(field: K, value: FlashBannerType[K]) => {
-    updateItemSettings('flashBanner', { [field]: value })
+// 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
+const componentOptions = computed(() => {
+  const options: Record<string, { label: string; invalid?: boolean }> = {};
+  const currentId = flashBanner.value.component;
+  if (!getFlashBannerComponent(currentId))
+    options[currentId] = {
+      label: t("uiSettings.common.unregistered", { id: currentId }),
+      invalid: true,
+    };
+  for (const set of Object.values(getFlashBannerComponentSets())) {
+    for (const [id, definition] of Object.entries(set))
+      options[id] = { label: t(definition.labelKey) };
   }
+  return options;
+});
 
-  const resetField = (field: keyof FlashBannerType) => {
-    update(field, FlashBannerSchema.parse({})[field])
-  }
+// 往復スクロール(scrollReturnMode)を使うタイプか(未登録の ID は使わない扱い)
+const usesScrollReturn = computed(
+  () =>
+    getFlashBannerComponent(flashBanner.value.component)?.isScrollReturn ??
+    false,
+);
+
+// 更新関数
+const update = <K extends keyof FlashBannerType>(
+  field: K,
+  value: FlashBannerType[K],
+) => {
+  updateItemSettings("flashBanner", { [field]: value });
+};
+
+const resetField = (field: keyof FlashBannerType) => {
+  update(field, FlashBannerSchema.parse({})[field]);
+};
 </script>

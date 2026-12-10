@@ -1,27 +1,28 @@
 // products/src/ui/user/UserBoard/components/motif/register.ts
-import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
+import {
+  registerUserBoardComponents,
+  type UserBoardComponent,
+} from "@/ui/user/UserBoard/UserBoardRegistry";
 
 /**
  * UserBoard 見立てセット (個人の得点を、物や動きに見立てて見せる。アニメーション重視)
  */
 const motifComponents = {
   ekiden: {
-    labelKey: 'uiComponents.userBoard.ekiden.label',
-    descriptionKey: 'uiComponents.userBoard.ekiden.description',
+    labelKey: "uiComponents.userBoard.ekiden.label",
     hasLimit: true,
-    teamMode: 'none',
+    teamMode: "none",
     hasTeamCharacters: false,
-    loader: () => import('./Ekiden.vue'),
+    loader: () => import("./Ekiden.vue"),
   },
   zabuton: {
-    labelKey: 'uiComponents.userBoard.zabuton.label',
-    descriptionKey: 'uiComponents.userBoard.zabuton.description',
+    labelKey: "uiComponents.userBoard.zabuton.label",
     hasLimit: true,
-    teamMode: 'none',
+    teamMode: "none",
     hasTeamCharacters: false,
-    loader: () => import('./Zabuton.vue'),
+    loader: () => import("./Zabuton.vue"),
   },
-} satisfies Record<string, UserBoardComponent>
+} satisfies Record<string, UserBoardComponent>;
 
 export const registerMotifBoardComponents = (select: ReadonlySet<string>) =>
-  registerUserBoardComponents({ motif: motifComponents }, select)
+  registerUserBoardComponents({ motif: motifComponents }, select);

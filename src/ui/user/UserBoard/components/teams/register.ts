@@ -1,35 +1,35 @@
 // products/src/ui/user/UserBoard/components/teams/register.ts
-import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
+import {
+  registerUserBoardComponents,
+  type UserBoardComponent,
+} from "@/ui/user/UserBoard/UserBoardRegistry";
 
 /**
  * UserBoard チームセット (チームの得点・チーム別ランキング)
  */
 const teamsComponents = {
   teamBar: {
-    labelKey: 'uiComponents.userBoard.teamBar.label',
-    descriptionKey: 'uiComponents.userBoard.teamBar.description',
+    labelKey: "uiComponents.userBoard.teamBar.label",
     hasLimit: false,
-    teamMode: 'server',
+    teamMode: "server",
     hasTeamCharacters: false,
-    loader: () => import('./TeamBar.vue'),
+    loader: () => import("./TeamBar.vue"),
   },
   teamScore: {
-    labelKey: 'uiComponents.userBoard.teamScore.label',
-    descriptionKey: 'uiComponents.userBoard.teamScore.description',
+    labelKey: "uiComponents.userBoard.teamScore.label",
     hasLimit: false,
-    teamMode: 'server',
+    teamMode: "server",
     hasTeamCharacters: false,
-    loader: () => import('./TeamScore.vue'),
+    loader: () => import("./TeamScore.vue"),
   },
   teamRanking: {
-    labelKey: 'uiComponents.userBoard.teamRanking.label',
-    descriptionKey: 'uiComponents.userBoard.teamRanking.description',
+    labelKey: "uiComponents.userBoard.teamRanking.label",
     hasLimit: true,
-    teamMode: 'server',
+    teamMode: "server",
     hasTeamCharacters: true,
-    loader: () => import('./TeamRanking.vue'),
+    loader: () => import("./TeamRanking.vue"),
   },
-} satisfies Record<string, UserBoardComponent>
+} satisfies Record<string, UserBoardComponent>;
 
 export const registerTeamsBoardComponents = (select: ReadonlySet<string>) =>
-  registerUserBoardComponents({ teams: teamsComponents }, select)
+  registerUserBoardComponents({ teams: teamsComponents }, select);
