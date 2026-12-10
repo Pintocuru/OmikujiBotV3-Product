@@ -5,15 +5,6 @@
 export const uiComponentMessages = {
   uiComponents: {
     commentBubble: {
-      standard: {
-        label: 'スタンダード',
-      },
-      left: {
-        label: 'レフト(キャラ左・吹き出し右)',
-      },
-      right: {
-        label: 'ライト(キャラ右・吹き出し左)',
-      },
       woodBoard: {
         label: 'メッセージボード(木の看板)',
       },
@@ -64,28 +55,16 @@ export const uiComponentMessages = {
       },
     },
     gameRanking: {
-      standard: {
-        label: 'スタンダード',
-      },
-      suikaGame: {
-        label: 'スイカゲーム風ランキング',
-      },
       iconGrid: {
         label: 'アイコングリッド',
       },
     },
     kujibikiPanel: {
-      tarot: {
-        label: 'タロット',
-      },
       bigBang: {
         label: 'ビッグバン',
       },
       faceCutout: {
         label: '顔ハメ看板',
-      },
-      omikuji: {
-        label: 'おみくじ',
       },
       flower: {
         label: 'フラワー占い',

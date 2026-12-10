@@ -2,14 +2,6 @@
 export const uiMapMessages = {
   mapText: {
     uiLayout: {
-      commentBubble: {
-        label: 'フキダシ',
-        description: 'シンプルなフキダシでおみくじ結果を表示',
-      },
-      gameRanking: {
-        label: 'ゲームランキング',
-        description: 'ゲーム結果をランキング形式で表示',
-      },
       sesupinTest: {
         label: 'せすぴん(管理者)用',
         description: 'すべてのUIを表示するレイアウト',
@@ -22,11 +14,6 @@ export const uiMapMessages = {
         label: '命の砂時計',
         description: 'リスナーが配信を閲覧した時間を「砂粒」として表示する、砂時計ジェネレーター',
       },
-      kujibikiPanel: {
-        label: 'くじ引きパネル',
-        description: 'おみくじ・占いの結果をパネル形式で表示',
-      },
-
       liverBingo: {
         label: 'ライバービンゴ',
         description: 'ライブ配信向けビンゴジェネレーター',
@@ -38,18 +25,6 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
-      characterStage: {
-        label: '画像演出',
-        description: '画像を指定位置・秒数で表示する演出',
-      },
-      commentBubble: {
-        label: 'コメントパネル',
-        description: 'BOTの発言をパネル形式で表示',
-      },
-      gameRanking: {
-        label: 'ゲームランキング',
-        description: 'スイカゲームなどの結果をランキング形式で表示',
-      },
       deadAir: {
         label: '15分後に初見が来ないと',
         description: '条件未達成で爆発する爆弾タイマー。コメントや配信の数値で時間を回復できます',
@@ -57,10 +32,6 @@ export const uiMapMessages = {
       flightSeat: {
         label: 'フライトシート',
         description: '投稿されたユーザーを座席に座らせて、座席表のように表示',
-      },
-      kujibikiPanel: {
-        label: 'くじ引きパネル',
-        description: 'おみくじ・占いの結果をパネル形式で表示します。',
       },
       lifeHourglass: {
         label: '命の砂時計',
@@ -94,10 +65,6 @@ export const uiMapMessages = {
       toastWidgets: {
         label: 'トーストメッセージ',
         description: '通知メッセージをトースト形式で表示',
-      },
-      userBoard: {
-        label: 'ユーザーボード',
-        description: 'ユーザーの得点・チームをリストやスコアボードで表示',
       },
     },
   },

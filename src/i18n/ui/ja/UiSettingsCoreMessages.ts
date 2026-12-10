@@ -3,69 +3,8 @@
 export const uiSettingsCore = {
   uiSettings: {
     common: {
-      characterSlots: { summary: '設定済み {count} / {total}', edit: '設定', close: '閉じる' },
-
-      color: {
-        label: 'カラー設定',
-        description: '表示カラー',
-      },
-      bubbleMotion: {
-        label: 'フキダシアニメーション',
-        description: 'フキダシの表示アニメーション',
-      },
-      displayStyle: {
-        label: '表示スタイル',
-        description: '表示形式を選択',
-      },
-      unregistered: '未登録: {id}',
       unregisteredDescription: 'このバージョンには含まれていません',
-      resetToDefault: '既定に戻す',
-      defaultOption: '(既定: {value})',
-      defaultOnly: '(既定)',
       emptyMessage: '(未記入)',
-      loadError: {
-        unregistered: '未登録の表示タイプ: {id}',
-        loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',
-      },
-    },
-    characterStage: {
-      noSettings: {
-        line1: 'シナリオで個別に編集するものです。',
-        line2: '設定できる項目がありません。',
-      },
-      preview: {
-        noImageCharacter: '画像のあるキャラクターがありません',
-        spawn: '登場',
-        hideAll: '消す',
-      },
-      slots: {
-        hint: '空欄の項目は既定値が使われます',
-        secondsUnit: '秒(0 は無期限)',
-        anchorHint: '位置X・Yに置く、キャラ画像上の点',
-        scaleUnit: '倍(実寸 {px}px)',
-        durationUnit: '秒(小さいほど速い)',
-        clearYes: '消す',
-        clearNo: '消さない',
-        axisX: {
-          label: '位置X',
-          description: '0〜100(%)。左端が 0。違う値ならランダム',
-        },
-        axisY: {
-          label: '位置Y',
-          description: '0〜100(%)。上端が 0。違う値ならランダム',
-        },
-        anchors: {
-          topLeft: '左上',
-          top: '上中央',
-          topRight: '右上',
-          left: '左中央',
-          center: '中央',
-          right: '右中央',
-          bottomLeft: '左下',
-          bottom: '下中央',
-          bottomRight: '右下',
-        },
-      },
     },
     lifeHourglass: {
       carryOver: {
@@ -85,46 +24,6 @@ export const uiSettingsCore = {
       },
     },
     slots: {
-      gameRanking: {
-        gameKey: {
-          title: 'ゲームキー',
-          description: 'ゲームの認識キー(任意)',
-        },
-        listName: {
-          title: 'ユーザー名',
-          description: '表示名。空なら user.userName を使う',
-        },
-        symbol: {
-          title: 'シンボル',
-          description: 'ユーザー名の右側につく記号',
-        },
-        scoreText: {
-          title: '得点(文字)',
-          description: '表示用の得点',
-        },
-        score: {
-          title: '得点(数値)',
-          description: '並び順を決める(表示しない)',
-        },
-      },
-      kujibikiPanel: {
-        result: {
-          title: '結果',
-          description: '運勢などの見出し(例: 大吉)',
-        },
-        detail: {
-          title: '解説',
-          description: '結果の解説文',
-        },
-        subResult: {
-          title: 'サブ見出し',
-          description: '例: 恋愛(空ならサブ全体を表示しない)',
-        },
-        subDetail: {
-          title: 'サブ解説',
-          description: '例: 神様の後押しで愛が深まる',
-        },
-      },
       liveClock: {
         message: {
           title: '下部メッセージ',
@@ -145,7 +44,6 @@ export const uiSettingsCore = {
       },
       characterStage: {
         seconds: {
-          title: '表示秒数',
           description: '0 は無期限。空なら既定値',
         },
         xMin: {
@@ -165,23 +63,18 @@ export const uiSettingsCore = {
           description: '0〜100(%)',
         },
         scale: {
-          title: 'サイズ倍率',
           description: '1 が標準。空なら 1',
         },
         motion: {
-          title: '登場・退場モーション',
           description: 'モーションのキー(例: fade, slideUp)。空なら既定値',
         },
         clearPrevious: {
-          title: '前の表示を消す',
           description: 'true なら、これまでの表示を消してから表示する',
         },
         motionDuration: {
-          title: 'アニメーション速度',
           description: '登場・退場のモーションの秒数。0.4〜5(小さいほど速い)。空なら 1',
         },
         anchor: {
-          title: '基準点',
           description: '位置X・Yが、キャラ画像のどの点か(例: bottomRight)。空なら既定値',
         },
       },
