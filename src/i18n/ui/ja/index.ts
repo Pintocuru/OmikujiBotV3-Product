@@ -1,6 +1,5 @@
 // products/src/i18n/ui/ja/index.ts
 export * from './UiComponentMessages'
-export * from './UiSettingsComponentsMessages'
 export * from './UiSettingsCoreMessages'
 export * from './UiSettingsDeadAirMessages'
 export * from './UiSettingsDisplayMessages'
