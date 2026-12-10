@@ -3,7 +3,6 @@
 export const uiSettingsCore = {
   uiSettings: {
     common: {
-      unregisteredDescription: 'このバージョンには含まれていません',
       emptyMessage: '(未記入)',
     },
     lifeHourglass: {

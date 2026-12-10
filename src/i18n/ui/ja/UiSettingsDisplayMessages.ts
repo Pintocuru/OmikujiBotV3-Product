@@ -19,11 +19,6 @@ export const uiSettingsDisplay = {
         clear: 'クリア',
       },
     },
-    commentBubble: {
-      persistentCharacter: {
-        none: 'なし',
-      },
-    },
     liveClock: {
       isDate: {
         label: '日付表示',

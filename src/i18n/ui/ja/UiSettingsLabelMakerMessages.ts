@@ -3,10 +3,6 @@
 export const uiSettingsLabelMaker = {
   uiSettings: {
     labelMaker: {
-      component: {
-        label: '表示形式を選択',
-        description: 'ユーザーリスト(バッジ)・ユーザーカード(スクロール)から選択',
-      },
       target: {
         label: 'ユーザーの数え方',
         description: '同じユーザーを何度も載せるか',
