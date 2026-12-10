@@ -9,6 +9,9 @@ export interface Lane {
   user: UserStatsRecord | null // ユーザーがいないレーンは null
 }
 
+/** motif (ekiden / zabuton) のレーン数。足りない分は空きレーンで幅を確保する */
+export const LANE_LIMIT = 10
+
 /**
  * 順位順のレーン: 先頭 limit 件 (圏外の優勝者は、実際の順位のまま末尾に追加) + 足りない分の空きレーン
  * 並べる向きは、呼び出し側 (コンポーネント) で決める (ekiden は先頭が右、zabuton は先頭が左)

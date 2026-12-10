@@ -10,14 +10,12 @@ import {
 const battleComponents = {
   battleBar: {
     labelKey: "uiComponents.userBoard.battleBar.label",
-    hasLimit: false,
     teamMode: "fixed2", // 2 チーム固定
     hasTeamCharacters: true,
     loader: () => import("./BattleBar.vue"),
   },
   battleVersus: {
     labelKey: "uiComponents.userBoard.battleVersus.label",
-    hasLimit: false,
     teamMode: "fixed2", // 2 チーム固定
     hasTeamCharacters: true,
     loader: () => import("./BattleVersus.vue"),

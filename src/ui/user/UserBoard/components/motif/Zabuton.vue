@@ -31,7 +31,7 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildLanes, cushionCount } from '../../scripts/laneData'
+  import { buildLanes, cushionCount, LANE_LIMIT } from '../../scripts/laneData'
   import { boardRootStyle, mix, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
   import LaneCaption from '../../parts/LaneCaption.vue'
   import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
@@ -44,7 +44,7 @@
   )
 
   // 順位順のまま並べる (先頭が左)
-  const lanes = computed(() => buildLanes(props.users, props.settings.limit, props.winner?.userId))
+  const lanes = computed(() => buildLanes(props.users, LANE_LIMIT, props.winner?.userId))
 
   const isWinner = (userId: string) => props.winner?.userId === userId
 

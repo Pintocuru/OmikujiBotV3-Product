@@ -10,21 +10,18 @@ import {
 const teamsComponents = {
   teamBar: {
     labelKey: "uiComponents.userBoard.teamBar.label",
-    hasLimit: false,
     teamMode: "server",
     hasTeamCharacters: false,
     loader: () => import("./TeamBar.vue"),
   },
   teamScore: {
     labelKey: "uiComponents.userBoard.teamScore.label",
-    hasLimit: false,
     teamMode: "server",
     hasTeamCharacters: false,
     loader: () => import("./TeamScore.vue"),
   },
   teamRanking: {
     labelKey: "uiComponents.userBoard.teamRanking.label",
-    hasLimit: true,
     teamMode: "server",
     hasTeamCharacters: true,
     loader: () => import("./TeamRanking.vue"),

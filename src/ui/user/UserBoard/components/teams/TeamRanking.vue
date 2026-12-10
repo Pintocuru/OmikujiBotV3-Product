@@ -117,13 +117,16 @@
   const areaCount = computed(() => Math.max(teams.value.length, 1))
   const teamAreaMaxHeight = computed(() => `calc((85vh - 1rem - 0.5rem * ${areaCount.value - 1}) / ${areaCount.value})`)
 
+  // チームごとの個人ランキングの表示件数 (足りない分はプレースホルダで高さを確保する)
+  const TEAM_RANKING_LIMIT = 10
+
   const rankingRows = (team: UserStatsRecord['team']) =>
     buildRanking(
       props.users.filter((user) => user.team === team),
-      props.settings.limit
+      TEAM_RANKING_LIMIT
     )
   const placeholderRanks = (team: UserStatsRecord['team']) =>
-    buildPlaceholderRanks(rankingRows(team).length, props.settings.limit)
+    buildPlaceholderRanks(rankingRows(team).length, TEAM_RANKING_LIMIT)
 
   const formatScore = (score: number) => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })
 
@@ -146,5 +149,5 @@
     color: 'var(--rk-text)',
   }))
 
-  watch(() => [props.teamCount, props.settings.limit], resetScrollAreas, { deep: true })
+  watch(() => props.teamCount, resetScrollAreas)
 </script>

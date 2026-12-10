@@ -10,14 +10,12 @@ import {
 const motifComponents = {
   ekiden: {
     labelKey: "uiComponents.userBoard.ekiden.label",
-    hasLimit: true,
     teamMode: "none",
     hasTeamCharacters: false,
     loader: () => import("./Ekiden.vue"),
   },
   zabuton: {
     labelKey: "uiComponents.userBoard.zabuton.label",
-    hasLimit: true,
     teamMode: "none",
     hasTeamCharacters: false,
     loader: () => import("./Zabuton.vue"),

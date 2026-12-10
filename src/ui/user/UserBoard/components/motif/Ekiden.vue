@@ -45,7 +45,7 @@
   import { Flag } from '@lucide/vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildLanes } from '../../scripts/laneData'
+  import { buildLanes, LANE_LIMIT } from '../../scripts/laneData'
   import { boardRootStyle, mix, rankBadgeStyle, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
   import LaneCaption from '../../parts/LaneCaption.vue'
   import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
@@ -58,7 +58,7 @@
   )
 
   // 順位順のレーンを逆にして、先頭を右端 (ゴール側) に置く
-  const runners = computed(() => [...buildLanes(props.users, props.settings.limit, props.winner?.userId)].reverse())
+  const runners = computed(() => [...buildLanes(props.users, LANE_LIMIT, props.winner?.userId)].reverse())
 
   const isWinner = (userId: string) => props.winner?.userId === userId
 
