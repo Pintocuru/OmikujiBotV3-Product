@@ -4,19 +4,19 @@ export const uiSettingsDeadAir = {
   uiSettings: {
     deadAir: {
       obstacle: {
-        label: "背景色",
-        black: "黒",
-        white: "白",
+        label: '背景色',
+        black: '黒',
+        white: '白',
       },
       consoleNote:
-        "ゲームのルール(残り時間・ライフ・回復ルールなど)と操作は、コンソールの「デッドエア」で行います。コンソールを開くと、この表示が動きます",
+        'ゲームのルール(残り時間・ライフ・回復ルールなど)と操作は、コンソールの「デッドエア」で行います。コンソールを開くと、この表示が動きます',
       preview: {
-        time: "残り時間",
-        lives: "ライフ",
-        bonus: "ボーナス",
-        counter: "カウンター",
-        reset: "元に戻す",
+        time: '残り時間',
+        lives: 'ライフ',
+        bonus: 'ボーナス',
+        counter: 'カウンター',
+        reset: '元に戻す',
       },
     },
   },
-} as const;
+} as const

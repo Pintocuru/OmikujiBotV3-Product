@@ -1,26 +1,23 @@
 // products/src/ui/user/UserBoard/components/battle/register.ts
-import {
-  registerUserBoardComponents,
-  type UserBoardComponent,
-} from "@/ui/user/UserBoard/UserBoardRegistry";
+import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
 
 /**
  * UserBoard チーム対戦セット (1 vs 1)
  */
 const battleComponents = {
   battleBar: {
-    labelKey: "uiComponents.userBoard.battleBar.label",
-    teamMode: "fixed2", // 2 チーム固定
+    labelKey: 'uiComponents.userBoard.battleBar.label',
+    teamMode: 'fixed2', // 2 チーム固定
     hasTeamCharacters: true,
-    loader: () => import("./BattleBar.vue"),
+    loader: () => import('./BattleBar.vue'),
   },
   battleVersus: {
-    labelKey: "uiComponents.userBoard.battleVersus.label",
-    teamMode: "fixed2", // 2 チーム固定
+    labelKey: 'uiComponents.userBoard.battleVersus.label',
+    teamMode: 'fixed2', // 2 チーム固定
     hasTeamCharacters: true,
-    loader: () => import("./BattleVersus.vue"),
+    loader: () => import('./BattleVersus.vue'),
   },
-} satisfies Record<string, UserBoardComponent>;
+} satisfies Record<string, UserBoardComponent>
 
 export const registerBattleBoardComponents = (select: ReadonlySet<string>) =>
-  registerUserBoardComponents({ battle: battleComponents }, select);
+  registerUserBoardComponents({ battle: battleComponents }, select)

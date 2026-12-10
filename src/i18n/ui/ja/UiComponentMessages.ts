@@ -6,181 +6,181 @@ export const uiComponentMessages = {
   uiComponents: {
     commentBubble: {
       woodBoard: {
-        label: "メッセージボード(木の看板)",
+        label: 'メッセージボード(木の看板)',
       },
       chalkBoard: {
-        label: "メッセージボード(黒板)",
+        label: 'メッセージボード(黒板)',
       },
       rpgWindow: {
-        label: "メッセージボード(RPGウィンドウ)",
+        label: 'メッセージボード(RPGウィンドウ)',
       },
     },
     flightSeat: {
       plain: {
-        label: "プレーン",
+        label: 'プレーン',
       },
       nineViewers: {
-        label: "9人のユーザー。",
+        label: '9人のユーザー。',
       },
       bingo: {
-        label: "ビンゴカード風",
+        label: 'ビンゴカード風',
       },
       flightSeat: {
-        label: "8時間フライト",
+        label: '8時間フライト',
       },
       graduation: {
-        label: "卒業写真",
+        label: '卒業写真',
       },
       ferrisWheel: {
-        label: "観覧車",
+        label: '観覧車',
       },
       goldenCrowd: {
-        label: "300ユーザー",
+        label: '300ユーザー',
       },
     },
     deadAir: {
       bomb: {
-        label: "爆弾",
+        label: '爆弾',
       },
     },
     cookieCounter: {
       block3d: {
-        label: "ブロックツイン",
+        label: 'ブロックツイン',
       },
       miniColumn: {
-        label: "ミニ(縦)",
+        label: 'ミニ(縦)',
       },
       miniRow: {
-        label: "ミニ(横)",
+        label: 'ミニ(横)',
       },
     },
     gameRanking: {
       iconGrid: {
-        label: "アイコングリッド",
+        label: 'アイコングリッド',
       },
     },
     kujibikiPanel: {
       bigBang: {
-        label: "ビッグバン",
+        label: 'ビッグバン',
       },
       faceCutout: {
-        label: "顔ハメ看板",
+        label: '顔ハメ看板',
       },
       flower: {
-        label: "フラワー占い",
+        label: 'フラワー占い',
       },
     },
     lifeHourglass: {
       sandBowl: {
-        label: "砂の器",
+        label: '砂の器',
       },
     },
     snipeTimer: {
       simpleWhite: {
-        label: "シンプルホワイト",
+        label: 'シンプルホワイト',
       },
       simplePink: {
-        label: "シンプルピンク",
+        label: 'シンプルピンク',
       },
       miniPill: {
-        label: "ミニピル",
+        label: 'ミニピル',
       },
       miniFlip: {
-        label: "ミニフリップ",
+        label: 'ミニフリップ',
       },
       miniRing: {
-        label: "ミニリング",
+        label: 'ミニリング',
       },
     },
     flashBanner: {
       standard: {
-        label: "シンプル",
+        label: 'シンプル',
       },
       glass: {
-        label: "ガラス",
+        label: 'ガラス',
       },
       clear: {
-        label: "クリア",
+        label: 'クリア',
       },
       arcade: {
-        label: "アーケード",
+        label: 'アーケード',
       },
       scroll: {
-        label: "スクロール",
+        label: 'スクロール',
       },
       ticker: {
-        label: "ティッカー",
+        label: 'ティッカー',
       },
     },
     amidakujiUi: {
       valentineCoupling: {
-        label: "バレンタインカップル",
+        label: 'バレンタインカップル',
       },
       topStars: {
-        label: "トップスター",
+        label: 'トップスター',
       },
       shrineOmikuji: {
-        label: "神社のおみくじ",
+        label: '神社のおみくじ',
       },
     },
     liveClock: {
       morning: {
-        label: "モーニング",
+        label: 'モーニング',
       },
       soundPlayer: {
-        label: "サウンドプレイヤー",
+        label: 'サウンドプレイヤー',
       },
       clearGlass: {
-        label: "クリアガラス",
+        label: 'クリアガラス',
       },
       steampunk: {
-        label: "スチーム",
+        label: 'スチーム',
       },
       disco: {
-        label: "ディスコ",
+        label: 'ディスコ',
       },
     },
     toastWidgets: {
       standard: {
-        label: "スタンダード(チャット風)",
+        label: 'スタンダード(チャット風)',
       },
       simple: {
-        label: "シンプル(角丸ラベル)",
+        label: 'シンプル(角丸ラベル)',
       },
       card: {
-        label: "カード(アクセントライン付き)",
+        label: 'カード(アクセントライン付き)',
       },
     },
     userBoard: {
       battleBar: {
-        label: "チーム対戦(バー)",
+        label: 'チーム対戦(バー)',
       },
       battleVersus: {
-        label: "チーム対戦(対決)",
+        label: 'チーム対戦(対決)',
       },
       teamBar: {
-        label: "チームの得点(バー)",
+        label: 'チームの得点(バー)',
       },
       teamScore: {
-        label: "チームの得点(スコアボード)",
+        label: 'チームの得点(スコアボード)',
       },
       teamRanking: {
-        label: "チーム別ランキング",
+        label: 'チーム別ランキング',
       },
       ekiden: {
-        label: "駅伝(順位が入れ替わる)",
+        label: '駅伝(順位が入れ替わる)',
       },
       zabuton: {
-        label: "座布団(得点の数だけ積み上げる)",
+        label: '座布団(得点の数だけ積み上げる)',
       },
     },
     labelMaker: {
       userList: {
-        label: "ユーザーリスト(バッジ)",
+        label: 'ユーザーリスト(バッジ)',
       },
       userCardScroller: {
-        label: "ユーザーカード(スクロール)",
+        label: 'ユーザーカード(スクロール)',
       },
     },
   },
-} as const;
+} as const

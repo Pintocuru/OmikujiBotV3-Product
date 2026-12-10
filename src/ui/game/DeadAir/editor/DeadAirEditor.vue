@@ -41,87 +41,64 @@
     <select
       class="select select-bordered select-sm"
       :value="deadAir.obstacle"
-      @change="
-        (e) =>
-          update(
-            'obstacle',
-            (e.target as HTMLSelectElement).value as DeadAirType['obstacle'],
-          )
-      "
+      @change="(e) => update('obstacle', (e.target as HTMLSelectElement).value as DeadAirType['obstacle'])"
     >
       <option value="black">
-        {{ $t("uiSettings.deadAir.obstacle.black") }}
+        {{ $t('uiSettings.deadAir.obstacle.black') }}
       </option>
       <option value="white">
-        {{ $t("uiSettings.deadAir.obstacle.white") }}
+        {{ $t('uiSettings.deadAir.obstacle.white') }}
       </option>
     </select>
   </SettingItem>
 
   <!-- ゲームのルールと操作は、コンソールで行う -->
-  <p class="text-xs opacity-70">{{ $t("uiSettings.deadAir.consoleNote") }}</p>
+  <p class="text-xs opacity-70">{{ $t('uiSettings.deadAir.consoleNote') }}</p>
 </template>
 
 <script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { computed } from "vue";
-import { storeToRefs } from "pinia";
-import { useOmikujiStore } from "@/editor/stores/useOmikujiStore";
-import { DeadAirSchema, type DeadAirType } from "@product/types/ui";
-import SettingItem from "@/editor/parts/SettingItem.vue";
-import HudPreview from "@/editor/parts/HudPreview.vue";
-import DisplayStyleSelector from "@/ui/common/DisplayStyleSelector.vue";
-import DeadAirSelector from "@product/ui/game/DeadAir/DeadAirSelector.vue";
-import DeadAirPreviewControls from "./DeadAirPreviewControls.vue";
-import { useDeadAirPreview } from "./useDeadAirPreview";
-import {
-  getDeadAirComponent,
-  getDeadAirComponentSets,
-} from "../DeadAirRegistry";
+  import { useI18n } from 'vue-i18n'
+  import { computed } from 'vue'
+  import { storeToRefs } from 'pinia'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  import { DeadAirSchema, type DeadAirType } from '@product/types/ui'
+  import SettingItem from '@/editor/parts/SettingItem.vue'
+  import HudPreview from '@/editor/parts/HudPreview.vue'
+  import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
+  import DeadAirSelector from '@product/ui/game/DeadAir/DeadAirSelector.vue'
+  import DeadAirPreviewControls from './DeadAirPreviewControls.vue'
+  import { useDeadAirPreview } from './useDeadAirPreview'
+  import { getDeadAirComponent, getDeadAirComponentSets } from '../DeadAirRegistry'
 
-const { t } = useI18n();
+  const { t } = useI18n()
 
-const omikujiStore = useOmikujiStore();
-const { data } = storeToRefs(omikujiStore);
-const { updateItemSettings } = omikujiStore;
-const fontFamily = computed(() => data.value.ui.fontFamily);
+  const omikujiStore = useOmikujiStore()
+  const { data } = storeToRefs(omikujiStore)
+  const { updateItemSettings } = omikujiStore
+  const fontFamily = computed(() => data.value.ui.fontFamily)
 
-const deadAir = computed(() =>
-  DeadAirSchema.parse(data.value.ui.settings.deadAir ?? {}),
-);
+  const deadAir = computed(() => DeadAirSchema.parse(data.value.ui.settings.deadAir ?? {}))
 
-// プレビュー(ゲームは進めず、操作した値をそのまま表示する)
-const {
-  remainSeconds,
-  lives,
-  bonusEnabled,
-  bonusPercent,
-  counterVisible,
-  view,
-  reset,
-} = useDeadAirPreview();
+  // プレビュー(ゲームは進めず、操作した値をそのまま表示する)
+  const { remainSeconds, lives, bonusEnabled, bonusPercent, counterVisible, view, reset } = useDeadAirPreview()
 
-// 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
-const componentOptions = computed(() => {
-  const options: Record<string, { label: string; invalid?: boolean }> = {};
-  const currentId = deadAir.value.component;
-  if (!getDeadAirComponent(currentId))
-    options[currentId] = {
-      label: t("uiSettings.common.unregistered", { id: currentId }),
-      invalid: true,
-    };
-  for (const set of Object.values(getDeadAirComponentSets())) {
-    for (const [id, definition] of Object.entries(set))
-      options[id] = { label: t(definition.labelKey) };
+  // 登録済みコンポーネントの選択肢(選択中の ID が未登録なら、その旨を先頭に出す)
+  const componentOptions = computed(() => {
+    const options: Record<string, { label: string; invalid?: boolean }> = {}
+    const currentId = deadAir.value.component
+    if (!getDeadAirComponent(currentId))
+      options[currentId] = {
+        label: t('uiSettings.common.unregistered', { id: currentId }),
+        invalid: true,
+      }
+    for (const set of Object.values(getDeadAirComponentSets())) {
+      for (const [id, definition] of Object.entries(set)) options[id] = { label: t(definition.labelKey) }
+    }
+    return options
+  })
+
+  // 更新関数
+  const update = <K extends keyof DeadAirType>(field: K, value: DeadAirType[K]) => {
+    updateItemSettings('deadAir', { [field]: value })
   }
-  return options;
-});
-
-// 更新関数
-const update = <K extends keyof DeadAirType>(
-  field: K,
-  value: DeadAirType[K],
-) => {
-  updateItemSettings("deadAir", { [field]: value });
-};
 </script>
