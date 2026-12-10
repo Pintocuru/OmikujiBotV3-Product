@@ -61,11 +61,11 @@
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
-  import type { UserBoardType } from '@product/types/ui'
-  import { buildTeamBars, formatScore, SEGMENT_MIN_WIDTH_PERCENT } from '../../scripts/boardData'
+  import type { UserBoardType } from '@/types/ui/user'
+  import { buildTeamBars, formatScore, SEGMENT_MIN_WIDTH_PERCENT } from '@/ui/user/UserBoard/scripts/boardData'
   import { buildTeamBarSegments, interpolateScore, type TeamBarSegment } from '../../scripts/teamBarData'
-  import { teamColor, teamContentColor, winnerRingStyle } from '../../parts/boardStyle'
-  import TeamCharacter from '../../parts/TeamCharacter.vue'
+  import { teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
 
   // settings は、他のコンポーネントと同じ props にそろえるために受け取る (color は使わない)
   const props = withDefaults(

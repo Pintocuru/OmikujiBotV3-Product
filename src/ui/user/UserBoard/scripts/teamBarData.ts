@@ -2,7 +2,7 @@
 // teamBar (チームの得点バー) の表示データを作る (純粋関数)
 import { TEAM_COLOR_ORDER } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import type { TeamBar } from './boardData'
+import type { TeamBar } from '@/ui/user/UserBoard/scripts/boardData'
 
 export interface TeamBarSegment extends TeamBar {
   rank: number // 順位 (同点は同順位: 1, 1, 3, ...)

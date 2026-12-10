@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import { buildTeamBars } from './boardData'
+import { buildTeamBars } from '@/ui/user/UserBoard/scripts/boardData'
 import { buildTeamBarSegments, interpolateScore } from './teamBarData'
 
 const user = (userId: string, score: number, team: DaisyUIColorType): UserStatsRecord =>
