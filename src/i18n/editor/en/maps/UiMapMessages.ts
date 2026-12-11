@@ -27,7 +27,8 @@ export const uiMapMessages = {
     uiKind: {
       deadAir: {
         label: 'Dead Air',
-        description: 'A bomb timer that explodes when the condition is not met. Time can be recovered with comments and stream stats',
+        description:
+          'A bomb timer that explodes when the condition is not met. Time can be recovered with comments and stream stats',
       },
       flightSeat: {
         label: 'FlightSeat',
@@ -47,7 +48,8 @@ export const uiMapMessages = {
       },
       snipeTimer: {
         label: 'SnipeTimer',
-        description: 'A timer that starts a countdown at the time given in a comment (e.g. in 30 seconds, 21:30). Can also be operated by clicking',
+        description:
+          'A timer that starts a countdown at the time given in a comment (e.g. in 30 seconds, 21:30). Can also be operated by clicking',
       },
       flashBanner: {
         label: 'Breaking News',

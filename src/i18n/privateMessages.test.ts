@@ -13,9 +13,7 @@ const isPlainObject = (value: unknown): value is MessageObject =>
 // ja / en のリーフキーを "a.b.c" 形式で集める
 const collectLeafKeys = (value: unknown, prefix = ''): string[] => {
   if (!isPlainObject(value)) return [prefix]
-  return Object.entries(value).flatMap(([key, child]) =>
-    collectLeafKeys(child, prefix ? `${prefix}.${key}` : key),
-  )
+  return Object.entries(value).flatMap(([key, child]) => collectLeafKeys(child, prefix ? `${prefix}.${key}` : key))
 }
 
 // 値が ja と同一文字列のまま残っていることを許容するキー (理由付き)
@@ -66,7 +64,7 @@ describe('Product editor i18n message modules', () => {
       if (!isPlainObject(value)) return { [prefix]: String(value) }
       return Object.assign(
         {},
-        ...Object.entries(value).map(([key, child]) => flatten(child, prefix ? `${prefix}.${key}` : key)),
+        ...Object.entries(value).map(([key, child]) => flatten(child, prefix ? `${prefix}.${key}` : key))
       )
     }
     for (const [name, ja, en] of [

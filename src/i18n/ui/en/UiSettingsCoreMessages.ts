@@ -32,7 +32,8 @@ export const uiSettingsCore = {
       flashBanner: {
         defaultMessage: {
           title: 'Text when there are no comments',
-          description: 'Text shown while no comments are arriving. Placeholders are available (uses the most recent one)',
+          description:
+            'Text shown while no comments are arriving. Placeholders are available (uses the most recent one)',
         },
       },
       snipeTimer: {
@@ -47,7 +48,8 @@ export const uiSettingsCore = {
         },
         xMin: {
           title: 'Position X min',
-          description: '0-100 (%). If min and max match, the position is fixed; otherwise it is random within the range',
+          description:
+            '0-100 (%). If min and max match, the position is fixed; otherwise it is random within the range',
         },
         xMax: {
           title: 'Position X max',
@@ -74,7 +76,8 @@ export const uiSettingsCore = {
           description: 'Duration of the enter/exit motions in seconds. 0.4-5 (smaller is faster). Defaults to 1',
         },
         anchor: {
-          description: 'Which point of the character image position X/Y refers to (e.g. bottomRight). Defaults if blank',
+          description:
+            'Which point of the character image position X/Y refers to (e.g. bottomRight). Defaults if blank',
         },
       },
     },

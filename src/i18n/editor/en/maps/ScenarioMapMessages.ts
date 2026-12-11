@@ -28,7 +28,8 @@ export const scenarioMapMessages = {
       },
       SnipeTimer: {
         label: 'SnipeTimer',
-        description: 'Extension script that starts a countdown at the time given in a comment (e.g. in 30 seconds, 21:30)',
+        description:
+          'Extension script that starts a countdown at the time given in a comment (e.g. in 30 seconds, 21:30)',
       },
     },
     // Descriptions of game input fields and output variables (declared in src/games/scripts/**/meta.ts)
@@ -54,14 +55,21 @@ export const scenarioMapMessages = {
         },
       },
       FortuneRanking: {
-        projectName: { label: 'Project name', description: 'Prefix added to variable names. Defaults to fortune if blank' },
+        projectName: {
+          label: 'Project name',
+          description: 'Prefix added to variable names. Defaults to fortune if blank',
+        },
         fruits: {
           label: 'Items',
-          description: 'Comma-separated "label:key" pairs (e.g. strawberry:strawberry,grape:grape). Defaults to the standard 10 if blank',
+          description:
+            'Comma-separated "label:key" pairs (e.g. strawberry:strawberry,grape:grape). Defaults to the standard 10 if blank',
         },
       },
       SnipeTimer: {
-        min: { label: 'Minimum seconds', description: 'Minimum seconds until the target time (times closer than this are pushed back)' },
+        min: {
+          label: 'Minimum seconds',
+          description: 'Minimum seconds until the target time (times closer than this are pushed back)',
+        },
         max: {
           label: 'Maximum seconds',
           description: 'Maximum seconds until the target time (times farther than this are pulled in. Up to 43200)',

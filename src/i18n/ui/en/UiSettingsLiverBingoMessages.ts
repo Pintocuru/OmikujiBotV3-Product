@@ -46,7 +46,8 @@ export const uiSettingsLiverBingo = {
       },
       packs: {
         label: 'Prompt packs',
-        description: 'Loads sets of prompts such as chat topics, games and singing streams (internet connection required)',
+        description:
+          'Loads sets of prompts such as chat topics, games and singing streams (internet connection required)',
         load: 'Load pack list',
         loading: 'Loading…',
         indexError: 'Could not load the pack list. Check the connection and try again',
@@ -55,7 +56,8 @@ export const uiSettingsLiverBingo = {
         back: 'Back to list',
         count: 'Contains {count} prompts',
         withFixed: 'Also import fixed items ({count})',
-        withFixedNote: 'Current fixed items will be replaced. They fill empty cells starting from those nearest the center',
+        withFixedNote:
+          'Current fixed items will be replaced. They fill empty cells starting from those nearest the center',
         add: 'Add to random items',
         replace: 'Replace random items',
         replaceConfirm: 'Replace all current random items? Are you sure?',
@@ -107,7 +109,8 @@ export const uiSettingsLiverBingo = {
             auto: 'Progresses automatically as stream stats increase. Clicks and LiveConsole ± act as adjustments.',
             totalPrice: 'With the unit set to 100, every 100 yen advances it by 1.',
             viewer: 'Concurrent viewers progress by the maximum value since the prompt appeared.',
-            variable: 'Variables progress by the increase since the prompt appeared. If the variable is missing or non-numeric, it is 0.',
+            variable:
+              'Variables progress by the increase since the prompt appeared. If the variable is missing or non-numeric, it is 0.',
           },
         },
       },
