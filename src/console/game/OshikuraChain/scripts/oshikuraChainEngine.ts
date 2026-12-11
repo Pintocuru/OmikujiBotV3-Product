@@ -10,6 +10,7 @@ import {
   PUSH_WAVE_DELAY_SECONDS,
   STEP_SECONDS,
   GIANT_INTERVAL_SECONDS,
+  GIANT_SCORE_MULTIPLIER,
   MULTIPLIER_RESET_NOTICE_ABOVE,
   WORD_CHARS_PER_ITEM,
   WORD_MAX,
@@ -490,7 +491,9 @@ const awardScore = (
 ): void => {
   s.chain++
   s.bestChain = Math.max(s.bestChain, s.chain)
-  const seconds = (isWord(body) ? config.wordSeconds : config.iconSeconds) * s.chain
+  // 巨大アイコン (kind: 'boss') は、獲得秒数だけ GIANT_SCORE_MULTIPLIER 倍にする (連鎖数は通常どおり +1)
+  const giantMultiplier = !isWord(body) && body.traits.kind === 'boss' ? GIANT_SCORE_MULTIPLIER : 1
+  const seconds = (isWord(body) ? config.wordSeconds : config.iconSeconds) * s.chain * giantMultiplier
   // 耐久: 残り時間に足す (上限あり)。タイムアタック: 残り時間はなく、獲得秒数を、そのまま合計する
   const applied =
     config.gameMode === 'timeAttack' ? seconds : Math.max(0, Math.min(seconds, config.maxSeconds - s.timeLeft))
