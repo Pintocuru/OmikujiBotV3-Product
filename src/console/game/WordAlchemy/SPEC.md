@@ -273,7 +273,7 @@ OshikuraChain に準拠(OneSDK の購読は 1 回だけ、履歴・リセット�
 - フィールドの素材は **Kenney** を使う。【決定】Tiny Dungeon・Tiny Town・Tiny Creatures(作者は別。いずれも CC0)などを候補とする。
 - 16 × 16 の素材を 4 倍にして、`CELL_PX`(64)に合わせる。表示は最近傍補間(`image-rendering: pixelated`)。
 - アイテムの画像は用意しない。アイコンは DiceBear が作る(「分類とアイテム」の節)。(旧: 初期 32 種のドット絵を、Tiny 系などの Kenney 素材と新規作成で用意する)【決定】
-- `assets/images/2026-Q4/WordAlchemy/roguelikeIndoor_transparent.png`(Roguelike Indoors。16px、間隔 1px)を、盤面の壁に使う。【決定】(旧: フィールド用マップ素材の候補として確認する)
+- `packages/wip/WordAlchemy/images/roguelikeIndoor_transparent.png`(Roguelike Indoors。16px、間隔 1px)を、盤面の壁に使う。【決定】(旧: フィールド用マップ素材の候補として確認する)
   - 素材は家具が中心で、床のタイルはない。床はコードで描き、壁にカウンター・棚のタイルを使う。
   - 盤面は WebGL の絵として使うので、画像を別のオリジンから読むとき(開発時の `VITE_IMAGE_BASE_URL`)は、CORS で読める必要がある。読めなければ、仮の見た目のまま動く。
 - 出典・ライセンス・取得日は `CREDITS.md` に残す(クレジット表記が必須でなくても残す)。DiceBear の各スタイルのライセンスも、ここに残す。
