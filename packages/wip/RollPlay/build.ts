@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'ロールプレイ',
   description: 'リアクションの玉を2層のロールフィルターで倍加して主人公を育てる、LiveConsole向けゲーム (仮組み)',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['ロールプレイ', 'RollPlay', 'リアクション'],
   boothId: '',
   licenseLabel: '利用規約に従う',

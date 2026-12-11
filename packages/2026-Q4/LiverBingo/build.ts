@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'LiverBingo',
   description: 'ライブ配信向けビンゴジェネレーター',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['ビンゴ'],
   boothId: '',
   licenseLabel: '利用規約に従う',

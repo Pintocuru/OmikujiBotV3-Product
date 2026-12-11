@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'CookieCounter Petit',
   description: 'CookieCounter の mini コンポーネントを使用する、カウンター動作確認用のシンプルなパッケージ',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['CookieCounter', 'カウンター', '動作確認'],
   boothId: '',
   licenseLabel: '利用規約に準拠',
