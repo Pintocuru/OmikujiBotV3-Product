@@ -1,5 +1,6 @@
 // products/src/console/game/OshikuraChain/composables/useOshikuraChain.ts
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { createStreamId } from '@/common/StreamId'
@@ -61,6 +62,7 @@ const isTyping = (target: EventTarget | null) =>
  *   耐久: 貢献度 (実コメントのときだけ) + 生存時間 / タイムアタック: クリアしたときだけ、クリアタイム (やめたときは記録しない)
  */
 export function useOshikuraChain() {
+  const { locale } = useI18n()
   const configStore = useOshikuraChainConfig()
 
   const phase = ref<OshikuraChainPhase>('idle')
@@ -131,7 +133,16 @@ export function useOshikuraChain() {
       nextAutoAt = due.nextAt
       if (due.spawns.length) pendingSpawns = [...pendingSpawns, ...due.spawns]
     }
-    const result = advance(current, config, gameClock, resolveInput(heldCodes), pendingSpawns, rng)
+    const result = advance(
+      current,
+      config,
+      gameClock,
+      resolveInput(heldCodes),
+      pendingSpawns,
+      rng,
+      undefined,
+      locale.value
+    )
     pendingSpawns = result.pending
     if (result.events.length) eventQueue = [...eventQueue, ...result.events].slice(-MAX_QUEUED_EVENTS)
     if (result.state === current) return
