@@ -34,7 +34,7 @@
   const emit = defineEmits<{ openMenu: [] }>()
   const { t } = useI18n()
 
-  // 実ファイル: assets/images/2026-Q4/OshikuraChain/title.webp
+  // 実ファイル: packages/wip/OshikuraChain/images/title.webp
   // 実行時 URL: images/OshikuraChain/title.webp (四半期名は URL に含めない)
   const titleImagePath = getImagePath('OshikuraChain/title.webp')
   const imageUnavailable = ref(false)
