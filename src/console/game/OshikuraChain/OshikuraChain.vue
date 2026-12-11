@@ -22,9 +22,11 @@
         v-if="phase === 'idle' && showMenu"
         :draft="configStore.draft"
         :online="configStore.online.value"
+        :commentStatus="commentStatus"
         :loadError="configStore.loadError.value"
         :saveError="configStore.saveError.value"
         @start="start"
+        @startWithAuto="startWithAuto"
         @close="showMenu = false"
         @resetConfig="configStore.reset"
         @difficulty="configStore.setDifficulty"
@@ -71,6 +73,7 @@
     getClock,
     drainEvents,
     start,
+    startWithAuto,
     abort,
     toMenu,
     toggleMenu,

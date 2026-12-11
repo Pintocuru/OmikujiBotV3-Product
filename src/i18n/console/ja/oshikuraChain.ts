@@ -51,6 +51,12 @@ export const oshikuraChain = {
     resetMultiplierOnFirst: '初見コメントでヒート倍率をリセットする',
     resetMultiplierHint:
       '有効にすると、初見コメントが届いたとき倍率が ×1 に戻ります (エンジンが冷えます)。ゲーム時間は目安より長くなる場合があります。',
+    liveWarningError:
+      'コメントを受信できていないため、ことばが降りません。わんコメの接続を確認するか、オートで始めてください。',
+    liveWarningConnecting: 'コメントに接続中です。受信できるまで、ことばが降りません。',
+    startWithAuto: 'オートで始める',
+    startAnyway: 'このまま始める',
+    cancelStart: 'やめる',
     configLoadError: '設定を読み込めませんでした (初期値で始めます): {message}',
     configSaveError: '設定を保存できませんでした: {message}',
     offline: 'サーバーに接続できません。設定は保存されず、結果も記録できません',

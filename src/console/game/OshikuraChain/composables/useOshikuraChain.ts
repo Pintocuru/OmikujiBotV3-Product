@@ -186,6 +186,12 @@ export function useOshikuraChain() {
     startDriver()
   }
 
+  /** コメントを受信できていないときの警告から、オートに切り替えて始める */
+  const startWithAuto = async () => {
+    configStore.setCommentSource('auto')
+    await start()
+  }
+
   const finish = () => {
     stopDriver()
     phase.value = 'over'
@@ -347,6 +353,7 @@ export function useOshikuraChain() {
     getClock,
     drainEvents,
     start,
+    startWithAuto,
     abort,
     toMenu,
     toggleMenu,
