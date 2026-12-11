@@ -70,7 +70,7 @@ Product を変更したら、**先に Product 側をコミット・プッシュ*
 
 `build:private` は、ビルド前にプリセットの meta を同期 (`syncPresetMeta`) します。
 
-パッケージに同梱する画像は、`build.ts` の `extraFiles` で**本体の `assets/`** から取っています (例: HondaJanken は `assets/images/2026-Q4/HondaJanken/`)。
+パッケージに同梱する画像は、`build.ts` の `extraFiles` で**各パッケージの `images/`** から取っています (例: HondaJanken は `packages/HondaJanken/images/honda/`)。
 
 ## Product プリセット (`server/presets/`)
 

@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: '巫女さんのおみくじ',
   description: '巫女さん手製の、真面目なおみくじ。大凶の代わりに「残念賞」が入ってるよ。',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おみくじ', '巫女さんのおみくじ', '占い'],
   boothId: '5471598',
   licenseLabel: '利用規約に従う',

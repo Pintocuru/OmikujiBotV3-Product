@@ -1,0 +1,73 @@
+// products/src/i18n/editor/en/maps/UiMapMessages.ts
+export const uiMapMessages = {
+  mapText: {
+    uiLayout: {
+      sesupinTest: {
+        label: 'For Sesupin (admin)',
+        description: 'A layout that shows every UI',
+      },
+      greedyChocolate: {
+        label: 'Greedy Chocolate',
+        description: 'A layout combining multiple UIs',
+      },
+      lifeHourglass: {
+        label: 'Life Hourglass',
+        description: 'An hourglass generator that shows how long viewers have watched the stream as "grains of sand"',
+      },
+      liverBingo: {
+        label: 'Liver Bingo',
+        description: 'A bingo generator for live streams',
+      },
+
+      cookieCounterPetit: {
+        label: 'CookieCounter Petit',
+        description: 'A simple package for checking counter behavior, using the CookieCounter mini component',
+      },
+    },
+    uiKind: {
+      deadAir: {
+        label: 'Dead Air',
+        description:
+          'A bomb timer that explodes when the condition is not met. Time can be recovered with comments and stream stats',
+      },
+      flightSeat: {
+        label: 'FlightSeat',
+        description: 'Seats users who arrive via comments and shows them as a seating chart',
+      },
+      lifeHourglass: {
+        label: 'Life Hourglass',
+        description: 'A count-up counter whose number grows over time',
+      },
+      liverBingo: {
+        label: 'Liver Bingo',
+        description: 'A bingo card to fill in during a stream. Set prompts and goals, then progress by clicking',
+      },
+      labelMaker: {
+        label: 'User Labels',
+        description: 'Shows users who arrive via comments in a list of name labels',
+      },
+      snipeTimer: {
+        label: 'SnipeTimer',
+        description:
+          'A timer that starts a countdown at the time given in a comment (e.g. in 30 seconds, 21:30). Can also be operated by clicking',
+      },
+      flashBanner: {
+        label: 'Breaking News',
+        description: 'Scrolls a message in a breaking-news style banner',
+      },
+      amidakujiUi: {
+        label: 'Listener Lottery',
+        description:
+          'Announces the Amidakuji results (winners). Recruit participants and draw in the "Amidakuji" section of LiveConsole',
+      },
+      liveClock: {
+        label: 'Live Clock',
+        description: 'Shows a clock and a message',
+      },
+      toastWidgets: {
+        label: 'Toast Messages',
+        description: 'Shows notification messages as toasts',
+      },
+    },
+  },
+} as const

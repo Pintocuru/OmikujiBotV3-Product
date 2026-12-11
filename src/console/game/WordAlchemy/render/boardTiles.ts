@@ -5,7 +5,7 @@
 import { getImagePath } from '@/common/AppEnv'
 import { GRID_COLS, GRID_ROWS } from '../scripts/wordAlchemyConstants'
 
-/** 実ファイル: assets/images/2026-Q4/WordAlchemy/roguelikeIndoor_transparent.png (実行時 URL では、四半期名を含めない) */
+/** 実ファイル: packages/wip/WordAlchemy/images/roguelikeIndoor_transparent.png (実行時 URL では、四半期名を含めない) */
 export const TILE_SHEET_PATH = 'WordAlchemy/roguelikeIndoor_transparent.png'
 export const TILE_PX = 16
 /** タイルの間隔 (タイル 16px + 余白 1px) */

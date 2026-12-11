@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'WordAlchemy',
   description: '言葉の破片を鍋に入れて新しい言葉を錬金する、LiveConsole向けブラウザゲーム',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['WordAlchemy', 'ワードアルケミー', '錬金'],
   boothId: '',
   licenseLabel: '利用規約に従う',

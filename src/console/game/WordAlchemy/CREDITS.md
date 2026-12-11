@@ -22,4 +22,4 @@ Icons は Bootstrap Icons (https://github.com/twbs/icons) 由来。
 
 ## 盤面の素材
 
-`assets/images/2026-Q4/WordAlchemy/` の Kenney 素材 (Roguelike Indoors) は、同フォルダの `License.txt` に従う。
+`packages/wip/WordAlchemy/images/` の Kenney 素材 (Roguelike Indoors) は、同フォルダの `License.txt` に従う。

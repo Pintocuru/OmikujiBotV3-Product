@@ -8,7 +8,7 @@ const teamsComponents = {
   teamBar: {
     labelKey: 'uiComponents.userBoard.teamBar.label',
     teamMode: 'server',
-    hasTeamCharacters: false,
+    hasTeamCharacters: true,
     loader: () => import('./TeamBar.vue'),
   },
   teamScore: {
