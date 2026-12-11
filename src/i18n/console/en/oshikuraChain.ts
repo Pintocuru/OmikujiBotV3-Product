@@ -88,18 +88,4 @@ export const oshikuraChain = {
     error: 'Could not record result: {message}',
     retry: 'Retry',
   },
-  test: {
-    title: 'Test Comments',
-    expectedUsers: 'Expected users',
-    people: 'no users | one user | {count} users',
-    pickMode: { even: 'Even', regular: 'With regulars' },
-    interval: 'Interval (seconds)',
-    send: 'Send',
-    auto: 'Auto',
-    stop: 'Stop',
-    burst: '×10',
-    sent: '{count} sent',
-    unavailable: 'No posting slots available (add a slot in OneComme)',
-    hint: 'Press H to hide or show this panel',
-  },
 } as const

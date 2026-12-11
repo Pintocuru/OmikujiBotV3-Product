@@ -88,18 +88,4 @@ export const oshikuraChain = {
     error: '結果を記録できませんでした: {message}',
     retry: '再試行',
   },
-  test: {
-    title: 'テストコメント',
-    expectedUsers: '想定ユーザー数',
-    people: '{count}人',
-    pickMode: { even: '均等', regular: '常連あり' },
-    interval: '間隔 (秒)',
-    send: '送信',
-    auto: '自動',
-    stop: '停止',
-    burst: '×10',
-    sent: '{count} 件送信',
-    unavailable: '投稿先の枠がありません (わんコメで枠を追加してください)',
-    hint: 'H キーで、この表示を隠す / 戻す',
-  },
 } as const

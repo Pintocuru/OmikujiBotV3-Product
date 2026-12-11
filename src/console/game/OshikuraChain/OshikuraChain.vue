@@ -49,7 +49,6 @@
 </template>
 
 <script setup lang="ts">
-  import { onBeforeUnmount, onMounted, ref } from 'vue'
   import OshikuraChainField from './components/OshikuraChainField.vue'
   import OshikuraChainTitle from './components/OshikuraChainTitle.vue'
   import OshikuraChainMenu from './components/OshikuraChainMenu.vue'
@@ -86,14 +85,4 @@
     getClock,
     drainEvents,
   }
-
-  // テストコメントは、OBS でキャプチャするときに隠せる (H キーで戻す)
-  const hideTools = ref(false)
-  const onKeydown = (event: KeyboardEvent) => {
-    const target = event.target
-    if (target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
-    if (event.code === 'KeyH' && !event.ctrlKey && !event.metaKey && !event.altKey) hideTools.value = !hideTools.value
-  }
-  onMounted(() => window.addEventListener('keydown', onKeydown))
-  onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
