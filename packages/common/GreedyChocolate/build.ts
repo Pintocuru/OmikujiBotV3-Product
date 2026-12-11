@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'ストロベリーショコラ',
   description: '世話好きなお姉さん「ストロベリーショコラ」の欲張りセット!',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: [
     'ショコラ',
     '初見判定',
