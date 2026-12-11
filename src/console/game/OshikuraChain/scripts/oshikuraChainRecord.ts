@@ -1,6 +1,7 @@
 // products/src/console/game/OshikuraChain/scripts/oshikuraChainRecord.ts
 // 結果の表示用の整形と、ゲームログ (GameLog) に残す記録の組み立て (純粋関数)
 import type { GameLogType } from '@/types/api'
+import { formatDifficultyLabel, type OshikuraChainConfig } from './oshikuraChainConfig'
 import { PLAYER_USER_ID, PLAYER_USER_NAME } from './oshikuraChainConstants'
 import { getContributionRanking, type GameState } from './oshikuraChainEngine'
 
@@ -45,15 +46,21 @@ export const buildContributionLogs = (state: GameState, runId: string, createdAt
 /**
  * タイムアタックのクリアタイムのログ (1 件。クリアしたときだけ記録する)。プレイヤー (配信者) の記録なので、固定の ID で残す
  * - score: クリアまでの秒 (小数第1位まで)。小さいほど良い記録
+ * - item: 表示用 (例: '12分34秒 / 難易度3')。難易度の違う記録が同じランキングで混ざらないよう、難易度を添える
  */
-export const buildTimeAttackLog = (state: GameState, runId: string, createdAt: number = Date.now()): GameLogType => {
+export const buildTimeAttackLog = (
+  state: GameState,
+  runId: string,
+  config: OshikuraChainConfig,
+  createdAt: number = Date.now()
+): GameLogType => {
   const seconds = state.endedAt ?? state.elapsed
   return {
     id: `${runId}:${PLAYER_USER_ID}`,
     userId: PLAYER_USER_ID,
     userName: PLAYER_USER_NAME,
     score: Math.round(seconds * 10) / 10,
-    item: formatSurvival(seconds),
+    item: `${formatSurvival(seconds)} / ${formatDifficultyLabel(config)}`,
     createdAt,
   }
 }
@@ -61,15 +68,21 @@ export const buildTimeAttackLog = (state: GameState, runId: string, createdAt: n
 /**
  * ゲーム全体の生存時間のログ (1 件)。プレイヤー (配信者) は、ユーザーリストにいないので固定の ID で残す
  * - score: 生存秒 (小数第1位まで)。自己ベストが、そのまま最長記録になる
+ * - item: 表示用 (例: '12分34秒 / 難易度3')。難易度の違う記録が同じランキングで混ざらないよう、難易度を添える
  */
-export const buildSurvivalLog = (state: GameState, runId: string, createdAt: number = Date.now()): GameLogType => {
+export const buildSurvivalLog = (
+  state: GameState,
+  runId: string,
+  config: OshikuraChainConfig,
+  createdAt: number = Date.now()
+): GameLogType => {
   const seconds = state.endedAt ?? state.elapsed
   return {
     id: `${runId}:${PLAYER_USER_ID}`,
     userId: PLAYER_USER_ID,
     userName: PLAYER_USER_NAME,
     score: Math.round(seconds * 10) / 10,
-    item: formatSurvival(seconds),
+    item: `${formatSurvival(seconds)} / ${formatDifficultyLabel(config)}`,
     createdAt,
   }
 }

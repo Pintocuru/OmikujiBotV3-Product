@@ -1,4 +1,4 @@
-// products/packages/wip/OshikuraChain/console.ts
+// products/packages/2026-Q4/OshikuraChain/console.ts
 import LiveConsole from '@/console/App.vue'
 import { startConsole } from '@/register/start/startConsole'
 import { gameLogView } from '@/console/log/GameLog/definition'

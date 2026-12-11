@@ -223,7 +223,7 @@ export function useOshikuraChain() {
     try {
       if (finished.gameMode === 'timeAttack') {
         await gameStateApi.appendGameLogs(streamId, TIME_ATTACK_EVENT_KEY, [
-          buildTimeAttackLog(finished, id, recordedAt),
+          buildTimeAttackLog(finished, id, config, recordedAt),
         ])
       } else {
         if (config.commentSource === 'live') {
@@ -237,7 +237,9 @@ export function useOshikuraChain() {
             )
           }
         }
-        await gameStateApi.appendGameLogs(streamId, SURVIVAL_EVENT_KEY, [buildSurvivalLog(finished, id, recordedAt)])
+        await gameStateApi.appendGameLogs(streamId, SURVIVAL_EVENT_KEY, [
+          buildSurvivalLog(finished, id, config, recordedAt),
+        ])
       }
       if (id === runId) recordStatus.value = 'saved'
     } catch (error) {

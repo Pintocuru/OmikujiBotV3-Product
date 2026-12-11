@@ -37,5 +37,6 @@
   // 実ファイル: packages/wip/OshikuraChain/images/title.webp
   // 実行時 URL: images/OshikuraChain/title.webp (四半期名は URL に含めない)
   const titleImagePath = getImagePath('OshikuraChain/title.webp')
+  // 販売版の実ファイル: packages/2026-Q4/OshikuraChain/images/title.webp
   const imageUnavailable = ref(false)
 </script>
