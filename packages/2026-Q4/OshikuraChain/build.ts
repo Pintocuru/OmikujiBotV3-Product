@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'おしくらチェイン',
   description: 'コメントのアイコンと文字を盤面の外へ押し出して残り時間を増やす、LiveConsole向け協力パズルゲーム',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おしくらチェイン', 'OshikuraChain', '協力パズル'],
   boothId: '',
   licenseLabel: '利用規約に従う',
