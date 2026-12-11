@@ -95,6 +95,25 @@ export const createConfigForDifficulty = (
 
 export const createDefaultConfig = (): OshikuraChainConfig => createConfigForDifficulty(3)
 
+/**
+ * 記録の表示用に、難易度の名前を返す (例: '難易度3')
+ * 難易度プリセットから導出される値がプリセットと食い違うときは 'カスタム' とする
+ * (現行の UI・保存形式ではカスタム設定は作れないが、導出値を直接変えた設定でも記録が嘘にならないようにする)
+ */
+export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
+  const profile = DIFFICULTY_PROFILES[config.difficulty]
+  const isPreset =
+    config.initialSeconds === profile.initialSeconds &&
+    config.iconSeconds === profile.iconSeconds &&
+    config.wordSeconds === profile.wordSeconds &&
+    config.multiplierRisePerMinute === profile.multiplierRisePerMinute &&
+    config.maxSeconds === COMMON_CONFIG.maxSeconds &&
+    config.multiplierMax === COMMON_CONFIG.multiplierMax &&
+    config.maxIcons === COMMON_CONFIG.maxIcons &&
+    config.targetSeconds === TIME_ATTACK_TARGET_SECONDS
+  return isPreset ? `難易度${config.difficulty}` : 'カスタム'
+}
+
 /** 保存済みの設定の、古いキー名 (係数 → 倍率に変えた) を、新しいキー名に読み替える */
 const migrateLegacyKeys = (raw: unknown): unknown => {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw
