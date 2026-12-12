@@ -36,6 +36,18 @@ export const oshikuraChain = {
     difficulty: 'Stream style',
     recommended: 'Recommended!',
     styles: { 1: 'Chill', 2: 'Popular', 3: 'On Fire' },
+    styleHints: {
+      endurance: {
+        1: 'For those who like to build chains slowly and carefully. Take on the endless challenge!',
+        2: 'Popular streamers get tons of comments. Land your chains and rack up a high score!',
+        3: 'Devilish...! Even the comments feel like hell. A brutal setting. How long can you survive?!',
+      },
+      timeAttack: {
+        1: 'For those who like to build chains slowly and carefully. Each push gains more seconds, so you steadily close in on the target!',
+        2: 'Popular streamers get tons of comments. Land your chains and earn the target time in a flash!',
+        3: 'Devilish...! Even the comments feel like hell. A brutal setting. Can you earn the target time on this wild board?!',
+      },
+    },
     estimate: 'Approx. game length: {minutes} min',
     difficultyHint: 'Estimate does not account for multiplier resets on first-time commenters',
     difficultyHintTimeAttack: 'Stream style changes the seconds gained from icons and words',

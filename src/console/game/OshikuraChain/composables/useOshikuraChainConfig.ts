@@ -60,7 +60,6 @@ export function useOshikuraChainConfig() {
     return config
   }
 
-  const reset = () => assign(createDefaultConfig())
   const setDifficulty = (difficulty: DifficultyLevel) =>
     assign(createConfigForDifficulty(difficulty, draft.gameMode, draft.commentSource))
   const setGameMode = (gameMode: GameMode) => {
@@ -76,7 +75,6 @@ export function useOshikuraChainConfig() {
     saveError,
     load,
     commit,
-    reset,
     setDifficulty,
     setGameMode,
     setCommentSource,

@@ -38,6 +38,19 @@ export const oshikuraChain = {
     recommended: 'オススメ！',
     // 呼び名は DIFFICULTY_NAMES (oshikuraChainConfig.ts) の 1 か所で管理する。記録の item にも同じ名前を使う
     styles: { 1: DIFFICULTY_NAMES[1], 2: DIFFICULTY_NAMES[2], 3: DIFFICULTY_NAMES[3] },
+    // 配信スタイルのボタンにホバー (フォーカス) したときの説明。モードごとに持つ。所要時間の目安 (estimate) は、耐久のときだけ続けて出す
+    styleHints: {
+      endurance: {
+        1: 'じっくり連鎖を組みたいあなたに。エンドレスにチャレンジ！',
+        2: '人気配信者はコメントがいっぱい。連鎖を決めて高得点を叩き出せ！',
+        3: '悪魔的っ…！コメント欄さえ地獄に思える鬼畜仕様。どこまで生き残れるのか！？',
+      },
+      timeAttack: {
+        1: 'じっくり連鎖を組みたいあなたに。1回の獲得秒数が大きく、目標へ着実に近づけるぞ！',
+        2: '人気配信者はコメントがいっぱい。連鎖を決めて、目標の獲得時間を一気に稼ごう！',
+        3: '悪魔的っ…！コメント欄さえ地獄に思える鬼畜仕様。荒れる盤面で、目標まで稼ぎきれるのか！？',
+      },
+    },
     estimate: '1ゲームの目安：約{minutes}分',
     difficultyHint: '初見コメントによる倍率リセットを考慮しない目安です',
     difficultyHintTimeAttack: '配信スタイルで、アイコン・ことばの獲得秒数が変わります',

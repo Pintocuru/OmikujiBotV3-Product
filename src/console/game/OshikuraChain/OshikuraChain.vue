@@ -48,7 +48,6 @@
         @start="start"
         @startWithAuto="startWithAuto"
         @close="showMenu = false"
-        @resetConfig="configStore.reset"
         @difficulty="configStore.setDifficulty"
         @gameMode="configStore.setGameMode"
         @commentSource="configStore.setCommentSource"

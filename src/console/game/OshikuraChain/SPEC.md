@@ -170,7 +170,7 @@ LiveConsole の `game` カテゴリのブラウザゲーム。別ウィンドウ
 
 旧キー `resetCoefficientOnFirst` と、削除した初見リセットの設定項目 `resetMultiplierOnFirst` は、読み込み時に読み捨てる。旧 5 段階の保存値 4・5 は、エラーにせず 3 に丸めて読む。
 
-- 配信スタイルは 3 段階。メニューではアイコン付きの 3 つのボタン（ラジオグループ、矢印キーでも選択可）で選び、「人気」に「オススメ！」バッジが付く。呼び名は 1 =「まったり」、2 =「人気」、3 =「炎上」（`DIFFICULTY_NAMES` の 1 か所で管理し、表示は i18n の `oshikuraChain.menu.styles` が参照する）。所要時間の目安は 1 が約 20 分、2 が約 10 分、3 が約 5 分（表示上の目安で、初見リセットを考慮しない。実際の所要時間を保証しない）。
+- 配信スタイルは 3 段階。メニューではアイコン付きの 3 つのボタン（ラジオグループ、矢印キーでも選択可）で選び、「人気」に「オススメ！」バッジが付く。各ボタンにホバー（キーボードのフォーカスでも）すると、スタイルの説明（i18n の `oshikuraChain.menu.styleHints.<モード>.<段階>`。耐久とタイムアタックで文言が違う）を出す。耐久のときだけ、所要時間の目安（`estimate`）を続けて出す。モード・コメントのボタンも、ボタンごとの説明を同じ方式で出す。呼び名は 1 =「まったり」、2 =「人気」、3 =「炎上」（`DIFFICULTY_NAMES` の 1 か所で管理し、表示は i18n の `oshikuraChain.menu.styles` が参照する）。所要時間の目安は 1 が約 20 分、2 が約 10 分、3 が約 5 分（表示上の目安で、初見リセットを考慮しない。実際の所要時間を保証しない）。
 
 | 配信スタイル | 初期残り時間 | 残り時間の上限 | アイコン獲得秒数 | ことば獲得秒数 | 倍率上昇（/分） |
 | ------------ | -----------: | -------------: | ---------------: | -------------: | --------------: |
@@ -226,7 +226,7 @@ OshikuraChain/
 ├─ OshikuraChain.vue            組み立てだけ
 ├─ SPEC.md                         この仕様
 ├─ definition.ts                   console 画面の定義 (windowSize など)
-├─ components/                     画面の部品 (TopBar / Field / Menu / Result / Title)
+├─ components/                     画面の部品 (TopBar / Field / Menu (+ MenuToggle / MenuStyle / MenuStart / MenuHowTo) / Result / Title)
 ├─ render/                         Excalibur の描画・演出
 │  ├─ OshikuraChainStage.ts             状態を読み取って映す・イベントから演出を出す
 │  ├─ StarField.ts                 背景の星 (中央から広がる。連鎖数で速さが変わる)
