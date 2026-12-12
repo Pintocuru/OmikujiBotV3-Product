@@ -12,11 +12,12 @@ import {
   type SpawnRequest,
   type Word,
 } from './oshikuraChainEngine'
+import type { HeroInput } from './heroInput'
 import { getGiantIconTraits, getParticipantIconTraits } from './participantIconTraits'
 import { createRng } from './rng'
 
-// 難易度3: iconSeconds 5 / wordSeconds 1 / multiplierRisePerMinute 0.2 / maxSeconds 3600 / multiplierMax 5
-const config = createConfigForDifficulty(3)
+// 配信スタイル1 (まったり配信): iconSeconds 5 / wordSeconds 1 / multiplierRisePerMinute 0.2 / maxSeconds 1800 / multiplierMax 5
+const config = createConfigForDifficulty(1)
 
 const icon = (id: number, col: number, row: number, userId = `u${id}`): ParticipantIcon => ({
   id,
@@ -33,6 +34,7 @@ const icon = (id: number, col: number, row: number, userId = `u${id}`): Particip
 
 const word = (id: number, col: number, row: number, patch: Partial<Word> = {}): Word => ({
   id,
+  kind: 'normal',
   userId: 'u1',
   userName: 'u1',
   profileImage: '',
@@ -43,7 +45,6 @@ const word = (id: number, col: number, row: number, patch: Partial<Word> = {}): 
   prevRow: row,
   movedAt: 0,
   expiresAt: 999,
-  lifeSeconds: 10,
   ...patch,
 })
 
@@ -56,7 +57,7 @@ const stateWith = (patch: Partial<GameState>, cfg: OshikuraChainConfig = config)
 const run = (
   state: GameState,
   untilSeconds: number,
-  input = { dx: 0, dy: 0 },
+  input: HeroInput = { dx: 0, dy: 0 },
   spawns: SpawnRequest[] = [],
   cfg: OshikuraChainConfig = config
 ) => advance(state, cfg, untilSeconds, input, spawns, createRng(42))
@@ -149,7 +150,7 @@ describe('倍率', () => {
   })
 
   it('初見リセット OFF のときは戻らない', () => {
-    const offConfig = createConfigForDifficulty(3, false)
+    const offConfig = createConfigForDifficulty(1, false)
     const state = stateWith({ elapsed: 300, multiplierResetAt: 0, timeLeft: 1200 }, offConfig)
     const result = run(
       state,
@@ -221,10 +222,87 @@ describe('ことば', () => {
     const result = run(state, 0.3)
     expect(result.state.words.map((w) => w.id)).toEqual([3])
     expect(result.state.icons.map((n) => n.id)).toEqual([5])
-    expect(result.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', id: 1, victims: [2] }))
+    // 減る秒数: アイコン 5×1 + ことば 1×2 = 7 秒 (アイコン → ことばの順に数える)
+    expect(result.events).toContainEqual(
+      expect.objectContaining({ type: 'wordExplode', id: 1, victims: [2], victimCount: 2, penaltySeconds: 7 })
+    )
     expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconRemoved', id: 4, cause: 'exploded' }))
     expect(result.state.chain).toBe(2)
     expect(result.state.gainedSeconds).toBe(0)
+    expect(result.state.timeLeft).toBeCloseTo(1200 - 7 - 0.3 * 1.1, 1)
+  })
+
+  it('巻き込み 0 個では秒数は減らないが、倍率は上がる', () => {
+    const state = stateWith({ words: [word(1, 5, 2, { expiresAt: 0 })], nextId: 2, timeLeft: 1200 })
+    const result = run(state, 0.1)
+    expect(result.events).toContainEqual(
+      expect.objectContaining({ type: 'wordExplode', victimCount: 0, penaltySeconds: 0 })
+    )
+    expect(multiplierOf(result.state.elapsed, result.state.multiplierResetAt, config)).toBeCloseTo(1.1, 1)
+  })
+
+  it('巻き込み 1 個は基本秒数 × 1、3 個は ×1 + ×2 + ×3', () => {
+    const one = run(
+      stateWith({ words: [word(1, 5, 2, { expiresAt: 0 })], icons: [icon(2, 5, 3)], nextId: 3, timeLeft: 1200 }),
+      0.1
+    )
+    expect(one.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', penaltySeconds: 5 }))
+    const three = run(
+      stateWith({
+        words: [word(1, 5, 2, { expiresAt: 0 }), word(2, 6, 2)],
+        icons: [icon(3, 4, 2), icon(4, 5, 3)],
+        nextId: 5,
+        timeLeft: 1200,
+      }),
+      0.1
+    )
+    // アイコン 5×1 + アイコン 5×2 + ことば 1×3 = 18
+    expect(three.events).toContainEqual(
+      expect.objectContaining({ type: 'wordExplode', victimCount: 3, penaltySeconds: 18 })
+    )
+  })
+
+  it('倍率は上限 multiplierMax を超えない', () => {
+    const state = stateWith({
+      words: [word(1, 5, 2, { expiresAt: 6000 })],
+      nextId: 2,
+      elapsed: 6000,
+      multiplierResetAt: 0,
+      multiplierLevel: 5,
+      timeLeft: 1200,
+    })
+    const result = run(state, 6000.1)
+    expect(multiplierOf(result.state.elapsed, result.state.multiplierResetAt, config)).toBe(5)
+  })
+
+  it('爆発で残り時間が 0 以下になったらゲームオーバーになる', () => {
+    const state = stateWith({
+      words: [word(1, 5, 2, { expiresAt: 0 })],
+      icons: [icon(2, 5, 3)],
+      nextId: 3,
+      timeLeft: 3,
+    })
+    const result = run(state, 0.5)
+    expect(result.state.over).toBe(true)
+    expect(result.state.timeLeft).toBe(0)
+    expect(result.events).toContainEqual({ type: 'gameOver', cleared: false })
+  })
+
+  it('タイムアタックでは獲得秒数から引き、倍率は上げない', () => {
+    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
+    const state = stateWith(
+      {
+        words: [word(1, 5, 2, { expiresAt: 0 }), word(2, 6, 2)],
+        icons: [icon(3, 4, 2)],
+        nextId: 4,
+        gainedSeconds: 100,
+      },
+      taConfig
+    )
+    const result = run(state, 0.1, { dx: 0, dy: 0 }, [], taConfig)
+    // アイコン 5×1 + ことば 1×2 = 7
+    expect(result.state.gainedSeconds).toBe(93)
+    expect(result.state.multiplierResetAt).toBe(0)
   })
 
   it('保護されたことばは爆発しない', () => {
@@ -233,15 +311,137 @@ describe('ことば', () => {
     expect(result.state.words).toHaveLength(1)
   })
 
-  it('押すと爆発までのカウントが戻る', () => {
+  it('移動するたびに残り時間が +10 秒される', () => {
     const state = stateWith({
-      words: [word(1, 4, 3, { expiresAt: 3, lifeSeconds: 10 })],
+      words: [word(1, 4, 3, { expiresAt: 3 })],
       hero: { col: 5, row: 3, cooldown: 0 },
       nextId: 2,
     })
     const result = run(state, 0.1, { dx: -1, dy: 0 })
     expect(result.state.words[0].col).toBe(3)
-    expect(result.state.words[0].expiresAt).toBeGreaterThan(9.9)
+    expect(result.state.words[0].expiresAt).toBe(13)
+  })
+
+  it('残り時間は 30 秒で頭打ちになる', () => {
+    const state = stateWith({
+      words: [word(1, 4, 3, { expiresAt: 25 })],
+      hero: { col: 5, row: 3, cooldown: 0 },
+      nextId: 2,
+    })
+    const result = run(state, 0.1, { dx: -1, dy: 0 })
+    // 移動は開始直後の刻み (elapsed 0) で起きるので、上限は 0 + 30
+    expect(result.state.words[0].expiresAt).toBe(30)
+  })
+
+  it('保護中は上限なしで延びる', () => {
+    const state = stateWith({
+      words: [word(1, 4, 3, { expiresAt: 25, protected: true })],
+      hero: { col: 5, row: 3, cooldown: 0 },
+      nextId: 2,
+    })
+    const result = run(state, 0.1, { dx: -1, dy: 0 })
+    expect(result.state.words[0].expiresAt).toBe(35)
+  })
+
+  it('押し出し (得点) では加算されない', () => {
+    const state = stateWith({
+      words: [word(1, 0, 3, { expiresAt: 3 })],
+      hero: { col: 1, row: 3, cooldown: 0 },
+      nextId: 2,
+    })
+    const result = run(state, 0.1, { dx: -1, dy: 0 })
+    expect(result.state.words).toHaveLength(0)
+    expect(scoresOf(result.events)).toHaveLength(1)
+  })
+})
+
+describe('ことばの種類 (ボーナス語・危険語)', () => {
+  const spawnKind = (elapsed: number, roll: number) => {
+    const state = stateWith({ elapsed, timeLeft: 1200 })
+    const result = advance(
+      state,
+      config,
+      elapsed + 0.2,
+      { dx: 0, dy: 0 } as const,
+      [{ atSeconds: elapsed + 0.05, userId: 'u1', userName: 'u1', profileImage: '', comment: 'ありがとう' }],
+      () => roll
+    )
+    return result.state.words[0]?.kind
+  }
+
+  it('出現し始める時刻と確率 (乱数固定)', () => {
+    expect(spawnKind(60, 0)).toBe('normal') // 120 秒前はボーナス語も出ない
+    expect(spawnKind(200, 0)).toBe('bonus')
+    expect(spawnKind(200, 0.1)).toBe('normal') // ボーナス率 0.08 を超えたら普通
+    expect(spawnKind(400, 0)).toBe('danger')
+    expect(spawnKind(400, 0.1)).toBe('bonus') // 危険 0.08 の次がボーナス 0.08
+    expect(spawnKind(400, 0.5)).toBe('normal')
+  })
+
+  it('ボーナス語は触れる前は爆発し、押されると安定して爆発しなくなる', () => {
+    const untouched = run(stateWith({ words: [word(1, 5, 2, { kind: 'bonus', expiresAt: 0 })], nextId: 2 }), 0.1)
+    expect(untouched.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', kind: 'bonus' }))
+    const pushedOnce = run(
+      stateWith({
+        words: [word(1, 4, 3, { kind: 'bonus', expiresAt: 3 })],
+        hero: { col: 5, row: 3, cooldown: 0 },
+        nextId: 2,
+        timeLeft: 1200,
+      }),
+      0.1,
+      { dx: -1, dy: 0 }
+    )
+    const pushed = run(pushedOnce.state, 20)
+    expect(pushed.state.words).toHaveLength(1)
+    expect(pushed.state.words[0].stable).toBe(true)
+  })
+
+  it('ボーナス語の得点は iconSeconds、巻き込まれたときの基本秒数も iconSeconds', () => {
+    const scored = run(
+      stateWith({ words: [word(1, 0, 3, { kind: 'bonus' })], hero: { col: 1, row: 3, cooldown: 0 }, nextId: 2 }),
+      0.1,
+      { dx: -1, dy: 0 }
+    )
+    expect(scoresOf(scored.events)).toMatchObject([{ source: 'word', seconds: 5, chain: 1 }])
+    const victim = run(
+      stateWith({ words: [word(1, 5, 2, { expiresAt: 0 }), word(2, 6, 2, { kind: 'bonus' })], nextId: 3 }),
+      0.1
+    )
+    expect(victim.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', penaltySeconds: 5 }))
+  })
+
+  it('危険語の爆発は減る秒数と倍率の増加が 3 倍、巻き込まれた危険語は普通と同じ', () => {
+    const danger = run(
+      stateWith({
+        words: [word(1, 5, 2, { kind: 'danger', expiresAt: 0 })],
+        icons: [icon(2, 5, 3)],
+        nextId: 3,
+        timeLeft: 1200,
+      }),
+      0.1
+    )
+    expect(danger.events).toContainEqual(
+      expect.objectContaining({ type: 'wordExplode', kind: 'danger', penaltySeconds: 15 })
+    )
+    expect(multiplierOf(danger.state.elapsed, danger.state.multiplierResetAt, config)).toBeCloseTo(1.3, 1)
+    const victim = run(
+      stateWith({ words: [word(1, 5, 2, { expiresAt: 0 }), word(2, 6, 2, { kind: 'danger' })], nextId: 3 }),
+      0.1
+    )
+    expect(victim.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', penaltySeconds: 1 }))
+  })
+
+  it('ギフトの保護が切れても、安定したボーナス語は爆発しない', () => {
+    const state = stateWith({
+      words: [word(1, 5, 2, { kind: 'bonus', stable: true, expiresAt: 0 })],
+      nextId: 2,
+      timeLeft: 1200,
+      wordProtectUntil: 1,
+    })
+    const result = run(state, 5, { dx: 0, dy: 0 }, [
+      { atSeconds: 0.05, userId: 'g1', userName: 'g1', profileImage: '', giftPrice: 100 },
+    ])
+    expect(result.state.words.some((w) => w.id === 1)).toBe(true)
   })
 })
 
@@ -279,7 +479,7 @@ describe('ギフト', () => {
   })
 
   it('タイムアタックでは倍率冷却はしないが保護はする', () => {
-    const taConfig = createConfigForDifficulty(3, true, 'timeAttack')
+    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
     const state = stateWith({ words: [word(1, 5, 2)], nextId: 2, elapsed: 600, multiplierResetAt: 0 }, taConfig)
     const result = run(
       state,
@@ -295,7 +495,7 @@ describe('ギフト', () => {
 
 describe('タイムアタック', () => {
   it('目標秒数に達したらクリアで終わる (残り時間は使わない)', () => {
-    const taConfig = { ...createConfigForDifficulty(3, true, 'timeAttack'), targetSeconds: 10 }
+    const taConfig = { ...createConfigForDifficulty(1, true, 'timeAttack'), targetSeconds: 10 }
     const state = stateWith(
       { icons: [icon(1, 0, 3), icon(2, 1, 3)], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 3 },
       taConfig
@@ -309,7 +509,7 @@ describe('タイムアタック', () => {
   })
 
   it('目標未達では時間で終わらない', () => {
-    const taConfig = createConfigForDifficulty(3, true, 'timeAttack')
+    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
     const result = run(stateWith({}, taConfig), 5, { dx: 0, dy: 0 }, [], taConfig)
     expect(result.state.over).toBe(false)
     expect(result.state.elapsed).toBeCloseTo(5)

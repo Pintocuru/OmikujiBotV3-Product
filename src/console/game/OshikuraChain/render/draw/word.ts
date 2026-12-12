@@ -1,15 +1,23 @@
 // products/src/console/game/OshikuraChain/render/draw/word.ts
 // ことば (白い札と、消えるまでの円グラフ)
-import { CELL_PX } from '../../scripts/oshikuraChainConstants'
+import { CELL_PX, WORD_PIE_FULL_SECONDS } from '../../scripts/oshikuraChainConstants'
 import type { Word } from '../../scripts/oshikuraChainEngine'
 
 /** 白い札に、コメントの一部を 2 行まで書く (1 マスに収まるよう、3 文字ずつで折り返す)。右上に、消えるまでの円グラフ (保護時はシールドアイコン) */
-export const drawWord = (ctx: CanvasRenderingContext2D, word: Word, leftRatio: number, size: number): void => {
+export const drawWord = (ctx: CanvasRenderingContext2D, word: Word, leftSeconds: number, size: number): void => {
   const offset = (CELL_PX - size) / 2
-  const isProtected = !!word.protected
+  // 安定したボーナス語は、ギフトの保護と同じ金色の見た目にする
+  const isProtected = !!word.protected || !!word.stable
   ctx.fillStyle = isProtected ? '#fffdf0' : '#ffffff'
-  ctx.strokeStyle = isProtected ? '#eab308' : 'rgba(0,0,0,0.25)'
-  ctx.lineWidth = isProtected ? 3 : 2
+  // 縁: ボーナス語は緑、危険語は赤 (安定・保護の金色が優先)
+  ctx.strokeStyle = isProtected
+    ? '#eab308'
+    : word.kind === 'bonus'
+      ? '#22c55e'
+      : word.kind === 'danger'
+        ? '#ef4444'
+        : 'rgba(0,0,0,0.25)'
+  ctx.lineWidth = isProtected || word.kind !== 'normal' ? 3 : 2
   ctx.beginPath()
   ctx.roundRect(offset, offset, size, size, 8)
   ctx.fill()
@@ -46,8 +54,10 @@ export const drawWord = (ctx: CanvasRenderingContext2D, word: Word, leftRatio: n
     ctx.font = 'bold 10px sans-serif'
     ctx.fillText('★', cx, cy + 1)
   } else {
-    // 円グラフ: 札の右上の角に、残りの割合ぶんの扇を描く (時計回りに減る。残りが少ないほど、緑から赤へ)
-    const ratio = leftRatio
+    // 円グラフ: 札の右上の角に、残り時間ぶんの扇を描く (時計回りに減る。残りが少ないほど、緑から赤へ)。
+    // WORD_PIE_FULL_SECONDS を満タンとし、超えたぶんは冷たい色 (空色) の円を上に重ねる (余裕のある札が見分けられる)
+    const ratio = Math.min(1, Math.max(0, leftSeconds / WORD_PIE_FULL_SECONDS))
+    const overRatio = Math.min(1, Math.max(0, (leftSeconds - WORD_PIE_FULL_SECONDS) / WORD_PIE_FULL_SECONDS))
     ctx.fillStyle = '#ffffff'
     ctx.strokeStyle = 'rgba(0,0,0,0.35)'
     ctx.lineWidth = 1.5
@@ -55,13 +65,16 @@ export const drawWord = (ctx: CanvasRenderingContext2D, word: Word, leftRatio: n
     ctx.arc(cx, cy, radius + 1.5, 0, Math.PI * 2)
     ctx.fill()
     ctx.stroke()
-    if (ratio > 0) {
-      ctx.fillStyle = `hsl(${Math.round(ratio * 120)}, 80%, 48%)`
+    const sector = (r: number, color: string) => {
+      if (r <= 0) return
+      ctx.fillStyle = color
       ctx.beginPath()
       ctx.moveTo(cx, cy)
-      ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio)
+      ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * r)
       ctx.closePath()
       ctx.fill()
     }
+    sector(ratio, `hsl(${Math.round(ratio * 120)}, 80%, 48%)`)
+    sector(overRatio, '#38bdf8')
   }
 }

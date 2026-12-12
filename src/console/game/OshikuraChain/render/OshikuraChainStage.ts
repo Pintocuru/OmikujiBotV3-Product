@@ -69,7 +69,8 @@ type WordView = {
   /** 落下の開始時刻 (描画用の時計の秒)。null なら落下は終わっている */
   fallStartedAt: number | null
   /** 消えるまでの残りの割合 (1 → 0)。円グラフで見せる */
-  leftRatio: number
+  /** 爆発までの残り時間 (秒)。円グラフの計算に使う */
+  leftSeconds: number
 }
 
 /** 浮かぶ文字 1 つぶんの表示 (連鎖・得点・初見の知らせ。見た目だけで、ゲームには影響しない) */
@@ -328,14 +329,14 @@ export class OshikuraChainStage implements EffectHost {
   private createWordView(word: Word): WordView {
     const size = CELL_PX - 6
     const actor = new Actor({ pos: vec(-1000, -1000), width: CELL_PX, height: CELL_PX, z: 50 })
-    const view: WordView = { actor, word, fallStartedAt: null, leftRatio: 1 }
+    const view: WordView = { actor, word, fallStartedAt: null, leftSeconds: 0 }
     // 円グラフ (消えるまでの時間) が毎フレーム変わるので、キャッシュしない (ことばは最大 30 個で、軽い)
     actor.graphics.use(
       new Canvas({
         width: CELL_PX,
         height: CELL_PX,
         cache: false,
-        draw: (ctx) => drawWord(ctx, view.word, view.leftRatio, size),
+        draw: (ctx) => drawWord(ctx, view.word, view.leftSeconds, size),
       })
     )
     this.engine.add(actor)
@@ -368,8 +369,8 @@ export class OshikuraChainStage implements EffectHost {
         if (fallT >= 1) view.fallStartedAt = null
       }
       const left = w.expiresAt - state.elapsed
-      view.leftRatio = w.protected ? 1 : clamp(left / w.lifeSeconds, 0, 1)
-      if (!w.protected && left < 2) opacity *= 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(clock * 16))
+      view.leftSeconds = left
+      if (!w.protected && !w.stable && left < 2) opacity *= 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(clock * 16))
       view.actor.pos = vec(x, y)
       view.actor.graphics.opacity = opacity
     }
@@ -458,7 +459,7 @@ export class OshikuraChainStage implements EffectHost {
         const at = view
           ? { x: view.actor.pos.x, y: view.actor.pos.y, size: CELL_PX }
           : { x: (event.col + 0.5) * CELL_PX, y: (event.row + 0.5) * CELL_PX, size: CELL_PX }
-        playWordBlast(this, at, victims)
+        playWordBlast(this, at, victims, event)
       } else if (event.type === 'score') {
         playScore(this, event, { x: (event.col + 0.5) * CELL_PX, y: (event.row + 0.5) * CELL_PX })
       } else if (event.type === 'chainBreak') {

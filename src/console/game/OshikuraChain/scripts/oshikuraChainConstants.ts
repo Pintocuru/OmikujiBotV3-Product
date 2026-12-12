@@ -52,16 +52,32 @@ export const PUSH_WAVE_DELAY_SECONDS = 0.15
 /** アイコンが占めるマスの一辺の上限 (大きさの倍率を四捨五入して、1〜この値) */
 export const MAX_FOOTPRINT = 3
 
-// ---- コメントの文字 (ことば。ダメージなし・得点なし。押し出せて、時間が経つと消える) ----
+// ---- コメントの文字 (ことば。押し出せて、時間が経つと爆発する) ----
 /** 1 つの「ことば」に入れる文字数。コメントの文字数がこれを超えるごとに、1 つ増える */
 export const WORD_CHARS_PER_ITEM = 5
 /** 1 コメントから降ってくる「ことば」の上限 */
 export const WORD_MAX_PER_COMMENT = 5
 /** 同時に盤面にある「ことば」の上限。超えたら、古いものから (爆発させずに) 消す */
 export const WORD_MAX = 30
-/** 「ことば」が爆発するまでの時間 (秒)。この範囲でランダム (押されるたびに、最初の長さに戻る) */
-export const WORD_SECONDS_MIN = 5
-export const WORD_SECONDS_MAX = 20
+/** 「ことば」が爆発するまでの最初の持ち時間 (秒)。この範囲でランダム */
+export const WORD_SECONDS_MIN = 8
+export const WORD_SECONDS_MAX = 15
+/** ことばが 1 回移動するたびに、残り時間に足す秒数 */
+export const WORD_MOVE_BONUS_SECONDS = 10
+/** ことばの残り時間の最大値 (秒。ギフトで保護されたものは除く) */
+export const WORD_LIFE_CAP_SECONDS = 30
+/** 円グラフで満タンとする残り時間 (秒)。これを超えたぶんは、色の違う円を上に重ねて見せる */
+export const WORD_PIE_FULL_SECONDS = 15
+/** ことばが爆発するたびに、倍率 (ヒート) が増える量 (仮。巻き込んだ数ではなく、爆発の回数で増える) */
+export const EXPLOSION_HEAT = 0.1
+/** ボーナス語 (緑の縁。押すと安定して爆発しなくなり、アイコンと同じ獲得秒数) の出現率と、出現し始める経過秒 (仮) */
+export const BONUS_RATE = 0.08
+export const BONUS_FROM_SECONDS = 120
+/** 危険語 (赤の縁。爆発したときの倍率増加と減る秒数が DANGER_PENALTY_MULTIPLIER 倍) の出現率と、出現し始める経過秒 (仮) */
+export const DANGER_RATE = 0.08
+export const DANGER_FROM_SECONDS = 300
+/** 危険語が爆発したときの、倍率増加と減る秒数の倍率 */
+export const DANGER_PENALTY_MULTIPLIER = 3
 
 // ---- ギフト効果 (ワード保護・倍率冷却) ----
 /** 金額に応じたワード保護時間 (秒) */

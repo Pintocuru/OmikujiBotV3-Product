@@ -1,5 +1,5 @@
 <!-- products/src/console/game/OshikuraChain/components/OshikuraChainMenu.vue -->
-<!-- メニュー: 説明・難易度・コンフィグ・スタート -->
+<!-- メニュー: 説明・配信スタイル・コンフィグ・スタート -->
 <template>
   <div class="absolute inset-0 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">
     <div class="rounded-box max-h-full w-full max-w-md overflow-y-auto bg-base-100 p-6 text-base-content shadow-2xl">
@@ -72,20 +72,20 @@
       <section class="mt-5 flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <span class="text-sm font-bold">{{ t('oshikuraChain.menu.difficulty') }}</span>
-          <span class="text-sm">{{ t('oshikuraChain.menu.difficultyValue', { level: draft.difficulty }) }}</span>
+          <span class="text-sm">{{ t(`oshikuraChain.menu.styles.${draft.difficulty}`) }}</span>
         </div>
         <input
           type="range"
           class="range range-primary range-sm"
           min="1"
-          max="5"
+          max="3"
           step="1"
           :value="draft.difficulty"
           @input="emit('difficulty', Number(($event.target as HTMLInputElement).value) as DifficultyLevel)"
         />
         <div class="flex justify-between text-xs opacity-60">
-          <span>{{ t('oshikuraChain.menu.difficultyEasy') }}</span>
-          <span>{{ t('oshikuraChain.menu.difficultyHard') }}</span>
+          <span>{{ t('oshikuraChain.menu.styles.1') }}</span>
+          <span>{{ t('oshikuraChain.menu.styles.3') }}</span>
         </div>
         <p v-if="draft.gameMode === 'endurance'" class="text-center text-sm font-semibold">
           {{ t('oshikuraChain.menu.estimate', { minutes: DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes }) }}
@@ -145,9 +145,11 @@
         <button type="button" class="btn btn-primary" @click="onStart">
           {{
             draft.gameMode === 'timeAttack'
-              ? t('oshikuraChain.menu.startTimeAttack', { difficulty: draft.difficulty })
+              ? t('oshikuraChain.menu.startTimeAttack', {
+                  style: t(`oshikuraChain.menu.styles.${draft.difficulty}`),
+                })
               : t('oshikuraChain.menu.start', {
-                  difficulty: draft.difficulty,
+                  style: t(`oshikuraChain.menu.styles.${draft.difficulty}`),
                   minutes: DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes,
                 })
           }}

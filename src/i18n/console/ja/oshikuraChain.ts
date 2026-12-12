@@ -1,4 +1,5 @@
 // products/src/i18n/console/ja/oshikuraChain.ts
+import { DIFFICULTY_NAMES } from '../../../console/game/OshikuraChain/scripts/oshikuraChainConfig'
 
 export const oshikuraChain = {
   label: 'おしくらチェイン',
@@ -26,14 +27,13 @@ export const oshikuraChain = {
       '盤面に降ってくるユーザーのアイコンやコメントを、外へ押し出そう！押し出すことで燃料が放出され、残り時間が増えます。連続で押し出して、連鎖ボーナスを狙おう。',
     howTo: '操作：',
     pushHint: 'コメントにぶつかると押し出せます。',
-    difficultyEasy: 'やさしい',
-    difficultyHard: 'むずかしい',
-    start: 'スタート（難易度 {difficulty}・目安 約{minutes}分）',
-    difficulty: '難易度',
-    difficultyValue: 'レベル {level}',
+    start: 'スタート（{style}・目安 約{minutes}分）',
+    difficulty: '配信スタイル',
+    // 呼び名は DIFFICULTY_NAMES (oshikuraChainConfig.ts) の 1 か所で管理する。記録の item にも同じ名前を使う
+    styles: { 1: DIFFICULTY_NAMES[1], 2: DIFFICULTY_NAMES[2], 3: DIFFICULTY_NAMES[3] },
     estimate: '1ゲームの目安：約{minutes}分',
     difficultyHint: '初見コメントによる倍率リセットを考慮しない目安です',
-    difficultyHintTimeAttack: '難易度で、アイコン・ことばの獲得秒数が変わります',
+    difficultyHintTimeAttack: '配信スタイルで、アイコン・ことばの獲得秒数が変わります',
     mode: 'モード',
     modes: { endurance: '耐久', timeAttack: 'タイムアタック' },
     enduranceHint:
@@ -43,7 +43,7 @@ export const oshikuraChain = {
     commentSources: { live: '配信のコメント', auto: 'オート' },
     liveHint: '配信のコメント (わんコメ) が、アイコンとことばになります。',
     autoHint: '配信のコメントは無視して、{seconds} 秒ごとに架空のコメントが入ります。',
-    startTimeAttack: 'スタート（タイムアタック・難易度 {difficulty}）',
+    startTimeAttack: 'スタート（タイムアタック・{style}）',
     config: 'コンフィグ',
     close: '閉じる',
     resetConfig: '初期値に戻す',
