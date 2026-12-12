@@ -16,7 +16,7 @@ import type { HeroInput } from './heroInput'
 import { getGiantIconTraits, getParticipantIconTraits } from './participantIconTraits'
 import { createRng } from './rng'
 
-// 配信スタイル1 (まったり配信): iconSeconds 5 / wordSeconds 1 / multiplierRisePerMinute 0.2 / maxSeconds 1800 / multiplierMax 5
+// 配信スタイル1 (まったり): iconSeconds 5 / wordSeconds 1 / multiplierRisePerMinute 0.2 / maxSeconds 1800 / multiplierMax 5
 const config = createConfigForDifficulty(1)
 
 const icon = (id: number, col: number, row: number, userId = `u${id}`): ParticipantIcon => ({

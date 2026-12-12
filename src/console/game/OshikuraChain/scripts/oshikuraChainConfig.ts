@@ -8,9 +8,9 @@ export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
 
 /** 配信スタイルの呼び名 (暫定。表示は i18n の oshikuraChain.menu.styles がここを参照し、記録の item にも使う) */
 export const DIFFICULTY_NAMES: Record<DifficultyLevel, string> = {
-  1: 'まったり配信',
-  2: '通常配信',
-  3: 'ガチ配信',
+  1: 'まったり',
+  2: '人気',
+  3: '炎上',
 }
 
 /** ゲームモード: endurance = 耐久 (残り時間が 0 になるまで) / timeAttack = 目標の獲得秒数に届くまでのタイムを競う */
@@ -103,7 +103,7 @@ export const createConfigForDifficulty = (
 export const createDefaultConfig = (): OshikuraChainConfig => createConfigForDifficulty(2)
 
 /**
- * 記録の表示用に、配信スタイルの呼び名を返す (例: 'ガチ配信')
+ * 記録の表示用に、配信スタイルの呼び名を返す (例: '炎上')
  * プリセットから導出される値がプリセットと食い違うときは 'カスタム' とする
  * (現行の UI・保存形式ではカスタム設定は作れないが、導出値を直接変えた設定でも記録が嘘にならないようにする)
  */
@@ -129,7 +129,7 @@ const migrateLegacyKeys = (raw: unknown): unknown => {
     resetCoefficientOnFirst !== undefined && !('resetMultiplierOnFirst' in rest)
       ? { ...rest, resetMultiplierOnFirst: resetCoefficientOnFirst }
       : rest
-  // 旧 5 段階の保存値 (4・5) は、エラーにせず 3 (ガチ配信) に丸めて読む
+  // 旧 5 段階の保存値 (4・5) は、エラーにせず 3 (炎上) に丸めて読む
   if (typeof migrated.difficulty === 'number') {
     migrated.difficulty = Math.min(3, Math.max(1, Math.round(migrated.difficulty)))
   }
