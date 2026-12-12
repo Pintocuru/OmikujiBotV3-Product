@@ -2,6 +2,7 @@
 // Excalibur による盤面の描画・演出。ゲームの状態 (GameState) を毎フレーム読み取って映すだけで、ゲームには何も返さない。
 // 進行 (oshikuraChainEngine) からは呼ばれない。受け取るのは source (読み取り専用の窓口) だけ
 import { Actor, Canvas, Color, DisplayMode, Engine, EmitterType, ParticleEmitter, vec, type Scene } from 'excalibur'
+import { getImagePath } from '@/common/AppEnv'
 import { CELL_PX, HERO_MOVE_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
 import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
 import {
@@ -100,6 +101,7 @@ export class OshikuraChainStage implements EffectHost {
   private readonly ghosts: Ghost[] = []
   private readonly popups: PopupView[] = []
   private readonly grid: GridSize
+  private heroImage: HTMLImageElement | null = null
   private heroX = NaN
   private heroY = NaN
   private disposed = false
@@ -139,9 +141,23 @@ export class OshikuraChainStage implements EffectHost {
     stars.graphics.use(new Canvas({ width, height, cache: false, draw: (ctx) => this.starField.draw(ctx) }))
     this.engine.add(stars)
 
+    // 主人公のキャラクター画像 (title.webp と同じ場所の character.webp)。なければ白丸のまま
+    const heroImage = new Image()
+    heroImage.onerror = () => {
+      this.heroImage = null
+    }
+    heroImage.onload = () => {
+      this.heroImage = heroImage
+    }
+    heroImage.src = getImagePath('OshikuraChain/character.webp')
     this.heroActor = new Actor({ pos: vec(-1000, -1000), width: CELL_PX, height: CELL_PX, z: 1000 })
     this.heroActor.graphics.use(
-      new Canvas({ width: CELL_PX, height: CELL_PX, cache: false, draw: (ctx) => drawHero(ctx) })
+      new Canvas({
+        width: CELL_PX,
+        height: CELL_PX,
+        cache: false,
+        draw: (ctx) => drawHero(ctx, this.heroImage),
+      })
     )
     this.heroActor.graphics.isVisible = false
     this.engine.add(this.heroActor)
