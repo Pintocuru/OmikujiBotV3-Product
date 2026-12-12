@@ -1,0 +1,335 @@
+// products/src/console/game/OshikuraChain/scripts/oshikuraChainEngine.test.ts
+import { describe, expect, it } from 'vitest'
+import { createConfigForDifficulty, type OshikuraChainConfig } from './oshikuraChainConfig'
+import {
+  advance,
+  createGame,
+  getContributionRanking,
+  multiplierOf,
+  type GameState,
+  type OshikuraChainEvent,
+  type ParticipantIcon,
+  type SpawnRequest,
+  type Word,
+} from './oshikuraChainEngine'
+import { getGiantIconTraits, getParticipantIconTraits } from './participantIconTraits'
+import { createRng } from './rng'
+
+// 難易度3: iconSeconds 5 / wordSeconds 1 / multiplierRisePerMinute 0.2 / maxSeconds 3600 / multiplierMax 5
+const config = createConfigForDifficulty(3)
+
+const icon = (id: number, col: number, row: number, userId = `u${id}`): ParticipantIcon => ({
+  id,
+  userId,
+  userName: userId,
+  profileImage: '',
+  traits: getParticipantIconTraits(userId),
+  col,
+  row,
+  prevCol: col,
+  prevRow: row,
+  movedAt: 0,
+})
+
+const word = (id: number, col: number, row: number, patch: Partial<Word> = {}): Word => ({
+  id,
+  userId: 'u1',
+  userName: 'u1',
+  profileImage: '',
+  text: 'ことば',
+  col,
+  row,
+  prevCol: col,
+  prevRow: row,
+  movedAt: 0,
+  expiresAt: 999,
+  lifeSeconds: 10,
+  ...patch,
+})
+
+const stateWith = (patch: Partial<GameState>, cfg: OshikuraChainConfig = config): GameState => {
+  const state = createGame(cfg)
+  Object.assign(state, patch)
+  return state
+}
+
+const run = (
+  state: GameState,
+  untilSeconds: number,
+  input = { dx: 0, dy: 0 },
+  spawns: SpawnRequest[] = [],
+  cfg: OshikuraChainConfig = config
+) => advance(state, cfg, untilSeconds, input, spawns, createRng(42))
+
+const scoresOf = (events: OshikuraChainEvent[]) => events.filter((e) => e.type === 'score')
+
+describe('連鎖', () => {
+  it('得点で連鎖が増え、獲得秒数に連鎖数が掛かる', () => {
+    const state = stateWith({
+      icons: [icon(1, 0, 3), icon(2, 1, 3)],
+      hero: { col: 2, row: 3, cooldown: 0 },
+      nextId: 3,
+    })
+    const result = run(state, 2, { dx: -1, dy: 0 })
+    const scores = scoresOf(result.events)
+    expect(scores.map((s) => (s.type === 'score' ? s.seconds : 0))).toEqual([5, 10])
+    expect(result.state.chain).toBe(2)
+    expect(result.state.bestChain).toBe(2)
+    expect(result.state.chainTotal).toBe(15)
+  })
+
+  it('得点のない動きで連鎖が切れる', () => {
+    const state = stateWith({ chain: 3, chainTotal: 30, hero: { col: 5, row: 3, cooldown: 0 } })
+    const result = run(state, 0.1, { dx: -1, dy: 0 })
+    expect(result.state.chain).toBe(0)
+    expect(result.events).toContainEqual({ type: 'chainBreak', chain: 3, total: 30 })
+  })
+
+  it('止まっているだけでは連鎖は切れない', () => {
+    const state = stateWith({ chain: 3, chainTotal: 30 })
+    const result = run(state, 1)
+    expect(result.state.chain).toBe(3)
+    expect(result.events.some((e) => e.type === 'chainBreak')).toBe(false)
+  })
+
+  it('壁に向かって押しても (動けない) 連鎖は切れない', () => {
+    const state = stateWith({ chain: 2, chainTotal: 15, hero: { col: 0, row: 3, cooldown: 0 } })
+    const result = run(state, 0.5, { dx: -1, dy: 0 })
+    expect(result.state.chain).toBe(2)
+  })
+})
+
+describe('獲得秒数', () => {
+  it('ことばは wordSeconds × 連鎖数', () => {
+    const state = stateWith({ words: [word(1, 0, 3)], hero: { col: 1, row: 3, cooldown: 0 }, nextId: 2 })
+    const result = run(state, 0.5, { dx: -1, dy: 0 })
+    expect(scoresOf(result.events)).toMatchObject([{ source: 'word', seconds: 1, chain: 1 }])
+  })
+
+  it('巨大アイコンは 5 倍 (連鎖数は増やさない)', () => {
+    const giant = { ...icon(1, 0, 3), traits: getGiantIconTraits('u1') }
+    const state = stateWith({ icons: [giant], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 2 })
+    const result = run(state, 0.5, { dx: -1, dy: 0 })
+    expect(scoresOf(result.events)).toMatchObject([{ source: 'icon', seconds: 25, applied: 25, chain: 1 }])
+    expect(result.state.contributions['u1'].seconds).toBe(25)
+  })
+
+  it('耐久では maxSeconds で頭打ちになる (貢献度は全額数える)', () => {
+    const state = stateWith({
+      icons: [icon(1, 0, 3)],
+      hero: { col: 1, row: 3, cooldown: 0 },
+      nextId: 2,
+      timeLeft: config.maxSeconds - 2,
+    })
+    const result = run(state, 0.05, { dx: -1, dy: 0 })
+    expect(scoresOf(result.events)).toMatchObject([{ seconds: 5, applied: 2 }])
+    expect(result.state.gainedSeconds).toBe(2)
+    expect(result.state.contributions['u1'].seconds).toBe(5)
+    expect(result.state.timeLeft).toBeCloseTo(config.maxSeconds - 0.05)
+  })
+})
+
+describe('倍率', () => {
+  it('時間経過で上がり、上限 5 倍で止まる', () => {
+    expect(multiplierOf(0, 0, config)).toBe(1)
+    expect(multiplierOf(300, 0, config)).toBe(2)
+    expect(multiplierOf(100000, 0, config)).toBe(5)
+  })
+
+  it('初見コメントで 1 に戻る', () => {
+    const state = stateWith({ elapsed: 300, multiplierResetAt: 0, multiplierLevel: 2, timeLeft: 1200 })
+    const result = run(state, 300.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 300.05, userId: 'new', userName: 'new', profileImage: '', isFirst: true },
+    ])
+    expect(result.state.multiplierResetAt).toBeGreaterThan(299)
+    expect(multiplierOf(result.state.elapsed, result.state.multiplierResetAt, config)).toBeCloseTo(1)
+    expect(result.events.some((e) => e.type === 'multiplierReset')).toBe(true)
+  })
+
+  it('初見リセット OFF のときは戻らない', () => {
+    const offConfig = createConfigForDifficulty(3, false)
+    const state = stateWith({ elapsed: 300, multiplierResetAt: 0, timeLeft: 1200 }, offConfig)
+    const result = run(
+      state,
+      300.2,
+      { dx: 0, dy: 0 },
+      [{ atSeconds: 300.05, userId: 'new', userName: 'new', profileImage: '', isFirst: true }],
+      offConfig
+    )
+    expect(result.state.multiplierResetAt).toBe(0)
+  })
+})
+
+describe('巨大アイコン', () => {
+  it('120 秒経過後の最初の出現が巨大化し、次の権利は 240 秒になる', () => {
+    const state = stateWith({ elapsed: 120.9, timeLeft: 1200 })
+    const result = run(state, 121.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 121, userId: 'u1', userName: 'u1', profileImage: '' },
+    ])
+    expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: true }))
+    expect(result.state.icons[0].traits.kind).toBe('boss')
+    expect(result.state.nextGiantAt).toBe(240)
+  })
+
+  it('120 秒前は巨大化しない', () => {
+    const state = stateWith({ elapsed: 118.9, timeLeft: 1200 })
+    const result = run(state, 119.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 119, userId: 'u1', userName: 'u1', profileImage: '' },
+    ])
+    expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: false }))
+    expect(result.state.nextGiantAt).toBe(120)
+  })
+
+  it('2x2 の空きがないときは通常サイズで出て、権利が持ち越される', () => {
+    const small = createGame(config, { cols: 4, rows: 3 })
+    // 市松模様に置くと、どの 2x2 にも必ずアイコンが入る (主人公は (2,1))
+    small.icons = [icon(1, 0, 0), icon(2, 2, 0), icon(3, 1, 1), icon(4, 3, 1), icon(5, 0, 2), icon(6, 2, 2)]
+    small.nextId = 7
+    small.elapsed = 120.9
+    small.timeLeft = 1200
+    const result = run(small, 121.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 121, userId: 'u9', userName: 'u9', profileImage: '' },
+    ])
+    expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: false }))
+    expect(result.state.nextGiantAt).toBe(120)
+  })
+})
+
+describe('ことば', () => {
+  it('上限を超えると古いものから消える', () => {
+    const words = Array.from({ length: 30 }, (_, i) => word(i + 1, i % 10, Math.floor(i / 10)))
+    const state = stateWith({ words, nextId: 31 })
+    const result = run(state, 0.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 0.05, userId: 'u1', userName: 'u1', profileImage: '', comment: 'ありがとうございます' },
+    ])
+    expect(result.state.words).toHaveLength(30)
+    expect(result.state.words.some((w) => w.id === 1)).toBe(false)
+    expect(result.state.words.some((w) => w.id === 2)).toBe(false)
+    expect(result.state.words.map((w) => w.text)).toContain('ありがとう')
+  })
+
+  it('押されないと爆発し、周囲 8 マスが消える (得点なし、連鎖は切れない)', () => {
+    const state = stateWith({
+      words: [word(1, 5, 2, { expiresAt: 0.1 }), word(2, 6, 2), word(3, 9, 2)],
+      icons: [icon(4, 4, 2), icon(5, 8, 2)],
+      nextId: 6,
+      chain: 2,
+      chainTotal: 15,
+    })
+    const result = run(state, 0.3)
+    expect(result.state.words.map((w) => w.id)).toEqual([3])
+    expect(result.state.icons.map((n) => n.id)).toEqual([5])
+    expect(result.events).toContainEqual(expect.objectContaining({ type: 'wordExplode', id: 1, victims: [2] }))
+    expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconRemoved', id: 4, cause: 'exploded' }))
+    expect(result.state.chain).toBe(2)
+    expect(result.state.gainedSeconds).toBe(0)
+  })
+
+  it('保護されたことばは爆発しない', () => {
+    const state = stateWith({ words: [word(1, 5, 2, { expiresAt: 0, protected: true })], nextId: 2 })
+    const result = run(state, 0.3)
+    expect(result.state.words).toHaveLength(1)
+  })
+
+  it('押すと爆発までのカウントが戻る', () => {
+    const state = stateWith({
+      words: [word(1, 4, 3, { expiresAt: 3, lifeSeconds: 10 })],
+      hero: { col: 5, row: 3, cooldown: 0 },
+      nextId: 2,
+    })
+    const result = run(state, 0.1, { dx: -1, dy: 0 })
+    expect(result.state.words[0].col).toBe(3)
+    expect(result.state.words[0].expiresAt).toBeGreaterThan(9.9)
+  })
+})
+
+describe('ギフト', () => {
+  it('既存ワードを保護し、倍率を冷まし、アイコンとことばも出す', () => {
+    const state = stateWith({
+      words: [word(1, 5, 2)],
+      nextId: 2,
+      elapsed: 600,
+      multiplierResetAt: 0,
+      multiplierLevel: 3,
+      timeLeft: 1200,
+    })
+    const result = run(state, 600.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 600.05, userId: 'g1', userName: 'g1', profileImage: '', comment: 'ありがとう', giftPrice: 3000 },
+    ])
+    expect(result.events).toContainEqual(
+      expect.objectContaining({ type: 'giftReceived', price: 3000, protectSeconds: 30, coolAmount: 3 })
+    )
+    expect(result.state.words.find((w) => w.id === 1)?.protected).toBe(true)
+    expect(result.state.words.some((w) => w.text === 'ありがとう' && w.protected)).toBe(true)
+    expect(result.state.icons.some((n) => n.userId === 'g1')).toBe(true)
+    // 倍率 3 (600 秒経過) から 3 下がって 1 に戻る
+    expect(multiplierOf(result.state.elapsed, result.state.multiplierResetAt, config)).toBeCloseTo(1)
+    expect(result.state.wordProtectUntil).toBeGreaterThan(629)
+  })
+
+  it('giftPrice がない・0 のときはギフト効果が発動しない', () => {
+    const state = stateWith({ words: [word(1, 5, 2)], nextId: 2 })
+    const result = run(state, 0.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 0.05, userId: 'u1', userName: 'u1', profileImage: '', giftPrice: 0 },
+    ])
+    expect(result.events.some((e) => e.type === 'giftReceived')).toBe(false)
+    expect(result.state.words[0].protected).toBeUndefined()
+  })
+
+  it('タイムアタックでは倍率冷却はしないが保護はする', () => {
+    const taConfig = createConfigForDifficulty(3, true, 'timeAttack')
+    const state = stateWith({ words: [word(1, 5, 2)], nextId: 2, elapsed: 600, multiplierResetAt: 0 }, taConfig)
+    const result = run(
+      state,
+      600.2,
+      { dx: 0, dy: 0 },
+      [{ atSeconds: 600.05, userId: 'g1', userName: 'g1', profileImage: '', giftPrice: 3000 }],
+      taConfig
+    )
+    expect(result.state.words[0].protected).toBe(true)
+    expect(result.state.multiplierResetAt).toBe(0)
+  })
+})
+
+describe('タイムアタック', () => {
+  it('目標秒数に達したらクリアで終わる (残り時間は使わない)', () => {
+    const taConfig = { ...createConfigForDifficulty(3, true, 'timeAttack'), targetSeconds: 10 }
+    const state = stateWith(
+      { icons: [icon(1, 0, 3), icon(2, 1, 3)], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 3 },
+      taConfig
+    )
+    const result = run(state, 2, { dx: -1, dy: 0 }, [], taConfig)
+    expect(result.state.over).toBe(true)
+    expect(result.state.cleared).toBe(true)
+    expect(result.state.gainedSeconds).toBe(15)
+    expect(result.state.timeLeft).toBe(0)
+    expect(result.events).toContainEqual({ type: 'gameOver', cleared: true })
+  })
+
+  it('目標未達では時間で終わらない', () => {
+    const taConfig = createConfigForDifficulty(3, true, 'timeAttack')
+    const result = run(stateWith({}, taConfig), 5, { dx: 0, dy: 0 }, [], taConfig)
+    expect(result.state.over).toBe(false)
+    expect(result.state.elapsed).toBeCloseTo(5)
+  })
+})
+
+describe('貢献度', () => {
+  it('生んだ秒数の多い順に並ぶ', () => {
+    const spawned = run(createGame(config), 0.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 0.05, userId: 'u1', userName: 'u1', profileImage: '' },
+      { atSeconds: 0.06, userId: 'u2', userName: 'u2', profileImage: '' },
+    ]).state
+    const u1 = spawned.icons.find((n) => n.userId === 'u1')!
+    const u2 = spawned.icons.find((n) => n.userId === 'u2')!
+    Object.assign(u1, { col: 0, row: 3, prevCol: 0, prevRow: 3 })
+    Object.assign(u2, { col: 1, row: 3, prevCol: 1, prevRow: 3 })
+    spawned.hero = { col: 2, row: 3, cooldown: 0 }
+    const result = run(spawned, 2, { dx: -1, dy: 0 })
+    const ranking = getContributionRanking(result.state)
+    expect(ranking.map((c) => [c.userId, c.seconds, c.spawned])).toEqual([
+      ['u2', 10, 1],
+      ['u1', 5, 1],
+    ])
+  })
+})
