@@ -2,13 +2,23 @@
 // ボスラッシュのことばの選択。言語ごとのプールを持ち、該当言語がなければ ja に落とす
 import type { DifficultyLevel } from '../oshikuraChainConfig'
 import type { Rng } from '../rng'
+import { EN_BOSS_WORDS_ON_FIRE, EN_BOSS_WORDS_POPULAR } from './en'
 import { JA_BOSS_WORDS_ON_FIRE, JA_BOSS_WORDS_POPULAR } from './ja'
+import { KO_BOSS_WORDS_ON_FIRE, KO_BOSS_WORDS_POPULAR } from './ko'
 
 /** 言語・配信スタイルごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly string[]>>> = {
   ja: {
     2: JA_BOSS_WORDS_POPULAR,
     3: JA_BOSS_WORDS_ON_FIRE,
+  },
+  en: {
+    2: EN_BOSS_WORDS_POPULAR,
+    3: EN_BOSS_WORDS_ON_FIRE,
+  },
+  ko: {
+    2: KO_BOSS_WORDS_POPULAR,
+    3: KO_BOSS_WORDS_ON_FIRE,
   },
 }
 
