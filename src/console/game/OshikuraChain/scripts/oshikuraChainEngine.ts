@@ -22,7 +22,6 @@ import {
   BOSS_ATTACK_FIRST_SECONDS,
   BOSS_ATTACK_INTERVAL_SECONDS,
   BOSS_WAVE_COUNT,
-  BOSS_WAVE_GAP_SECONDS,
   BOSS_WORD_INTERVAL_SECONDS,
   WORD_CLUSTER_CHANCE,
   WORD_CLUSTER_WINDOW_SECONDS,
@@ -151,11 +150,16 @@ export type GameState = {
   gainedSeconds: number
   /** 直近に降ったことば (横並びのアンカー用。窓の外に出たら捨てる) */
   recentWordDrops: { id: number; atSeconds: number }[]
-  /** 次のボスラッシュの発動時刻 (開始からの秒。まったりでは Infinity) */
+  /** 次のボスラッシュの発動時刻 (開始からの秒。まったり・配信モードでは Infinity) */
   nextBossAttackAt: number
-  /** 進行中のボスラッシュ (発動していないときは null) */
+  /**
+   * 進行中のボスラッシュ (発動していないときは null)。
+   * オートモード専用で、通常の降下 BOSS_WAVE_COUNT 回分のことばを波に置き換える (アイコンは通常どおり)
+   */
   bossAttack: {
-    /** いまの波 (0 始まり) */
+    /** 始めた波の数 (通常の降下のたびに 1 つ始まる) */
+    wavesStarted: number
+    /** いま降らせている波 (0 始まり) */
     wave: number
     /** この波の語数と、降らせた数 (空きがなく捨てた語も数える) */
     totalWords: number
@@ -353,7 +357,8 @@ export const createGame = (config: OshikuraChainConfig, grid: GridSize = DEFAULT
   wordProtectUntil: 0,
   gainedSeconds: 0,
   recentWordDrops: [],
-  nextBossAttackAt: bossProfileOf(config.difficulty) ? BOSS_ATTACK_FIRST_SECONDS : Infinity,
+  nextBossAttackAt:
+    config.commentSource === 'auto' && bossProfileOf(config.difficulty) ? BOSS_ATTACK_FIRST_SECONDS : Infinity,
   bossAttack: null,
   removedCount: 0,
   removedWordCount: 0,
@@ -469,22 +474,47 @@ const pickWordKind = (rng: Rng, bonusRate: number, dangerRate: number): WordKind
 
 // ---- ボスラッシュ ----
 
-/** 波の準備: 語数と生存時間を引き、最初の語の時刻を決める */
-const startBossWave = (s: GameState, wave: number, firstDropAt: number, rng: Rng): void => {
-  s.bossAttack = {
-    wave,
-    totalWords: bossWaveWordCount(rng),
-    droppedWords: 0,
-    nextDropAt: firstDropAt,
-    lifeSeconds: bossWaveLifeSeconds(rng),
-    wordIds: [],
-    dangerSoundPlayed: false,
+/**
+ * 通常の降下 (オートモードの 1 件) のことばを、ボスラッシュの波に置き換えるかどうか。
+ * 発動時刻を過ぎた最初の降下で始まり、BOSS_WAVE_COUNT 回分の降下が波になる。
+ * 配信モードでは波が自然に起こるので、ボスラッシュ自体がない
+ */
+const bossWaveReplacesSpawn = (s: GameState, config: OshikuraChainConfig, request: SpawnRequest): boolean => {
+  if (config.commentSource !== 'auto' || !bossProfileOf(config.difficulty)) return false
+  if (s.bossAttack) return s.bossAttack.wavesStarted < BOSS_WAVE_COUNT
+  return request.atSeconds >= s.nextBossAttackAt
+}
+
+/** 波の開始: 語数と生存時間を引き、この降下のことばの代わりに降らせる */
+const startBossWave = (s: GameState, rng: Rng, events: OshikuraChainEvent[]): void => {
+  if (!s.bossAttack) {
+    events.push({ type: 'bossRushStart' })
+    s.bossAttack = {
+      wavesStarted: 0,
+      wave: 0,
+      totalWords: 0,
+      droppedWords: 0,
+      nextDropAt: Infinity,
+      lifeSeconds: 0,
+      wordIds: [],
+      dangerSoundPlayed: false,
+    }
   }
+  const attack = s.bossAttack
+  attack.wave = attack.wavesStarted
+  attack.wavesStarted++
+  attack.totalWords = bossWaveWordCount(rng)
+  attack.droppedWords = 0
+  attack.nextDropAt = s.elapsed
+  attack.lifeSeconds = bossWaveLifeSeconds(rng)
+  attack.wordIds = []
+  attack.dangerSoundPlayed = false
 }
 
 /**
- * ボスラッシュの進行。発動時刻が来たら始め、波のことばを BOSS_WORD_INTERVAL_SECONDS 間隔で降らせる。
- * 波のワードは WORD_MAX を超えてよい (古いことばを消さない)。空きマスがないときだけ、その語を捨てる
+ * ボスラッシュの波のことばを、BOSS_WORD_INTERVAL_SECONDS 間隔で降らせる。
+ * 波のワードは WORD_MAX を超えてよい (古いことばを消さない)。空きマスがないときだけ、その語を捨てる。
+ * 最後の波を降らせ終えたら終わり、次の発動時刻を決める
  */
 const bossAttackStep = (
   s: GameState,
@@ -494,14 +524,9 @@ const bossAttackStep = (
   locale: string
 ): void => {
   const profile = bossProfileOf(config.difficulty)
-  if (!profile) return
-  if (!s.bossAttack) {
-    if (s.elapsed < s.nextBossAttackAt) return
-    events.push({ type: 'bossRushStart' })
-    startBossWave(s, 0, s.elapsed, rng)
-  }
   const attack = s.bossAttack
-  if (!attack || s.elapsed < attack.nextDropAt - 1e-9) return
+  if (!profile || !attack || attack.droppedWords >= attack.totalWords) return
+  if (s.elapsed < attack.nextDropAt - 1e-9) return
 
   const index = attack.droppedWords
   const anchors = attack.wordIds
@@ -547,12 +572,11 @@ const bossAttackStep = (
   attack.droppedWords++
   if (attack.droppedWords < attack.totalWords) {
     attack.nextDropAt = s.elapsed + BOSS_WORD_INTERVAL_SECONDS
-  } else if (attack.wave + 1 < BOSS_WAVE_COUNT) {
-    startBossWave(s, attack.wave + 1, s.elapsed + BOSS_WAVE_GAP_SECONDS, rng)
-  } else {
+  } else if (attack.wavesStarted >= BOSS_WAVE_COUNT) {
     s.bossAttack = null
     s.nextBossAttackAt = nextBossAttackAt(s.nextBossAttackAt, s.elapsed, BOSS_ATTACK_INTERVAL_SECONDS)
   }
+  // 波を降らせ終えても、次の通常の降下までは bossAttack を残す (追加ワードを止めるため)
 }
 
 /** コメントの文字を、言葉の切れ目で分けた「ことば」にして降らせる (最大 WORD_MAX_PER_COMMENT 個)。空きマスがなければ、そこで止める */
@@ -616,7 +640,8 @@ const spawnOne = (
   locale: string
 ): void => {
   if (request.wordsOnly) {
-    dropWords(s, config, request, rng, events, locale)
+    // ボスラッシュ中は、追加のことばも波に置き換わるので降らせない
+    if (!s.bossAttack) dropWords(s, config, request, rng, events, locale)
     return
   }
   // 初見コメントによる倍率リセットは、設定で無効にできる
@@ -660,7 +685,12 @@ const spawnOne = (
     })
   }
   // コメントの文字数に応じて、「ことば」も降ってくる (アイコンが上限で出なくても降る)
-  dropWords(s, config, request, rng, events, locale)
+  // ボスラッシュ (オート専用): この降下のことばを波に置き換える。アイコンは通常どおり出す
+  if (bossWaveReplacesSpawn(s, config, request)) {
+    startBossWave(s, rng, events)
+  } else {
+    dropWords(s, config, request, rng, events, locale)
+  }
   // 2 分経過するごとに、その後最初に出現するユーザーを巨大化する
   const canSpawn = s.icons.length < config.maxIcons
   const isGiantDue = request.atSeconds >= s.nextGiantAt
