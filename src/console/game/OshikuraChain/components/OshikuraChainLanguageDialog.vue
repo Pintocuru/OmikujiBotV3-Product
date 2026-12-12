@@ -12,7 +12,7 @@
           :class="language === locale ? 'btn-primary' : 'btn-ghost'"
           @click="emit('select', language)"
         >
-          {{ GAME_LANGUAGE_LABELS[language] }}
+          {{ GAME_LANGUAGE_FLAGS[language] }} {{ GAME_LANGUAGE_LABELS[language] }}
         </button>
       </div>
       <button type="button" class="btn btn-outline btn-sm mt-5 w-full" @click="emit('close')">
@@ -24,7 +24,12 @@
 
 <script setup lang="ts">
   import { useGameI18n } from '../i18n'
-  import { GAME_LANGUAGES, GAME_LANGUAGE_LABELS, type GameLanguage } from '../scripts/gameLanguage'
+  import {
+    GAME_LANGUAGES,
+    GAME_LANGUAGE_FLAGS,
+    GAME_LANGUAGE_LABELS,
+    type GameLanguage,
+  } from '../scripts/gameLanguage'
 
   const emit = defineEmits<{ close: []; select: [language: GameLanguage] }>()
   const { t, locale } = useGameI18n()

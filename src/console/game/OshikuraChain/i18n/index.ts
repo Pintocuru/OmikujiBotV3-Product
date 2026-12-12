@@ -10,6 +10,8 @@ import { oshikuraChain as ko } from './ko'
 import { oshikuraChain as zhTW } from './zh-TW'
 import { oshikuraChain as zhCN } from './zh-CN'
 import { oshikuraChain as th } from './th'
+import { oshikuraChain as id } from './id'
+import { oshikuraChain as vi } from './vi'
 
 export const gameMessages = {
   ja: { oshikuraChain: ja },
@@ -18,6 +20,8 @@ export const gameMessages = {
   'zh-TW': { oshikuraChain: zhTW },
   'zh-CN': { oshikuraChain: zhCN },
   th: { oshikuraChain: th },
+  id: { oshikuraChain: id },
+  vi: { oshikuraChain: vi },
 } as const
 
 const i18n = createI18n<false>({

@@ -8,6 +8,8 @@ import { KO_BOSS_WORDS_ON_FIRE, KO_BOSS_WORDS_POPULAR } from './ko'
 import { TH_BOSS_WORDS_ON_FIRE, TH_BOSS_WORDS_POPULAR } from './th'
 import { ZH_CN_BOSS_WORDS_ON_FIRE, ZH_CN_BOSS_WORDS_POPULAR } from './zh-CN'
 import { ZH_TW_BOSS_WORDS_ON_FIRE, ZH_TW_BOSS_WORDS_POPULAR } from './zh-TW'
+import { ID_BOSS_WORDS_ON_FIRE, ID_BOSS_WORDS_POPULAR } from './id'
+import { VI_BOSS_WORDS_ON_FIRE, VI_BOSS_WORDS_POPULAR } from './vi'
 
 /** 言語・配信スタイルごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly string[]>>> = {
@@ -34,6 +36,14 @@ const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly s
   th: {
     2: TH_BOSS_WORDS_POPULAR,
     3: TH_BOSS_WORDS_ON_FIRE,
+  },
+  id: {
+    2: ID_BOSS_WORDS_POPULAR,
+    3: ID_BOSS_WORDS_ON_FIRE,
+  },
+  vi: {
+    2: VI_BOSS_WORDS_POPULAR,
+    3: VI_BOSS_WORDS_ON_FIRE,
   },
 }
 
