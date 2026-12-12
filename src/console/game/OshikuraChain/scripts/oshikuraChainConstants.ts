@@ -145,16 +145,15 @@ export const AUTO_WORD_COUNTS: Record<number, readonly { fromSeconds: number; co
   ],
 }
 
-// ---- ボスラッシュ (ボスアタック。まったりでは発動しない) ----
+// ---- ボスラッシュ (ボスアタック。オートモード専用。まったり・配信モードでは発動しない) ----
 /** 1 回目の発動時刻 (開始からの秒) と、それ以降の間隔 (仮) */
 export const BOSS_ATTACK_FIRST_SECONDS = 60
 export const BOSS_ATTACK_INTERVAL_SECONDS = 120
-/** 波の数、1 波の語数、語の間隔、次の波までの間隔 (仮) */
+/** 置き換える通常の降下の回数 (= 波の数)、1 波の語数、語の間隔 (仮) */
 export const BOSS_WAVE_COUNT = 4
 export const BOSS_WAVE_WORDS_MIN = 5
 export const BOSS_WAVE_WORDS_MAX = 8
 export const BOSS_WORD_INTERVAL_SECONDS = 0.25
-export const BOSS_WAVE_GAP_SECONDS = 1.0
 /** 階音 (ハ長調、波の中の i 番目の語)。playTone で鳴らす */
 export const BOSS_SCALE_FREQUENCIES = [523, 587, 659, 698, 784, 880, 988, 1047] as const
 export const BOSS_NOTE_DURATION_SECONDS = 0.15

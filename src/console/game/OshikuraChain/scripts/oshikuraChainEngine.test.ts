@@ -552,42 +552,75 @@ describe('貢献度', () => {
 })
 
 describe('ボスラッシュ', () => {
-  const config2 = createConfigForDifficulty(2)
-  const config3 = createConfigForDifficulty(3)
+  // オートモード専用。通常の降下 (5 秒ごと) のことばを波に置き換える
+  const config2 = createConfigForDifficulty(2, true, 'endurance', 'auto')
+  const config3 = createConfigForDifficulty(3, true, 'endurance', 'auto')
   const bossDrops = (events: OshikuraChainEvent[]) => events.filter((e) => e.type === 'bossWordDrop')
+  /** オートの通常降下 (5 秒ごと。追加ワード付き) */
+  const autoSpawns = (from: number, to: number): SpawnRequest[] => {
+    const spawns: SpawnRequest[] = []
+    for (let at = from; at <= to; at += 5) {
+      spawns.push({ atSeconds: at, userId: `auto${at}`, userName: 'auto', profileImage: '', comment: 'ことば' })
+      spawns.push({
+        atSeconds: at,
+        userId: `auto${at}`,
+        userName: 'auto',
+        profileImage: '',
+        comment: 'ついか',
+        wordsOnly: true,
+      })
+    }
+    return spawns
+  }
 
-  it('まったりでは発動しない', () => {
-    const result = run(stateWith({ timeLeft: 1800 }), 200)
-    expect(result.events.some((e) => e.type === 'bossRushStart')).toBe(false)
-    expect(bossDrops(result.events)).toHaveLength(0)
+  it('まったり・配信モードでは発動しない', () => {
+    const mattari = createConfigForDifficulty(1, true, 'endurance', 'auto')
+    const a = run(stateWith({ timeLeft: 1800 }, mattari), 200, { dx: 0, dy: 0 }, autoSpawns(5, 200), mattari)
+    expect(a.events.some((e) => e.type === 'bossRushStart')).toBe(false)
+    const live = createConfigForDifficulty(2)
+    const b = run(stateWith({ timeLeft: 1200 }, live), 200, { dx: 0, dy: 0 }, autoSpawns(5, 200), live)
+    expect(b.events.some((e) => e.type === 'bossRushStart')).toBe(false)
+    expect(bossDrops(b.events)).toHaveLength(0)
   })
 
-  it('60 秒で発動し、4 波・各波 5〜8 語・0.25 秒間隔で降る。次は 180 秒', () => {
-    const first = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, [], config2)
+  it('60 秒の降下から 4 回分が波に置き換わる (各波 5〜8 語・0.25 秒間隔)。アイコンは通常どおり', () => {
+    const first = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, autoSpawns(5, 90), config2)
     expect(first.events.filter((e) => e.type === 'bossRushStart')).toHaveLength(1)
     const drops = bossDrops(first.events)
     const waves = [0, 1, 2, 3].map((wave) => drops.filter((d) => d.type === 'bossWordDrop' && d.wave === wave))
-    for (const wave of waves) {
+    waves.forEach((wave, i) => {
       expect(wave.length).toBeGreaterThanOrEqual(5)
       expect(wave.length).toBeLessThanOrEqual(8)
-      // 波の中は 0.25 秒間隔 (刻み 0.05 秒の丸めを許容)
-      for (let i = 1; i < wave.length; i++) {
-        const prev = wave[i - 1]
-        const cur = wave[i]
+      // 波は通常の降下の時刻 (60・65・70・75 秒) に始まる
+      const head = wave[0]
+      if (head.type === 'bossWordDrop') expect(head.atSeconds).toBeCloseTo(60 + i * 5, 0)
+      for (let j = 1; j < wave.length; j++) {
+        const prev = wave[j - 1]
+        const cur = wave[j]
         if (prev.type === 'bossWordDrop' && cur.type === 'bossWordDrop') {
           expect(cur.atSeconds - prev.atSeconds).toBeCloseTo(0.25, 1)
           expect(cur.index).toBe(prev.index + 1)
         }
       }
-    }
-    expect(drops[0].type === 'bossWordDrop' && drops[0].atSeconds).toBeCloseTo(60, 1)
-    // 2 回目は 180 秒 (60 + 120)
-    const second = run(first.state, 200, { dx: 0, dy: 0 }, [], config2)
+    })
+    // ラッシュ中 (60〜79 秒) は通常ワード・追加ワードが降らない。80 秒から通常に戻る
+    const before = run(stateWith({ timeLeft: 1200 }, config2), 59.9, { dx: 0, dy: 0 }, autoSpawns(5, 55), config2)
+    const during = run(before.state, 79.9, { dx: 0, dy: 0 }, autoSpawns(60, 75), config2)
+    expect(during.events.filter((e) => e.type === 'wordSpawn')).toHaveLength(0)
+    const after = run(during.state, 80.1, { dx: 0, dy: 0 }, autoSpawns(80, 80), config2)
+    expect(after.events.filter((e) => e.type === 'wordSpawn').length).toBeGreaterThan(0)
+    // アイコンはラッシュ中も通常どおり出る
+    expect(first.state.icons.length).toBeGreaterThan(0)
+    // 2 回目は 180 秒の降下から
+    const second = run(first.state, 200, { dx: 0, dy: 0 }, autoSpawns(95, 200), config2)
     expect(second.events.filter((e) => e.type === 'bossRushStart')).toHaveLength(1)
+    const secondDrops = bossDrops(second.events)
+    const head = secondDrops[0]
+    if (head.type === 'bossWordDrop') expect(head.atSeconds).toBeCloseTo(180, 0)
   })
 
   it('波の中の語の生存時間は同じ長さ', () => {
-    const result = run(stateWith({ timeLeft: 1200 }, config2), 62, { dx: 0, dy: 0 }, [], config2)
+    const result = run(stateWith({ timeLeft: 1200 }, config2), 62, { dx: 0, dy: 0 }, autoSpawns(5, 60), config2)
     const drops = bossDrops(result.events).filter((d) => d.type === 'bossWordDrop' && d.wave === 0)
     expect(drops.length).toBeGreaterThan(0)
     const lives = drops.map((d) => {
@@ -601,15 +634,15 @@ describe('ボスラッシュ', () => {
   it('WORD_MAX を超えても降る (古いことばを消さない)', () => {
     const words = Array.from({ length: 30 }, (_, i) => word(i + 1, i % 11, Math.floor(i / 11), { expiresAt: 9999 }))
     const state = stateWith({ timeLeft: 1200, words, nextId: 31, elapsed: 59.95, nextBossAttackAt: 60 }, config2)
-    const result = run(state, 60.1, { dx: 0, dy: 0 }, [], config2)
+    const result = run(state, 60.1, { dx: 0, dy: 0 }, autoSpawns(60, 60), config2)
     expect(result.state.words.length).toBeGreaterThan(30)
     expect(result.state.words.filter((w) => w.source === 'boss').length).toBeGreaterThan(0)
   })
 
   it('人気はボーナス語のみ・炎上は危険語のみが出る (専用確率)', () => {
-    const popular = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, [], config2)
+    const popular = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, autoSpawns(5, 90), config2)
     expect(bossDrops(popular.events).every((d) => d.type !== 'bossWordDrop' || d.kind !== 'danger')).toBe(true)
-    const onFire = run(stateWith({ timeLeft: 600 }, config3), 90, { dx: 0, dy: 0 }, [], config3)
+    const onFire = run(stateWith({ timeLeft: 600 }, config3), 90, { dx: 0, dy: 0 }, autoSpawns(5, 90), config3)
     expect(bossDrops(onFire.events).every((d) => d.type !== 'bossWordDrop' || d.kind !== 'bonus')).toBe(true)
   })
 
@@ -623,7 +656,6 @@ describe('ボスラッシュ', () => {
       },
       config2
     )
-    // 左へ押し続けて盤外へ出す
     let current = state
     for (let i = 0; i < 10 && current.words.length; i++) {
       current = run(current, current.elapsed + 1, { dx: -1, dy: 0 }, [], config2).state
