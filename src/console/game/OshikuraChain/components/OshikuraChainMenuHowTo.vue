@@ -1,19 +1,28 @@
 <!-- products/src/console/game/OshikuraChain/components/OshikuraChainMenuHowTo.vue -->
-<!-- メニューの「？」から開く、遊び方のダイアログ。表示するだけで、状態は持たない -->
+<!-- メニューの「？」から開く、遊び方のダイアログ。動かし方だけを載せ、詳しい説明は Docs へ案内する。表示するだけで、状態は持たない -->
 <template>
   <div class="absolute inset-0 z-10 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">
-    <div class="rounded-box max-h-full w-full max-w-md overflow-y-auto bg-base-100 p-6 text-base-content shadow-2xl">
+    <div class="rounded-box w-full max-w-sm bg-base-100 p-6 text-base-content shadow-2xl">
       <h3 class="text-center text-xl font-black">{{ t('oshikuraChain.menu.howToTitle') }}</h3>
-      <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm">
-        <li v-for="key in HOW_TO_KEYS" :key="key">{{ t(`oshikuraChain.menu.${key}`) }}</li>
-      </ul>
-      <p class="mt-3 flex flex-wrap items-center gap-1 text-xs opacity-70">
-        <kbd class="kbd kbd-sm">W</kbd>
-        <kbd class="kbd kbd-sm">A</kbd>
-        <kbd class="kbd kbd-sm">S</kbd>
-        <kbd class="kbd kbd-sm">D</kbd>
-      </p>
-      <div class="mt-5 flex justify-center">
+
+      <!-- WASD (W を上、A S D を下に並べる) -->
+      <div class="mt-5 flex flex-col items-center gap-1" aria-hidden="true">
+        <kbd class="kbd kbd-lg">W</kbd>
+        <div class="flex gap-1">
+          <kbd class="kbd kbd-lg">A</kbd>
+          <kbd class="kbd kbd-lg">S</kbd>
+          <kbd class="kbd kbd-lg">D</kbd>
+        </div>
+      </div>
+
+      <p class="mt-5 text-center text-sm">{{ t('oshikuraChain.menu.howToMove') }}</p>
+      <p class="mt-1 text-center text-sm">{{ t('oshikuraChain.menu.howToGoal') }}</p>
+
+      <div class="mt-5 flex flex-col items-center gap-3">
+        <a :href="HOW_TO_PLAY_URL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <ExternalLink :size="16" />
+          {{ t('oshikuraChain.menu.howToDetail') }}
+        </a>
         <button type="button" class="btn btn-primary" @click="emit('close')">
           {{ t('oshikuraChain.menu.close') }}
         </button>
@@ -24,18 +33,9 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { ExternalLink } from '@lucide/vue'
+  import { HOW_TO_PLAY_URL } from '../scripts/oshikuraChainConstants'
 
   const emit = defineEmits<{ close: [] }>()
   const { t } = useI18n()
-
-  /** 遊び方ダイアログの行 (i18n キー) */
-  const HOW_TO_KEYS = [
-    'howToOperation',
-    'howToChain',
-    'howToWords',
-    'howToGift',
-    'howToFirst',
-    'howToBoss',
-    'howToRecord',
-  ] as const
 </script>

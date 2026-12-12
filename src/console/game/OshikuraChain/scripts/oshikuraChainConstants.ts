@@ -183,3 +183,8 @@ export const BOSS_ATTACK_PROFILES: Record<number, BossAttackProfile | null> = {
 // ---- スタートのカウントダウン ----
 /** 3・2・1・GO! の 1 つあたりの秒数 (合計 2 秒。長く待たせない) */
 export const COUNTDOWN_STEP_SECONDS = 0.5
+
+// ---- 遊びかた ----
+/** 遊びかたの詳細ページ (OmikujiBotV3-Docs)。「？」のダイアログから、別タブで開く */
+export const HOW_TO_PLAY_URL =
+  'https://github.com/Pintocuru/OmikujiBotV3-Docs/blob/main/2026-Q4/OshikuraChain/HowToPlay.ja.md'
