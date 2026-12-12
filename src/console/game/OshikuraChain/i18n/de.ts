@@ -90,7 +90,12 @@ export const oshikuraChain = {
     total: 'GESAMT +{seconds} Sek.!',
     blast: '-{seconds} Sek.',
     blastCount: '{count} Explosionen!',
-    heat: { 2: 'Motor wird warm!', 3: 'Überhitzung!', 4: 'Kurz vor dem Überhitzen!', 5: 'Limit gebrochen! Maximale Hitze!' },
+    heat: {
+      2: 'Motor wird warm!',
+      3: 'Überhitzung!',
+      4: 'Kurz vor dem Überhitzen!',
+      5: 'Limit gebrochen! Maximale Hitze!',
+    },
     first: 'Erstkommentar von {name}! Motor abgekühlt!',
     giftProtect: 'Wörter geschützt {seconds} Sek.',
     giftCool: 'Abkühlung -×{amount}',

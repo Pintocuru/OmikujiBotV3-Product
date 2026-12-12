@@ -42,12 +42,11 @@ export const oshikuraChain = {
       timeAttack: {
         1: "Per chi ama costruire le catene con calma. Ogni spinta vale più secondi e ti avvicini con sicurezza all'obiettivo!",
         2: 'Gli streamer popolari ricevono tantissimi commenti. Collega le catene e guadagna il tempo obiettivo in un lampo!',
-        3: "Diabolico...! Anche la chat sembra un inferno. Una difficoltà infernale. Riuscirai a guadagnare il tempo obiettivo su questo campo scatenato?!",
+        3: 'Diabolico...! Anche la chat sembra un inferno. Una difficoltà infernale. Riuscirai a guadagnare il tempo obiettivo su questo campo scatenato?!',
       },
     },
     estimate: 'Durata stimata di una partita: circa {minutes} min',
-    difficultyHint:
-      'La stima non tiene conto degli azzeramenti del moltiplicatore dovuti ai nuovi spettatori',
+    difficultyHint: 'La stima non tiene conto degli azzeramenti del moltiplicatore dovuti ai nuovi spettatori',
     difficultyHintTimeAttack: 'Lo stile di stream modifica i secondi guadagnati con icone e parole',
     mode: 'Modalità',
     modes: { endurance: 'Resistenza', timeAttack: 'Contro il tempo' },
@@ -93,7 +92,12 @@ export const oshikuraChain = {
     total: 'TOTALE +{seconds}s!',
     blast: '-{seconds}s',
     blastCount: '{count} esplosioni!',
-    heat: { 2: 'Il motore si scalda!', 3: 'Surriscaldamento!', 4: 'Surriscaldamento imminente!', 5: 'Limite superato! Calore massimo!' },
+    heat: {
+      2: 'Il motore si scalda!',
+      3: 'Surriscaldamento!',
+      4: 'Surriscaldamento imminente!',
+      5: 'Limite superato! Calore massimo!',
+    },
     first: 'Nuovo arrivato: {name}! Motore raffreddato!',
     giftProtect: 'Parole protette {seconds}s',
     giftCool: 'Raffreddamento -×{amount}',

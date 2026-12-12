@@ -49,8 +49,7 @@ export const oshikuraChain = {
     difficultyHintTimeAttack: '直播风格会改变图标与词语获得的秒数',
     mode: '模式',
     modes: { endurance: '耐久', timeAttack: '计时挑战' },
-    enduranceHint:
-      '在剩余时间归零之前，不断推出去增加时间。时间越久引擎越热，剩余时间减少得越快（最高 ×{max}）。',
+    enduranceHint: '在剩余时间归零之前，不断推出去增加时间。时间越久引擎越热，剩余时间减少得越快（最高 ×{max}）。',
     timeAttackHint: '比谁能最快让获得秒数的总和达到 {minutes} 分钟。',
     commentSource: '弹幕',
     commentSources: { live: '直播弹幕', auto: '自动' },

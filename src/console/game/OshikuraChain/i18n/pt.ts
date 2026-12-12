@@ -70,7 +70,8 @@ export const oshikuraChain = {
     cancelStart: 'Cancelar',
     configLoadError: 'Não foi possível carregar as configurações (começando com os padrões): {message}',
     configSaveError: 'Não foi possível salvar as configurações: {message}',
-    offline: 'Não é possível conectar ao servidor. As configurações não serão salvas e o resultado também não poderá ser registrado',
+    offline:
+      'Não é possível conectar ao servidor. As configurações não serão salvas e o resultado também não poderá ser registrado',
   },
   comments: {
     connecting: 'Conectando ao OneComme…',
@@ -90,7 +91,12 @@ export const oshikuraChain = {
     total: 'TOTAL +{seconds} seg!',
     blast: '-{seconds} seg',
     blastCount: '{count} explosões!',
-    heat: { 2: 'A temperatura do motor subiu!', 3: 'Superaquecendo!', 4: 'Quase em overheat!', 5: 'Passou do limite! Calor máximo!' },
+    heat: {
+      2: 'A temperatura do motor subiu!',
+      3: 'Superaquecendo!',
+      4: 'Quase em overheat!',
+      5: 'Passou do limite! Calor máximo!',
+    },
     first: '{name} chegou pela primeira vez! Motor resfriado!',
     giftProtect: 'Proteção de palavra {seconds} seg',
     giftCool: 'Resfriamento -×{amount}',

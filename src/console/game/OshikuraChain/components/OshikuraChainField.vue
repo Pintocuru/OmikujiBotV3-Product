@@ -19,7 +19,8 @@
   let stage: OshikuraChainStage | null = null
 
   onMounted(() => {
-    if (canvasRef.value) stage = new OshikuraChainStage(canvasRef.value, DEFAULT_GRID, props.source, (key, params) => t(key, params ?? {}))
+    if (canvasRef.value)
+      stage = new OshikuraChainStage(canvasRef.value, DEFAULT_GRID, props.source, (key, params) => t(key, params ?? {}))
   })
   onBeforeUnmount(() => {
     stage?.dispose()

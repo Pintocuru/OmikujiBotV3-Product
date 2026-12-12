@@ -422,11 +422,7 @@ const contributionOf = (s: GameState, userId: string, userName: string, profileI
 // ---- 出現 ----
 
 /** 空いているマスをランダムに 1 つ選ぶ。size が 2 以上なら、その一辺ぶんが丸ごと空いている左上のマス */
-const freeCellsOf = (
-  s: GameState,
-  size = 1,
-  accept: (col: number, row: number) => boolean = () => true
-): Cell[] => {
+const freeCellsOf = (s: GameState, size = 1, accept: (col: number, row: number) => boolean = () => true): Cell[] => {
   const occupied = new Set<number>()
   occupied.add(s.hero.row * s.grid.cols + s.hero.col)
   for (const n of s.icons) {
@@ -745,7 +741,11 @@ const awardScore = (
   // 巨大アイコン (kind: 'boss') は、獲得秒数だけ GIANT_SCORE_MULTIPLIER 倍にする (連鎖数は通常どおり +1)
   const giantMultiplier = !isWord(body) && body.traits.kind === 'boss' ? GIANT_SCORE_MULTIPLIER : 1
   // ボーナス語はアイコンと同じ獲得秒数 (安定前でも)。それ以外のことばは wordSeconds
-  const baseSeconds = isWord(body) ? (body.kind === 'bonus' ? config.iconSeconds : config.wordSeconds) : config.iconSeconds
+  const baseSeconds = isWord(body)
+    ? body.kind === 'bonus'
+      ? config.iconSeconds
+      : config.wordSeconds
+    : config.iconSeconds
   const seconds = baseSeconds * s.chain * giantMultiplier
   // 耐久: 残り時間に足す (上限あり)。タイムアタック: 残り時間はなく、獲得秒数を、そのまま合計する
   const applied =
@@ -856,7 +856,16 @@ const pushChain = (
       scored++
       if (isWord(n)) {
         s.removedWordCount++
-        events.push({ type: 'wordGone', id: n.id, col: n.col, row: n.row, kind: n.kind, pushDx: dx, pushDy: dy, delaySeconds })
+        events.push({
+          type: 'wordGone',
+          id: n.id,
+          col: n.col,
+          row: n.row,
+          kind: n.kind,
+          pushDx: dx,
+          pushDy: dy,
+          delaySeconds,
+        })
       } else {
         s.removedCount++
         events.push(deathEvent(n, f, 'removed', { dx, dy, delaySeconds }))

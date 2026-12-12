@@ -5,8 +5,7 @@ import type { GameState } from './oshikuraChainEngine'
 import { buildContributionLogs, buildSurvivalLog, buildTimeAttackLog, type RecordTexts } from './oshikuraChainRecord'
 
 /** 終わったゲームの状態 (記録の組み立てが使うのは endedAt / elapsed だけ) */
-const finishedState = (seconds: number): GameState =>
-  ({ endedAt: seconds, elapsed: seconds }) as unknown as GameState
+const finishedState = (seconds: number): GameState => ({ endedAt: seconds, elapsed: seconds }) as unknown as GameState
 
 describe('formatDifficultyLabel', () => {
   it('プリセットの配信スタイルの呼び名を出す', () => {

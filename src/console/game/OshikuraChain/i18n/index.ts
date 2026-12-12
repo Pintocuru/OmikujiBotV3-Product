@@ -83,10 +83,7 @@ export const setGameLanguage = (selection: GameLanguageSelection) => {
 }
 
 /** 初期言語を決める。保存済みの選択があればそれ、なければコンソール locale、それも対応外なら ja */
-export const resolveInitialGameLanguage = (
-  saved: unknown,
-  consoleLocale: unknown
-): GameLanguageSelection =>
+export const resolveInitialGameLanguage = (saved: unknown, consoleLocale: unknown): GameLanguageSelection =>
   normalizeGameLanguageSelection(saved) ?? normalizeGameLanguage(consoleLocale) ?? 'ja'
 
 type NamedValues = Record<string, string | number>

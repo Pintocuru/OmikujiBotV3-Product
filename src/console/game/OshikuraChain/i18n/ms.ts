@@ -90,7 +90,12 @@ export const oshikuraChain = {
     total: 'TOTAL +{seconds} saat!',
     blast: '-{seconds} saat',
     blastCount: '{count} letupan!',
-    heat: { 2: 'Suhu enjin meningkat!', 3: 'Semakin panas!', 4: 'Hampir terlebih panas!', 5: 'Melepasi had! Panas maksimum!' },
+    heat: {
+      2: 'Suhu enjin meningkat!',
+      3: 'Semakin panas!',
+      4: 'Hampir terlebih panas!',
+      5: 'Melepasi had! Panas maksimum!',
+    },
     first: '{name} baru pertama kali datang! Enjin disejukkan!',
     giftProtect: 'Perlindungan perkataan {seconds} saat',
     giftCool: 'Penyejukan -×{amount}',

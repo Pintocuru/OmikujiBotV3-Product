@@ -148,7 +148,6 @@ describe('倍率', () => {
     expect(multiplierOf(result.state.elapsed, result.state.multiplierResetAt, config)).toBeCloseTo(1)
     expect(result.events.some((e) => e.type === 'multiplierReset')).toBe(true)
   })
-
 })
 
 describe('巨大アイコン', () => {
@@ -346,7 +345,15 @@ describe('ことば', () => {
 describe('wordsOnly (ことばだけの追加)', () => {
   it('アイコンを出さず、ことばだけ降る。初見リセットもしない', () => {
     const result = run(stateWith({ timeLeft: 1200, multiplierResetAt: 0 }), 0.1, undefined, [
-      { atSeconds: 0, userId: 'u1', userName: 'u1', profileImage: '', comment: 'ことば', wordsOnly: true, isFirst: true },
+      {
+        atSeconds: 0,
+        userId: 'u1',
+        userName: 'u1',
+        profileImage: '',
+        comment: 'ことば',
+        wordsOnly: true,
+        isFirst: true,
+      },
     ])
     expect(result.state.icons).toHaveLength(0)
     expect(result.state.words.length).toBeGreaterThan(0)

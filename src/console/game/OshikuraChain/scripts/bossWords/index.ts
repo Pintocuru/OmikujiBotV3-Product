@@ -128,12 +128,8 @@ const FALLBACK_LOCALE = 'ja'
 export const pickBossWord = (difficulty: DifficultyLevel, locale: string, rng: Rng): string => {
   // 超ランダム: 全言語プールからランダムに 1 言語選ぶ
   const poolLocale =
-    locale === 'random'
-      ? Object.keys(BOSS_WORD_POOLS)[Math.floor(rng() * Object.keys(BOSS_WORD_POOLS).length)]
-      : locale
+    locale === 'random' ? Object.keys(BOSS_WORD_POOLS)[Math.floor(rng() * Object.keys(BOSS_WORD_POOLS).length)] : locale
   const pool =
-    BOSS_WORD_POOLS[poolLocale]?.[difficulty] ??
-    BOSS_WORD_POOLS[FALLBACK_LOCALE][difficulty] ??
-    JA_BOSS_WORDS_POPULAR
+    BOSS_WORD_POOLS[poolLocale]?.[difficulty] ?? BOSS_WORD_POOLS[FALLBACK_LOCALE][difficulty] ?? JA_BOSS_WORDS_POPULAR
   return pool[Math.floor(rng() * pool.length)]
 }

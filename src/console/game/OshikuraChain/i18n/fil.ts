@@ -64,7 +64,7 @@ export const oshikuraChain = {
     configNote: 'Mase-save ang mga pagbabago kapag sinimulan ang laro',
     liveWarningError:
       'Hindi nakakatanggap ng comment, kaya walang salitang babagsak. Tingnan ang koneksyon ng OneComme, o magsimula sa Auto.',
-    liveWarningConnecting: 'Kumokonekta sa comment. Walang salitang babagsak hangga\'t hindi pa nakakatanggap.',
+    liveWarningConnecting: "Kumokonekta sa comment. Walang salitang babagsak hangga't hindi pa nakakatanggap.",
     startWithAuto: 'Simulan sa Auto',
     startAnyway: 'Simulan pa rin',
     cancelStart: 'Huwag na',
@@ -90,7 +90,12 @@ export const oshikuraChain = {
     total: 'TOTAL +{seconds} segundo!',
     blast: '-{seconds} segundo',
     blastCount: '{count} sabog!',
-    heat: { 2: 'Tumataas ang init ng engine!', 3: 'Umiinit na!', 4: 'Malapit nang mag-overheat!', 5: 'Lagpas na sa limit! Max heat!' },
+    heat: {
+      2: 'Tumataas ang init ng engine!',
+      3: 'Umiinit na!',
+      4: 'Malapit nang mag-overheat!',
+      5: 'Lagpas na sa limit! Max heat!',
+    },
     first: 'First time ni {name}! Lumalamig ang engine!',
     giftProtect: 'Proteksyon ng salita {seconds} segundo',
     giftCool: 'Paglamig -×{amount}',

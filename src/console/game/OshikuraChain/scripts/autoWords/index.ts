@@ -64,9 +64,7 @@ const stageWeight = (stageIndex: number): number =>
 export const pickAutoWord = (elapsedSeconds: number, locale: string, rng: Rng): string => {
   // 超ランダム: 全言語プールからランダムに 1 言語選ぶ
   const poolLocale =
-    locale === 'random'
-      ? Object.keys(AUTO_WORD_POOLS)[Math.floor(rng() * Object.keys(AUTO_WORD_POOLS).length)]
-      : locale
+    locale === 'random' ? Object.keys(AUTO_WORD_POOLS)[Math.floor(rng() * Object.keys(AUTO_WORD_POOLS).length)] : locale
   const stages = AUTO_WORD_POOLS[poolLocale] ?? AUTO_WORD_POOLS[FALLBACK_LOCALE]
   const unlocked = stages.filter((stage) => elapsedSeconds >= stage.fromSeconds)
   const available = unlocked.length ? unlocked : stages.slice(0, 1)

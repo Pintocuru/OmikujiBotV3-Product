@@ -2,18 +2,24 @@
 <!-- 裏メニュー: 遊び方のキーボード表示「W」クリックで開く、ゲーム内言語の選択ダイアログ -->
 <template>
   <div class="absolute inset-0 z-20 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">
-    <div class="rounded-box w-full max-w-xs bg-base-100 p-6 text-base-content shadow-2xl">
-      <div class="flex flex-col gap-2">
-        <button
+    <div class="rounded-box w-full max-w-md bg-base-100 p-6 text-base-content shadow-2xl">
+      <div class="grid grid-cols-6 gap-2">
+        <div
           v-for="language in GAME_LANGUAGE_SELECTIONS"
           :key="language"
-          type="button"
-          class="btn"
-          :class="language === selection ? 'btn-primary' : 'btn-ghost'"
-          @click="emit('select', language)"
+          class="tooltip tooltip-top"
+          :data-tip="labelOf(language)"
         >
-          {{ flagOf(language) }} {{ labelOf(language) }}
-        </button>
+          <button
+            type="button"
+            class="btn h-12 w-full px-0 text-2xl"
+            :class="language === selection ? 'btn-primary' : 'btn-ghost'"
+            :aria-label="labelOf(language)"
+            @click="emit('select', language)"
+          >
+            {{ flagOf(language) }}
+          </button>
+        </div>
       </div>
       <button type="button" class="btn btn-outline btn-sm mt-5 w-full" @click="emit('close')">
         {{ t('oshikuraChain.menu.close') }}

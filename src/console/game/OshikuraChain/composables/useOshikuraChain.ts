@@ -272,8 +272,7 @@ export function useOshikuraChain() {
     // カウントダウン (3・2・1・GO! を各 COUNTDOWN_STEP_SECONDS)。GO! の瞬間からゲームの時計を進める
     phase.value = 'countdown'
     countdown.value = 3
-    const beep = (go: boolean) =>
-      playTone({ frequency: go ? 990 : 660, durationSeconds: 0.12, volume: 0.18 })
+    const beep = (go: boolean) => playTone({ frequency: go ? 990 : 660, durationSeconds: 0.12, volume: 0.18 })
     beep(false)
     if (countdownTimer) clearInterval(countdownTimer)
     countdownTimer = setInterval(() => {
@@ -287,7 +286,6 @@ export function useOshikuraChain() {
       }
     }, COUNTDOWN_STEP_SECONDS * 1000)
   }
-
 
   /** コメントを受信できていないときの警告から、オートに切り替えて始める */
   const startWithAuto = async () => {
@@ -398,7 +396,8 @@ export function useOshikuraChain() {
     } catch (error) {
       if (id !== runId) return // 保存中に、次のゲームが始まっていた
       recordStatus.value = 'error'
-      recordError.value = error instanceof ConnectionError ? t('oshikuraChain.record.connectionError') : messageOf(error)
+      recordError.value =
+        error instanceof ConnectionError ? t('oshikuraChain.record.connectionError') : messageOf(error)
     }
   }
 

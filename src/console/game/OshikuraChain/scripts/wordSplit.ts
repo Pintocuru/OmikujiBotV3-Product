@@ -49,9 +49,7 @@ const fallbackSegments = (text: string, locale: string): string[][] => {
 const wordSegments = (text: string, locale: string): string[][] => {
   const segmenter = createSegmenter(locale, 'word')
   if (!segmenter) return fallbackSegments(text, locale)
-  return [...segmenter.segment(text)]
-    .filter((s) => s.isWordLike)
-    .map((s) => graphemesOf(s.segment, locale))
+  return [...segmenter.segment(text)].filter((s) => s.isWordLike).map((s) => graphemesOf(s.segment, locale))
 }
 
 /**
@@ -64,8 +62,7 @@ const absorbSingleCharItems = (items: string[][]): string[][] => {
     if (result.length <= 1 || result[i].length !== 1) continue
     const neighborIndex = i > 0 ? i - 1 : i + 1
     const combined = [...result[Math.min(i, neighborIndex)], ...result[Math.max(i, neighborIndex)]]
-    const merged =
-      combined.length <= MAX_ITEM_CHARS ? [combined] : splitLongSegment(combined)
+    const merged = combined.length <= MAX_ITEM_CHARS ? [combined] : splitLongSegment(combined)
     result.splice(Math.min(i, neighborIndex), 2, ...merged)
     i = -1 // 割り直しで新たな 1 文字札が出ていないか、最初から確認する
   }

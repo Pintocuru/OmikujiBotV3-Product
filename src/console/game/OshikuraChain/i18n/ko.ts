@@ -61,8 +61,7 @@ export const oshikuraChain = {
     close: '닫기',
     resetConfig: '초기값으로 되돌리기',
     configNote: '변경 사항은 스타트할 때 저장돼요',
-    liveWarningError:
-      '댓글을 받지 못하고 있어 단어가 떨어지지 않아요. 완코메 연결을 확인하거나 오토로 시작해 주세요.',
+    liveWarningError: '댓글을 받지 못하고 있어 단어가 떨어지지 않아요. 완코메 연결을 확인하거나 오토로 시작해 주세요.',
     liveWarningConnecting: '댓글에 연결 중이에요. 받을 수 있을 때까지 단어가 떨어지지 않아요.',
     startWithAuto: '오토로 시작하기',
     startAnyway: '이대로 시작하기',

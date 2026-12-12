@@ -64,13 +64,15 @@ export const oshikuraChain = {
     configNote: 'Zmiany zostaną zapisane po rozpoczęciu gry',
     liveWarningError:
       'Nie odbieramy komentarzy, więc słowa nie będą spadać. Sprawdź połączenie z OneComme albo zacznij w trybie Auto.',
-    liveWarningConnecting: 'Trwa łączenie z komentarzami. Słowa nie będą spadać, dopóki połączenie nie zostanie nawiązane.',
+    liveWarningConnecting:
+      'Trwa łączenie z komentarzami. Słowa nie będą spadać, dopóki połączenie nie zostanie nawiązane.',
     startWithAuto: 'Zacznij w trybie Auto',
     startAnyway: 'Zacznij mimo to',
     cancelStart: 'Anuluj',
     configLoadError: 'Nie udało się wczytać ustawień (gra zacznie się z wartościami domyślnymi): {message}',
     configSaveError: 'Nie udało się zapisać ustawień: {message}',
-    offline: 'Nie można połączyć się z serwerem. Ustawienia nie zostaną zapisane, a wynik nie będzie mógł zostać zarejestrowany',
+    offline:
+      'Nie można połączyć się z serwerem. Ustawienia nie zostaną zapisane, a wynik nie będzie mógł zostać zarejestrowany',
   },
   comments: {
     connecting: 'Łączenie z OneComme…',
@@ -90,7 +92,12 @@ export const oshikuraChain = {
     total: 'TOTAL +{seconds}s!',
     blast: '-{seconds}s',
     blastCount: '{count} wybuchów!',
-    heat: { 2: 'Silnik się nagrzewa!', 3: 'Przegrzewanie!', 4: 'Blisko przegrzania!', 5: 'Przekroczono limit! Maksymalna temperatura!' },
+    heat: {
+      2: 'Silnik się nagrzewa!',
+      3: 'Przegrzewanie!',
+      4: 'Blisko przegrzania!',
+      5: 'Przekroczono limit! Maksymalna temperatura!',
+    },
     first: 'Nowy widz: {name}! Silnik schłodzony!',
     giftProtect: 'Ochrona słów {seconds}s',
     giftCool: 'Chłodzenie -×{amount}',

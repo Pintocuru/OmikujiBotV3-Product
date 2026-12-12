@@ -40,9 +40,30 @@ export const DIFFICULTY_PROFILES: Record<
   }
 > = {
   // 暫定: 旧 5 段階の 3 / 4 / 5 を移したもの。数値の本調整は、試算してから別途行う
-  1: { initialSeconds: 1200, iconSeconds: 5, wordSeconds: 1, multiplierRisePerMinute: 0.2, maxSeconds: 1800, estimatedMinutes: 20 },
-  2: { initialSeconds: 600, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.35, maxSeconds: 1200, estimatedMinutes: 10 },
-  3: { initialSeconds: 300, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.5, maxSeconds: 600, estimatedMinutes: 5 },
+  1: {
+    initialSeconds: 1200,
+    iconSeconds: 5,
+    wordSeconds: 1,
+    multiplierRisePerMinute: 0.2,
+    maxSeconds: 1800,
+    estimatedMinutes: 20,
+  },
+  2: {
+    initialSeconds: 600,
+    iconSeconds: 2,
+    wordSeconds: 0.4,
+    multiplierRisePerMinute: 0.35,
+    maxSeconds: 1200,
+    estimatedMinutes: 10,
+  },
+  3: {
+    initialSeconds: 300,
+    iconSeconds: 2,
+    wordSeconds: 0.4,
+    multiplierRisePerMinute: 0.5,
+    maxSeconds: 600,
+    estimatedMinutes: 5,
+  },
 }
 
 /** 全段階共通の設定 */
@@ -138,10 +159,7 @@ export const formatDifficultyLabel = (
 /** 保存済みの設定の、古いキー名 (係数 → 倍率に変えた) を、新しいキー名に読み替える */
 const migrateLegacyKeys = (raw: unknown): unknown => {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw
-  const { resetCoefficientOnFirst: _old, resetMultiplierOnFirst: _removed, ...rest } = raw as Record<
-    string,
-    unknown
-  >
+  const { resetCoefficientOnFirst: _old, resetMultiplierOnFirst: _removed, ...rest } = raw as Record<string, unknown>
   const migrated = rest
   // 旧 5 段階の保存値 (4・5) は、エラーにせず 3 (炎上) に丸めて読む
   if (typeof migrated.difficulty === 'number') {

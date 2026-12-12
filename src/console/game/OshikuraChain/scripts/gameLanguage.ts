@@ -2,7 +2,31 @@
 // ゲーム内言語 (コンソール全体の言語とは独立。裏メニューで切り替える)
 
 /** ゲームで選べる言語 */
-export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th', 'id', 'vi', 'es', 'pt', 'fil', 'ms', 'ar', 'hi', 'tr', 'ru', 'de', 'fr', 'uk', 'bn', 'ur', 'it', 'pl'] as const
+export const GAME_LANGUAGES = [
+  'ja',
+  'en',
+  'ko',
+  'zh-TW',
+  'zh-CN',
+  'th',
+  'id',
+  'vi',
+  'es',
+  'pt',
+  'fil',
+  'ms',
+  'ar',
+  'hi',
+  'tr',
+  'ru',
+  'de',
+  'fr',
+  'uk',
+  'bn',
+  'ur',
+  'it',
+  'pl',
+] as const
 export type GameLanguage = (typeof GAME_LANGUAGES)[number]
 
 /** 秘密のダイアログに出す言語名 (その言語自身の表記) */

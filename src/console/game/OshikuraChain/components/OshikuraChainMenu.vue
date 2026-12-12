@@ -60,11 +60,7 @@
     </div>
 
     <OshikuraChainMenuHowTo v-if="showHowTo" @close="showHowTo = false" @secret="showLanguage = true" />
-    <OshikuraChainLanguageDialog
-      v-if="showLanguage"
-      @close="showLanguage = false"
-      @select="selectLanguage"
-    />
+    <OshikuraChainLanguageDialog v-if="showLanguage" @close="showLanguage = false" @select="selectLanguage" />
   </div>
 </template>
 
@@ -78,12 +74,7 @@
   import OshikuraChainMenuStyle from './OshikuraChainMenuStyle.vue'
   import OshikuraChainMenuToggle from './OshikuraChainMenuToggle.vue'
   import type { CommentStatus } from '../composables/useOshikuraChain'
-  import type {
-    CommentSource,
-    DifficultyLevel,
-    GameMode,
-    OshikuraChainConfig,
-  } from '../scripts/oshikuraChainConfig'
+  import type { CommentSource, DifficultyLevel, GameMode, OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
   import { AUTO_COMMENT_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
   import type { GameLanguageSelection } from '../scripts/gameLanguage'
 
