@@ -6,7 +6,8 @@ import { ConnectionError } from '@/manager/services/baseApiClient'
 import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
-import { createMockUserPool, pickTestComment, type MockUserPool } from '@/common/MockUser'
+import { createMockUserPool, type MockUserPool } from '@/common/MockUser'
+import { pickAutoWord } from '../scripts/autoWords'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
@@ -119,7 +120,7 @@ export function useOshikuraChain() {
       userName: user.userName,
       profileImage: getAvatarUrl(user.userName),
       isFirst: false,
-      comment: pickTestComment('all'),
+      comment: pickAutoWord(atSeconds, locale.value, rng),
     }
   }
 
