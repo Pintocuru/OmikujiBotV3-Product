@@ -18,8 +18,8 @@ const collectLeafKeys = (value: unknown, prefix = ''): string[] => {
 
 // 値が ja と同一文字列のまま残っていることを許容するキー (理由付き)
 const identicalValueAllowList: Record<string, string> = {
-  'mapText.uiLayout.greedyChocolate.label': '固有名詞 (Greedy Chocolate)',
-  'mapText.uiLayout.cookieCounterPetit.label': '固有名詞 (CookieCounter Petit)',
+  'uiMapMessages.mapText.uiLayout.greedyChocolate.label': '固有名詞 (Greedy Chocolate)',
+  'uiMapMessages.mapText.uiLayout.cookieCounterPetit.label': '固有名詞 (CookieCounter Petit)',
 }
 
 describe('Product editor i18n message modules', () => {
