@@ -14,6 +14,7 @@ import {
   type OshikuraChainConfig,
 } from '../scripts/oshikuraChainConfig'
 import { CONFIG_GAME_KEY } from '../scripts/oshikuraChainConstants'
+import type { GameLanguage } from '../scripts/gameLanguage'
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
@@ -51,6 +52,7 @@ export function useOshikuraChainConfig() {
         difficulty: config.difficulty,
         gameMode: config.gameMode,
         commentSource: config.commentSource,
+        language: config.language,
       })
       online.value = true
     } catch (error) {
@@ -61,12 +63,15 @@ export function useOshikuraChainConfig() {
   }
 
   const setDifficulty = (difficulty: DifficultyLevel) =>
-    assign(createConfigForDifficulty(difficulty, draft.gameMode, draft.commentSource))
+    assign(createConfigForDifficulty(difficulty, draft.gameMode, draft.commentSource, draft.language))
   const setGameMode = (gameMode: GameMode) => {
     draft.gameMode = gameMode
   }
   const setCommentSource = (commentSource: CommentSource) => {
     draft.commentSource = commentSource
+  }
+  const setLanguage = (language: GameLanguage) => {
+    draft.language = language
   }
   return {
     draft,
@@ -78,5 +83,6 @@ export function useOshikuraChainConfig() {
     setDifficulty,
     setGameMode,
     setCommentSource,
+    setLanguage,
   }
 }

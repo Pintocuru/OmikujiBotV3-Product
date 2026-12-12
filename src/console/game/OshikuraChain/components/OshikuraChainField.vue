@@ -8,13 +8,13 @@
 
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted, ref } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import { DEFAULT_GRID } from '../scripts/oshikuraChainEngine'
   import { OshikuraChainStage, type OshikuraChainStageSource } from '../render/OshikuraChainStage'
 
   const props = defineProps<{ source: OshikuraChainStageSource }>()
 
-  const { t } = useI18n()
+  const { t } = useGameI18n()
   const canvasRef = ref<HTMLCanvasElement | null>(null)
   let stage: OshikuraChainStage | null = null
 

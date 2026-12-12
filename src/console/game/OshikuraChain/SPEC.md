@@ -252,7 +252,11 @@ OshikuraChain/
    └─ rng.ts                       種から作る乱数・ハッシュ
 ```
 
-文言は console i18n（Product の `src/i18n/console/ja/oshikuraChain.ts` / `en/oshikuraChain.ts`）。画面の演出文言（ヒートアップの文字など）は `render/effectPresets.ts` にある。
+文言はゲーム専用 i18n（`i18n/` の言語別辞書。ja / en / ko / zh-TW / zh-CN / th）。
+コンソール全体の言語とは独立で、遊び方ダイアログのキーボード表示「W」クリックで開く裏メニューから切り替える
+（選択は設定 `language` に保存し、未保存のときはコンソールの言語に従う）。
+コンソールの画面ラベルだけは console i18n（Product の `src/i18n/console/ja/oshikuraChain.ts` / `en/oshikuraChain.ts`）に残る。
+画面の演出文言（ヒートアップの文字など）は `render/effectPresets.ts` にある。
 
 サーバー側（設定の保存）: `server/core/handlers/gameConfigHandler.ts`、`src/manager/services/gameConfigApi.ts`、`src/types/api/gameConfig/`。
 

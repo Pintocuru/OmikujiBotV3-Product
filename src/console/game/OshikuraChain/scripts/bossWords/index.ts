@@ -5,6 +5,9 @@ import type { Rng } from '../rng'
 import { EN_BOSS_WORDS_ON_FIRE, EN_BOSS_WORDS_POPULAR } from './en'
 import { JA_BOSS_WORDS_ON_FIRE, JA_BOSS_WORDS_POPULAR } from './ja'
 import { KO_BOSS_WORDS_ON_FIRE, KO_BOSS_WORDS_POPULAR } from './ko'
+import { TH_BOSS_WORDS_ON_FIRE, TH_BOSS_WORDS_POPULAR } from './th'
+import { ZH_CN_BOSS_WORDS_ON_FIRE, ZH_CN_BOSS_WORDS_POPULAR } from './zh-CN'
+import { ZH_TW_BOSS_WORDS_ON_FIRE, ZH_TW_BOSS_WORDS_POPULAR } from './zh-TW'
 
 /** 言語・配信スタイルごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly string[]>>> = {
@@ -19,6 +22,18 @@ const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly s
   ko: {
     2: KO_BOSS_WORDS_POPULAR,
     3: KO_BOSS_WORDS_ON_FIRE,
+  },
+  'zh-TW': {
+    2: ZH_TW_BOSS_WORDS_POPULAR,
+    3: ZH_TW_BOSS_WORDS_ON_FIRE,
+  },
+  'zh-CN': {
+    2: ZH_CN_BOSS_WORDS_POPULAR,
+    3: ZH_CN_BOSS_WORDS_ON_FIRE,
+  },
+  th: {
+    2: TH_BOSS_WORDS_POPULAR,
+    3: TH_BOSS_WORDS_ON_FIRE,
   },
 }
 

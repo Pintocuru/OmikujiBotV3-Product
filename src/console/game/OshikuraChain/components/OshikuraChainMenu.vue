@@ -59,14 +59,20 @@
       />
     </div>
 
-    <OshikuraChainMenuHowTo v-if="showHowTo" @close="showHowTo = false" />
+    <OshikuraChainMenuHowTo v-if="showHowTo" @close="showHowTo = false" @secret="showLanguage = true" />
+    <OshikuraChainLanguageDialog
+      v-if="showLanguage"
+      @close="showLanguage = false"
+      @select="selectLanguage"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import { Bot, CircleHelp, Hourglass, Radio, Timer } from '@lucide/vue'
+  import OshikuraChainLanguageDialog from './OshikuraChainLanguageDialog.vue'
   import OshikuraChainMenuHowTo from './OshikuraChainMenuHowTo.vue'
   import OshikuraChainMenuStart from './OshikuraChainMenuStart.vue'
   import OshikuraChainMenuStyle from './OshikuraChainMenuStyle.vue'
@@ -79,6 +85,7 @@
     OshikuraChainConfig,
   } from '../scripts/oshikuraChainConfig'
   import { AUTO_COMMENT_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
+  import type { GameLanguage } from '../scripts/gameLanguage'
 
   const props = defineProps<{
     draft: OshikuraChainConfig
@@ -94,10 +101,16 @@
     difficulty: [value: DifficultyLevel]
     gameMode: [value: GameMode]
     commentSource: [value: CommentSource]
+    language: [value: GameLanguage]
   }>()
 
   const showHowTo = ref(false)
-  const { t } = useI18n()
+  const showLanguage = ref(false)
+  const selectLanguage = (language: GameLanguage) => {
+    showLanguage.value = false
+    emit('language', language)
+  }
+  const { t } = useGameI18n()
 
   const MODE_OPTIONS = [
     { value: 'endurance', icon: Hourglass },

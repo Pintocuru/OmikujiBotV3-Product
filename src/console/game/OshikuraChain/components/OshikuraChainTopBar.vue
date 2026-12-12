@@ -95,7 +95,7 @@
 
 <script setup lang="ts">
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import ConfirmButton from '@/console/parts/ConfirmButton.vue'
   import ToolTopBar from '@/console/parts/ToolTopBar.vue'
   import { Bot, Clock, Flame, Hourglass, Loader, Menu, RefreshCw, Target, Users, WifiOff, X } from '@lucide/vue'
@@ -112,7 +112,7 @@
     getClock: () => number
   }>()
   const emit = defineEmits<{ toggle: []; reconnect: []; abort: [] }>()
-  const { t } = useI18n()
+  const { t } = useGameI18n()
 
   const isTimeAttack = computed(() => props.state?.gameMode === 'timeAttack')
   const isAuto = computed(() => props.config?.commentSource === 'auto')
