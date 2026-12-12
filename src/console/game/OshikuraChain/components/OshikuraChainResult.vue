@@ -7,7 +7,7 @@
 
       <p class="mt-3 text-center">
         <span class="text-xs opacity-70">{{ timeLabel }}</span>
-        <span class="ml-2 text-3xl font-black">{{ formatSurvival(survivalSeconds) }}</span>
+        <span class="ml-2 text-3xl font-black">{{ formatClock(survivalSeconds) }}</span>
       </p>
       <p class="mt-1 text-center text-xs opacity-70">
         {{ t('oshikuraChain.result.bestChain', { count: state.bestChain }) }} /
@@ -62,7 +62,7 @@
   import { useI18n } from 'vue-i18n'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import type { Contribution, GameState } from '../scripts/oshikuraChainEngine'
-  import { formatSurvival } from '../scripts/oshikuraChainRecord'
+  import { formatClock } from '../scripts/oshikuraChainRecord'
   import type { RecordStatus } from '../composables/useOshikuraChain'
 
   const props = defineProps<{

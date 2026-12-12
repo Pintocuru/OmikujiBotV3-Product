@@ -85,6 +85,17 @@ export const oshikuraChain = {
   lowTimeWarning: '残り1分！',
   bossRush: 'ボスラッシュ発動！',
   go: 'GO!',
+  effect: {
+    chain: '{count}連鎖！',
+    gain: '+{seconds}秒',
+    total: 'TOTAL +{seconds}秒！',
+    blast: '-{seconds}秒',
+    blastCount: '{count}爆破！',
+    heat: { 2: 'エンジン温度上昇！', 3: 'ヒートアップ！', 4: 'オーバーヒート寸前！', 5: '限界突破！ 最大ヒート！' },
+    first: '{name} さん初見！ エンジン冷却！',
+    giftProtect: 'ワード保護 {seconds}秒',
+    giftCool: '冷却 -×{amount}',
+  },
   result: {
     title: 'ゲームオーバー',
     survived: '生存時間',
@@ -108,5 +119,9 @@ export const oshikuraChain = {
     saved: '結果を GameLog に記録しました ({streamId})',
     error: '結果を記録できませんでした: {message}',
     retry: '再試行',
+    playerName: '配信者',
+    custom: 'カスタム',
+    contributionItem: '{seconds}秒 / {count}体',
+    connectionError: 'サーバーに接続できません',
   },
 } as const

@@ -25,9 +25,15 @@ export interface EffectHost {
   playTone(options: { frequency: number; durationSeconds: number; volume: number }): void
   /** 文字を浮かび上がらせる (座標は盤面の px。待ち時間のあいだは見えない) */
   popup(options: PopupOptions): void
+  /** 文言を取り出す (i18n。キーは 'oshikuraChain.' から。差し込む値は params) */
+  t(key: string, params?: Record<string, string | number>): string
   /** 盤面の大きさ (px) */
   readonly boardSize: { width: number; height: number }
 }
+
+/** 演出の文言を取り出す (i18n の oshikuraChain.effect.<key>) */
+export const effectText = (host: EffectHost, key: string, params?: Record<string, string | number>): string =>
+  host.t(`oshikuraChain.effect.${key}`, params)
 
 export type PopupOptions = {
   x: number
@@ -196,8 +202,8 @@ export const playWordBlast = (
       y: at.y - 10,
       text:
         penalty.victimCount >= 1
-          ? `-${formatGain(penalty.penaltySeconds)}秒 ${penalty.victimCount + 1}爆破！`
-          : `-${formatGain(penalty.penaltySeconds)}秒`,
+          ? `${effectText(host, 'blast', { seconds: formatGain(penalty.penaltySeconds) })} ${effectText(host, 'blastCount', { count: penalty.victimCount + 1 })}`
+          : effectText(host, 'blast', { seconds: formatGain(penalty.penaltySeconds) }),
       size: 22 + Math.min(penalty.victimCount + 1, 8) * 2,
       color: '#ff7043',
       delayMs: 0,
@@ -239,7 +245,7 @@ export const playScore = (
     host.popup({
       x: at.x,
       y: at.y - 22,
-      text: `${event.chain}連鎖！`,
+      text: effectText(host, 'chain', { count: event.chain }),
       size: 26 + Math.min(event.chain, 12) * 2,
       color: chainColor(event.chain),
       delayMs,
@@ -250,7 +256,7 @@ export const playScore = (
   host.popup({
     x: at.x,
     y: at.y + 8,
-    text: `+${formatGain(event.seconds)}秒`,
+    text: effectText(host, 'gain', { seconds: formatGain(event.seconds) }),
     size: 20,
     color: '#ffffff',
     delayMs,
@@ -267,7 +273,7 @@ export const playChainBreak = (host: EffectHost, event: Extract<OshikuraChainEve
   host.popup({
     x: host.boardSize.width / 2,
     y: host.boardSize.height * 0.32,
-    text: `TOTAL +${formatGain(event.total)}秒！`,
+    text: effectText(host, 'total', { seconds: formatGain(event.total) }),
     size: 40,
     color: '#ffd84a',
     delayMs: 0,
@@ -276,12 +282,12 @@ export const playChainBreak = (host: EffectHost, event: Extract<OshikuraChainEve
   })
 }
 
-/** 倍率の段階ごとの、ヒートアップの文言と色 (段階が上がるほど、赤く危なくなる) */
-const HEAT_STYLES: Record<number, { text: string; color: string; hue: number }> = {
-  2: { text: 'エンジン温度上昇！', color: '#ffd84a', hue: 48 },
-  3: { text: 'ヒートアップ！', color: '#ffa53a', hue: 32 },
-  4: { text: 'オーバーヒート寸前！', color: '#ff6a3a', hue: 18 },
-  5: { text: '限界突破！ 最大ヒート！', color: '#ff3a3a', hue: 4 },
+/** 倍率の段階ごとの、ヒートアップの色 (段階が上がるほど、赤く危なくなる)。文言は i18n の effect.heat.<段階> */
+const HEAT_STYLES: Record<number, { color: string; hue: number }> = {
+  2: { color: '#ffd84a', hue: 48 },
+  3: { color: '#ffa53a', hue: 32 },
+  4: { color: '#ff6a3a', hue: 18 },
+  5: { color: '#ff3a3a', hue: 4 },
 }
 
 /** 倍率が上がった (エンジンがヒートアップした): 段階が上がるほど、揺れ・火の粉・音が強くなる */
@@ -289,11 +295,12 @@ export const playMultiplierUp = (
   host: EffectHost,
   event: Extract<OshikuraChainEvent, { type: 'multiplierUp' }>
 ): void => {
-  const style = HEAT_STYLES[Math.min(5, Math.max(2, event.level))]
+  const heatLevel = Math.min(5, Math.max(2, event.level))
+  const style = HEAT_STYLES[heatLevel]
   host.popup({
     x: host.boardSize.width / 2,
     y: host.boardSize.height * 0.45,
-    text: `${style.text} ×${event.level}`,
+    text: `${effectText(host, `heat.${heatLevel}`)} ×${event.level}`,
     size: 32 + event.level * 4,
     color: style.color,
     delayMs: 0,
@@ -327,7 +334,7 @@ export const playMultiplierReset = (
   host.popup({
     x: host.boardSize.width / 2,
     y: host.boardSize.height * 0.18,
-    text: `${event.userName} さん初見！ エンジン冷却！`,
+    text: effectText(host, 'first', { name: event.userName }),
     size: 28,
     color: '#7ee8ff',
     delayMs: 0,

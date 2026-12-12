@@ -8,16 +8,18 @@
 
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted, ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import { DEFAULT_GRID } from '../scripts/oshikuraChainEngine'
   import { OshikuraChainStage, type OshikuraChainStageSource } from '../render/OshikuraChainStage'
 
   const props = defineProps<{ source: OshikuraChainStageSource }>()
 
+  const { t } = useI18n()
   const canvasRef = ref<HTMLCanvasElement | null>(null)
   let stage: OshikuraChainStage | null = null
 
   onMounted(() => {
-    if (canvasRef.value) stage = new OshikuraChainStage(canvasRef.value, DEFAULT_GRID, props.source)
+    if (canvasRef.value) stage = new OshikuraChainStage(canvasRef.value, DEFAULT_GRID, props.source, (key, params) => t(key, params ?? {}))
   })
   onBeforeUnmount(() => {
     stage?.dispose()

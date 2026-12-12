@@ -41,7 +41,12 @@ import {
   type OshikuraChainEvent,
   type SpawnRequest,
 } from '../scripts/oshikuraChainEngine'
-import { buildContributionLogs, buildSurvivalLog, buildTimeAttackLog } from '../scripts/oshikuraChainRecord'
+import {
+  buildContributionLogs,
+  buildSurvivalLog,
+  buildTimeAttackLog,
+  type RecordTexts,
+} from '../scripts/oshikuraChainRecord'
 import { createRng, type Rng } from '../scripts/rng'
 import { useOshikuraChainConfig } from './useOshikuraChainConfig'
 
@@ -72,7 +77,7 @@ const isTyping = (target: EventTarget | null) =>
  *   耐久: 貢献度 (実コメントのときだけ) + 生存時間 / タイムアタック: クリアしたときだけ、クリアタイム (やめたときは記録しない)
  */
 export function useOshikuraChain() {
-  const { locale } = useI18n()
+  const { locale, t } = useI18n()
   const configStore = useOshikuraChainConfig()
 
   const phase = ref<OshikuraChainPhase>('idle')
@@ -327,6 +332,20 @@ export function useOshikuraChain() {
 
   // ---- 記録 ----
 
+  /** 記録に入れる文言 (現在の言語。記録した時点の言語で、GameLog に残る) */
+  const recordTexts = (): RecordTexts => ({
+    playerName: t('oshikuraChain.record.playerName'),
+    difficulty: {
+      names: {
+        1: t('oshikuraChain.menu.styles.1'),
+        2: t('oshikuraChain.menu.styles.2'),
+        3: t('oshikuraChain.menu.styles.3'),
+      },
+      custom: t('oshikuraChain.record.custom'),
+    },
+    contributionItem: (seconds, spawned) => t('oshikuraChain.record.contributionItem', { seconds, count: spawned }),
+  })
+
   /**
    * 結果をゲームログに記録する (同じ内容を何度送っても、サーバーが二重に保存しない。失敗したら再試行できる)
    * - 耐久: ユーザーごとの貢献度 (実コメントのときだけ。オートの架空ユーザーは、ランキングに混ぜない) と、配信者の生存時間
@@ -339,17 +358,18 @@ export function useOshikuraChain() {
       return
     if (finished.gameMode === 'timeAttack' && !finished.cleared) return
     const id = runId
+    const texts = recordTexts()
     recordStatus.value = 'saving'
     recordError.value = ''
     try {
       if (finished.gameMode === 'timeAttack') {
         await gameStateApi.appendGameLogs(streamId, TIME_ATTACK_EVENT_KEY, [
-          buildTimeAttackLog(finished, id, config, recordedAt),
+          buildTimeAttackLog(finished, id, config, recordedAt, texts),
         ])
       } else {
         if (config.commentSource === 'live') {
           // ユーザーごとの貢献度 (1 回に送れる件数の上限があるので、分けて送る) と、全体の生存時間は、別の eventKey に記録する
-          const contributionLogs = buildContributionLogs(finished, id, recordedAt)
+          const contributionLogs = buildContributionLogs(finished, id, recordedAt, texts)
           for (let i = 0; i < contributionLogs.length; i += MAX_GAME_LOGS_PER_APPEND) {
             await gameStateApi.appendGameLogs(
               streamId,
@@ -359,14 +379,14 @@ export function useOshikuraChain() {
           }
         }
         await gameStateApi.appendGameLogs(streamId, SURVIVAL_EVENT_KEY, [
-          buildSurvivalLog(finished, id, config, recordedAt),
+          buildSurvivalLog(finished, id, config, recordedAt, texts),
         ])
       }
       if (id === runId) recordStatus.value = 'saved'
     } catch (error) {
       if (id !== runId) return // 保存中に、次のゲームが始まっていた
       recordStatus.value = 'error'
-      recordError.value = error instanceof ConnectionError ? 'サーバーに接続できません' : messageOf(error)
+      recordError.value = error instanceof ConnectionError ? t('oshikuraChain.record.connectionError') : messageOf(error)
     }
   }
 

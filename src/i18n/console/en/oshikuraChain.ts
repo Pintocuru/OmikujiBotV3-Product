@@ -82,6 +82,17 @@ export const oshikuraChain = {
   lowTimeWarning: '1 minute left!',
   bossRush: 'Boss Rush!',
   go: 'GO!',
+  effect: {
+    chain: '{count}-chain!',
+    gain: '+{seconds}s',
+    total: 'TOTAL +{seconds}s!',
+    blast: '-{seconds}s',
+    blastCount: '{count} blasts!',
+    heat: { 2: 'Engine warming up!', 3: 'Heating up!', 4: 'About to overheat!', 5: 'Limit break! Max heat!' },
+    first: 'First-timer {name}! Engine cooled!',
+    giftProtect: 'Words protected {seconds}s',
+    giftCool: 'Cooldown -×{amount}',
+  },
   result: {
     title: 'Game Over',
     survived: 'Survival Time',
@@ -105,5 +116,9 @@ export const oshikuraChain = {
     saved: 'Result recorded in GameLog ({streamId})',
     error: 'Could not record result: {message}',
     retry: 'Retry',
+    playerName: 'Streamer',
+    custom: 'Custom',
+    contributionItem: '{seconds}s / {count} icons',
+    connectionError: 'Cannot connect to the server',
   },
 } as const

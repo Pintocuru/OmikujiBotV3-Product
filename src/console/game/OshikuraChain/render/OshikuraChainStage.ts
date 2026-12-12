@@ -29,6 +29,7 @@ import {
   playScore,
   playWordBlast,
   playWordGone,
+  effectText,
   type BurstOptions,
   type EffectHost,
   type PopupOptions,
@@ -109,7 +110,9 @@ export class OshikuraChainStage implements EffectHost {
   constructor(
     canvas: HTMLCanvasElement,
     grid: GridSize,
-    private readonly source: OshikuraChainStageSource
+    private readonly source: OshikuraChainStageSource,
+    /** 演出の文言を取り出す関数 (i18n)。渡さなければ、キーをそのまま出す */
+    private readonly translate: (key: string, params?: Record<string, string | number>) => string = (key) => key
   ) {
     this.grid = grid
     this.audio = new OshikuraChainAudio()
@@ -183,6 +186,10 @@ export class OshikuraChainStage implements EffectHost {
 
   play(key: SoundKey): void {
     this.audio.play(key)
+  }
+
+  t(key: string, params?: Record<string, string | number>): string {
+    return this.translate(key, params)
   }
 
   get boardSize(): { width: number; height: number } {
@@ -414,9 +421,11 @@ export class OshikuraChainStage implements EffectHost {
   /** ギフト受信時に、名前・金額・保護効果を盤面の上のほうに出す */
   private showGiftNotice(userName: string, price: number, protectSeconds: number, coolAmount: number): void {
     const color = giftColorOf(price)
-    const coolText = coolAmount > 0 ? ` 冷却 -×${coolAmount.toFixed(1)}` : ''
-    const protectText = protectSeconds > 0 ? ` ワード保護 ${protectSeconds}秒` : ''
-    const label = `${userName} ${formatGiftPrice(price)}！${protectText}${coolText}`
+    const effects = [
+      protectSeconds > 0 ? effectText(this, 'giftProtect', { seconds: protectSeconds }) : '',
+      coolAmount > 0 ? effectText(this, 'giftCool', { amount: coolAmount.toFixed(1) }) : '',
+    ].filter(Boolean)
+    const label = `${userName} ${formatGiftPrice(price)}！${effects.length ? ` ${effects.join(' ')}` : ''}`
     const width = Math.min(this.grid.cols * CELL_PX, Math.max(180, label.length * 20 + 32))
     const height = 48
     const actor = new Actor({

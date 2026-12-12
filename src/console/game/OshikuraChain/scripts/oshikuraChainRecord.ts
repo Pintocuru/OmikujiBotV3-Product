@@ -1,7 +1,7 @@
 // products/src/console/game/OshikuraChain/scripts/oshikuraChainRecord.ts
 // 結果の表示用の整形と、ゲームログ (GameLog) に残す記録の組み立て (純粋関数)
 import type { GameLogType } from '@/types/api'
-import { formatDifficultyLabel, type OshikuraChainConfig } from './oshikuraChainConfig'
+import { DIFFICULTY_NAMES, formatDifficultyLabel, type DifficultyLabels, type OshikuraChainConfig } from './oshikuraChainConfig'
 import { PLAYER_USER_ID, PLAYER_USER_NAME } from './oshikuraChainConstants'
 import { getContributionRanking, type GameState } from './oshikuraChainEngine'
 
@@ -18,20 +18,38 @@ export const formatGain = (seconds: number): string => {
   return value >= 10 ? String(Math.round(value)) : String(Math.round(value * 10) / 10)
 }
 
-/** 生存時間の表示 (例: '12分34秒' / '45秒') */
-export const formatSurvival = (seconds: number): string => {
-  const total = Math.max(0, Math.floor(seconds))
-  const minutes = Math.floor(total / 60)
-  return minutes > 0 ? `${minutes}分${total % 60}秒` : `${total}秒`
+/**
+ * 記録 (GameLog の userName・item) に入れる文言。言語ごとに差し替えられるよう、呼び出し側 (i18n) から渡す
+ * 時間は言語に依存しない 'mm:ss' で書くので、ここには含めない
+ */
+export interface RecordTexts {
+  /** プレイヤー (配信者) の表示名 */
+  playerName: string
+  /** 配信スタイルの呼び名と、カスタムの呼び名 */
+  difficulty: DifficultyLabels
+  /** ユーザーごとの貢献度の item (例: '38秒 / 3体') */
+  contributionItem: (seconds: number, spawned: number) => string
+}
+
+/** 日本語の既定の文言 (テストと、文言を渡さなかったときの代わり) */
+export const JA_RECORD_TEXTS: RecordTexts = {
+  playerName: PLAYER_USER_NAME,
+  difficulty: { names: DIFFICULTY_NAMES, custom: 'カスタム' },
+  contributionItem: (seconds, spawned) => `${seconds}秒 / ${spawned}体`,
 }
 
 /**
  * ユーザーごとの貢献度のログ。アイコンまたはことばが得点につながったユーザー全員ぶんを 1 件ずつ作る
  * - score: その人のアイコン・ことばが生んだ秒数 (四捨五入)
- * - item: 表示用 (例: '38秒 / 3体')
+ * - item: 表示用 (例: '38秒 / 3体'。文言は texts で差し替える)
  * - id: ゲームごとの ID + userId。同じゲームを再送しても、サーバーが二重に保存しない
  */
-export const buildContributionLogs = (state: GameState, runId: string, createdAt: number = Date.now()): GameLogType[] =>
+export const buildContributionLogs = (
+  state: GameState,
+  runId: string,
+  createdAt: number = Date.now(),
+  texts: RecordTexts = JA_RECORD_TEXTS
+): GameLogType[] =>
   getContributionRanking(state)
     .filter((c) => Math.round(c.seconds) > 0)
     .map((c) => ({
@@ -39,28 +57,29 @@ export const buildContributionLogs = (state: GameState, runId: string, createdAt
       userId: c.userId,
       userName: c.userName,
       score: Math.round(c.seconds),
-      item: `${Math.round(c.seconds)}秒 / ${c.spawned}体`,
+      item: texts.contributionItem(Math.round(c.seconds), c.spawned),
       createdAt,
     }))
 
 /**
  * タイムアタックのクリアタイムのログ (1 件。クリアしたときだけ記録する)。プレイヤー (配信者) の記録なので、固定の ID で残す
  * - score: クリアまでの秒 (小数第1位まで)。小さいほど良い記録
- * - item: 表示用 (例: '12分34秒 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
+ * - item: 表示用 (例: '12:34 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
  */
 export const buildTimeAttackLog = (
   state: GameState,
   runId: string,
   config: OshikuraChainConfig,
-  createdAt: number = Date.now()
+  createdAt: number = Date.now(),
+  texts: RecordTexts = JA_RECORD_TEXTS
 ): GameLogType => {
   const seconds = state.endedAt ?? state.elapsed
   return {
     id: `${runId}:${PLAYER_USER_ID}`,
     userId: PLAYER_USER_ID,
-    userName: PLAYER_USER_NAME,
+    userName: texts.playerName,
     score: Math.round(seconds * 10) / 10,
-    item: `${formatSurvival(seconds)} / ${formatDifficultyLabel(config)}`,
+    item: `${formatClock(seconds)} / ${formatDifficultyLabel(config, texts.difficulty)}`,
     createdAt,
   }
 }
@@ -68,21 +87,22 @@ export const buildTimeAttackLog = (
 /**
  * ゲーム全体の生存時間のログ (1 件)。プレイヤー (配信者) は、ユーザーリストにいないので固定の ID で残す
  * - score: 生存秒 (小数第1位まで)。自己ベストが、そのまま最長記録になる
- * - item: 表示用 (例: '12分34秒 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
+ * - item: 表示用 (例: '12:34 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
  */
 export const buildSurvivalLog = (
   state: GameState,
   runId: string,
   config: OshikuraChainConfig,
-  createdAt: number = Date.now()
+  createdAt: number = Date.now(),
+  texts: RecordTexts = JA_RECORD_TEXTS
 ): GameLogType => {
   const seconds = state.endedAt ?? state.elapsed
   return {
     id: `${runId}:${PLAYER_USER_ID}`,
     userId: PLAYER_USER_ID,
-    userName: PLAYER_USER_NAME,
+    userName: texts.playerName,
     score: Math.round(seconds * 10) / 10,
-    item: `${formatSurvival(seconds)} / ${formatDifficultyLabel(config)}`,
+    item: `${formatClock(seconds)} / ${formatDifficultyLabel(config, texts.difficulty)}`,
     createdAt,
   }
 }

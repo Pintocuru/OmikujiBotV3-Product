@@ -99,11 +99,22 @@ export const createConfigForDifficulty = (
 export const createDefaultConfig = (): OshikuraChainConfig => createConfigForDifficulty(2)
 
 /**
- * 記録の表示用に、配信スタイルの呼び名を返す (例: '炎上')
- * プリセットから導出される値がプリセットと食い違うときは 'カスタム' とする
+ * 記録の表示用に、配信スタイルの呼び名を返す (例: '炎上')。呼び名は labels で差し替えられる
+ * プリセットから導出される値がプリセットと食い違うときは、カスタムの呼び名にする
  * (現行の UI・保存形式ではカスタム設定は作れないが、導出値を直接変えた設定でも記録が嘘にならないようにする)
  */
-export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
+export interface DifficultyLabels {
+  names: Record<DifficultyLevel, string>
+  custom: string
+}
+
+/** 日本語の既定の呼び名 (呼び名を渡さなかったときの代わり) */
+const JA_DIFFICULTY_LABELS: DifficultyLabels = { names: DIFFICULTY_NAMES, custom: 'カスタム' }
+
+export const formatDifficultyLabel = (
+  config: OshikuraChainConfig,
+  labels: DifficultyLabels = JA_DIFFICULTY_LABELS
+): string => {
   const profile = DIFFICULTY_PROFILES[config.difficulty]
   const isPreset =
     config.initialSeconds === profile.initialSeconds &&
@@ -114,7 +125,7 @@ export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
     config.multiplierMax === COMMON_CONFIG.multiplierMax &&
     config.maxIcons === COMMON_CONFIG.maxIcons &&
     config.targetSeconds === TIME_ATTACK_TARGET_SECONDS
-  return isPreset ? DIFFICULTY_NAMES[config.difficulty] : 'カスタム'
+  return isPreset ? labels.names[config.difficulty] : labels.custom
 }
 
 /** 保存済みの設定の、古いキー名 (係数 → 倍率に変えた) を、新しいキー名に読み替える */
