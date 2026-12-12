@@ -18,7 +18,7 @@ import { CONFIG_GAME_KEY } from '../scripts/oshikuraChainConstants'
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
 export function useOshikuraChainConfig() {
-  /** 難易度・ゲームモード・コメントの源・初見コメントの設定。ゲーム中は commit 済みの値を使う */
+  /** 難易度・ゲームモード・コメントの源の設定。ゲーム中は commit 済みの値を使う */
   const draft = reactive<OshikuraChainConfig>(createDefaultConfig())
   const online = ref(true)
   const loadError = ref('')
@@ -49,7 +49,6 @@ export function useOshikuraChainConfig() {
     try {
       await gameConfigApi.saveConfig(CONFIG_GAME_KEY, {
         difficulty: config.difficulty,
-        resetMultiplierOnFirst: config.resetMultiplierOnFirst,
         gameMode: config.gameMode,
         commentSource: config.commentSource,
       })
@@ -63,17 +62,13 @@ export function useOshikuraChainConfig() {
 
   const reset = () => assign(createDefaultConfig())
   const setDifficulty = (difficulty: DifficultyLevel) =>
-    assign(createConfigForDifficulty(difficulty, draft.resetMultiplierOnFirst, draft.gameMode, draft.commentSource))
+    assign(createConfigForDifficulty(difficulty, draft.gameMode, draft.commentSource))
   const setGameMode = (gameMode: GameMode) => {
     draft.gameMode = gameMode
   }
   const setCommentSource = (commentSource: CommentSource) => {
     draft.commentSource = commentSource
   }
-  const setResetMultiplierOnFirst = (enabled: boolean) => {
-    draft.resetMultiplierOnFirst = enabled
-  }
-
   return {
     draft,
     online,
@@ -85,6 +80,5 @@ export function useOshikuraChainConfig() {
     setDifficulty,
     setGameMode,
     setCommentSource,
-    setResetMultiplierOnFirst,
   }
 }

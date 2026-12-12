@@ -56,15 +56,13 @@ const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3)])
 
 export const OshikuraChainConfigSchema = z.object({
   difficulty: DifficultySchema.default(2),
-  /** 初見コメントによる倍率リセット。既定で有効 */
-  resetMultiplierOnFirst: z.boolean().default(true),
+  // 初見コメントによる倍率リセットは常時 ON (設定項目なし。保存済みの旧項目は読み捨てる)
   gameMode: z.enum(GAME_MODES).default('endurance'),
   commentSource: z.enum(COMMENT_SOURCES).default('live'),
 })
 
 export type OshikuraChainConfig = {
   difficulty: DifficultyLevel
-  resetMultiplierOnFirst: boolean
   gameMode: GameMode
   commentSource: CommentSource
   /** タイムアタックの目標 (獲得秒数の合計) */
@@ -80,7 +78,6 @@ export type OshikuraChainConfig = {
 
 export const createConfigForDifficulty = (
   difficulty: DifficultyLevel,
-  resetMultiplierOnFirst = true,
   gameMode: GameMode = 'endurance',
   commentSource: CommentSource = 'live'
 ): OshikuraChainConfig => {
@@ -93,7 +90,6 @@ export const createConfigForDifficulty = (
     multiplierRisePerMinute: profile.multiplierRisePerMinute,
     maxSeconds: profile.maxSeconds,
     ...COMMON_CONFIG,
-    resetMultiplierOnFirst,
     gameMode,
     commentSource,
     targetSeconds: TIME_ATTACK_TARGET_SECONDS,
@@ -124,11 +120,11 @@ export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
 /** 保存済みの設定の、古いキー名 (係数 → 倍率に変えた) を、新しいキー名に読み替える */
 const migrateLegacyKeys = (raw: unknown): unknown => {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw
-  const { resetCoefficientOnFirst, ...rest } = raw as Record<string, unknown>
-  const migrated =
-    resetCoefficientOnFirst !== undefined && !('resetMultiplierOnFirst' in rest)
-      ? { ...rest, resetMultiplierOnFirst: resetCoefficientOnFirst }
-      : rest
+  const { resetCoefficientOnFirst: _old, resetMultiplierOnFirst: _removed, ...rest } = raw as Record<
+    string,
+    unknown
+  >
+  const migrated = rest
   // 旧 5 段階の保存値 (4・5) は、エラーにせず 3 (炎上) に丸めて読む
   if (typeof migrated.difficulty === 'number') {
     migrated.difficulty = Math.min(3, Math.max(1, Math.round(migrated.difficulty)))
@@ -143,9 +139,9 @@ export const parseConfig = (raw: unknown): { config: OshikuraChainConfig; error:
     const path = issue.path.join('.')
     return { config: createDefaultConfig(), error: path ? `${path}: ${issue.message}` : issue.message }
   }
-  const { difficulty, resetMultiplierOnFirst, gameMode, commentSource } = result.data
+  const { difficulty, gameMode, commentSource } = result.data
   return {
-    config: createConfigForDifficulty(difficulty, resetMultiplierOnFirst, gameMode, commentSource),
+    config: createConfigForDifficulty(difficulty, gameMode, commentSource),
     error: null,
   }
 }
@@ -158,7 +154,6 @@ export const sanitizeConfig = (draft: Partial<OshikuraChainConfig>): OshikuraCha
       : 2
   return createConfigForDifficulty(
     difficulty,
-    typeof draft.resetMultiplierOnFirst === 'boolean' ? draft.resetMultiplierOnFirst : true,
     GAME_MODES.includes(draft.gameMode as GameMode) ? (draft.gameMode as GameMode) : 'endurance',
     COMMENT_SOURCES.includes(draft.commentSource as CommentSource) ? (draft.commentSource as CommentSource) : 'live'
   )

@@ -1,18 +1,22 @@
 <!-- products/src/console/game/OshikuraChain/components/OshikuraChainMenu.vue -->
-<!-- メニュー: 説明・配信スタイル・コンフィグ・スタート -->
+<!-- メニュー: 配信スタイル・モード・コメント・スタート。遊び方は「？」のダイアログに分ける -->
 <template>
   <div class="absolute inset-0 flex items-center justify-center bg-black/55 p-4" @click.self="emit('close')">
-    <div class="rounded-box max-h-full w-full max-w-md overflow-y-auto bg-base-100 p-6 text-base-content shadow-2xl">
-      <h2 class="text-center text-2xl font-black">{{ t('oshikuraChain.title') }}</h2>
-      <p class="mt-3 text-sm opacity-80">{{ t('oshikuraChain.menu.description') }}</p>
-      <p class="mt-2 flex flex-wrap items-center gap-1 text-xs opacity-70">
-        {{ t('oshikuraChain.menu.howTo') }}
-        <kbd class="kbd kbd-sm">W</kbd>
-        <kbd class="kbd kbd-sm">A</kbd>
-        <kbd class="kbd kbd-sm">S</kbd>
-        <kbd class="kbd kbd-sm">D</kbd>
-        <span>{{ t('oshikuraChain.menu.pushHint') }}</span>
-      </p>
+    <div class="rounded-box flex max-h-full w-full max-w-md flex-col bg-base-100 p-6 text-base-content shadow-2xl">
+      <div class="overflow-y-auto">
+      <div class="relative">
+        <h2 class="text-center text-2xl font-black">{{ t('oshikuraChain.title') }}</h2>
+        <button
+          type="button"
+          class="btn btn-ghost btn-circle btn-sm absolute top-0 right-0"
+          :title="t('oshikuraChain.menu.howToTitle')"
+          :aria-label="t('oshikuraChain.menu.howToTitle')"
+          @click="showHowTo = true"
+        >
+          <CircleHelp :size="22" />
+        </button>
+      </div>
+      <p class="mt-1 text-center text-sm opacity-80">{{ t('oshikuraChain.menu.catch') }}</p>
 
       <p v-if="!online" class="alert alert-warning mt-3 py-2 text-xs">{{ t('oshikuraChain.menu.offline') }}</p>
       <p v-if="loadError" class="alert alert-warning mt-3 py-2 text-xs break-all">
@@ -27,14 +31,15 @@
           <span class="text-sm font-bold">{{ t('oshikuraChain.menu.mode') }}</span>
           <div class="join w-full">
             <button
-              v-for="mode in GAME_MODES"
-              :key="mode"
+              v-for="mode in MODE_OPTIONS"
+              :key="mode.value"
               type="button"
               class="btn btn-sm join-item flex-1"
-              :class="draft.gameMode === mode ? 'btn-primary' : ''"
-              @click="emit('gameMode', mode)"
+              :class="draft.gameMode === mode.value ? 'btn-primary' : ''"
+              @click="emit('gameMode', mode.value)"
             >
-              {{ t(`oshikuraChain.menu.modes.${mode}`) }}
+              <component :is="mode.icon" :size="16" />
+              {{ t(`oshikuraChain.menu.modes.${mode.value}`) }}
             </button>
           </div>
           <p class="text-xs opacity-70">
@@ -49,14 +54,15 @@
           <span class="text-sm font-bold">{{ t('oshikuraChain.menu.commentSource') }}</span>
           <div class="join w-full">
             <button
-              v-for="source in COMMENT_SOURCES"
-              :key="source"
+              v-for="source in COMMENT_OPTIONS"
+              :key="source.value"
               type="button"
               class="btn btn-sm join-item flex-1"
-              :class="draft.commentSource === source ? 'btn-primary' : ''"
-              @click="emit('commentSource', source)"
+              :class="draft.commentSource === source.value ? 'btn-primary' : ''"
+              @click="emit('commentSource', source.value)"
             >
-              {{ t(`oshikuraChain.menu.commentSources.${source}`) }}
+              <component :is="source.icon" :size="16" />
+              {{ t(`oshikuraChain.menu.commentSources.${source.value}`) }}
             </button>
           </div>
           <p class="text-xs opacity-70">
@@ -111,19 +117,7 @@
       </section>
 
       <section v-if="showConfig" class="mt-4 rounded-box bg-base-200 p-3">
-        <template v-if="draft.gameMode === 'endurance'">
-          <label class="flex cursor-pointer items-center gap-3">
-            <input
-              type="checkbox"
-              class="checkbox checkbox-primary checkbox-sm"
-              :checked="draft.resetMultiplierOnFirst"
-              @change="emit('resetMultiplier', ($event.target as HTMLInputElement).checked)"
-            />
-            <span class="text-sm">{{ t('oshikuraChain.menu.resetMultiplierOnFirst') }}</span>
-          </label>
-          <p class="mt-2 text-xs opacity-60">{{ t('oshikuraChain.menu.resetMultiplierHint') }}</p>
-        </template>
-        <div class="mt-3 flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs opacity-60">{{ t('oshikuraChain.menu.configNote') }}</span>
           <button type="button" class="btn btn-ghost btn-xs" @click="emit('resetConfig')">
             {{ t('oshikuraChain.menu.resetConfig') }}
@@ -131,7 +125,9 @@
         </div>
       </section>
 
-      <div v-if="showLiveWarning" class="alert alert-warning mt-5 flex-col items-stretch gap-3 py-3">
+      </div>
+
+      <div v-if="showLiveWarning" class="alert alert-warning mt-5 shrink-0 flex-col items-stretch gap-3 py-3">
         <p class="text-sm font-semibold">
           {{
             commentStatus === 'connecting'
@@ -152,7 +148,7 @@
         </div>
       </div>
 
-      <div v-else class="mt-5 flex flex-wrap items-center justify-center gap-2">
+      <div v-else class="mt-5 flex shrink-0 flex-wrap items-center justify-center gap-2">
         <button type="button" class="btn btn-primary" @click="onStart">
           {{
             draft.gameMode === 'timeAttack'
@@ -173,18 +169,40 @@
         </button>
       </div>
     </div>
+
+    <div
+      v-if="showHowTo"
+      class="absolute inset-0 z-10 flex items-center justify-center bg-black/55 p-4"
+      @click.self="showHowTo = false"
+    >
+      <div class="rounded-box max-h-full w-full max-w-md overflow-y-auto bg-base-100 p-6 text-base-content shadow-2xl">
+        <h3 class="text-center text-xl font-black">{{ t('oshikuraChain.menu.howToTitle') }}</h3>
+        <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm">
+          <li v-for="key in HOW_TO_KEYS" :key="key">{{ t(`oshikuraChain.menu.${key}`) }}</li>
+        </ul>
+        <p class="mt-3 flex flex-wrap items-center gap-1 text-xs opacity-70">
+          <kbd class="kbd kbd-sm">W</kbd>
+          <kbd class="kbd kbd-sm">A</kbd>
+          <kbd class="kbd kbd-sm">S</kbd>
+          <kbd class="kbd kbd-sm">D</kbd>
+        </p>
+        <div class="mt-5 flex justify-center">
+          <button type="button" class="btn btn-primary" @click="showHowTo = false">
+            {{ t('oshikuraChain.menu.close') }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { Coffee, Flame, Sparkles } from '@lucide/vue'
+  import { Bot, CircleHelp, Coffee, Flame, Hourglass, Radio, Sparkles, Timer } from '@lucide/vue'
   import type { CommentStatus } from '../composables/useOshikuraChain'
   import {
-    COMMENT_SOURCES,
     DIFFICULTY_PROFILES,
-    GAME_MODES,
     type CommentSource,
     type DifficultyLevel,
     type GameMode,
@@ -207,11 +225,32 @@
     difficulty: [value: DifficultyLevel]
     gameMode: [value: GameMode]
     commentSource: [value: CommentSource]
-    resetMultiplier: [enabled: boolean]
   }>()
 
   const showConfig = ref(false)
+  const showHowTo = ref(false)
   const { t } = useI18n()
+
+  /** 遊び方ダイアログの行 (i18n キー) */
+  const HOW_TO_KEYS = [
+    'howToOperation',
+    'howToChain',
+    'howToWords',
+    'howToGift',
+    'howToFirst',
+    'howToBoss',
+    'howToRecord',
+  ] as const
+
+  const MODE_OPTIONS = [
+    { value: 'endurance', icon: Hourglass },
+    { value: 'timeAttack', icon: Timer },
+  ] as const
+
+  const COMMENT_OPTIONS = [
+    { value: 'live', icon: Radio },
+    { value: 'auto', icon: Bot },
+  ] as const
 
   /** 配信スタイルの選択肢 (標準は 2「人気」) */
   const STYLE_OPTIONS = [

@@ -132,7 +132,11 @@ export const LOW_TIME_BEEP_VOLUME = 0.15
  * アイコンは増やさない (得点源のため)。ことばは爆発のリスクでもある
  */
 export const AUTO_WORD_COUNTS: Record<number, readonly { fromSeconds: number; count: number }[]> = {
-  1: [{ fromSeconds: 0, count: 1 }],
+  // まったりはヒート 3 倍 (600 秒) から 2 語。上限は 2 語 (人気の終盤と同じ流入にしない)
+  1: [
+    { fromSeconds: 0, count: 1 },
+    { fromSeconds: 600, count: 2 },
+  ],
   2: [
     { fromSeconds: 0, count: 1 },
     { fromSeconds: 180, count: 2 },
@@ -175,3 +179,7 @@ export const BOSS_ATTACK_PROFILES: Record<number, BossAttackProfile | null> = {
   2: { bonusRate: 0.15, dangerRate: 0, clusterChance: 0.75 },
   3: { bonusRate: 0, dangerRate: 0.2, clusterChance: 0 },
 }
+
+// ---- スタートのカウントダウン ----
+/** 3・2・1・GO! の 1 つあたりの秒数 (合計 2 秒。長く待たせない) */
+export const COUNTDOWN_STEP_SECONDS = 0.5

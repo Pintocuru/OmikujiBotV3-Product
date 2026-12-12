@@ -26,6 +26,7 @@ import {
   LOW_TIME_BEEP_FREQUENCY,
   LOW_TIME_BEEP_INTERVAL_SECONDS,
   BOSS_RUSH_BANNER_SECONDS,
+  COUNTDOWN_STEP_SECONDS,
   LOW_TIME_BEEP_VOLUME,
   MAX_FRAME_SECONDS,
   SURVIVAL_EVENT_KEY,
@@ -44,7 +45,7 @@ import { buildContributionLogs, buildSurvivalLog, buildTimeAttackLog } from '../
 import { createRng, type Rng } from '../scripts/rng'
 import { useOshikuraChainConfig } from './useOshikuraChainConfig'
 
-export type OshikuraChainPhase = 'idle' | 'running' | 'over'
+export type OshikuraChainPhase = 'idle' | 'countdown' | 'running' | 'over'
 /** ゲームログへの記録の状態 */
 export type RecordStatus = 'idle' | 'saving' | 'saved' | 'error'
 export type CommentStatus = 'connecting' | 'ready' | 'error'
@@ -88,6 +89,8 @@ export function useOshikuraChain() {
   const showLowTimeBanner = ref(false)
   /** 「ボスラッシュ発動！」を中央に出すか (発動時に約 2 秒だけ) */
   const showBossRushBanner = ref(false)
+  /** スタートのカウントダウン (3・2・1・0 = GO!。カウントダウン中でなければ null) */
+  const countdown = ref<number | null>(null)
   const recordError = ref('')
   /** ゲームログの保存先 (1配信 = 1ファイル)。このウィンドウを開いている間は、同じファイルに残す */
   const streamId = createStreamId()
@@ -109,6 +112,7 @@ export function useOshikuraChain() {
   let bossRushBannerUntil = 0
   const heldCodes: string[] = []
   let frameId = 0
+  let countdownTimer: ReturnType<typeof setInterval> | null = null
 
   const ranking = computed(() => (state.value ? getContributionRanking(state.value) : []))
 
@@ -228,8 +232,14 @@ export function useOshikuraChain() {
     frameId = requestAnimationFrame(loop)
   }
 
+  const stopCountdown = () => {
+    if (countdownTimer) clearInterval(countdownTimer)
+    countdownTimer = null
+    countdown.value = null
+  }
+
   const start = async () => {
-    if (phase.value === 'running') return
+    if (phase.value === 'running' || phase.value === 'countdown') return
     const config = await configStore.commit()
     stopDriver()
     activeConfig.value = config
@@ -244,14 +254,30 @@ export function useOshikuraChain() {
     recordError.value = ''
     gameClock = 0
     eventQueue = []
-    phase.value = 'running'
     showMenu.value = false
     lowTimeWarning.value = false
     showLowTimeBanner.value = false
     showBossRushBanner.value = false
     resumeToneAudio() // 開始の操作で、ブラウザの音の自動再生制限を解く
-    startDriver()
+    // カウントダウン (3・2・1・GO! を各 COUNTDOWN_STEP_SECONDS)。GO! の瞬間からゲームの時計を進める
+    phase.value = 'countdown'
+    countdown.value = 3
+    const beep = (go: boolean) =>
+      playTone({ frequency: go ? 990 : 660, durationSeconds: 0.12, volume: 0.18 })
+    beep(false)
+    if (countdownTimer) clearInterval(countdownTimer)
+    countdownTimer = setInterval(() => {
+      if (countdown.value === null) return
+      countdown.value--
+      beep(countdown.value === 0)
+      if (countdown.value < 0) {
+        stopCountdown()
+        phase.value = 'running'
+        startDriver()
+      }
+    }, COUNTDOWN_STEP_SECONDS * 1000)
   }
+
 
   /** コメントを受信できていないときの警告から、オートに切り替えて始める */
   const startWithAuto = async () => {
@@ -271,6 +297,14 @@ export function useOshikuraChain() {
 
   /** ゲーム中にやめる。時間切れと同じく、いまの生存時間で終わりにして、結果を記録する (ウィンドウを閉じたときは、記録しない) */
   const abort = () => {
+    // カウントダウン中のやめるは、開始の中止 (記録しない)
+    if (phase.value === 'countdown') {
+      stopCountdown()
+      phase.value = 'idle'
+      state.value = null
+      showMenu.value = true
+      return
+    }
     const current = state.value
     if (phase.value !== 'running' || !current) return
     pendingSpawns = []
@@ -404,6 +438,7 @@ export function useOshikuraChain() {
   })
   onBeforeUnmount(() => {
     stopDriver()
+    stopCountdown()
     window.removeEventListener('keydown', onKeydown)
     window.removeEventListener('keyup', onKeyup)
     window.removeEventListener('blur', clearKeys)
@@ -415,6 +450,7 @@ export function useOshikuraChain() {
     lowTimeWarning,
     showLowTimeBanner,
     showBossRushBanner,
+    countdown,
     state,
     activeConfig,
     ranking,

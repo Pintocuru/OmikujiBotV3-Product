@@ -23,10 +23,16 @@ export const oshikuraChain = {
     abortConfirm: 'もう一度押すと終了 (結果を記録)',
   },
   menu: {
-    description:
-      '盤面に降ってくるユーザーのアイコンやコメントを、外へ押し出そう！押し出すことで燃料が放出され、残り時間が増えます。連続で押し出して、連鎖ボーナスを狙おう。',
-    howTo: '操作：',
-    pushHint: 'コメントにぶつかると押し出せます。',
+    catch: 'コメントを押し出して、残り時間を増やそう！',
+    howToTitle: '遊び方',
+    howToOperation: '操作は WASD。アイコンやことばにぶつかると、連鎖して押し出せます。',
+    howToChain: '押し出すと残り時間が増えます。得点が続くほど連鎖が伸びて、獲得秒数に連鎖数が掛かります。',
+    howToWords:
+      'ことばは時間が来ると爆発して、周りを巻き込み、残り時間が減ります。緑の二重線はボーナス語（押すと安定して爆発しなくなる）、赤の破線は危険語（爆発のペナルティ3倍）。',
+    howToGift: 'ギフトが来ると、ことばが保護されて爆発しなくなり、ヒート倍率も下がります。',
+    howToFirst: '初見さんのコメントで、ヒート倍率が ×1 に戻ります。',
+    howToBoss: 'オートモードでは、ときどきボスラッシュでことばが波のように降ってきます。',
+    howToRecord: '結果はゲームログに記録され、時間を生んだ人のランキングが見られます。',
     start: 'スタート（{style}・目安 約{minutes}分）',
     difficulty: '配信スタイル',
     recommended: 'オススメ！',
@@ -49,9 +55,6 @@ export const oshikuraChain = {
     close: '閉じる',
     resetConfig: '初期値に戻す',
     configNote: '変更は、スタートしたときに保存されます',
-    resetMultiplierOnFirst: '初見コメントでヒート倍率をリセットする',
-    resetMultiplierHint:
-      '有効にすると、初見コメントが届いたとき倍率が ×1 に戻ります (エンジンが冷えます)。ゲーム時間は目安より長くなる場合があります。',
     liveWarningError:
       'コメントを受信できていないため、ことばが降りません。わんコメの接続を確認するか、オートで始めてください。',
     liveWarningConnecting: 'コメントに接続中です。受信できるまで、ことばが降りません。',
@@ -73,6 +76,7 @@ export const oshikuraChain = {
   },
   lowTimeWarning: '残り1分！',
   bossRush: 'ボスラッシュ発動！',
+  go: 'GO!',
   result: {
     title: 'ゲームオーバー',
     survived: '生存時間',

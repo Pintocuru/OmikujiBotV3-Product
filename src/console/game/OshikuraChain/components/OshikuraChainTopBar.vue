@@ -82,7 +82,7 @@
       </span>
       <!-- やめる: 配信中の押し間違いを防ぐため、2 回押しで終了する -->
       <ConfirmButton
-        v-if="phase === 'running'"
+        v-if="phase === 'running' || phase === 'countdown'"
         :label="t('oshikuraChain.bar.abort')"
         :confirm-label="t('oshikuraChain.bar.abortConfirm')"
         @confirm="emit('abort')"
