@@ -49,6 +49,8 @@ import {
 } from '../scripts/oshikuraChainRecord'
 import { createRng, type Rng } from '../scripts/rng'
 import { useOshikuraChainConfig } from './useOshikuraChainConfig'
+import { resolveInitialGameLanguage, setGameLanguage, useGameI18n } from '../i18n'
+import type { GameLanguage } from '../scripts/gameLanguage'
 
 export type OshikuraChainPhase = 'idle' | 'countdown' | 'running' | 'over'
 /** ゲームログへの記録の状態 */
@@ -77,7 +79,10 @@ const isTyping = (target: EventTarget | null) =>
  *   耐久: 貢献度 (実コメントのときだけ) + 生存時間 / タイムアタック: クリアしたときだけ、クリアタイム (やめたときは記録しない)
  */
 export function useOshikuraChain() {
-  const { locale, t } = useI18n()
+  // コンソールの言語は初期値の判定にだけ使う。ゲームの文言と言葉はゲーム内言語に従う
+  const { locale: consoleLocale } = useI18n()
+  const { locale, t } = useGameI18n()
+  setGameLanguage(resolveInitialGameLanguage(null, consoleLocale.value))
   const configStore = useOshikuraChainConfig()
 
   const phase = ref<OshikuraChainPhase>('idle')
@@ -318,6 +323,13 @@ export function useOshikuraChain() {
     finish()
   }
 
+  /** 裏メニューでの言語選択。すぐに反映し、設定にも保存する (次回起動時に復元) */
+  const setLanguage = async (language: GameLanguage) => {
+    setGameLanguage(language)
+    configStore.setLanguage(language)
+    await configStore.commit()
+  }
+
   const toMenu = () => {
     if (phase.value === 'running') return
     phase.value = 'idle'
@@ -450,7 +462,10 @@ export function useOshikuraChain() {
   }
 
   onMounted(() => {
-    void configStore.load()
+    // 保存済みの言語があれば復元する。なければコンソールの言語のまま
+    void configStore.load().then(() => {
+      if (configStore.draft.language) setGameLanguage(configStore.draft.language)
+    })
     void connectComments()
     window.addEventListener('keydown', onKeydown)
     window.addEventListener('keyup', onKeyup)
@@ -486,6 +501,7 @@ export function useOshikuraChain() {
     abort,
     toMenu,
     toggleMenu,
+    setLanguage,
     record,
     connectComments,
   }

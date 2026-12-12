@@ -1,0 +1,35 @@
+// products/src/console/game/OshikuraChain/scripts/gameLanguage.ts
+// ゲーム内言語 (コンソール全体の言語とは独立。裏メニューで切り替える)
+
+/** ゲームで選べる言語 */
+export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th'] as const
+export type GameLanguage = (typeof GAME_LANGUAGES)[number]
+
+/** 秘密のダイアログに出す言語名 (その言語自身の表記) */
+export const GAME_LANGUAGE_LABELS: Record<GameLanguage, string> = {
+  ja: '日本語',
+  en: 'English',
+  ko: '한국어',
+  'zh-TW': '繁體中文',
+  'zh-CN': '简体中文',
+  th: 'ไทย',
+}
+
+const ALIASES: Record<string, GameLanguage> = {
+  'zh-hant': 'zh-TW',
+  'zh-tw': 'zh-TW',
+  'zh-hk': 'zh-TW',
+  'zh-hans': 'zh-CN',
+  'zh-cn': 'zh-CN',
+  zh: 'zh-CN',
+}
+
+/** 任意の locale 文字列をゲーム内言語に寄せる。対応外は null */
+export const normalizeGameLanguage = (value: unknown): GameLanguage | null => {
+  if (typeof value !== 'string') return null
+  const lower = value.toLowerCase()
+  if ((GAME_LANGUAGES as readonly string[]).includes(lower)) return lower as GameLanguage
+  const exact = GAME_LANGUAGES.find((lang) => lang.toLowerCase() === lower)
+  if (exact) return exact
+  return ALIASES[lower] ?? ALIASES[lower.split('-')[0]] ?? null
+}

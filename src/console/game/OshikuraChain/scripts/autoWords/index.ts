@@ -4,12 +4,18 @@ import type { Rng } from '../rng'
 import { EN_AUTO_WORD_STAGES } from './en'
 import { JA_AUTO_WORD_STAGES, type AutoWordStage } from './ja'
 import { KO_AUTO_WORD_STAGES } from './ko'
+import { TH_AUTO_WORD_STAGES } from './th'
+import { ZH_CN_AUTO_WORD_STAGES } from './zh-CN'
+import { ZH_TW_AUTO_WORD_STAGES } from './zh-TW'
 
 /** 言語ごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
   ja: JA_AUTO_WORD_STAGES,
   en: EN_AUTO_WORD_STAGES,
   ko: KO_AUTO_WORD_STAGES,
+  'zh-TW': ZH_TW_AUTO_WORD_STAGES,
+  'zh-CN': ZH_CN_AUTO_WORD_STAGES,
+  th: TH_AUTO_WORD_STAGES,
 }
 
 const FALLBACK_LOCALE = 'ja'

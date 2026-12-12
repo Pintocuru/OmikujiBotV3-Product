@@ -2,6 +2,7 @@
 // おしくらチェインの配信スタイル (難易度) 設定 (サーバーに保存する。ゲーム内の調整値は段階から導出する)
 import { z } from 'zod'
 import { TIME_ATTACK_TARGET_SECONDS } from './oshikuraChainConstants'
+import { GAME_LANGUAGES, type GameLanguage } from './gameLanguage'
 
 export const DIFFICULTY_LEVELS = [1, 2, 3] as const
 export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
@@ -59,12 +60,16 @@ export const OshikuraChainConfigSchema = z.object({
   // 初見コメントによる倍率リセットは常時 ON (設定項目なし。保存済みの旧項目は読み捨てる)
   gameMode: z.enum(GAME_MODES).default('endurance'),
   commentSource: z.enum(COMMENT_SOURCES).default('live'),
+  // ゲーム内言語 (裏メニューで切り替える)。未保存 (null) のときはコンソールの言語に従う
+  language: z.enum(GAME_LANGUAGES).nullable().optional(),
 })
 
 export type OshikuraChainConfig = {
   difficulty: DifficultyLevel
   gameMode: GameMode
   commentSource: CommentSource
+  /** ゲーム内言語。null のときはコンソールの言語に従う */
+  language: GameLanguage | null
   /** タイムアタックの目標 (獲得秒数の合計) */
   targetSeconds: number
   initialSeconds: number
@@ -79,7 +84,8 @@ export type OshikuraChainConfig = {
 export const createConfigForDifficulty = (
   difficulty: DifficultyLevel,
   gameMode: GameMode = 'endurance',
-  commentSource: CommentSource = 'live'
+  commentSource: CommentSource = 'live',
+  language: GameLanguage | null = null
 ): OshikuraChainConfig => {
   const profile = DIFFICULTY_PROFILES[difficulty]
   return {
@@ -92,6 +98,7 @@ export const createConfigForDifficulty = (
     ...COMMON_CONFIG,
     gameMode,
     commentSource,
+    language,
     targetSeconds: TIME_ATTACK_TARGET_SECONDS,
   }
 }
@@ -150,9 +157,9 @@ export const parseConfig = (raw: unknown): { config: OshikuraChainConfig; error:
     const path = issue.path.join('.')
     return { config: createDefaultConfig(), error: path ? `${path}: ${issue.message}` : issue.message }
   }
-  const { difficulty, gameMode, commentSource } = result.data
+  const { difficulty, gameMode, commentSource, language } = result.data
   return {
-    config: createConfigForDifficulty(difficulty, gameMode, commentSource),
+    config: createConfigForDifficulty(difficulty, gameMode, commentSource, language ?? null),
     error: null,
   }
 }
@@ -166,6 +173,7 @@ export const sanitizeConfig = (draft: Partial<OshikuraChainConfig>): OshikuraCha
   return createConfigForDifficulty(
     difficulty,
     GAME_MODES.includes(draft.gameMode as GameMode) ? (draft.gameMode as GameMode) : 'endurance',
-    COMMENT_SOURCES.includes(draft.commentSource as CommentSource) ? (draft.commentSource as CommentSource) : 'live'
+    COMMENT_SOURCES.includes(draft.commentSource as CommentSource) ? (draft.commentSource as CommentSource) : 'live',
+    GAME_LANGUAGES.includes(draft.language as GameLanguage) ? (draft.language as GameLanguage) : null
   )
 }

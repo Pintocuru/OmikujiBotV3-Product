@@ -7,7 +7,7 @@
 
       <!-- WASD (W を上、A S D を下に並べる) -->
       <div class="mt-5 flex flex-col items-center gap-1" aria-hidden="true">
-        <kbd class="kbd kbd-lg">W</kbd>
+        <kbd class="kbd kbd-lg cursor-pointer" @click="emit('secret')">W</kbd>
         <div class="flex gap-1">
           <kbd class="kbd kbd-lg">A</kbd>
           <kbd class="kbd kbd-lg">S</kbd>
@@ -32,10 +32,10 @@
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import { ExternalLink } from '@lucide/vue'
   import { HOW_TO_PLAY_URL } from '../scripts/oshikuraChainConstants'
 
-  const emit = defineEmits<{ close: [] }>()
-  const { t } = useI18n()
+  const emit = defineEmits<{ close: []; secret: [] }>()
+  const { t } = useGameI18n()
 </script>

@@ -51,6 +51,7 @@
         @difficulty="configStore.setDifficulty"
         @gameMode="configStore.setGameMode"
         @commentSource="configStore.setCommentSource"
+        @language="setLanguage"
       />
 
       <!-- リザルト -->
@@ -75,11 +76,11 @@
   import OshikuraChainMenu from './components/OshikuraChainMenu.vue'
   import OshikuraChainResult from './components/OshikuraChainResult.vue'
   import OshikuraChainTopBar from './components/OshikuraChainTopBar.vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from './i18n'
   import { useOshikuraChain } from './composables/useOshikuraChain'
   import type { OshikuraChainStageSource } from './render/OshikuraChainStage'
 
-  const { t } = useI18n()
+  const { t } = useGameI18n()
   const {
     phase,
     showMenu,
@@ -102,6 +103,7 @@
     abort,
     toMenu,
     toggleMenu,
+    setLanguage,
     record,
     connectComments,
   } = useOshikuraChain()

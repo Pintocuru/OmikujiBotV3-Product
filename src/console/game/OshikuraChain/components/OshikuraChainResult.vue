@@ -59,7 +59,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import type { Contribution, GameState } from '../scripts/oshikuraChainEngine'
   import { formatClock } from '../scripts/oshikuraChainRecord'
@@ -73,7 +73,7 @@
     streamId: string
   }>()
   const emit = defineEmits<{ again: []; toMenu: []; retryRecord: [] }>()
-  const { t } = useI18n()
+  const { t } = useGameI18n()
 
   const MEDALS = ['🥇', '🥈', '🥉']
   const TOP_COUNT = 5

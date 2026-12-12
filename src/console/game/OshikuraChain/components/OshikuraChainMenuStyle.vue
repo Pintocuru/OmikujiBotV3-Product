@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import { Coffee, Flame, Sparkles } from '@lucide/vue'
   import { DIFFICULTY_PROFILES, type DifficultyLevel, type GameMode } from '../scripts/oshikuraChainConfig'
 
@@ -49,7 +49,7 @@
     gameMode: GameMode
   }>()
   const emit = defineEmits<{ select: [value: DifficultyLevel] }>()
-  const { t } = useI18n()
+  const { t } = useGameI18n()
 
   /** 配信スタイルの選択肢 (標準は 2「人気」) */
   const STYLE_OPTIONS = [

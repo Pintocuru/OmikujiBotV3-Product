@@ -7,13 +7,8 @@ import { deadAir as jaDeadAir } from './ja/deadAir'
 import { deadAir as enDeadAir } from './en/deadAir'
 
 export const productConsoleMessages = {
-  ja: { consoleViews: jaConsoleViews },
-  en: { consoleViews: enConsoleViews },
-} as const
-
-export const oshikuraChainConsoleMessages = {
-  ja: { oshikuraChain: jaOshikuraChain },
-  en: { oshikuraChain: enOshikuraChain },
+  ja: { consoleViews: jaConsoleViews, oshikuraChain: jaOshikuraChain },
+  en: { consoleViews: enConsoleViews, oshikuraChain: enOshikuraChain },
 } as const
 
 export const deadAirConsoleMessages = {

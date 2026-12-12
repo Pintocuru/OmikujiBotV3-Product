@@ -28,11 +28,11 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { useGameI18n } from '../i18n'
   import { getImagePath } from '@/common/AppEnv'
 
   const emit = defineEmits<{ openMenu: [] }>()
-  const { t } = useI18n()
+  const { t } = useGameI18n()
 
   // 実ファイル: packages/wip/OshikuraChain/images/title.webp
   // 実行時 URL: images/OshikuraChain/title.webp (四半期名は URL に含めない)
