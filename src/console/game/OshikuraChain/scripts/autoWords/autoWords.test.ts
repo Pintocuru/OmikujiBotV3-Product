@@ -10,6 +10,10 @@ import { ZH_CN_AUTO_WORD_STAGES } from './zh-CN'
 import { ZH_TW_AUTO_WORD_STAGES } from './zh-TW'
 import { ID_AUTO_WORD_STAGES } from './id'
 import { VI_AUTO_WORD_STAGES } from './vi'
+import { ES_AUTO_WORD_STAGES } from './es'
+import { PT_AUTO_WORD_STAGES } from './pt'
+import { FIL_AUTO_WORD_STAGES } from './fil'
+import { MS_AUTO_WORD_STAGES } from './ms'
 
 const stageWords = (index: number) => new Set(JA_AUTO_WORD_STAGES[index].words)
 
@@ -61,7 +65,7 @@ describe('pickAutoWord', () => {
   })
 })
 
-describe('EN / KO / ZH / TH / ID / VI_AUTO_WORD_STAGES', () => {
+describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS_AUTO_WORD_STAGES', () => {
   it.each([
     ['en', EN_AUTO_WORD_STAGES, 6],
     ['ko', KO_AUTO_WORD_STAGES, 5],
@@ -70,6 +74,10 @@ describe('EN / KO / ZH / TH / ID / VI_AUTO_WORD_STAGES', () => {
     ['th', TH_AUTO_WORD_STAGES, 6],
     ['id', ID_AUTO_WORD_STAGES, 6],
     ['vi', VI_AUTO_WORD_STAGES, 6],
+    ['es', ES_AUTO_WORD_STAGES, 6],
+    ['pt', PT_AUTO_WORD_STAGES, 6],
+    ['fil', FIL_AUTO_WORD_STAGES, 6],
+    ['ms', MS_AUTO_WORD_STAGES, 6],
   ] as const)('%s: 段階は 0 / 300 / 600 秒、各段階 30〜40 語、重複なし、文字数上限内', (locale, stages, maxLetters) => {
     expect(stages.map((s) => s.fromSeconds)).toEqual([0, 300, 600])
     for (const stage of stages) {

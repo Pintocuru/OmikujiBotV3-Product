@@ -2,7 +2,7 @@
 // ゲーム内言語 (コンソール全体の言語とは独立。裏メニューで切り替える)
 
 /** ゲームで選べる言語 */
-export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th', 'id', 'vi'] as const
+export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th', 'id', 'vi', 'es', 'pt', 'fil', 'ms'] as const
 export type GameLanguage = (typeof GAME_LANGUAGES)[number]
 
 /** 秘密のダイアログに出す言語名 (その言語自身の表記) */
@@ -15,6 +15,10 @@ export const GAME_LANGUAGE_LABELS: Record<GameLanguage, string> = {
   th: 'ไทย',
   id: 'Bahasa Indonesia',
   vi: 'Tiếng Việt',
+  es: 'Español',
+  pt: 'Português',
+  fil: 'Filipino',
+  ms: 'Bahasa Melayu',
 }
 
 /** 秘密のダイアログに出す国旗絵文字 */
@@ -27,6 +31,10 @@ export const GAME_LANGUAGE_FLAGS: Record<GameLanguage, string> = {
   th: '🇹🇭',
   id: '🇮🇩',
   vi: '🇻🇳',
+  es: '🇪🇸',
+  pt: '🇧🇷',
+  fil: '🇵🇭',
+  ms: '🇲🇾',
 }
 
 const ALIASES: Record<string, GameLanguage> = {
@@ -36,6 +44,7 @@ const ALIASES: Record<string, GameLanguage> = {
   'zh-hans': 'zh-CN',
   'zh-cn': 'zh-CN',
   zh: 'zh-CN',
+  tl: 'fil',
 }
 
 /** 任意の locale 文字列をゲーム内言語に寄せる。対応外は null */
