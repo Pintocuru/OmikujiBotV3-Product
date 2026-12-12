@@ -20,6 +20,11 @@ import { TR_BOSS_WORDS_ON_FIRE, TR_BOSS_WORDS_POPULAR } from './tr'
 import { RU_BOSS_WORDS_ON_FIRE, RU_BOSS_WORDS_POPULAR } from './ru'
 import { DE_BOSS_WORDS_ON_FIRE, DE_BOSS_WORDS_POPULAR } from './de'
 import { FR_BOSS_WORDS_ON_FIRE, FR_BOSS_WORDS_POPULAR } from './fr'
+import { UK_BOSS_WORDS_ON_FIRE, UK_BOSS_WORDS_POPULAR } from './uk'
+import { BN_BOSS_WORDS_ON_FIRE, BN_BOSS_WORDS_POPULAR } from './bn'
+import { UR_BOSS_WORDS_ON_FIRE, UR_BOSS_WORDS_POPULAR } from './ur'
+import { IT_BOSS_WORDS_ON_FIRE, IT_BOSS_WORDS_POPULAR } from './it'
+import { PL_BOSS_WORDS_ON_FIRE, PL_BOSS_WORDS_POPULAR } from './pl'
 
 /** 言語・配信スタイルごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly string[]>>> = {
@@ -94,6 +99,26 @@ const BOSS_WORD_POOLS: Record<string, Partial<Record<DifficultyLevel, readonly s
   fr: {
     2: FR_BOSS_WORDS_POPULAR,
     3: FR_BOSS_WORDS_ON_FIRE,
+  },
+  uk: {
+    2: UK_BOSS_WORDS_POPULAR,
+    3: UK_BOSS_WORDS_ON_FIRE,
+  },
+  bn: {
+    2: BN_BOSS_WORDS_POPULAR,
+    3: BN_BOSS_WORDS_ON_FIRE,
+  },
+  ur: {
+    2: UR_BOSS_WORDS_POPULAR,
+    3: UR_BOSS_WORDS_ON_FIRE,
+  },
+  it: {
+    2: IT_BOSS_WORDS_POPULAR,
+    3: IT_BOSS_WORDS_ON_FIRE,
+  },
+  pl: {
+    2: PL_BOSS_WORDS_POPULAR,
+    3: PL_BOSS_WORDS_ON_FIRE,
   },
 }
 

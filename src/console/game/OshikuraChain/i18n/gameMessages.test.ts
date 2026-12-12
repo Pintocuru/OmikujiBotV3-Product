@@ -47,7 +47,7 @@ describe('ゲーム内言語の切替', () => {
   it('初期言語: 保存済み > コンソール locale > ja。別名は正規化する', () => {
     expect(resolveInitialGameLanguage('ko', 'en')).toBe('ko')
     expect(resolveInitialGameLanguage(null, 'en')).toBe('en')
-    expect(resolveInitialGameLanguage(null, 'it')).toBe('ja')
+    expect(resolveInitialGameLanguage(null, 'sv')).toBe('ja')
     expect(resolveInitialGameLanguage('zh-Hant', 'ja')).toBe('zh-TW')
     expect(resolveInitialGameLanguage('zh-Hans', 'ja')).toBe('zh-CN')
     expect(resolveInitialGameLanguage('random', 'en')).toBe('random')
