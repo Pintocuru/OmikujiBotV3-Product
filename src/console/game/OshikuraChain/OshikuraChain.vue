@@ -1,10 +1,7 @@
 <!-- products/src/console/game/OshikuraChain/OshikuraChain.vue -->
 <!-- おしくらチェイン: コメントのアイコンや文字を WASD で盤面の外へ押し出し、連鎖で残り時間を増やす -->
 <template>
-  <div
-    class="flex h-screen flex-col bg-neutral text-neutral-content"
-    :class="{ 'low-time-frame': lowTimeWarning }"
-  >
+  <div class="flex h-screen flex-col bg-neutral text-neutral-content" :class="{ 'low-time-frame': lowTimeWarning }">
     <OshikuraChainTopBar
       :phase="phase"
       :state="state"
@@ -19,35 +16,28 @@
     <main class="relative min-h-0 grow">
       <OshikuraChainField :source="stageSource" />
 
-      <div
-        v-if="showLowTimeBanner"
-        class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
-      >
+      <div v-if="showLowTimeBanner" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
         <span class="text-5xl font-black text-error drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           {{ t('oshikuraChain.lowTimeWarning') }}
         </span>
       </div>
 
-      <div
-        v-if="countdown !== null"
-        class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-      >
+      <div v-if="countdown !== null" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
         <span class="text-8xl font-black text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
           {{ countdown === 0 ? t('oshikuraChain.go') : countdown }}
         </span>
       </div>
 
-      <div
-        v-if="showBossRushBanner"
-        class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
-      >
+      <div v-if="showBossRushBanner" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
         <span class="text-5xl font-black text-warning drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           {{ t('oshikuraChain.bossRush') }}
         </span>
       </div>
 
+      <!-- タイトル画面 -->
       <OshikuraChainTitle v-if="phase === 'idle' && !showMenu" @openMenu="showMenu = true" />
 
+      <!-- メニュー -->
       <OshikuraChainMenu
         v-if="phase === 'idle' && showMenu"
         :draft="configStore.draft"
@@ -64,6 +54,7 @@
         @commentSource="configStore.setCommentSource"
       />
 
+      <!-- リザルト -->
       <OshikuraChainResult
         v-if="phase === 'over' && state"
         :state="state"
