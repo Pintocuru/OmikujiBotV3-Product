@@ -5,9 +5,9 @@
     <div class="relative w-xs bg-white rounded-lg shadow-lg border border-[#e8d5c4] overflow-hidden">
       <!-- コンテンツ -->
       <div class="relative p-4 flex flex-col gap-4">
-        <!-- タイトル -->
-        <div v-if="label" class="flex items-center gap-2 border-b border-[#e8d5c4] pb-3">
-          <span class="font-serif text-xl font-medium text-[#8b6b55] tracking-wide">{{ label }}</span>
+        <!-- ヘッダー(文字は使わず、花の飾り) -->
+        <div class="flex items-center justify-center border-b border-[#e8d5c4] pb-3" aria-hidden="true">
+          <Flower2 class="text-[#8b6b55]" :size="22" />
         </div>
 
         <!-- 運勢タイトル（slot0） -->
@@ -48,11 +48,11 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { Flower2 } from '@lucide/vue'
   import { BotMessageBubbleType } from '@/types/generator'
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
-    label: string
   }>()
 
   const current = computed(() => props.messages[0])

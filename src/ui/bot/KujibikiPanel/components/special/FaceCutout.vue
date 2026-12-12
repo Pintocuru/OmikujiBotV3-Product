@@ -31,7 +31,6 @@
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
-    label: string
     character?: ShownCharacter | null
     iconSize?: number
   }>()

@@ -6,9 +6,9 @@
       <BigBangEarth />
 
       <!-- ヘッダー -->
-      <div v-if="label" class="relative z-10 flex w-full items-center gap-2">
+      <div class="relative z-10 flex w-full items-center gap-2" aria-hidden="true">
         <div class="h-px flex-1 bg-linear-to-r from-transparent to-cyan-200/80" />
-        <span class="whitespace-nowrap font-serif text-lg tracking-[0.2em] text-cyan-100">{{ label }}</span>
+        <Orbit class="text-cyan-100" :size="18" />
         <div class="h-px flex-1 bg-linear-to-l from-transparent to-cyan-200/80" />
       </div>
 
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { Orbit } from '@lucide/vue'
   import type { BotMessageBubbleType } from '@/types/generator'
   import BigBangSpace from './BigBangSpace.vue'
   import BigBangEarth from './BigBangEarth.vue'
@@ -50,7 +51,6 @@
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
-    label: string
   }>()
 
   const current = computed(() => props.messages[0])
