@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest'
 import { createRng } from '../rng'
 import { pickAutoWord } from './index'
+import { EN_AUTO_WORD_STAGES } from './en'
 import { JA_AUTO_WORD_STAGES } from './ja'
+import { KO_AUTO_WORD_STAGES } from './ko'
 
 const stageWords = (index: number) => new Set(JA_AUTO_WORD_STAGES[index].words)
 
@@ -50,6 +52,29 @@ describe('pickAutoWord', () => {
   it('該当言語がなければ ja に落とす', () => {
     const rng = createRng(3)
     const all = new Set(JA_AUTO_WORD_STAGES.flatMap((s) => s.words))
-    for (let i = 0; i < 100; i++) expect(all.has(pickAutoWord(600, 'en', rng))).toBe(true)
+    for (let i = 0; i < 100; i++) expect(all.has(pickAutoWord(600, 'fr', rng))).toBe(true)
+  })
+})
+
+describe('EN / KO_AUTO_WORD_STAGES', () => {
+  it.each([
+    ['en', EN_AUTO_WORD_STAGES, 6],
+    ['ko', KO_AUTO_WORD_STAGES, 5],
+  ] as const)('%s: 段階は 0 / 300 / 600 秒、各段階 30〜40 語、重複なし、文字数上限内', (locale, stages, maxLetters) => {
+    expect(stages.map((s) => s.fromSeconds)).toEqual([0, 300, 600])
+    for (const stage of stages) {
+      expect(stage.words.length).toBeGreaterThanOrEqual(30)
+      expect(stage.words.length).toBeLessThanOrEqual(40)
+    }
+    const all = stages.flatMap((s) => s.words)
+    expect(new Set(all).size).toBe(all.length)
+    for (const word of all) {
+      const letters = Array.from(word).filter((ch) => /[\p{L}\p{N}]/u.test(ch))
+      expect(letters.length, word).toBeLessThanOrEqual(maxLetters)
+      expect(letters.length, word).toBeGreaterThan(0)
+    }
+    const rng = createRng(4)
+    const set = new Set(all)
+    for (let i = 0; i < 100; i++) expect(set.has(pickAutoWord(600, locale, rng))).toBe(true)
   })
 })
