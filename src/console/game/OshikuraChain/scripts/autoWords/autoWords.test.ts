@@ -14,6 +14,8 @@ import { ES_AUTO_WORD_STAGES } from './es'
 import { PT_AUTO_WORD_STAGES } from './pt'
 import { FIL_AUTO_WORD_STAGES } from './fil'
 import { MS_AUTO_WORD_STAGES } from './ms'
+import { AR_AUTO_WORD_STAGES } from './ar'
+import { pickBossWord } from '../bossWords'
 
 const stageWords = (index: number) => new Set(JA_AUTO_WORD_STAGES[index].words)
 
@@ -65,7 +67,7 @@ describe('pickAutoWord', () => {
   })
 })
 
-describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS_AUTO_WORD_STAGES', () => {
+describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS / AR_AUTO_WORD_STAGES', () => {
   it.each([
     ['en', EN_AUTO_WORD_STAGES, 6],
     ['ko', KO_AUTO_WORD_STAGES, 5],
@@ -78,6 +80,7 @@ describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS_AUTO_WORD_STAGES', ()
     ['pt', PT_AUTO_WORD_STAGES, 6],
     ['fil', FIL_AUTO_WORD_STAGES, 6],
     ['ms', MS_AUTO_WORD_STAGES, 6],
+    ['ar', AR_AUTO_WORD_STAGES, 6],
   ] as const)('%s: 段階は 0 / 300 / 600 秒、各段階 30〜40 語、重複なし、文字数上限内', (locale, stages, maxLetters) => {
     expect(stages.map((s) => s.fromSeconds)).toEqual([0, 300, 600])
     for (const stage of stages) {
@@ -94,5 +97,34 @@ describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS_AUTO_WORD_STAGES', ()
     const rng = createRng(4)
     const set = new Set(all)
     for (let i = 0; i < 100; i++) expect(set.has(pickAutoWord(600, locale, rng))).toBe(true)
+  })
+})
+
+describe('超ランダム (random)', () => {
+  it('autoWords: 複数言語の語が出る', () => {
+    const rng = createRng(5)
+    const ja = new Set(JA_AUTO_WORD_STAGES.flatMap((s) => s.words))
+    const en = new Set(EN_AUTO_WORD_STAGES.flatMap((s) => s.words))
+    const ar = new Set(AR_AUTO_WORD_STAGES.flatMap((s) => s.words))
+    let jaCount = 0
+    let enCount = 0
+    let arCount = 0
+    for (let i = 0; i < 2000; i++) {
+      const word = pickAutoWord(600, 'random', rng)
+      if (ja.has(word)) jaCount++
+      if (en.has(word)) enCount++
+      if (ar.has(word)) arCount++
+    }
+    expect(jaCount).toBeGreaterThan(0)
+    expect(enCount).toBeGreaterThan(0)
+    expect(arCount).toBeGreaterThan(0)
+  })
+
+  it('bossWords: 複数言語の語が出る', () => {
+    const rng = createRng(6)
+    const words = new Set<string>()
+    for (let i = 0; i < 500; i++) words.add(pickBossWord(2, 'random', rng))
+    // 1 言語分は 20 語なので、それを超えれば複数言語から出ている
+    expect(words.size).toBeGreaterThan(20)
   })
 })

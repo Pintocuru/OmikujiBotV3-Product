@@ -2,7 +2,7 @@
 // ゲーム内言語 (コンソール全体の言語とは独立。裏メニューで切り替える)
 
 /** ゲームで選べる言語 */
-export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th', 'id', 'vi', 'es', 'pt', 'fil', 'ms'] as const
+export const GAME_LANGUAGES = ['ja', 'en', 'ko', 'zh-TW', 'zh-CN', 'th', 'id', 'vi', 'es', 'pt', 'fil', 'ms', 'ar'] as const
 export type GameLanguage = (typeof GAME_LANGUAGES)[number]
 
 /** 秘密のダイアログに出す言語名 (その言語自身の表記) */
@@ -19,6 +19,7 @@ export const GAME_LANGUAGE_LABELS: Record<GameLanguage, string> = {
   pt: 'Português',
   fil: 'Filipino',
   ms: 'Bahasa Melayu',
+  ar: 'العربية',
 }
 
 /** 秘密のダイアログに出す国旗絵文字 */
@@ -35,6 +36,7 @@ export const GAME_LANGUAGE_FLAGS: Record<GameLanguage, string> = {
   pt: '🇧🇷',
   fil: '🇵🇭',
   ms: '🇲🇾',
+  ar: '🇸🇦',
 }
 
 const ALIASES: Record<string, GameLanguage> = {
@@ -56,3 +58,14 @@ export const normalizeGameLanguage = (value: unknown): GameLanguage | null => {
   if (exact) return exact
   return ALIASES[lower] ?? ALIASES[lower.split('-')[0]] ?? null
 }
+
+/** 超ランダム: UI 文言は直前の言語のまま、落ちてくる言葉だけ全言語からランダムに選ぶ */
+export const RANDOM_LANGUAGE = 'random' as const
+
+/** 裏メニューで選べるもの (言語 + 超ランダム) */
+export const GAME_LANGUAGE_SELECTIONS = [...GAME_LANGUAGES, RANDOM_LANGUAGE] as const
+export type GameLanguageSelection = (typeof GAME_LANGUAGE_SELECTIONS)[number]
+
+/** 任意の値を言語選択に寄せる。対応外は null */
+export const normalizeGameLanguageSelection = (value: unknown): GameLanguageSelection | null =>
+  value === RANDOM_LANGUAGE ? RANDOM_LANGUAGE : normalizeGameLanguage(value)

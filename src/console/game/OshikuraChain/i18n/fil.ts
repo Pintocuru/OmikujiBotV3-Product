@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Tulak Chain',
   startMenuLabel: 'Buksan ang start menu',
   fallbackTitle: 'Tulak Chain',
+  languageRandom: 'Random',
   bar: {
     openHint: 'I-click para buksan ang menu',
     timeLeft: 'Natitirang oras',

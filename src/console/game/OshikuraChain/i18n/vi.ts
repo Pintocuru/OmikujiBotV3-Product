@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Chuỗi Đẩy',
   startMenuLabel: 'Mở menu bắt đầu',
   fallbackTitle: 'Chuỗi Đẩy',
+  languageRandom: 'Ngẫu nhiên',
   bar: {
     openHint: 'Nhấp để mở menu',
     timeLeft: 'Thời gian còn lại',

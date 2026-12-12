@@ -2,7 +2,7 @@
 // おしくらチェインの配信スタイル (難易度) 設定 (サーバーに保存する。ゲーム内の調整値は段階から導出する)
 import { z } from 'zod'
 import { TIME_ATTACK_TARGET_SECONDS } from './oshikuraChainConstants'
-import { GAME_LANGUAGES, type GameLanguage } from './gameLanguage'
+import { GAME_LANGUAGE_SELECTIONS, type GameLanguageSelection } from './gameLanguage'
 
 export const DIFFICULTY_LEVELS = [1, 2, 3] as const
 export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
@@ -61,7 +61,7 @@ export const OshikuraChainConfigSchema = z.object({
   gameMode: z.enum(GAME_MODES).default('endurance'),
   commentSource: z.enum(COMMENT_SOURCES).default('live'),
   // ゲーム内言語 (裏メニューで切り替える)。未保存 (null) のときはコンソールの言語に従う
-  language: z.enum(GAME_LANGUAGES).nullable().optional(),
+  language: z.enum(GAME_LANGUAGE_SELECTIONS).nullable().optional(),
 })
 
 export type OshikuraChainConfig = {
@@ -69,7 +69,7 @@ export type OshikuraChainConfig = {
   gameMode: GameMode
   commentSource: CommentSource
   /** ゲーム内言語。null のときはコンソールの言語に従う */
-  language: GameLanguage | null
+  language: GameLanguageSelection | null
   /** タイムアタックの目標 (獲得秒数の合計) */
   targetSeconds: number
   initialSeconds: number
@@ -85,7 +85,7 @@ export const createConfigForDifficulty = (
   difficulty: DifficultyLevel,
   gameMode: GameMode = 'endurance',
   commentSource: CommentSource = 'live',
-  language: GameLanguage | null = null
+  language: GameLanguageSelection | null = null
 ): OshikuraChainConfig => {
   const profile = DIFFICULTY_PROFILES[difficulty]
   return {
@@ -174,6 +174,8 @@ export const sanitizeConfig = (draft: Partial<OshikuraChainConfig>): OshikuraCha
     difficulty,
     GAME_MODES.includes(draft.gameMode as GameMode) ? (draft.gameMode as GameMode) : 'endurance',
     COMMENT_SOURCES.includes(draft.commentSource as CommentSource) ? (draft.commentSource as CommentSource) : 'live',
-    GAME_LANGUAGES.includes(draft.language as GameLanguage) ? (draft.language as GameLanguage) : null
+    GAME_LANGUAGE_SELECTIONS.includes(draft.language as GameLanguageSelection)
+      ? (draft.language as GameLanguageSelection)
+      : null
   )
 }

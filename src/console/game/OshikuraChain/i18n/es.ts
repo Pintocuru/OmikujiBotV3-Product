@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Cadena de Empujes',
   startMenuLabel: 'Abrir el menú de inicio',
   fallbackTitle: 'Cadena de Empujes',
+  languageRandom: 'Aleatorio',
   bar: {
     openHint: 'Haz clic para abrir el menú',
     timeLeft: 'Tiempo restante',

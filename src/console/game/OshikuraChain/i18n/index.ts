@@ -3,7 +3,13 @@
 // (コンソールの locale を書き換えると他の画面まで変わってしまうため、ゲーム内で閉じる)
 import { ref, type Ref } from 'vue'
 import { createI18n } from 'vue-i18n'
-import { normalizeGameLanguage, type GameLanguage } from '../scripts/gameLanguage'
+import {
+  normalizeGameLanguage,
+  normalizeGameLanguageSelection,
+  RANDOM_LANGUAGE,
+  type GameLanguage,
+  type GameLanguageSelection,
+} from '../scripts/gameLanguage'
 import { oshikuraChain as ja } from './ja'
 import { oshikuraChain as en } from './en'
 import { oshikuraChain as ko } from './ko'
@@ -16,6 +22,7 @@ import { oshikuraChain as es } from './es'
 import { oshikuraChain as pt } from './pt'
 import { oshikuraChain as fil } from './fil'
 import { oshikuraChain as ms } from './ms'
+import { oshikuraChain as ar } from './ar'
 
 export const gameMessages = {
   ja: { oshikuraChain: ja },
@@ -30,6 +37,7 @@ export const gameMessages = {
   pt: { oshikuraChain: pt },
   fil: { oshikuraChain: fil },
   ms: { oshikuraChain: ms },
+  ar: { oshikuraChain: ar },
 } as const
 
 const i18n = createI18n<false>({
@@ -39,19 +47,27 @@ const i18n = createI18n<false>({
   messages: gameMessages,
 })
 
-/** 現在のゲーム内言語。t() の再描画トリガーも兼ねる */
+/** 現在のゲーム内言語 (UI 文言用)。t() の再描画トリガーも兼ねる */
 export const gameLocale: Ref<GameLanguage> = ref('ja')
 
-export const setGameLanguage = (language: GameLanguage) => {
-  gameLocale.value = language
-  i18n.global.locale.value = language
+/** 現在の言語選択 (超ランダムを含む)。落ちてくる言葉のプール選択に使う */
+export const gameLanguageSelection: Ref<GameLanguageSelection> = ref('ja')
+
+export const setGameLanguage = (selection: GameLanguageSelection) => {
+  gameLanguageSelection.value = selection
+  // 超ランダムでは UI 文言は直前の言語のままにする
+  if (selection !== RANDOM_LANGUAGE) {
+    gameLocale.value = selection
+    i18n.global.locale.value = selection
+  }
 }
 
-/** 初期言語を決める。保存済みの言語があればそれ、なければコンソール locale、それも対応外なら ja */
+/** 初期言語を決める。保存済みの選択があればそれ、なければコンソール locale、それも対応外なら ja */
 export const resolveInitialGameLanguage = (
   saved: unknown,
   consoleLocale: unknown
-): GameLanguage => normalizeGameLanguage(saved) ?? normalizeGameLanguage(consoleLocale) ?? 'ja'
+): GameLanguageSelection =>
+  normalizeGameLanguageSelection(saved) ?? normalizeGameLanguage(consoleLocale) ?? 'ja'
 
 type NamedValues = Record<string, string | number>
 
@@ -64,5 +80,5 @@ export const useGameI18n = () => {
     void gameLocale.value
     return named ? i18n.global.t(key, named) : i18n.global.t(key)
   }
-  return { t, locale: gameLocale }
+  return { t, locale: gameLocale, selection: gameLanguageSelection }
 }

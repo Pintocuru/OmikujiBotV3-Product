@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Rantai Tolak',
   startMenuLabel: 'Buka menu mula',
   fallbackTitle: 'Rantai Tolak',
+  languageRandom: 'Rawak',
   bar: {
     openHint: 'Klik untuk membuka menu',
     timeLeft: 'Masa berbaki',

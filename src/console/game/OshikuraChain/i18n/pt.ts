@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Cadeia de Empurrões',
   startMenuLabel: 'Abrir o menu inicial',
   fallbackTitle: 'Cadeia de Empurrões',
+  languageRandom: 'Aleatório',
   bar: {
     openHint: 'Clique para abrir o menu',
     timeLeft: 'Tempo restante',

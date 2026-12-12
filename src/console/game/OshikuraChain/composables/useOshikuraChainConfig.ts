@@ -14,7 +14,7 @@ import {
   type OshikuraChainConfig,
 } from '../scripts/oshikuraChainConfig'
 import { CONFIG_GAME_KEY } from '../scripts/oshikuraChainConstants'
-import type { GameLanguage } from '../scripts/gameLanguage'
+import type { GameLanguageSelection } from '../scripts/gameLanguage'
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
@@ -70,7 +70,7 @@ export function useOshikuraChainConfig() {
   const setCommentSource = (commentSource: CommentSource) => {
     draft.commentSource = commentSource
   }
-  const setLanguage = (language: GameLanguage) => {
+  const setLanguage = (language: GameLanguageSelection) => {
     draft.language = language
   }
   return {
