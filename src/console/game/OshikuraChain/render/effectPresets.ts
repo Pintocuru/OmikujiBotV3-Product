@@ -1,7 +1,12 @@
 // products/src/console/game/OshikuraChain/render/effectPresets.ts
 // 演出のプリセット。イベント (OshikuraChainEvent) に対して「何を、どれくらい派手に出すか」だけを決める。
 // 描画の実体 (Excalibur) は EffectHost の向こう側にあり、ここは Excalibur を知らない
-import { BIG_CHAIN_MIN } from '../scripts/oshikuraChainConstants'
+import {
+  BIG_CHAIN_MIN,
+  BOSS_NOTE_DURATION_SECONDS,
+  BOSS_NOTE_VOLUME,
+  BOSS_SCALE_FREQUENCIES,
+} from '../scripts/oshikuraChainConstants'
 import type { OshikuraChainEvent } from '../scripts/oshikuraChainEngine'
 import { formatGain } from '../scripts/oshikuraChainRecord'
 import type { SoundKey } from './stageSounds'
@@ -16,6 +21,8 @@ export interface EffectHost {
   play(key: SoundKey): void
   /** 音階の音を鳴らす (素材なし。周波数 Hz と、鳴らすまでの待ち秒。音が出せない環境では、何もしない) */
   playNote(frequency: number, delaySeconds: number): void
+  /** ブラウザの音を 1 つ鳴らす (素材なし。ボスラッシュの階音用) */
+  playTone(options: { frequency: number; durationSeconds: number; volume: number }): void
   /** 文字を浮かび上がらせる (座標は盤面の px。待ち時間のあいだは見えない) */
   popup(options: PopupOptions): void
   /** 盤面の大きさ (px) */
@@ -348,4 +355,23 @@ export const playMultiplierReset = (
 /** ゲームオーバー: 耐久で残り時間が 0 になったときだけ、失敗の音を鳴らす (タイムアタックのクリアでは鳴らさない) */
 export const playGameOver = (host: EffectHost, event: Extract<OshikuraChainEvent, { type: 'gameOver' }>): void => {
   host.play(event.cleared ? 'timeAttackClear' : 'gameOver')
+}
+
+/** ボスラッシュ発動: ファンファーレ (中央の文字は Vue 側で出す) */
+export const playBossRushStart = (host: EffectHost): void => {
+  host.play('bossRush')
+  host.shake(4, 300)
+}
+
+/**
+ * ボスラッシュのことばが降った: 波の中の順番で階音 (ドレミ…) を鳴らす。
+ * 危険語の音は、波の最初に含まれていたときだけ 1 回鳴らす (階音と重ならないように)
+ */
+export const playBossWordDrop = (
+  host: EffectHost,
+  event: Extract<OshikuraChainEvent, { type: 'bossWordDrop' }>
+): void => {
+  const frequency = BOSS_SCALE_FREQUENCIES[Math.min(event.index, BOSS_SCALE_FREQUENCIES.length - 1)]
+  host.playTone({ frequency, durationSeconds: BOSS_NOTE_DURATION_SECONDS, volume: BOSS_NOTE_VOLUME })
+  if (event.firstDangerInWave) host.play('dangerDrop')
 }

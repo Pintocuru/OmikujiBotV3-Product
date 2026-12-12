@@ -1,6 +1,6 @@
 // products/src/console/game/OshikuraChain/scripts/autoComment.test.ts
 import { describe, expect, it } from 'vitest'
-import { collectAutoSpawns } from './autoComment'
+import { autoWordCountAt, collectAutoSpawns } from './autoComment'
 import type { SpawnRequest } from './oshikuraChainEngine'
 
 const make = (atSeconds: number): SpawnRequest => ({
@@ -33,5 +33,31 @@ describe('collectAutoSpawns', () => {
 
   it('間隔が 0 以下なら作らない', () => {
     expect(collectAutoSpawns(5, 100, 0, make)).toEqual({ spawns: [], nextAt: 5 })
+  })
+
+  it('1 回で複数件 (ことばだけの追加) を作れる', () => {
+    const result = collectAutoSpawns(5, 5, 5, (atSeconds) => [make(atSeconds), { ...make(atSeconds), wordsOnly: true }])
+    expect(result.spawns).toHaveLength(2)
+    expect(result.spawns[1].wordsOnly).toBe(true)
+  })
+})
+
+describe('autoWordCountAt', () => {
+  it('まったりは常に 1 語', () => {
+    expect(autoWordCountAt(1, 0)).toBe(1)
+    expect(autoWordCountAt(1, 3600)).toBe(1)
+  })
+
+  it('人気は 180 秒で 2 語、360 秒で 3 語', () => {
+    expect(autoWordCountAt(2, 179)).toBe(1)
+    expect(autoWordCountAt(2, 180)).toBe(2)
+    expect(autoWordCountAt(2, 359)).toBe(2)
+    expect(autoWordCountAt(2, 360)).toBe(3)
+  })
+
+  it('炎上は 60 秒で 2 語、180 秒で 3 語', () => {
+    expect(autoWordCountAt(3, 59)).toBe(1)
+    expect(autoWordCountAt(3, 60)).toBe(2)
+    expect(autoWordCountAt(3, 180)).toBe(3)
   })
 })

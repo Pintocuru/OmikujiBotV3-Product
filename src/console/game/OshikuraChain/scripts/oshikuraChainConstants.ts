@@ -59,6 +59,10 @@ export const WORD_CHARS_PER_ITEM = 5
 export const WORD_MAX_PER_COMMENT = 5
 /** 同時に盤面にある「ことば」の上限。超えたら、古いものから (爆発させずに) 消す */
 export const WORD_MAX = 30
+/** 横並びのアンカーになる窓 (秒)。この時間以内に降ったことばの左右隣に、確率で降る */
+export const WORD_CLUSTER_WINDOW_SECONDS = 3
+/** 横並びの確率 (配信スタイル別。仮。炎上はことばが嫌がらせに徹するので 0) */
+export const WORD_CLUSTER_CHANCE: Record<number, number> = { 1: 0.75, 2: 0.75, 3: 0 }
 /** 「ことば」が爆発するまでの最初の持ち時間 (秒)。この範囲でランダム */
 export const WORD_SECONDS_MIN = 8
 export const WORD_SECONDS_MAX = 15
@@ -108,3 +112,67 @@ export const PLAYER_USER_NAME = '配信者'
 
 /** 設定をサーバーに保存するときの gameKey (ConsoleViewKey と同じ) */
 export const CONFIG_GAME_KEY = 'oshikuraChain'
+
+// ---- 残り時間の警告 (耐久のみ) ----
+/** 残り時間がこれ以下になったら警告を始める (秒) */
+export const LOW_TIME_WARNING_SECONDS = 60
+/** 警告中、残り時間がこれを超えたら止める (秒。境目でばたつかないよう差を持たせる) */
+export const LOW_TIME_RELEASE_SECONDS = 70
+/** 「残り1分！」の表示時間 (秒) */
+export const LOW_TIME_BANNER_SECONDS = 2
+/** 警告ビープの間隔 (秒) と音 (ブラウザの音。控えめにする) */
+export const LOW_TIME_BEEP_INTERVAL_SECONDS = 1
+export const LOW_TIME_BEEP_FREQUENCY = 880
+export const LOW_TIME_BEEP_DURATION_SECONDS = 0.12
+export const LOW_TIME_BEEP_VOLUME = 0.15
+
+// ---- オートモードのワード数 (時間とともに増える。仮の表) ----
+/**
+ * 配信スタイル別に、開始からの経過秒 (fromSeconds) 以降に、5 秒ごとに降ることばの数。
+ * アイコンは増やさない (得点源のため)。ことばは爆発のリスクでもある
+ */
+export const AUTO_WORD_COUNTS: Record<number, readonly { fromSeconds: number; count: number }[]> = {
+  1: [{ fromSeconds: 0, count: 1 }],
+  2: [
+    { fromSeconds: 0, count: 1 },
+    { fromSeconds: 180, count: 2 },
+    { fromSeconds: 360, count: 3 },
+  ],
+  3: [
+    { fromSeconds: 0, count: 1 },
+    { fromSeconds: 60, count: 2 },
+    { fromSeconds: 180, count: 3 },
+  ],
+}
+
+// ---- ボスラッシュ (ボスアタック。まったりでは発動しない) ----
+/** 1 回目の発動時刻 (開始からの秒) と、それ以降の間隔 (仮) */
+export const BOSS_ATTACK_FIRST_SECONDS = 60
+export const BOSS_ATTACK_INTERVAL_SECONDS = 120
+/** 波の数、1 波の語数、語の間隔、次の波までの間隔 (仮) */
+export const BOSS_WAVE_COUNT = 4
+export const BOSS_WAVE_WORDS_MIN = 5
+export const BOSS_WAVE_WORDS_MAX = 8
+export const BOSS_WORD_INTERVAL_SECONDS = 0.25
+export const BOSS_WAVE_GAP_SECONDS = 1.0
+/** 階音 (ハ長調、波の中の i 番目の語)。playTone で鳴らす */
+export const BOSS_SCALE_FREQUENCIES = [523, 587, 659, 698, 784, 880, 988, 1047] as const
+export const BOSS_NOTE_DURATION_SECONDS = 0.15
+export const BOSS_NOTE_VOLUME = 0.2
+/** 「ボスラッシュ発動！」の表示時間 (秒) */
+export const BOSS_RUSH_BANNER_SECONDS = 2
+
+/** ボスラッシュの配信スタイル別の設定 (仮)。まったり (1) は null */
+export type BossAttackProfile = {
+  /** ボーナス語の確率 (人気はチャンス) */
+  bonusRate: number
+  /** 危険語の確率 (炎上は嫌がらせ) */
+  dangerRate: number
+  /** その波で降った語の左右隣に降る確率 (人気は横に長く並ぶ。炎上はランダム) */
+  clusterChance: number
+}
+export const BOSS_ATTACK_PROFILES: Record<number, BossAttackProfile | null> = {
+  1: null,
+  2: { bonusRate: 0.15, dangerRate: 0, clusterChance: 0.75 },
+  3: { bonusRate: 0, dangerRate: 0.2, clusterChance: 0 },
+}

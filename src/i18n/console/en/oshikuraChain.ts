@@ -28,6 +28,7 @@ export const oshikuraChain = {
     pushHint: 'Bump into comments to push them out.',
     start: 'Start ({style} · approx. {minutes} min)',
     difficulty: 'Stream style',
+    recommended: 'Recommended!',
     styles: { 1: 'Chill', 2: 'Popular', 3: 'On Fire' },
     estimate: 'Approx. game length: {minutes} min',
     difficultyHint: 'Estimate does not account for multiplier resets on first-time commenters',
@@ -68,6 +69,8 @@ export const oshikuraChain = {
     static: 'Icon',
     boss: 'Giant',
   },
+  lowTimeWarning: '1 minute left!',
+  bossRush: 'Boss Rush!',
   result: {
     title: 'Game Over',
     survived: 'Survival Time',

@@ -3,20 +3,67 @@
 import { Sound } from 'excalibur'
 import { getSoundPath } from '@/common/AppEnv'
 import { resolveAsset } from '@/common/sounds'
-import { MAX_CONCURRENT_PER_SOUND, SOUND_FILES, type SoundKey } from './stageSounds'
+import { MAX_CONCURRENT_PER_SOUND, SOUND_FILES, SOUND_MIN_INTERVAL_SECONDS, type SoundKey } from './stageSounds'
+
+/** ブラウザの音 (Web Audio) の AudioContext。素材の効果音とは別に、1 つを使い回す */
+let sharedAudio: AudioContext | null = null
+
+const audioContext = (): AudioContext => {
+  sharedAudio ??= new AudioContext()
+  if (sharedAudio.state === 'suspended') void sharedAudio.resume()
+  return sharedAudio
+}
+
+/** ゲーム開始の操作 (クリック) のときに呼ぶ。ブラウザの自動再生制限を解く */
+export const resumeToneAudio = (): void => {
+  try {
+    audioContext()
+  } catch {
+    // 音が出せなくても、ゲームは動く
+  }
+}
+
+/**
+ * ブラウザの音を 1 つ鳴らす (素材なし)。残り時間の警告ビープと、ボスラッシュの階音で使う。
+ * 頭と終わりに短いフェードを付けて、プチ音を防ぐ。音が出せない環境では、鳴らないだけでゲームは動く
+ */
+export const playTone = (options: {
+  frequency: number
+  durationSeconds: number
+  volume: number
+  type?: OscillatorType
+  delaySeconds?: number
+}): void => {
+  try {
+    const audio = audioContext()
+    const start = audio.currentTime + Math.max(0, options.delaySeconds ?? 0)
+    const oscillator = audio.createOscillator()
+    const gain = audio.createGain()
+    oscillator.type = options.type ?? 'sine'
+    oscillator.frequency.value = options.frequency
+    gain.gain.setValueAtTime(0.0001, start)
+    gain.gain.exponentialRampToValueAtTime(Math.max(options.volume, 0.0002), start + 0.01)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + options.durationSeconds)
+    oscillator.connect(gain).connect(audio.destination)
+    oscillator.start(start)
+    oscillator.stop(start + options.durationSeconds + 0.02)
+  } catch {
+    // 音が出せなくても、ゲームは動く
+  }
+}
 
 export class OshikuraChainAudio {
   /** 読み込めた効果音 (素材がないものは null。一度だけ試して、再試行しない) */
   private readonly sounds = new Map<SoundKey, Sound | null>()
-  private audio: AudioContext | null = null
+  /** 音ごとに最後に鳴らした時刻 (performance.now のミリ秒。最小間隔の判定用) */
+  private readonly lastPlayedAt = new Map<SoundKey, number>()
 
   constructor() {
     this.loadSounds()
   }
 
   dispose(): void {
-    void this.audio?.close().catch(() => undefined)
-    this.audio = null
+    // AudioContext は playTone と共通で使い回すので、ここでは閉じない
   }
 
   private loadSounds(): void {
@@ -36,6 +83,12 @@ export class OshikuraChainAudio {
   }
 
   play(key: SoundKey): void {
+    const minInterval = SOUND_MIN_INTERVAL_SECONDS[key]
+    if (minInterval !== undefined) {
+      const now = performance.now()
+      if (now - (this.lastPlayedAt.get(key) ?? -Infinity) < minInterval * 1000) return
+      this.lastPlayedAt.set(key, now)
+    }
     const sound = this.sounds.get(key)
     if (sound) {
       void sound.play({ volume: SOUND_FILES[key].volume })
@@ -48,8 +101,7 @@ export class OshikuraChainAudio {
   /** 爆発の代わりの音: 低く落ちていく音と、短いノイズ (素材なし) */
   private playBlastFallback(): void {
     try {
-      const audio = (this.audio ??= new AudioContext())
-      if (audio.state === 'suspended') void audio.resume()
+      const audio = audioContext()
       const now = audio.currentTime
       const length = 0.5
       const noise = audio.createBuffer(1, Math.floor(audio.sampleRate * length), audio.sampleRate)
@@ -82,25 +134,8 @@ export class OshikuraChainAudio {
     }
   }
 
-  /** 音階の音 (素材なし。三角波を、短く鳴らす)。音が出せない環境では、鳴らないだけでゲームは動く */
+  /** 音階の音 (素材なし。三角波を、短く鳴らす)。共通の playTone に寄せる */
   playNote(frequency: number, delaySeconds: number): void {
-    try {
-      const audio = (this.audio ??= new AudioContext())
-      if (audio.state === 'suspended') void audio.resume()
-      const start = audio.currentTime + Math.max(0, delaySeconds)
-      const length = 0.28
-      const oscillator = audio.createOscillator()
-      const gain = audio.createGain()
-      oscillator.type = 'triangle'
-      oscillator.frequency.value = frequency
-      gain.gain.setValueAtTime(0.0001, start)
-      gain.gain.exponentialRampToValueAtTime(0.22, start + 0.01)
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + length)
-      oscillator.connect(gain).connect(audio.destination)
-      oscillator.start(start)
-      oscillator.stop(start + length + 0.02)
-    } catch {
-      // 音が出せなくても、ゲームは動く
-    }
+    playTone({ frequency, durationSeconds: 0.28, volume: 0.22, type: 'triangle', delaySeconds })
   }
 }

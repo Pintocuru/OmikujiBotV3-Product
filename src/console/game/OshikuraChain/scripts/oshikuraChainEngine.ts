@@ -19,6 +19,13 @@ import {
   GIANT_SCORE_MULTIPLIER,
   MULTIPLIER_RESET_NOTICE_ABOVE,
   WORD_LIFE_CAP_SECONDS,
+  BOSS_ATTACK_FIRST_SECONDS,
+  BOSS_ATTACK_INTERVAL_SECONDS,
+  BOSS_WAVE_COUNT,
+  BOSS_WAVE_GAP_SECONDS,
+  BOSS_WORD_INTERVAL_SECONDS,
+  WORD_CLUSTER_CHANCE,
+  WORD_CLUSTER_WINDOW_SECONDS,
   WORD_MAX,
   WORD_MAX_PER_COMMENT,
   WORD_MOVE_BONUS_SECONDS,
@@ -29,6 +36,9 @@ import type { GameMode, OshikuraChainConfig } from './oshikuraChainConfig'
 import { NO_INPUT, type HeroInput } from './heroInput'
 import { getGiantIconTraits, getParticipantIconTraits, type ParticipantIconTraits } from './participantIconTraits'
 import { giftCoolAmountOf, giftProtectSecondsOf } from './oshikuraChainGift'
+import { bossProfileOf, bossWaveLifeSeconds, bossWaveWordCount, nextBossAttackAt } from './bossAttack'
+import { pickBossWord } from './bossWords'
+import { pickWordCell, type Cell } from './wordPlacement'
 import { splitWords } from './wordSplit'
 import type { Rng } from './rng'
 
@@ -87,7 +97,12 @@ export type Word = {
   protected?: boolean
   /** ボーナス語が押されて安定したか (安定したボーナス語は爆発しない。ギフトの保護とは別の印で、保護の期限では解けない) */
   stable?: boolean
+  /** 由来。ボスラッシュのことばは 'boss' (投稿者はいない。貢献度・記録に含めない) */
+  source?: 'boss'
 }
+
+/** ボスラッシュのことばの予約 userId (実在の視聴者と混ざらない値) */
+export const BOSS_USER_ID = 'oshikura-boss'
 
 /** 押し出せるもの (アイコン・ことば) */
 type Body = ParticipantIcon | Word
@@ -134,6 +149,26 @@ export type GameState = {
   wordProtectUntil: number
   /** 残り時間に足した秒数の合計 (上限で切られた分は含まない)。タイムアタックでは、獲得した秒数の合計 (目標との比較に使う) */
   gainedSeconds: number
+  /** 直近に降ったことば (横並びのアンカー用。窓の外に出たら捨てる) */
+  recentWordDrops: { id: number; atSeconds: number }[]
+  /** 次のボスラッシュの発動時刻 (開始からの秒。まったりでは Infinity) */
+  nextBossAttackAt: number
+  /** 進行中のボスラッシュ (発動していないときは null) */
+  bossAttack: {
+    /** いまの波 (0 始まり) */
+    wave: number
+    /** この波の語数と、降らせた数 (空きがなく捨てた語も数える) */
+    totalWords: number
+    droppedWords: number
+    /** 次の語を降らせる時刻 (開始からの秒) */
+    nextDropAt: number
+    /** この波の全語の生存時間 (同じ長さ。爆発は降った順にずれる) */
+    lifeSeconds: number
+    /** この波で降った語の id (横並びのアンカー用) */
+    wordIds: number[]
+    /** この波で危険語の音をもう鳴らしたか (波に 1 回だけ) */
+    dangerSoundPlayed: boolean
+  } | null
   /** 押し出したアイコン / ことばの数 / 上限などで無視したコメントの数 */
   removedCount: number
   removedWordCount: number
@@ -158,6 +193,8 @@ export type SpawnRequest = {
   comment?: string
   /** ギフトの金額。指定があれば、ワードを保護し、倍率を下げる (ギフトでなければ省略) */
   giftPrice?: number
+  /** ことばだけを降らせる (アイコン・初見・ギフト・倍率の処理をしない)。オートモードの追加ワード用 */
+  wordsOnly?: boolean
 }
 
 /**
@@ -197,6 +234,32 @@ export type OshikuraChainEvent =
       col: number
       row: number
       kind: WordKind
+    }
+  | {
+      /** ボスラッシュが発動した (中央表示と効果音用) */
+      type: 'bossRushStart'
+    }
+  | {
+      /** ボスラッシュのことばが降った (階音と危険語の音用。空きがなく捨てた語では出ない) */
+      type: 'bossWordDrop'
+      id: number
+      col: number
+      row: number
+      kind: WordKind
+      /** 波の番号 (0 始まり) と、波の中の順番 (0 始まり。階音の音階) */
+      wave: number
+      index: number
+      /** 降った時刻 (開始からの秒) */
+      atSeconds: number
+      /** この波で最初の危険語か (危険語の音は波に 1 回だけ) */
+      firstDangerInWave: boolean
+    }
+  | {
+      /** ボーナス語が初めて押されて「安定」した (効果音用。1 語につき 1 回だけ) */
+      type: 'bonusStable'
+      id: number
+      col: number
+      row: number
     }
   | {
       /** 「ことば」が押し出されて、盤面の外へ出た */
@@ -289,6 +352,9 @@ export const createGame = (config: OshikuraChainConfig, grid: GridSize = DEFAULT
   nextGiantAt: GIANT_INTERVAL_SECONDS,
   wordProtectUntil: 0,
   gainedSeconds: 0,
+  recentWordDrops: [],
+  nextBossAttackAt: bossProfileOf(config.difficulty) ? BOSS_ATTACK_FIRST_SECONDS : Infinity,
+  bossAttack: null,
   removedCount: 0,
   removedWordCount: 0,
   ignoredCount: 0,
@@ -336,6 +402,8 @@ const cloneState = (s: GameState): GameState => ({
   hero: { ...s.hero },
   icons: s.icons.map((n) => ({ ...n })),
   words: s.words.map((w) => ({ ...w })),
+  recentWordDrops: s.recentWordDrops.map((d) => ({ ...d })),
+  bossAttack: s.bossAttack ? { ...s.bossAttack, wordIds: [...s.bossAttack.wordIds] } : null,
   contributions: Object.fromEntries(Object.entries(s.contributions).map(([id, c]) => [id, { ...c }])),
 })
 
@@ -349,12 +417,11 @@ const contributionOf = (s: GameState, userId: string, userName: string, profileI
 // ---- 出現 ----
 
 /** 空いているマスをランダムに 1 つ選ぶ。size が 2 以上なら、その一辺ぶんが丸ごと空いている左上のマス */
-const pickFreeCell = (
+const freeCellsOf = (
   s: GameState,
-  rng: Rng,
   size = 1,
   accept: (col: number, row: number) => boolean = () => true
-): { col: number; row: number } | null => {
+): Cell[] => {
   const occupied = new Set<number>()
   occupied.add(s.hero.row * s.grid.cols + s.hero.col)
   for (const n of s.icons) {
@@ -370,18 +437,128 @@ const pickFreeCell = (
     }
     return true
   }
-  const free: { col: number; row: number }[] = []
+  const free: Cell[] = []
   for (let row = 0; row + size <= s.grid.rows; row++) {
     for (let col = 0; col + size <= s.grid.cols; col++) {
       if (isFree(col, row) && accept(col, row)) free.push({ col, row })
     }
   }
+  return free
+}
+
+const pickFreeCell = (
+  s: GameState,
+  rng: Rng,
+  size = 1,
+  accept: (col: number, row: number) => boolean = () => true
+): Cell | null => {
+  const free = freeCellsOf(s, size, accept)
   return free.length ? free[Math.floor(rng() * free.length)] : null
+}
+
+/**
+ * ことばの種類を乱数 1 回で決める (危険 → ボーナスの順に確率を割り当てる)。
+ * 通常は経過で確率が 0 になる形、ボスラッシュはスタイル別の専用確率を渡す
+ */
+const pickWordKind = (rng: Rng, bonusRate: number, dangerRate: number): WordKind => {
+  const roll = rng()
+  if (roll < dangerRate) return 'danger'
+  if (roll < dangerRate + bonusRate) return 'bonus'
+  return 'normal'
+}
+
+// ---- ボスラッシュ ----
+
+/** 波の準備: 語数と生存時間を引き、最初の語の時刻を決める */
+const startBossWave = (s: GameState, wave: number, firstDropAt: number, rng: Rng): void => {
+  s.bossAttack = {
+    wave,
+    totalWords: bossWaveWordCount(rng),
+    droppedWords: 0,
+    nextDropAt: firstDropAt,
+    lifeSeconds: bossWaveLifeSeconds(rng),
+    wordIds: [],
+    dangerSoundPlayed: false,
+  }
+}
+
+/**
+ * ボスラッシュの進行。発動時刻が来たら始め、波のことばを BOSS_WORD_INTERVAL_SECONDS 間隔で降らせる。
+ * 波のワードは WORD_MAX を超えてよい (古いことばを消さない)。空きマスがないときだけ、その語を捨てる
+ */
+const bossAttackStep = (
+  s: GameState,
+  config: OshikuraChainConfig,
+  rng: Rng,
+  events: OshikuraChainEvent[],
+  locale: string
+): void => {
+  const profile = bossProfileOf(config.difficulty)
+  if (!profile) return
+  if (!s.bossAttack) {
+    if (s.elapsed < s.nextBossAttackAt) return
+    events.push({ type: 'bossRushStart' })
+    startBossWave(s, 0, s.elapsed, rng)
+  }
+  const attack = s.bossAttack
+  if (!attack || s.elapsed < attack.nextDropAt - 1e-9) return
+
+  const index = attack.droppedWords
+  const anchors = attack.wordIds
+    .map((id) => s.words.find((w) => w.id === id))
+    .filter((w): w is Word => w !== undefined)
+    .map((w) => ({ col: w.col, row: w.row }))
+  const cell = pickWordCell(freeCellsOf(s), anchors, profile.clusterChance, rng)
+  if (cell) {
+    const id = s.nextId++
+    const kind = pickWordKind(rng, profile.bonusRate, profile.dangerRate)
+    const firstDangerInWave = kind === 'danger' && !attack.dangerSoundPlayed
+    if (firstDangerInWave) attack.dangerSoundPlayed = true
+    s.words.push({
+      id,
+      kind,
+      source: 'boss',
+      userId: BOSS_USER_ID,
+      userName: '',
+      profileImage: '',
+      text: pickBossWord(config.difficulty, locale, rng),
+      col: cell.col,
+      row: cell.row,
+      prevCol: cell.col,
+      prevRow: cell.row,
+      movedAt: s.elapsed,
+      expiresAt: s.elapsed + attack.lifeSeconds,
+      protected: s.elapsed < s.wordProtectUntil ? true : undefined,
+    })
+    attack.wordIds.push(id)
+    s.recentWordDrops.push({ id, atSeconds: s.elapsed })
+    events.push({
+      type: 'bossWordDrop',
+      id,
+      col: cell.col,
+      row: cell.row,
+      kind,
+      wave: attack.wave,
+      index,
+      atSeconds: s.elapsed,
+      firstDangerInWave,
+    })
+  }
+  attack.droppedWords++
+  if (attack.droppedWords < attack.totalWords) {
+    attack.nextDropAt = s.elapsed + BOSS_WORD_INTERVAL_SECONDS
+  } else if (attack.wave + 1 < BOSS_WAVE_COUNT) {
+    startBossWave(s, attack.wave + 1, s.elapsed + BOSS_WAVE_GAP_SECONDS, rng)
+  } else {
+    s.bossAttack = null
+    s.nextBossAttackAt = nextBossAttackAt(s.nextBossAttackAt, s.elapsed, BOSS_ATTACK_INTERVAL_SECONDS)
+  }
 }
 
 /** コメントの文字を、言葉の切れ目で分けた「ことば」にして降らせる (最大 WORD_MAX_PER_COMMENT 個)。空きマスがなければ、そこで止める */
 const dropWords = (
   s: GameState,
+  config: OshikuraChainConfig,
   request: SpawnRequest,
   rng: Rng,
   events: OshikuraChainEvent[],
@@ -393,19 +570,23 @@ const dropWords = (
   for (const text of texts) {
     // 上限を超えるときは、古いものから消す
     while (s.words.length >= WORD_MAX) s.words.shift()
-    const cell = pickFreeCell(s, rng)
+    // 横並び: 窓以内に降って、いまも盤面にいることばをアンカーにする (配信・オート共通)
+    s.recentWordDrops = s.recentWordDrops.filter((d) => s.elapsed - d.atSeconds <= WORD_CLUSTER_WINDOW_SECONDS)
+    const anchors = s.recentWordDrops
+      .map((d) => s.words.find((w) => w.id === d.id))
+      .filter((w): w is Word => w !== undefined)
+      .map((w) => ({ col: w.col, row: w.row }))
+    const cell = pickWordCell(freeCellsOf(s), anchors, WORD_CLUSTER_CHANCE[config.difficulty] ?? 0, rng)
     if (!cell) return
     const id = s.nextId++
     const lifeSeconds = WORD_SECONDS_MIN + rng() * (WORD_SECONDS_MAX - WORD_SECONDS_MIN) // 最初の持ち時間
     // 種類は降るときに乱数で決める (コメントの内容・オートの語には依存しない)。
     // 経過が FROM_SECONDS に達してから、その確率で出る
-    const roll = rng()
-    const kind: WordKind =
-      s.elapsed >= DANGER_FROM_SECONDS && roll < DANGER_RATE
-        ? 'danger'
-        : s.elapsed >= BONUS_FROM_SECONDS && roll < (s.elapsed >= DANGER_FROM_SECONDS ? DANGER_RATE + BONUS_RATE : BONUS_RATE)
-          ? 'bonus'
-          : 'normal'
+    const kind = pickWordKind(
+      rng,
+      s.elapsed >= BONUS_FROM_SECONDS ? BONUS_RATE : 0,
+      s.elapsed >= DANGER_FROM_SECONDS ? DANGER_RATE : 0
+    )
     s.words.push({
       id,
       kind,
@@ -421,6 +602,7 @@ const dropWords = (
       expiresAt: s.elapsed + lifeSeconds,
       protected: isProtected ? true : undefined,
     })
+    s.recentWordDrops.push({ id, atSeconds: s.elapsed })
     events.push({ type: 'wordSpawn', id, col: cell.col, row: cell.row, kind })
   }
 }
@@ -433,6 +615,10 @@ const spawnOne = (
   events: OshikuraChainEvent[],
   locale: string
 ): void => {
+  if (request.wordsOnly) {
+    dropWords(s, config, request, rng, events, locale)
+    return
+  }
   // 初見コメントによる倍率リセットは、設定で無効にできる
   if (config.resetMultiplierOnFirst && request.isFirst) {
     if (multiplierOf(s.elapsed, s.multiplierResetAt, config) > MULTIPLIER_RESET_NOTICE_ABOVE) {
@@ -474,7 +660,7 @@ const spawnOne = (
     })
   }
   // コメントの文字数に応じて、「ことば」も降ってくる (アイコンが上限で出なくても降る)
-  dropWords(s, request, rng, events, locale)
+  dropWords(s, config, request, rng, events, locale)
   // 2 分経過するごとに、その後最初に出現するユーザーを巨大化する
   const canSpawn = s.icons.length < config.maxIcons
   const isGiantDue = request.atSeconds >= s.nextGiantAt
@@ -537,7 +723,10 @@ const awardScore = (
   if (config.gameMode !== 'timeAttack') s.timeLeft += applied
   s.gainedSeconds += applied
   s.chainTotal += seconds
-  contributionOf(s, body.userId, body.userName, body.profileImage).seconds += seconds
+  // ボスラッシュのことばは、貢献度・記録に含めない (実在の視聴者に混ぜない)
+  if (!(isWord(body) && body.source === 'boss')) {
+    contributionOf(s, body.userId, body.userName, body.profileImage).seconds += seconds
+  }
   events.push({
     type: 'score',
     source: isWord(body) ? 'word' : 'icon',
@@ -654,7 +843,10 @@ const pushChain = (
     // 盤面の外へ押し出されたもの (得点) は移動ではないので、ここには来ない
     if (isWord(n)) {
       // ボーナス語は初めて押されたとき (移動したとき) に安定し、爆発しなくなる
-      if (n.kind === 'bonus') n.stable = true
+      if (n.kind === 'bonus' && !n.stable) {
+        n.stable = true
+        events.push({ type: 'bonusStable', id: n.id, col: n.col, row: n.row })
+      }
       n.expiresAt += WORD_MOVE_BONUS_SECONDS
       if (!n.protected && !n.stable) n.expiresAt = Math.min(n.expiresAt, s.elapsed + WORD_LIFE_CAP_SECONDS)
     }
@@ -737,8 +929,18 @@ const explodeWords = (s: GameState, config: OshikuraChainConfig, events: Oshikur
 
 // ---- 1 刻み ----
 
-const stepOnce = (s: GameState, config: OshikuraChainConfig, input: HeroInput, events: OshikuraChainEvent[]): void => {
+const stepOnce = (
+  s: GameState,
+  config: OshikuraChainConfig,
+  input: HeroInput,
+  events: OshikuraChainEvent[],
+  rng: Rng,
+  locale: string
+): void => {
   const dt = STEP_SECONDS
+
+  // ボスラッシュ: 時刻が来たら発動し、波のことばを間隔どおりに降らせる (モード・コメントの源によらない)
+  bossAttackStep(s, config, rng, events, locale)
 
   // 主人公: 向きのマスが空いていれば動く。アイコン・ことばがいれば、連鎖して 1 マス押し出す
   const hero = s.hero
@@ -853,7 +1055,7 @@ export const advance = (
     const stepEnd = s.elapsed + STEP_SECONDS
     while (next < queue.length && queue[next].atSeconds <= stepEnd + 1e-9)
       spawnOne(s, config, queue[next++], rng, events, locale)
-    stepOnce(s, config, input, events)
+    stepOnce(s, config, input, events, rng, locale)
     steps++
   }
 

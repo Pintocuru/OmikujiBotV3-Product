@@ -12,6 +12,9 @@ export type SoundKey =
   | 'gameOver'
   | 'timeAttackClear'
   | 'gift'
+  | 'bonusStable'
+  | 'dangerDrop'
+  | 'bossRush'
 
 /** sounds/ からの相対フォルダ */
 export type SoundFolder = 'core' | 'core_more'
@@ -37,6 +40,20 @@ export const SOUND_FILES: Record<SoundKey, { file: string; volume: number }> = {
   timeAttackClear: { file: 'applause.mp3', volume: 0.8 },
   /** ギフトを受け取った */
   gift: { file: 'cash.mp3', volume: 0.8 },
+  /** ボーナス語が安定した (素材は暫定。依頼者が選び直す) */
+  bonusStable: { file: 'twinkle.mp3', volume: 0.7 },
+  /** 危険語が降ってきた */
+  dangerDrop: { file: 'cancel.mp3', volume: 0.7 },
+  /** ボスラッシュ発動 (素材は暫定) */
+  bossRush: { file: 'fanfare.mp3', volume: 0.8 },
+}
+
+/**
+ * 同じ音の最小の間隔 (秒)。ここにない音は制限しない。
+ * 危険語はコメントが一気に来たりボスラッシュで連続したりするので、0.5 秒に 1 回までにする
+ */
+export const SOUND_MIN_INTERVAL_SECONDS: Partial<Record<SoundKey, number>> = {
+  dangerDrop: 0.5,
 }
 
 /** 同じ音を同時に鳴らせる数 (コメントが一気に届いたとき、音が重なって割れないようにする) */
