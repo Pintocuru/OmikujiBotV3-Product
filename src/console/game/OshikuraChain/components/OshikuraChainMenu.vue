@@ -120,8 +120,29 @@
         </div>
       </section>
 
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-        <button type="button" class="btn btn-primary" @click="emit('start')">
+      <div v-if="showLiveWarning" class="alert alert-warning mt-5 flex-col items-stretch gap-3 py-3">
+        <p class="text-sm font-semibold">
+          {{
+            commentStatus === 'connecting'
+              ? t('oshikuraChain.menu.liveWarningConnecting')
+              : t('oshikuraChain.menu.liveWarningError')
+          }}
+        </p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" class="btn btn-primary btn-sm" @click="emit('startWithAuto')">
+            {{ t('oshikuraChain.menu.startWithAuto') }}
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" @click="emit('start')">
+            {{ t('oshikuraChain.menu.startAnyway') }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="liveWarningRequested = false">
+            {{ t('oshikuraChain.menu.cancelStart') }}
+          </button>
+        </div>
+      </div>
+
+      <div v-else class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" class="btn btn-primary" @click="onStart">
           {{
             draft.gameMode === 'timeAttack'
               ? t('oshikuraChain.menu.startTimeAttack', { difficulty: draft.difficulty })
@@ -143,8 +164,9 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import type { CommentStatus } from '../composables/useOshikuraChain'
   import {
     COMMENT_SOURCES,
     DIFFICULTY_PROFILES,
@@ -156,14 +178,16 @@
   } from '../scripts/oshikuraChainConfig'
   import { AUTO_COMMENT_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
 
-  defineProps<{
+  const props = defineProps<{
     draft: OshikuraChainConfig
     online: boolean
+    commentStatus: CommentStatus
     loadError: string
     saveError: string
   }>()
   const emit = defineEmits<{
     start: []
+    startWithAuto: []
     close: []
     resetConfig: []
     difficulty: [value: DifficultyLevel]
@@ -174,4 +198,16 @@
 
   const showConfig = ref(false)
   const { t } = useI18n()
+
+  // 配信モードでコメントを受信できていない (接続中を含む) まま始めると、ことばが降らない。開始時に警告して、オートを案内する
+  const liveWarningRequested = ref(false)
+  const needsLiveWarning = computed(
+    () => props.draft.commentSource === 'live' && props.commentStatus !== 'ready'
+  )
+  const showLiveWarning = computed(() => liveWarningRequested.value && needsLiveWarning.value)
+
+  const onStart = () => {
+    if (needsLiveWarning.value) liveWarningRequested.value = true
+    else emit('start')
+  }
 </script>

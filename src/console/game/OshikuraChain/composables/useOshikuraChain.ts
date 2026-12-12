@@ -1,11 +1,13 @@
 // products/src/console/game/OshikuraChain/composables/useOshikuraChain.ts
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
-import { createMockUserPool, pickTestComment, type MockUserPool } from '@/common/MockUser'
+import { createMockUserPool, type MockUserPool } from '@/common/MockUser'
+import { pickAutoWord } from '../scripts/autoWords'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
@@ -61,6 +63,7 @@ const isTyping = (target: EventTarget | null) =>
  *   耐久: 貢献度 (実コメントのときだけ) + 生存時間 / タイムアタック: クリアしたときだけ、クリアタイム (やめたときは記録しない)
  */
 export function useOshikuraChain() {
+  const { locale } = useI18n()
   const configStore = useOshikuraChainConfig()
 
   const phase = ref<OshikuraChainPhase>('idle')
@@ -117,7 +120,7 @@ export function useOshikuraChain() {
       userName: user.userName,
       profileImage: getAvatarUrl(user.userName),
       isFirst: false,
-      comment: pickTestComment('all'),
+      comment: pickAutoWord(atSeconds, locale.value, rng),
     }
   }
 
@@ -131,7 +134,16 @@ export function useOshikuraChain() {
       nextAutoAt = due.nextAt
       if (due.spawns.length) pendingSpawns = [...pendingSpawns, ...due.spawns]
     }
-    const result = advance(current, config, gameClock, resolveInput(heldCodes), pendingSpawns, rng)
+    const result = advance(
+      current,
+      config,
+      gameClock,
+      resolveInput(heldCodes),
+      pendingSpawns,
+      rng,
+      undefined,
+      locale.value
+    )
     pendingSpawns = result.pending
     if (result.events.length) eventQueue = [...eventQueue, ...result.events].slice(-MAX_QUEUED_EVENTS)
     if (result.state === current) return
@@ -173,6 +185,12 @@ export function useOshikuraChain() {
     phase.value = 'running'
     showMenu.value = false
     startDriver()
+  }
+
+  /** コメントを受信できていないときの警告から、オートに切り替えて始める */
+  const startWithAuto = async () => {
+    configStore.setCommentSource('auto')
+    await start()
   }
 
   const finish = () => {
@@ -336,6 +354,7 @@ export function useOshikuraChain() {
     getClock,
     drainEvents,
     start,
+    startWithAuto,
     abort,
     toMenu,
     toggleMenu,

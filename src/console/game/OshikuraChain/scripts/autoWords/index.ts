@@ -1,0 +1,32 @@
+// products/src/console/game/OshikuraChain/scripts/autoWords/index.ts
+// オートモード専用ワードの選択。言語ごとのプールを持ち、該当言語がなければ ja に落とす
+import type { Rng } from '../rng'
+import { JA_AUTO_WORD_STAGES, type AutoWordStage } from './ja'
+
+/** 言語ごとのワードプール。言語を足すときは、ここに 1 行追加する */
+const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
+  ja: JA_AUTO_WORD_STAGES,
+}
+
+const FALLBACK_LOCALE = 'ja'
+
+/** 段階の重み (段階の順)。新しい段階の語が出やすいよう、後ろほど重くする */
+export const AUTO_WORD_STAGE_WEIGHTS = [1, 2, 3] as const
+
+const stageWeight = (stageIndex: number): number =>
+  AUTO_WORD_STAGE_WEIGHTS[Math.min(stageIndex, AUTO_WORD_STAGE_WEIGHTS.length - 1)]
+
+/** 解放済みの段階の語から、重み付きで 1 語選ぶ */
+export const pickAutoWord = (elapsedSeconds: number, locale: string, rng: Rng): string => {
+  const stages = AUTO_WORD_POOLS[locale] ?? AUTO_WORD_POOLS[FALLBACK_LOCALE]
+  const unlocked = stages.filter((stage) => elapsedSeconds >= stage.fromSeconds)
+  const available = unlocked.length ? unlocked : stages.slice(0, 1)
+  const totalWeight = available.reduce((sum, stage, index) => sum + stageWeight(index) * stage.words.length, 0)
+  let roll = rng() * totalWeight
+  for (const [index, stage] of available.entries()) {
+    roll -= stageWeight(index) * stage.words.length
+    if (roll < 0) return stage.words[Math.floor(rng() * stage.words.length)]
+  }
+  const last = available[available.length - 1]
+  return last.words[Math.floor(rng() * last.words.length)]
+}

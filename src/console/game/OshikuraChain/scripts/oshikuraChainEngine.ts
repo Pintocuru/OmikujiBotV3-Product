@@ -10,8 +10,8 @@ import {
   PUSH_WAVE_DELAY_SECONDS,
   STEP_SECONDS,
   GIANT_INTERVAL_SECONDS,
+  GIANT_SCORE_MULTIPLIER,
   MULTIPLIER_RESET_NOTICE_ABOVE,
-  WORD_CHARS_PER_ITEM,
   WORD_MAX,
   WORD_MAX_PER_COMMENT,
   WORD_SECONDS_MAX,
@@ -21,6 +21,7 @@ import type { GameMode, OshikuraChainConfig } from './oshikuraChainConfig'
 import { NO_INPUT, type HeroInput } from './heroInput'
 import { getGiantIconTraits, getParticipantIconTraits, type ParticipantIconTraits } from './participantIconTraits'
 import { giftCoolAmountOf, giftProtectSecondsOf } from './oshikuraChainGift'
+import { splitWords } from './wordSplit'
 import type { Rng } from './rng'
 
 export type GridSize = { cols: number; rows: number }
@@ -358,13 +359,18 @@ const pickFreeCell = (
   return free.length ? free[Math.floor(rng() * free.length)] : null
 }
 
-/** コメントの文字を、5 文字ごとの「ことば」にして降らせる (最大 WORD_MAX_PER_COMMENT 個)。空きマスがなければ、そこで止める */
-const dropWords = (s: GameState, request: SpawnRequest, rng: Rng, events: OshikuraChainEvent[]): void => {
-  const chars = Array.from((request.comment ?? '').replace(/\s+/g, ''))
-  if (!chars.length) return
-  const count = Math.min(WORD_MAX_PER_COMMENT, Math.ceil(chars.length / WORD_CHARS_PER_ITEM))
+/** コメントの文字を、言葉の切れ目で分けた「ことば」にして降らせる (最大 WORD_MAX_PER_COMMENT 個)。空きマスがなければ、そこで止める */
+const dropWords = (
+  s: GameState,
+  request: SpawnRequest,
+  rng: Rng,
+  events: OshikuraChainEvent[],
+  locale: string
+): void => {
+  const texts = splitWords(request.comment ?? '', locale).slice(0, WORD_MAX_PER_COMMENT)
+  if (!texts.length) return
   const isProtected = s.elapsed < s.wordProtectUntil
-  for (let i = 0; i < count; i++) {
+  for (const text of texts) {
     // 上限を超えるときは、古いものから消す
     while (s.words.length >= WORD_MAX) s.words.shift()
     const cell = pickFreeCell(s, rng)
@@ -376,7 +382,7 @@ const dropWords = (s: GameState, request: SpawnRequest, rng: Rng, events: Oshiku
       userId: request.userId,
       userName: request.userName,
       profileImage: request.profileImage,
-      text: chars.slice(i * WORD_CHARS_PER_ITEM, (i + 1) * WORD_CHARS_PER_ITEM).join(''),
+      text,
       col: cell.col,
       row: cell.row,
       prevCol: cell.col,
@@ -395,7 +401,8 @@ const spawnOne = (
   config: OshikuraChainConfig,
   request: SpawnRequest,
   rng: Rng,
-  events: OshikuraChainEvent[]
+  events: OshikuraChainEvent[],
+  locale: string
 ): void => {
   // 初見コメントによる倍率リセットは、設定で無効にできる
   if (config.resetMultiplierOnFirst && request.isFirst) {
@@ -438,7 +445,7 @@ const spawnOne = (
     })
   }
   // コメントの文字数に応じて、「ことば」も降ってくる (アイコンが上限で出なくても降る)
-  dropWords(s, request, rng, events)
+  dropWords(s, request, rng, events, locale)
   // 2 分経過するごとに、その後最初に出現するユーザーを巨大化する
   const canSpawn = s.icons.length < config.maxIcons
   const isGiantDue = request.atSeconds >= s.nextGiantAt
@@ -490,7 +497,9 @@ const awardScore = (
 ): void => {
   s.chain++
   s.bestChain = Math.max(s.bestChain, s.chain)
-  const seconds = (isWord(body) ? config.wordSeconds : config.iconSeconds) * s.chain
+  // 巨大アイコン (kind: 'boss') は、獲得秒数だけ GIANT_SCORE_MULTIPLIER 倍にする (連鎖数は通常どおり +1)
+  const giantMultiplier = !isWord(body) && body.traits.kind === 'boss' ? GIANT_SCORE_MULTIPLIER : 1
+  const seconds = (isWord(body) ? config.wordSeconds : config.iconSeconds) * s.chain * giantMultiplier
   // 耐久: 残り時間に足す (上限あり)。タイムアタック: 残り時間はなく、獲得秒数を、そのまま合計する
   const applied =
     config.gameMode === 'timeAttack' ? seconds : Math.max(0, Math.min(seconds, config.maxSeconds - s.timeLeft))
@@ -755,7 +764,8 @@ export const advance = (
   input: HeroInput = NO_INPUT,
   spawns: readonly SpawnRequest[] = [],
   rng: Rng = Math.random,
-  maxSteps: number = MAX_STEPS_PER_ADVANCE
+  maxSteps: number = MAX_STEPS_PER_ADVANCE,
+  locale: string = 'ja'
 ): AdvanceResult => {
   if (state.over) return { state, pending: [], reachedStepLimit: false, events: [] }
   // 1 刻みも進まないなら、複製せずにそのまま返す (毎フレーム呼んでも軽い)
@@ -770,7 +780,7 @@ export const advance = (
   while (!s.over && s.elapsed + STEP_SECONDS <= untilSeconds + 1e-9 && steps < maxSteps) {
     const stepEnd = s.elapsed + STEP_SECONDS
     while (next < queue.length && queue[next].atSeconds <= stepEnd + 1e-9)
-      spawnOne(s, config, queue[next++], rng, events)
+      spawnOne(s, config, queue[next++], rng, events, locale)
     stepOnce(s, config, input, events)
     steps++
   }

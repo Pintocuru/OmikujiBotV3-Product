@@ -51,6 +51,12 @@ export const oshikuraChain = {
     resetMultiplierOnFirst: 'Reset heat multiplier for first-time commenters',
     resetMultiplierHint:
       'When enabled, the multiplier returns to ×1 when a first-time commenter arrives (the engine cools down). The game may last longer than estimated.',
+    liveWarningError:
+      'Comments are not being received, so no words will fall. Check the OneComme connection, or start in Auto mode.',
+    liveWarningConnecting: 'Connecting to comments. No words will fall until the connection is ready.',
+    startWithAuto: 'Start in Auto',
+    startAnyway: 'Start anyway',
+    cancelStart: 'Cancel',
     configLoadError: 'Could not load settings (starting with defaults): {message}',
     configSaveError: 'Could not save settings: {message}',
     offline: 'Cannot connect to the server. Settings will not be saved and results cannot be recorded',
