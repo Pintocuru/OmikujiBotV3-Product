@@ -21,7 +21,16 @@ export const drawWord = (ctx: CanvasRenderingContext2D, word: Word, leftSeconds:
   ctx.beginPath()
   ctx.roundRect(offset, offset, size, size, 8)
   ctx.fill()
+  // 色だけに頼らない区別: 危険語は破線、ボーナス語は二重線 (安定・保護の金色が優先)
+  if (!isProtected && word.kind === 'danger') ctx.setLineDash([7, 5])
   ctx.stroke()
+  ctx.setLineDash([])
+  if (!isProtected && word.kind === 'bonus') {
+    ctx.lineWidth = 1.5
+    ctx.beginPath()
+    ctx.roundRect(offset + 4, offset + 4, size - 8, size - 8, 6)
+    ctx.stroke()
+  }
   const chars = Array.from(word.text)
   const lines =
     chars.length <= 3

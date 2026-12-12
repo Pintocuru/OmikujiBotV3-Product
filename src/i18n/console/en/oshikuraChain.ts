@@ -28,7 +28,7 @@ export const oshikuraChain = {
     pushHint: 'Bump into comments to push them out.',
     start: 'Start ({style} · approx. {minutes} min)',
     difficulty: 'Stream style',
-    styles: { 1: 'Chill stream', 2: 'Regular stream', 3: 'Serious stream' },
+    styles: { 1: 'Chill', 2: 'Popular', 3: 'On Fire' },
     estimate: 'Approx. game length: {minutes} min',
     difficultyHint: 'Estimate does not account for multiplier resets on first-time commenters',
     difficultyHintTimeAttack: 'Stream style changes the seconds gained from icons and words',

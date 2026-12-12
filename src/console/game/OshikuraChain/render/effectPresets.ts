@@ -158,7 +158,8 @@ export const playWordGone = (host: EffectHost, at: { x: number; y: number; size:
 }
 
 /** ことばの爆発: 橙の大きな爆発と、強い画面揺れ、爆発の音 (explosion.mp3 とは別)。巻き込まれたことばは、白い破片になる。
- * 減った秒数があれば「-◯秒」を赤く出し (得点の +◯秒 と色を変える)、2 つ以上巻き込んだら「N連鎖」を添える */
+ * 減った秒数があれば「-◯秒」を橙色で出し (得点の +◯秒 と色を変える)、巻き込みがあれば「N爆破！」を添える
+ * (N は爆発したワード自体も含めた数。爆発 + 巻き込み 1 個なら 2 爆破) */
 export const playWordBlast = (
   host: EffectHost,
   at: { x: number; y: number; size: number },
@@ -187,11 +188,11 @@ export const playWordBlast = (
       x: at.x,
       y: at.y - 10,
       text:
-        penalty.victimCount >= 2
-          ? `-${formatGain(penalty.penaltySeconds)}秒 ${penalty.victimCount}連鎖`
+        penalty.victimCount >= 1
+          ? `-${formatGain(penalty.penaltySeconds)}秒 ${penalty.victimCount + 1}爆破！`
           : `-${formatGain(penalty.penaltySeconds)}秒`,
-      size: 22 + Math.min(penalty.victimCount, 8) * 2,
-      color: '#ff5252',
+      size: 22 + Math.min(penalty.victimCount + 1, 8) * 2,
+      color: '#ff7043',
       delayMs: 0,
       lifeMs: 1100,
       rise: 40,

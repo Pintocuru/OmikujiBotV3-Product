@@ -10,9 +10,9 @@ const finishedState = (seconds: number): GameState =>
 
 describe('formatDifficultyLabel', () => {
   it('プリセットの配信スタイルの呼び名を出す', () => {
-    expect(formatDifficultyLabel(createConfigForDifficulty(1))).toBe('まったり配信')
-    expect(formatDifficultyLabel(createConfigForDifficulty(2))).toBe('通常配信')
-    expect(formatDifficultyLabel(createConfigForDifficulty(3))).toBe('ガチ配信')
+    expect(formatDifficultyLabel(createConfigForDifficulty(1))).toBe('まったり')
+    expect(formatDifficultyLabel(createConfigForDifficulty(2))).toBe('人気')
+    expect(formatDifficultyLabel(createConfigForDifficulty(3))).toBe('炎上')
   })
 
   it('旧 5 段階の保存値 4・5 は 3 に丸めて読む', () => {
@@ -27,14 +27,14 @@ describe('formatDifficultyLabel', () => {
   })
 
   it('初見コメントの倍率リセットの有無は配信スタイルの判定に含めない', () => {
-    expect(formatDifficultyLabel(createConfigForDifficulty(3, false))).toBe('ガチ配信')
+    expect(formatDifficultyLabel(createConfigForDifficulty(3, false))).toBe('炎上')
   })
 })
 
 describe('buildSurvivalLog', () => {
   it('item に生存時間と配信スタイルを入れる', () => {
     const log = buildSurvivalLog(finishedState(754), 'run-1', createConfigForDifficulty(3), 1000)
-    expect(log.item).toBe('12分34秒 / ガチ配信')
+    expect(log.item).toBe('12分34秒 / 炎上')
     expect(log.score).toBe(754)
     expect(log.id).toBe('run-1:player')
     expect(log.createdAt).toBe(1000)
@@ -43,7 +43,7 @@ describe('buildSurvivalLog', () => {
   it('配信スタイルが違えば item が違う文字列になる', () => {
     const easy = buildSurvivalLog(finishedState(754), 'run-1', createConfigForDifficulty(1), 1000)
     const normal = buildSurvivalLog(finishedState(754), 'run-1', createConfigForDifficulty(3), 1000)
-    expect(easy.item).toBe('12分34秒 / まったり配信')
+    expect(easy.item).toBe('12分34秒 / まったり')
     expect(easy.item).not.toBe(normal.item)
     // score は配信スタイルによらず生存秒のまま
     expect(easy.score).toBe(normal.score)
@@ -59,7 +59,7 @@ describe('buildSurvivalLog', () => {
 describe('buildTimeAttackLog', () => {
   it('item にクリアタイムと配信スタイルを入れる', () => {
     const log = buildTimeAttackLog(finishedState(754), 'run-1', createConfigForDifficulty(3), 1000)
-    expect(log.item).toBe('12分34秒 / ガチ配信')
+    expect(log.item).toBe('12分34秒 / 炎上')
     expect(log.score).toBe(754)
   })
 

@@ -46,7 +46,7 @@ export const buildContributionLogs = (state: GameState, runId: string, createdAt
 /**
  * タイムアタックのクリアタイムのログ (1 件。クリアしたときだけ記録する)。プレイヤー (配信者) の記録なので、固定の ID で残す
  * - score: クリアまでの秒 (小数第1位まで)。小さいほど良い記録
- * - item: 表示用 (例: '12分34秒 / ガチ配信')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
+ * - item: 表示用 (例: '12分34秒 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
  */
 export const buildTimeAttackLog = (
   state: GameState,
@@ -68,7 +68,7 @@ export const buildTimeAttackLog = (
 /**
  * ゲーム全体の生存時間のログ (1 件)。プレイヤー (配信者) は、ユーザーリストにいないので固定の ID で残す
  * - score: 生存秒 (小数第1位まで)。自己ベストが、そのまま最長記録になる
- * - item: 表示用 (例: '12分34秒 / ガチ配信')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
+ * - item: 表示用 (例: '12分34秒 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
  */
 export const buildSurvivalLog = (
   state: GameState,
