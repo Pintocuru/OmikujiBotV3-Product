@@ -5,6 +5,7 @@ export const oshikuraChain = {
   title: '밀어내기 체인',
   startMenuLabel: '스타트 메뉴 열기',
   fallbackTitle: '밀어내기 체인',
+  languageRandom: '랜덤',
   bar: {
     openHint: '클릭해서 메뉴 열기',
     timeLeft: '남은 시간',

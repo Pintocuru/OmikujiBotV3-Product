@@ -50,7 +50,7 @@ import {
 import { createRng, type Rng } from '../scripts/rng'
 import { useOshikuraChainConfig } from './useOshikuraChainConfig'
 import { resolveInitialGameLanguage, setGameLanguage, useGameI18n } from '../i18n'
-import type { GameLanguage } from '../scripts/gameLanguage'
+import type { GameLanguageSelection } from '../scripts/gameLanguage'
 
 export type OshikuraChainPhase = 'idle' | 'countdown' | 'running' | 'over'
 /** ゲームログへの記録の状態 */
@@ -81,7 +81,7 @@ const isTyping = (target: EventTarget | null) =>
 export function useOshikuraChain() {
   // コンソールの言語は初期値の判定にだけ使う。ゲームの文言と言葉はゲーム内言語に従う
   const { locale: consoleLocale } = useI18n()
-  const { locale, t } = useGameI18n()
+  const { selection, t } = useGameI18n()
   setGameLanguage(resolveInitialGameLanguage(null, consoleLocale.value))
   const configStore = useOshikuraChainConfig()
 
@@ -155,12 +155,12 @@ export function useOshikuraChain() {
       userName: user.userName,
       profileImage: getAvatarUrl(user.userName),
       isFirst: false,
-      comment: pickAutoWord(atSeconds, locale.value, rng),
+      comment: pickAutoWord(atSeconds, selection.value, rng),
     }
     const count = autoWordCountAt(activeConfig.value?.difficulty ?? 2, atSeconds)
     const extras = Array.from({ length: count - 1 }, () => ({
       ...base,
-      comment: pickAutoWord(atSeconds, locale.value, rng),
+      comment: pickAutoWord(atSeconds, selection.value, rng),
       wordsOnly: true,
     }))
     return [base, ...extras]
@@ -184,7 +184,7 @@ export function useOshikuraChain() {
       pendingSpawns,
       rng,
       undefined,
-      locale.value
+      selection.value
     )
     pendingSpawns = result.pending
     if (result.events.some((e) => e.type === 'bossRushStart')) {
@@ -324,7 +324,7 @@ export function useOshikuraChain() {
   }
 
   /** 裏メニューでの言語選択。すぐに反映し、設定にも保存する (次回起動時に復元) */
-  const setLanguage = async (language: GameLanguage) => {
+  const setLanguage = async (language: GameLanguageSelection) => {
     setGameLanguage(language)
     configStore.setLanguage(language)
     await configStore.commit()

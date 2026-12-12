@@ -6,6 +6,7 @@ export const oshikuraChain = {
   title: 'Push Chain',
   startMenuLabel: 'Open start menu',
   fallbackTitle: 'Push Chain',
+  languageRandom: 'Random',
   bar: {
     openHint: 'Click to open the menu',
     timeLeft: 'Time left',

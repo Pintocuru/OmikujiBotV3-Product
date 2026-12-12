@@ -13,6 +13,7 @@ import { ES_AUTO_WORD_STAGES } from './es'
 import { PT_AUTO_WORD_STAGES } from './pt'
 import { FIL_AUTO_WORD_STAGES } from './fil'
 import { MS_AUTO_WORD_STAGES } from './ms'
+import { AR_AUTO_WORD_STAGES } from './ar'
 
 /** 言語ごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
@@ -28,6 +29,7 @@ const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
   pt: PT_AUTO_WORD_STAGES,
   fil: FIL_AUTO_WORD_STAGES,
   ms: MS_AUTO_WORD_STAGES,
+  ar: AR_AUTO_WORD_STAGES,
 }
 
 const FALLBACK_LOCALE = 'ja'
@@ -40,7 +42,12 @@ const stageWeight = (stageIndex: number): number =>
 
 /** 解放済みの段階の語から、重み付きで 1 語選ぶ */
 export const pickAutoWord = (elapsedSeconds: number, locale: string, rng: Rng): string => {
-  const stages = AUTO_WORD_POOLS[locale] ?? AUTO_WORD_POOLS[FALLBACK_LOCALE]
+  // 超ランダム: 全言語プールからランダムに 1 言語選ぶ
+  const poolLocale =
+    locale === 'random'
+      ? Object.keys(AUTO_WORD_POOLS)[Math.floor(rng() * Object.keys(AUTO_WORD_POOLS).length)]
+      : locale
+  const stages = AUTO_WORD_POOLS[poolLocale] ?? AUTO_WORD_POOLS[FALLBACK_LOCALE]
   const unlocked = stages.filter((stage) => elapsedSeconds >= stage.fromSeconds)
   const available = unlocked.length ? unlocked : stages.slice(0, 1)
   const totalWeight = available.reduce((sum, stage, index) => sum + stageWeight(index) * stage.words.length, 0)

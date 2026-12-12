@@ -5,6 +5,7 @@ export const oshikuraChain = {
   title: 'เชนผลักดัน',
   startMenuLabel: 'เปิดเมนูเริ่มเกม',
   fallbackTitle: 'เชนผลักดัน',
+  languageRandom: 'สุ่ม',
   bar: {
     openHint: 'คลิกเพื่อเปิดเมนู',
     timeLeft: 'เวลาที่เหลือ',

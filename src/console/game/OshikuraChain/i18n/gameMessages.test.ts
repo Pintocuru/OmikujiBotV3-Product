@@ -50,6 +50,7 @@ describe('ゲーム内言語の切替', () => {
     expect(resolveInitialGameLanguage(null, 'fr')).toBe('ja')
     expect(resolveInitialGameLanguage('zh-Hant', 'ja')).toBe('zh-TW')
     expect(resolveInitialGameLanguage('zh-Hans', 'ja')).toBe('zh-CN')
+    expect(resolveInitialGameLanguage('random', 'en')).toBe('random')
   })
 
   it('言語を切り替えると文言が切り替わる', () => {
@@ -59,6 +60,17 @@ describe('ゲーム内言語の切替', () => {
     setGameLanguage('ko')
     expect(locale.value).toBe('ko')
     expect(t('oshikuraChain.menu.howToTitle')).not.toBe('遊び方')
+    setGameLanguage('ja')
+  })
+
+  it('超ランダムでは UI 文言は直前の言語のまま、選択だけが random になる', () => {
+    const { t, locale, selection } = useGameI18n()
+    setGameLanguage('ko')
+    const koTitle = t('oshikuraChain.menu.howToTitle')
+    setGameLanguage('random')
+    expect(selection.value).toBe('random')
+    expect(locale.value).toBe('ko')
+    expect(t('oshikuraChain.menu.howToTitle')).toBe(koTitle)
     setGameLanguage('ja')
   })
 })

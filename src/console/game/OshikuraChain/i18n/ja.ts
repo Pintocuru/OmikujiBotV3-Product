@@ -7,6 +7,7 @@ export const oshikuraChain = {
   title: 'おしくらチェイン',
   startMenuLabel: 'スタートメニューを開く',
   fallbackTitle: 'おしくらチェイン',
+  languageRandom: 'ランダム',
   bar: {
     openHint: 'クリックでメニューを開く',
     timeLeft: '残り時間',

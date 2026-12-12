@@ -85,7 +85,7 @@
     OshikuraChainConfig,
   } from '../scripts/oshikuraChainConfig'
   import { AUTO_COMMENT_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
-  import type { GameLanguage } from '../scripts/gameLanguage'
+  import type { GameLanguageSelection } from '../scripts/gameLanguage'
 
   const props = defineProps<{
     draft: OshikuraChainConfig
@@ -101,12 +101,12 @@
     difficulty: [value: DifficultyLevel]
     gameMode: [value: GameMode]
     commentSource: [value: CommentSource]
-    language: [value: GameLanguage]
+    language: [value: GameLanguageSelection]
   }>()
 
   const showHowTo = ref(false)
   const showLanguage = ref(false)
-  const selectLanguage = (language: GameLanguage) => {
+  const selectLanguage = (language: GameLanguageSelection) => {
     showLanguage.value = false
     emit('language', language)
   }

@@ -5,6 +5,7 @@ export const oshikuraChain = {
   title: '推擠連鎖',
   startMenuLabel: '開啟開始選單',
   fallbackTitle: '推擠連鎖',
+  languageRandom: '隨機',
   bar: {
     openHint: '點擊開啟選單',
     timeLeft: '剩餘時間',
