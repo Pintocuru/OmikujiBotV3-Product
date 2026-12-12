@@ -23,6 +23,11 @@ import { oshikuraChain as pt } from './pt'
 import { oshikuraChain as fil } from './fil'
 import { oshikuraChain as ms } from './ms'
 import { oshikuraChain as ar } from './ar'
+import { oshikuraChain as hi } from './hi'
+import { oshikuraChain as tr } from './tr'
+import { oshikuraChain as ru } from './ru'
+import { oshikuraChain as de } from './de'
+import { oshikuraChain as fr } from './fr'
 
 export const gameMessages = {
   ja: { oshikuraChain: ja },
@@ -38,6 +43,11 @@ export const gameMessages = {
   fil: { oshikuraChain: fil },
   ms: { oshikuraChain: ms },
   ar: { oshikuraChain: ar },
+  hi: { oshikuraChain: hi },
+  tr: { oshikuraChain: tr },
+  ru: { oshikuraChain: ru },
+  de: { oshikuraChain: de },
+  fr: { oshikuraChain: fr },
 } as const
 
 const i18n = createI18n<false>({

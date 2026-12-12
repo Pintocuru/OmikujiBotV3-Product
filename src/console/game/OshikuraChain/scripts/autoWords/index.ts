@@ -14,6 +14,11 @@ import { PT_AUTO_WORD_STAGES } from './pt'
 import { FIL_AUTO_WORD_STAGES } from './fil'
 import { MS_AUTO_WORD_STAGES } from './ms'
 import { AR_AUTO_WORD_STAGES } from './ar'
+import { HI_AUTO_WORD_STAGES } from './hi'
+import { TR_AUTO_WORD_STAGES } from './tr'
+import { RU_AUTO_WORD_STAGES } from './ru'
+import { DE_AUTO_WORD_STAGES } from './de'
+import { FR_AUTO_WORD_STAGES } from './fr'
 
 /** 言語ごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
@@ -30,6 +35,11 @@ const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
   fil: FIL_AUTO_WORD_STAGES,
   ms: MS_AUTO_WORD_STAGES,
   ar: AR_AUTO_WORD_STAGES,
+  hi: HI_AUTO_WORD_STAGES,
+  tr: TR_AUTO_WORD_STAGES,
+  ru: RU_AUTO_WORD_STAGES,
+  de: DE_AUTO_WORD_STAGES,
+  fr: FR_AUTO_WORD_STAGES,
 }
 
 const FALLBACK_LOCALE = 'ja'

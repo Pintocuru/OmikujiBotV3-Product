@@ -15,6 +15,11 @@ import { PT_AUTO_WORD_STAGES } from './pt'
 import { FIL_AUTO_WORD_STAGES } from './fil'
 import { MS_AUTO_WORD_STAGES } from './ms'
 import { AR_AUTO_WORD_STAGES } from './ar'
+import { HI_AUTO_WORD_STAGES } from './hi'
+import { TR_AUTO_WORD_STAGES } from './tr'
+import { RU_AUTO_WORD_STAGES } from './ru'
+import { DE_AUTO_WORD_STAGES } from './de'
+import { FR_AUTO_WORD_STAGES } from './fr'
 import { pickBossWord } from '../bossWords'
 
 const stageWords = (index: number) => new Set(JA_AUTO_WORD_STAGES[index].words)
@@ -63,7 +68,7 @@ describe('pickAutoWord', () => {
   it('該当言語がなければ ja に落とす', () => {
     const rng = createRng(3)
     const all = new Set(JA_AUTO_WORD_STAGES.flatMap((s) => s.words))
-    for (let i = 0; i < 100; i++) expect(all.has(pickAutoWord(600, 'fr', rng))).toBe(true)
+    for (let i = 0; i < 100; i++) expect(all.has(pickAutoWord(600, 'it', rng))).toBe(true)
   })
 })
 
@@ -81,6 +86,11 @@ describe('EN / KO / ZH / TH / ID / VI / ES / PT / FIL / MS / AR_AUTO_WORD_STAGES
     ['fil', FIL_AUTO_WORD_STAGES, 6],
     ['ms', MS_AUTO_WORD_STAGES, 6],
     ['ar', AR_AUTO_WORD_STAGES, 6],
+    ['hi', HI_AUTO_WORD_STAGES, 10],
+    ['tr', TR_AUTO_WORD_STAGES, 10],
+    ['ru', RU_AUTO_WORD_STAGES, 10],
+    ['de', DE_AUTO_WORD_STAGES, 10],
+    ['fr', FR_AUTO_WORD_STAGES, 10],
   ] as const)('%s: 段階は 0 / 300 / 600 秒、各段階 30〜40 語、重複なし、文字数上限内', (locale, stages, maxLetters) => {
     expect(stages.map((s) => s.fromSeconds)).toEqual([0, 300, 600])
     for (const stage of stages) {
