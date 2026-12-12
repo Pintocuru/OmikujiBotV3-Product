@@ -12,6 +12,10 @@ import { oshikuraChain as zhCN } from './zh-CN'
 import { oshikuraChain as th } from './th'
 import { oshikuraChain as id } from './id'
 import { oshikuraChain as vi } from './vi'
+import { oshikuraChain as es } from './es'
+import { oshikuraChain as pt } from './pt'
+import { oshikuraChain as fil } from './fil'
+import { oshikuraChain as ms } from './ms'
 
 export const gameMessages = {
   ja: { oshikuraChain: ja },
@@ -22,6 +26,10 @@ export const gameMessages = {
   th: { oshikuraChain: th },
   id: { oshikuraChain: id },
   vi: { oshikuraChain: vi },
+  es: { oshikuraChain: es },
+  pt: { oshikuraChain: pt },
+  fil: { oshikuraChain: fil },
+  ms: { oshikuraChain: ms },
 } as const
 
 const i18n = createI18n<false>({
