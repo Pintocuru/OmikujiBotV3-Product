@@ -1,10 +1,17 @@
 // products/src/console/game/OshikuraChain/scripts/oshikuraChainConfig.ts
-// おしくらチェインの難易度設定 (サーバーに保存する。ゲーム内の調整値は難易度から導出する)
+// おしくらチェインの配信スタイル (難易度) 設定 (サーバーに保存する。ゲーム内の調整値は段階から導出する)
 import { z } from 'zod'
 import { TIME_ATTACK_TARGET_SECONDS } from './oshikuraChainConstants'
 
-export const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5] as const
+export const DIFFICULTY_LEVELS = [1, 2, 3] as const
 export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
+
+/** 配信スタイルの呼び名 (暫定。表示は i18n の oshikuraChain.menu.styles がここを参照し、記録の item にも使う) */
+export const DIFFICULTY_NAMES: Record<DifficultyLevel, string> = {
+  1: 'まったり配信',
+  2: '通常配信',
+  3: 'ガチ配信',
+}
 
 /** ゲームモード: endurance = 耐久 (残り時間が 0 になるまで) / timeAttack = 目標の獲得秒数に届くまでのタイムを競う */
 export const GAME_MODES = ['endurance', 'timeAttack'] as const
@@ -25,31 +32,30 @@ export const DIFFICULTY_PROFILES: Record<
     wordSeconds: number
     /** 倍率 (残り時間が減る速さ) が 1 分ごとに上がる量 */
     multiplierRisePerMinute: number
+    /** 残り時間の上限 (秒)。獲得した時間はこの値を超えない (貯めすぎ防止に、段階が上がるほど短い) */
+    maxSeconds: number
     /** 表示用の所要時間目安 (分)。初見コメントによる倍率リセットを含まない */
     estimatedMinutes: number
   }
 > = {
-  1: { initialSeconds: 3600, iconSeconds: 8, wordSeconds: 1.5, multiplierRisePerMinute: 0.05, estimatedMinutes: 60 },
-  2: { initialSeconds: 2400, iconSeconds: 6, wordSeconds: 1.2, multiplierRisePerMinute: 0.1, estimatedMinutes: 40 },
-  3: { initialSeconds: 1200, iconSeconds: 5, wordSeconds: 1, multiplierRisePerMinute: 0.2, estimatedMinutes: 20 },
-  4: { initialSeconds: 600, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.35, estimatedMinutes: 10 },
-  5: { initialSeconds: 300, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.5, estimatedMinutes: 5 },
+  // 暫定: 旧 5 段階の 3 / 4 / 5 を移したもの。数値の本調整は、試算してから別途行う
+  1: { initialSeconds: 1200, iconSeconds: 5, wordSeconds: 1, multiplierRisePerMinute: 0.2, maxSeconds: 1800, estimatedMinutes: 20 },
+  2: { initialSeconds: 600, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.35, maxSeconds: 1200, estimatedMinutes: 10 },
+  3: { initialSeconds: 300, iconSeconds: 2, wordSeconds: 0.4, multiplierRisePerMinute: 0.5, maxSeconds: 600, estimatedMinutes: 5 },
 }
 
-/** 全難易度共通の設定 */
+/** 全段階共通の設定 */
 export const COMMON_CONFIG = {
-  /** 残り時間の上限 (秒)。獲得した時間はこの値を超えない */
-  maxSeconds: 3600,
   /** 倍率の上限 (×)。残り時間が減る速さは、これ以上は速くならない */
   multiplierMax: 5,
   /** 同時に存在できるアイコンの上限 */
   maxIcons: 30,
 } as const
 
-const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
+const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3)])
 
 export const OshikuraChainConfigSchema = z.object({
-  difficulty: DifficultySchema.default(3),
+  difficulty: DifficultySchema.default(2),
   /** 初見コメントによる倍率リセット。既定で有効 */
   resetMultiplierOnFirst: z.boolean().default(true),
   gameMode: z.enum(GAME_MODES).default('endurance'),
@@ -85,6 +91,7 @@ export const createConfigForDifficulty = (
     iconSeconds: profile.iconSeconds,
     wordSeconds: profile.wordSeconds,
     multiplierRisePerMinute: profile.multiplierRisePerMinute,
+    maxSeconds: profile.maxSeconds,
     ...COMMON_CONFIG,
     resetMultiplierOnFirst,
     gameMode,
@@ -93,11 +100,11 @@ export const createConfigForDifficulty = (
   }
 }
 
-export const createDefaultConfig = (): OshikuraChainConfig => createConfigForDifficulty(3)
+export const createDefaultConfig = (): OshikuraChainConfig => createConfigForDifficulty(2)
 
 /**
- * 記録の表示用に、難易度の名前を返す (例: '難易度3')
- * 難易度プリセットから導出される値がプリセットと食い違うときは 'カスタム' とする
+ * 記録の表示用に、配信スタイルの呼び名を返す (例: 'ガチ配信')
+ * プリセットから導出される値がプリセットと食い違うときは 'カスタム' とする
  * (現行の UI・保存形式ではカスタム設定は作れないが、導出値を直接変えた設定でも記録が嘘にならないようにする)
  */
 export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
@@ -107,20 +114,26 @@ export const formatDifficultyLabel = (config: OshikuraChainConfig): string => {
     config.iconSeconds === profile.iconSeconds &&
     config.wordSeconds === profile.wordSeconds &&
     config.multiplierRisePerMinute === profile.multiplierRisePerMinute &&
-    config.maxSeconds === COMMON_CONFIG.maxSeconds &&
+    config.maxSeconds === profile.maxSeconds &&
     config.multiplierMax === COMMON_CONFIG.multiplierMax &&
     config.maxIcons === COMMON_CONFIG.maxIcons &&
     config.targetSeconds === TIME_ATTACK_TARGET_SECONDS
-  return isPreset ? `難易度${config.difficulty}` : 'カスタム'
+  return isPreset ? DIFFICULTY_NAMES[config.difficulty] : 'カスタム'
 }
 
 /** 保存済みの設定の、古いキー名 (係数 → 倍率に変えた) を、新しいキー名に読み替える */
 const migrateLegacyKeys = (raw: unknown): unknown => {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw
   const { resetCoefficientOnFirst, ...rest } = raw as Record<string, unknown>
-  return resetCoefficientOnFirst !== undefined && !('resetMultiplierOnFirst' in rest)
-    ? { ...rest, resetMultiplierOnFirst: resetCoefficientOnFirst }
-    : rest
+  const migrated =
+    resetCoefficientOnFirst !== undefined && !('resetMultiplierOnFirst' in rest)
+      ? { ...rest, resetMultiplierOnFirst: resetCoefficientOnFirst }
+      : rest
+  // 旧 5 段階の保存値 (4・5) は、エラーにせず 3 (ガチ配信) に丸めて読む
+  if (typeof migrated.difficulty === 'number') {
+    migrated.difficulty = Math.min(3, Math.max(1, Math.round(migrated.difficulty)))
+  }
+  return migrated
 }
 
 export const parseConfig = (raw: unknown): { config: OshikuraChainConfig; error: string | null } => {
@@ -137,11 +150,12 @@ export const parseConfig = (raw: unknown): { config: OshikuraChainConfig; error:
   }
 }
 
-/** UI から受け取った難易度を安全な範囲に収める */
+/** UI から受け取った配信スタイルを安全な範囲に収める */
 export const sanitizeConfig = (draft: Partial<OshikuraChainConfig>): OshikuraChainConfig => {
-  const difficulty = DIFFICULTY_LEVELS.includes(draft.difficulty as DifficultyLevel)
-    ? (draft.difficulty as DifficultyLevel)
-    : 3
+  const difficulty =
+    typeof draft.difficulty === 'number'
+      ? (Math.min(3, Math.max(1, Math.round(draft.difficulty))) as DifficultyLevel)
+      : 2
   return createConfigForDifficulty(
     difficulty,
     typeof draft.resetMultiplierOnFirst === 'boolean' ? draft.resetMultiplierOnFirst : true,

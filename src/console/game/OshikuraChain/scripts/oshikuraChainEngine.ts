@@ -1,6 +1,12 @@
 // products/src/console/game/OshikuraChain/scripts/oshikuraChainEngine.ts
 // おしくらチェインの進行を決める純粋関数
 import {
+  BONUS_FROM_SECONDS,
+  BONUS_RATE,
+  DANGER_FROM_SECONDS,
+  DANGER_PENALTY_MULTIPLIER,
+  DANGER_RATE,
+  EXPLOSION_HEAT,
   GRID_COLS,
   GRID_ROWS,
   HERO_MOVE_INTERVAL_SECONDS,
@@ -12,8 +18,10 @@ import {
   GIANT_INTERVAL_SECONDS,
   GIANT_SCORE_MULTIPLIER,
   MULTIPLIER_RESET_NOTICE_ABOVE,
+  WORD_LIFE_CAP_SECONDS,
   WORD_MAX,
   WORD_MAX_PER_COMMENT,
+  WORD_MOVE_BONUS_SECONDS,
   WORD_SECONDS_MAX,
   WORD_SECONDS_MIN,
 } from './oshikuraChainConstants'
@@ -53,11 +61,15 @@ export type ParticipantIcon = {
 /**
  * コメントの文字 (「ことば」)。コメントの文字数に応じて降ってくる。1 マスを占める。
  * 主人公が押し出せる (押された先のアイコンも連鎖する)。押されないまま時間が経つと、爆発して、周囲 8 マスのアイコン・ことばを消す
- * (得点にはならない。連鎖の邪魔になる)。押されると、爆発までの時間は最初の長さに戻る。
+ * (得点にはならない。連鎖の邪魔になる)。1 回移動するたびに、残り時間が WORD_MOVE_BONUS_SECONDS 増える (上限 WORD_LIFE_CAP_SECONDS)。
  * ギフト効果により protected が true になったワードは時間経過で爆発しない。
  */
+/** ことばの種類。normal = 普通 / bonus = ボーナス語 (緑の縁) / danger = 危険語 (赤の縁) */
+export type WordKind = 'normal' | 'bonus' | 'danger'
+
 export type Word = {
   id: number
+  kind: WordKind
   userId: string
   userName: string
   profileImage: string
@@ -69,11 +81,12 @@ export type Word = {
   prevCol: number
   prevRow: number
   movedAt: number
-  /** 爆発する時刻 (開始からの秒)。押されるたびに、いまの時刻 + lifeSeconds になる。円グラフで、残り時間を見せる */
+  /** 爆発する時刻 (開始からの秒)。移動するたびに後ろへ延びる。円グラフで、残り時間を見せる */
   expiresAt: number
-  lifeSeconds: number
   /** ギフトで保護されているか (保護されたワードは爆発しない) */
   protected?: boolean
+  /** ボーナス語が押されて安定したか (安定したボーナス語は爆発しない。ギフトの保護とは別の印で、保護の期限では解けない) */
+  stable?: boolean
 }
 
 /** 押し出せるもの (アイコン・ことば) */
@@ -183,6 +196,7 @@ export type OshikuraChainEvent =
       id: number
       col: number
       row: number
+      kind: WordKind
     }
   | {
       /** 「ことば」が押し出されて、盤面の外へ出た */
@@ -190,6 +204,7 @@ export type OshikuraChainEvent =
       id: number
       col: number
       row: number
+      kind: WordKind
       pushDx: number
       pushDy: number
       delaySeconds: number
@@ -200,7 +215,12 @@ export type OshikuraChainEvent =
       id: number
       col: number
       row: number
+      kind: WordKind
       victims: number[]
+      /** 巻き込んだ数 (アイコン + ことば。爆発したことば自身は含めない) */
+      victimCount: number
+      /** 減った秒数の合計 (残り時間、タイムアタックでは獲得秒数の合計から引く) */
+      penaltySeconds: number
     }
   | {
       /** 得点した (アイコンまたはことばが、画面の外へ押し出された) */
@@ -376,9 +396,19 @@ const dropWords = (
     const cell = pickFreeCell(s, rng)
     if (!cell) return
     const id = s.nextId++
-    const lifeSeconds = WORD_SECONDS_MIN + rng() * (WORD_SECONDS_MAX - WORD_SECONDS_MIN)
+    const lifeSeconds = WORD_SECONDS_MIN + rng() * (WORD_SECONDS_MAX - WORD_SECONDS_MIN) // 最初の持ち時間
+    // 種類は降るときに乱数で決める (コメントの内容・オートの語には依存しない)。
+    // 経過が FROM_SECONDS に達してから、その確率で出る
+    const roll = rng()
+    const kind: WordKind =
+      s.elapsed >= DANGER_FROM_SECONDS && roll < DANGER_RATE
+        ? 'danger'
+        : s.elapsed >= BONUS_FROM_SECONDS && roll < (s.elapsed >= DANGER_FROM_SECONDS ? DANGER_RATE + BONUS_RATE : BONUS_RATE)
+          ? 'bonus'
+          : 'normal'
     s.words.push({
       id,
+      kind,
       userId: request.userId,
       userName: request.userName,
       profileImage: request.profileImage,
@@ -389,10 +419,9 @@ const dropWords = (
       prevRow: cell.row,
       movedAt: s.elapsed,
       expiresAt: s.elapsed + lifeSeconds,
-      lifeSeconds,
       protected: isProtected ? true : undefined,
     })
-    events.push({ type: 'wordSpawn', id, col: cell.col, row: cell.row })
+    events.push({ type: 'wordSpawn', id, col: cell.col, row: cell.row, kind })
   }
 }
 
@@ -499,7 +528,9 @@ const awardScore = (
   s.bestChain = Math.max(s.bestChain, s.chain)
   // 巨大アイコン (kind: 'boss') は、獲得秒数だけ GIANT_SCORE_MULTIPLIER 倍にする (連鎖数は通常どおり +1)
   const giantMultiplier = !isWord(body) && body.traits.kind === 'boss' ? GIANT_SCORE_MULTIPLIER : 1
-  const seconds = (isWord(body) ? config.wordSeconds : config.iconSeconds) * s.chain * giantMultiplier
+  // ボーナス語はアイコンと同じ獲得秒数 (安定前でも)。それ以外のことばは wordSeconds
+  const baseSeconds = isWord(body) ? (body.kind === 'bonus' ? config.iconSeconds : config.wordSeconds) : config.iconSeconds
+  const seconds = baseSeconds * s.chain * giantMultiplier
   // 耐久: 残り時間に足す (上限あり)。タイムアタック: 残り時間はなく、獲得秒数を、そのまま合計する
   const applied =
     config.gameMode === 'timeAttack' ? seconds : Math.max(0, Math.min(seconds, config.maxSeconds - s.timeLeft))
@@ -606,7 +637,7 @@ const pushChain = (
       scored++
       if (isWord(n)) {
         s.removedWordCount++
-        events.push({ type: 'wordGone', id: n.id, col: n.col, row: n.row, pushDx: dx, pushDy: dy, delaySeconds })
+        events.push({ type: 'wordGone', id: n.id, col: n.col, row: n.row, kind: n.kind, pushDx: dx, pushDy: dy, delaySeconds })
       } else {
         s.removedCount++
         events.push(deathEvent(n, f, 'removed', { dx, dy, delaySeconds }))
@@ -619,8 +650,14 @@ const pushChain = (
     n.movedAt = s.elapsed + delaySeconds
     n.col = nextCol
     n.row = nextRow
-    // 押されたことばは、爆発までの時間が最初の長さに戻る (連鎖の途中で爆発しない)
-    if (isWord(n)) n.expiresAt = s.elapsed + n.lifeSeconds
+    // 移動したことばは、残り時間が延びる (上限あり。保護中は爆発しないので上限をかけない)。
+    // 盤面の外へ押し出されたもの (得点) は移動ではないので、ここには来ない
+    if (isWord(n)) {
+      // ボーナス語は初めて押されたとき (移動したとき) に安定し、爆発しなくなる
+      if (n.kind === 'bonus') n.stable = true
+      n.expiresAt += WORD_MOVE_BONUS_SECONDS
+      if (!n.protected && !n.stable) n.expiresAt = Math.min(n.expiresAt, s.elapsed + WORD_LIFE_CAP_SECONDS)
+    }
   }
   return scored
 }
@@ -631,14 +668,21 @@ const pushChain = (
  * 爆発までの時間が来たことばを、爆発させる。周囲 8 マスにある (一部でも重なる) アイコン・ことばを消す。
  * 得点にはならず、連鎖も切れない (消えたぶん、並べたアイコンが減る)。巻き込まれたことばは、連鎖して爆発はしない。
  * 主人公は巻き込まれない。ギフトで保護された (protected) ことばは爆発しない。
+ *
+ * デメリット: 巻き込んだものを アイコン → ことば の順に数え、i 番目 (i = 1, 2, …) は 基本秒数 × i だけ
+ * 残り時間 (タイムアタックでは獲得秒数の合計) が減る。基本秒数は得点の逆 (アイコン iconSeconds、巨大は
+ * GIANT_SCORE_MULTIPLIER 倍、ことば wordSeconds)。i はこの爆発の中で数え、プレイヤーの連鎖とは無関係。
+ * さらに爆発 1 回ごとに倍率が EXPLOSION_HEAT 増える (耐久のみ。上限 multiplierMax)。
  */
-const explodeWords = (s: GameState, events: OshikuraChainEvent[]): void => {
-  const due = s.words.filter((w) => !w.protected && w.expiresAt <= s.elapsed)
+const explodeWords = (s: GameState, config: OshikuraChainConfig, events: OshikuraChainEvent[]): void => {
+  const due = s.words.filter((w) => !w.protected && !w.stable && w.expiresAt <= s.elapsed)
   if (!due.length) return
   const gone = new Set<number>()
   for (const w of due) {
     if (gone.has(w.id)) continue // 先に爆発したことばに、巻き込まれて消えた
     gone.add(w.id)
+    // 巻き込んだものの基本秒数 (アイコン → ことばの順。順序は決定的にするため)
+    const victimBases: number[] = []
     for (const n of s.icons) {
       if (gone.has(n.id)) continue
       const { footprint } = measure(n)
@@ -649,6 +693,7 @@ const explodeWords = (s: GameState, events: OshikuraChainEvent[]): void => {
         n.row + footprint - 1 >= w.row - 1
       if (!overlaps) continue
       gone.add(n.id)
+      victimBases.push(config.iconSeconds * (n.traits.kind === 'boss' ? GIANT_SCORE_MULTIPLIER : 1))
       events.push(deathEvent(n, footprint, 'exploded'))
     }
     const victims: number[] = []
@@ -656,8 +701,35 @@ const explodeWords = (s: GameState, events: OshikuraChainEvent[]): void => {
       if (gone.has(other.id) || Math.abs(other.col - w.col) > 1 || Math.abs(other.row - w.row) > 1) continue
       gone.add(other.id)
       victims.push(other.id)
+      // 巻き込まれたボーナス語はアイコンと同じ基本秒数。危険語が巻き込まれても普通のことばと同じ
+      victimBases.push(other.kind === 'bonus' ? config.iconSeconds : config.wordSeconds)
     }
-    events.push({ type: 'wordExplode', id: w.id, col: w.col, row: w.row, victims })
+    // 危険語が起こす爆発は、減る秒数も倍率の増加も DANGER_PENALTY_MULTIPLIER 倍
+    const penaltyScale = w.kind === 'danger' ? DANGER_PENALTY_MULTIPLIER : 1
+    const penaltySeconds = victimBases.reduce((sum, base, index) => sum + base * (index + 1), 0) * penaltyScale
+    if (config.gameMode === 'timeAttack') {
+      s.gainedSeconds = Math.max(0, s.gainedSeconds - penaltySeconds)
+    } else {
+      s.timeLeft -= penaltySeconds
+      // 倍率を EXPLOSION_HEAT 増やす (ギフト冷却の逆。multiplierResetAt を過去へずらす)。
+      // 段階が上がったときの multiplierUp は、この刻みの後半の段階チェックが出す
+      if (config.multiplierRisePerMinute > 0) {
+        const currentMultiplier = multiplierOf(s.elapsed, s.multiplierResetAt, config)
+        const targetMultiplier = Math.min(config.multiplierMax, currentMultiplier + EXPLOSION_HEAT * penaltyScale)
+        const targetElapsedOffset = ((targetMultiplier - 1) / config.multiplierRisePerMinute) * 60
+        s.multiplierResetAt = s.elapsed - targetElapsedOffset
+      }
+    }
+    events.push({
+      type: 'wordExplode',
+      id: w.id,
+      col: w.col,
+      row: w.row,
+      kind: w.kind,
+      victims,
+      victimCount: victimBases.length,
+      penaltySeconds,
+    })
   }
   s.icons = s.icons.filter((n) => !gone.has(n.id))
   s.words = s.words.filter((w) => !gone.has(w.id))
@@ -697,7 +769,7 @@ const stepOnce = (s: GameState, config: OshikuraChainConfig, input: HeroInput, e
   }
 
   // ことば: 時間が来たら (押されておらず、保護されていなければ) 爆発する
-  explodeWords(s, events)
+  explodeWords(s, config, events)
 
   // タイムアタック: 残り時間はない。獲得秒数の合計が目標に届いた時刻 (得点した刻み) で、クリア
   if (config.gameMode === 'timeAttack') {

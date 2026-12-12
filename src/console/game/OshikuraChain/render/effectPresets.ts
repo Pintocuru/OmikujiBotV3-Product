@@ -157,11 +157,13 @@ export const playWordGone = (host: EffectHost, at: { x: number; y: number; size:
   host.play('remove')
 }
 
-/** ことばの爆発: 橙の大きな爆発と、強い画面揺れ、爆発の音 (explosion.mp3 とは別)。巻き込まれたことばは、白い破片になる */
+/** ことばの爆発: 橙の大きな爆発と、強い画面揺れ、爆発の音 (explosion.mp3 とは別)。巻き込まれたことばは、白い破片になる。
+ * 減った秒数があれば「-◯秒」を赤く出し (得点の +◯秒 と色を変える)、2 つ以上巻き込んだら「N連鎖」を添える */
 export const playWordBlast = (
   host: EffectHost,
   at: { x: number; y: number; size: number },
-  victims: { x: number; y: number; size: number }[]
+  victims: { x: number; y: number; size: number }[],
+  penalty: { penaltySeconds: number; victimCount: number }
 ): void => {
   host.burst({
     x: at.x,
@@ -180,6 +182,21 @@ export const playWordBlast = (
   for (const v of victims) burstWordShards(host, v)
   host.shake(9, 380)
   host.play('wordBlast')
+  if (penalty.penaltySeconds > 0) {
+    host.popup({
+      x: at.x,
+      y: at.y - 10,
+      text:
+        penalty.victimCount >= 2
+          ? `-${formatGain(penalty.penaltySeconds)}秒 ${penalty.victimCount}連鎖`
+          : `-${formatGain(penalty.penaltySeconds)}秒`,
+      size: 22 + Math.min(penalty.victimCount, 8) * 2,
+      color: '#ff5252',
+      delayMs: 0,
+      lifeMs: 1100,
+      rise: 40,
+    })
+  }
 }
 
 // ---- 連鎖の音階 (score) ----
