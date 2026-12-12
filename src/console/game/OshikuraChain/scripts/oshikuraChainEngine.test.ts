@@ -92,6 +92,7 @@ describe('連鎖', () => {
     expect(result.events.some((e) => e.type === 'chainBreak')).toBe(false)
   })
 
+  // 仕様: 壁際で押し続けても連鎖を維持できるようにするため (そうしないと壁際の連鎖が成立しない)
   it('壁に向かって押しても (動けない) 連鎖は切れない', () => {
     const state = stateWith({ chain: 2, chainTotal: 15, hero: { col: 0, row: 3, cooldown: 0 } })
     const result = run(state, 0.5, { dx: -1, dy: 0 })
@@ -106,6 +107,7 @@ describe('獲得秒数', () => {
     expect(scoresOf(result.events)).toMatchObject([{ source: 'word', seconds: 1, chain: 1 }])
   })
 
+  // 仕様: 巨大アイコンは左上が盤外に出た時点で得点になる (完全に盤外へ出るまで待つと連鎖が途切れるため)
   it('巨大アイコンは 5 倍 (連鎖数は増やさない)', () => {
     const giant = { ...icon(1, 0, 3), traits: getGiantIconTraits('u1') }
     const state = stateWith({ icons: [giant], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 2 })
