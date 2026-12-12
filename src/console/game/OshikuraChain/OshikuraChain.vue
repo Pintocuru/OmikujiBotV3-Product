@@ -1,7 +1,10 @@
 <!-- products/src/console/game/OshikuraChain/OshikuraChain.vue -->
 <!-- おしくらチェイン: コメントのアイコンや文字を WASD で盤面の外へ押し出し、連鎖で残り時間を増やす -->
 <template>
-  <div class="flex h-screen flex-col bg-neutral text-neutral-content">
+  <div
+    class="flex h-screen flex-col bg-neutral text-neutral-content"
+    :class="{ 'low-time-frame': lowTimeWarning }"
+  >
     <OshikuraChainTopBar
       :phase="phase"
       :state="state"
@@ -15,6 +18,24 @@
 
     <main class="relative min-h-0 grow">
       <OshikuraChainField :source="stageSource" />
+
+      <div
+        v-if="showLowTimeBanner"
+        class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+      >
+        <span class="text-5xl font-black text-error drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          {{ t('oshikuraChain.lowTimeWarning') }}
+        </span>
+      </div>
+
+      <div
+        v-if="showBossRushBanner"
+        class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+      >
+        <span class="text-5xl font-black text-warning drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          {{ t('oshikuraChain.bossRush') }}
+        </span>
+      </div>
 
       <OshikuraChainTitle v-if="phase === 'idle' && !showMenu" @openMenu="showMenu = true" />
 
@@ -56,12 +77,17 @@
   import OshikuraChainMenu from './components/OshikuraChainMenu.vue'
   import OshikuraChainResult from './components/OshikuraChainResult.vue'
   import OshikuraChainTopBar from './components/OshikuraChainTopBar.vue'
+  import { useI18n } from 'vue-i18n'
   import { useOshikuraChain } from './composables/useOshikuraChain'
   import type { OshikuraChainStageSource } from './render/OshikuraChainStage'
 
+  const { t } = useI18n()
   const {
     phase,
     showMenu,
+    lowTimeWarning,
+    showLowTimeBanner,
+    showBossRushBanner,
     state,
     activeConfig,
     ranking,
@@ -89,3 +115,26 @@
     drainEvents,
   }
 </script>
+
+<style scoped>
+  /* 残り 1 分の警告: window の最も外側の枠を赤く点滅させる (内側の影で描き、レイアウトをずらさない)。
+     周期 2 秒 (0.5Hz)。光過敏への配慮で、1 秒に 3 回を超える点滅にしない */
+  .low-time-frame {
+    animation: low-time-blink 2s ease-in-out infinite;
+  }
+  @keyframes low-time-blink {
+    0%,
+    100% {
+      box-shadow: inset 0 0 0 4px rgb(239 68 68 / 0.95);
+    }
+    50% {
+      box-shadow: inset 0 0 0 4px rgb(239 68 68 / 0.25);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .low-time-frame {
+      animation: none;
+      box-shadow: inset 0 0 0 4px rgb(239 68 68 / 0.95);
+    }
+  }
+</style>

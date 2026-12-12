@@ -12,13 +12,21 @@ import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import { collectAutoSpawns } from '../scripts/autoComment'
+import { autoWordCountAt, collectAutoSpawns } from '../scripts/autoComment'
+import { lowTimeWarningOf } from '../scripts/lowTimeWarning'
+import { playTone, resumeToneAudio } from '../render/OshikuraChainAudio'
 import { isMoveKey, resolveInput } from '../scripts/heroInput'
 import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
 import {
   AUTO_COMMENT_INTERVAL_SECONDS,
   AUTO_COMMENT_USER_COUNT,
   CONTRIBUTION_EVENT_KEY,
+  LOW_TIME_BANNER_SECONDS,
+  LOW_TIME_BEEP_DURATION_SECONDS,
+  LOW_TIME_BEEP_FREQUENCY,
+  LOW_TIME_BEEP_INTERVAL_SECONDS,
+  BOSS_RUSH_BANNER_SECONDS,
+  LOW_TIME_BEEP_VOLUME,
   MAX_FRAME_SECONDS,
   SURVIVAL_EVENT_KEY,
   TIME_ATTACK_EVENT_KEY,
@@ -74,6 +82,12 @@ export function useOshikuraChain() {
   const activeConfig = shallowRef<OshikuraChainConfig | null>(null)
   const commentStatus = ref<CommentStatus>('connecting')
   const recordStatus = ref<RecordStatus>('idle')
+  /** 残り 1 分の警告中か (耐久のみ。外枠の赤い点滅に使う) */
+  const lowTimeWarning = ref(false)
+  /** 「残り1分！」を中央に出すか (警告の開始時に約 2 秒だけ) */
+  const showLowTimeBanner = ref(false)
+  /** 「ボスラッシュ発動！」を中央に出すか (発動時に約 2 秒だけ) */
+  const showBossRushBanner = ref(false)
   const recordError = ref('')
   /** ゲームログの保存先 (1配信 = 1ファイル)。このウィンドウを開いている間は、同じファイルに残す */
   const streamId = createStreamId()
@@ -89,6 +103,10 @@ export function useOshikuraChain() {
   let autoPool: MockUserPool | null = null
   let nextAutoAt = 0
   let eventQueue: OshikuraChainEvent[] = []
+  /** 警告ビープを次に鳴らす時刻と、バナーを消す時刻 (ゲーム内の時計) */
+  let nextBeepAt = 0
+  let lowTimeBannerUntil = 0
+  let bossRushBannerUntil = 0
   const heldCodes: string[] = []
   let frameId = 0
 
@@ -111,10 +129,13 @@ export function useOshikuraChain() {
     frameId = 0
   }
 
-  /** オートモードの架空のコメント 1 件 (初見扱いにはしない。倍率のリセットは、実コメントのときだけ) */
-  const makeAutoSpawn = (atSeconds: number): SpawnRequest => {
+  /**
+   * オートモードの架空のコメント (初見扱いにはしない。倍率のリセットは、実コメントのときだけ)。
+   * 時間が経つと、同じ投稿者の「ことばだけ」の追加が増える (autoWordCountAt。アイコンは増やさない)
+   */
+  const makeAutoSpawn = (atSeconds: number): SpawnRequest[] => {
     const user = autoPool!.pick('regular')
-    return {
+    const base: SpawnRequest = {
       atSeconds,
       userId: user.userId,
       userName: user.userName,
@@ -122,6 +143,13 @@ export function useOshikuraChain() {
       isFirst: false,
       comment: pickAutoWord(atSeconds, locale.value, rng),
     }
+    const count = autoWordCountAt(activeConfig.value?.difficulty ?? 2, atSeconds)
+    const extras = Array.from({ length: count - 1 }, () => ({
+      ...base,
+      comment: pickAutoWord(atSeconds, locale.value, rng),
+      wordsOnly: true,
+    }))
+    return [base, ...extras]
   }
 
   const pump = () => {
@@ -145,11 +173,45 @@ export function useOshikuraChain() {
       locale.value
     )
     pendingSpawns = result.pending
+    if (result.events.some((e) => e.type === 'bossRushStart')) {
+      showBossRushBanner.value = true
+      bossRushBannerUntil = gameClock + BOSS_RUSH_BANNER_SECONDS
+    }
+    if (showBossRushBanner.value && gameClock >= bossRushBannerUntil) showBossRushBanner.value = false
     if (result.events.length) eventQueue = [...eventQueue, ...result.events].slice(-MAX_QUEUED_EVENTS)
     if (result.state === current) return
     state.value = result.state
+    updateLowTimeWarning(result.state)
     if (result.state.over) finish()
     // 刻みの上限で止まったときは、次のフレームで続きを進める
+  }
+
+  /**
+   * 残り 1 分の警告 (耐久のみ)。判定は表示している残り時間に合わせ、音のタイミングはゲーム内の時計で数える
+   * (非表示の間は時計が止まるので鳴らない。ゲームオーバー・終了では finish で止める)
+   */
+  const updateLowTimeWarning = (current: GameState) => {
+    if (current.gameMode !== 'endurance' || current.over) {
+      lowTimeWarning.value = false
+      showLowTimeBanner.value = false
+      return
+    }
+    const warning = lowTimeWarningOf(current.timeLeft, lowTimeWarning.value)
+    if (warning && !lowTimeWarning.value) {
+      showLowTimeBanner.value = true
+      lowTimeBannerUntil = gameClock + LOW_TIME_BANNER_SECONDS
+      nextBeepAt = gameClock
+    }
+    lowTimeWarning.value = warning
+    if (showLowTimeBanner.value && gameClock >= lowTimeBannerUntil) showLowTimeBanner.value = false
+    if (warning && gameClock >= nextBeepAt) {
+      playTone({
+        frequency: LOW_TIME_BEEP_FREQUENCY,
+        durationSeconds: LOW_TIME_BEEP_DURATION_SECONDS,
+        volume: LOW_TIME_BEEP_VOLUME,
+      })
+      nextBeepAt = gameClock + LOW_TIME_BEEP_INTERVAL_SECONDS
+    }
   }
 
   const startDriver = () => {
@@ -184,6 +246,10 @@ export function useOshikuraChain() {
     eventQueue = []
     phase.value = 'running'
     showMenu.value = false
+    lowTimeWarning.value = false
+    showLowTimeBanner.value = false
+    showBossRushBanner.value = false
+    resumeToneAudio() // 開始の操作で、ブラウザの音の自動再生制限を解く
     startDriver()
   }
 
@@ -195,6 +261,9 @@ export function useOshikuraChain() {
 
   const finish = () => {
     stopDriver()
+    lowTimeWarning.value = false
+    showLowTimeBanner.value = false
+    showBossRushBanner.value = false
     phase.value = 'over'
     recordedAt = Date.now()
     void record()
@@ -343,6 +412,9 @@ export function useOshikuraChain() {
   return {
     phase,
     showMenu,
+    lowTimeWarning,
+    showLowTimeBanner,
+    showBossRushBanner,
     state,
     activeConfig,
     ranking,

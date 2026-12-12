@@ -70,22 +70,33 @@
       </section>
 
       <section class="mt-5 flex flex-col gap-2">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-bold">{{ t('oshikuraChain.menu.difficulty') }}</span>
-          <span class="text-sm">{{ t(`oshikuraChain.menu.styles.${draft.difficulty}`) }}</span>
-        </div>
-        <input
-          type="range"
-          class="range range-primary range-sm"
-          min="1"
-          max="3"
-          step="1"
-          :value="draft.difficulty"
-          @input="emit('difficulty', Number(($event.target as HTMLInputElement).value) as DifficultyLevel)"
-        />
-        <div class="flex justify-between text-xs opacity-60">
-          <span>{{ t('oshikuraChain.menu.styles.1') }}</span>
-          <span>{{ t('oshikuraChain.menu.styles.3') }}</span>
+        <span class="text-sm font-bold">{{ t('oshikuraChain.menu.difficulty') }}</span>
+        <div
+          class="grid grid-cols-3 gap-2"
+          role="radiogroup"
+          :aria-label="t('oshikuraChain.menu.difficulty')"
+          @keydown="onStyleKeydown"
+        >
+          <button
+            v-for="style in STYLE_OPTIONS"
+            :key="style.level"
+            type="button"
+            role="radio"
+            :aria-checked="draft.difficulty === style.level"
+            :tabindex="draft.difficulty === style.level ? 0 : -1"
+            class="btn relative h-auto flex-col gap-1 py-3"
+            :class="draft.difficulty === style.level ? 'btn-primary' : 'btn-outline'"
+            @click="emit('difficulty', style.level)"
+          >
+            <span
+              v-if="style.level === 2"
+              class="badge badge-warning badge-sm absolute -top-2 right-1 font-bold"
+            >
+              {{ t('oshikuraChain.menu.recommended') }}
+            </span>
+            <component :is="style.icon" :size="22" />
+            <span class="text-sm font-bold">{{ t(`oshikuraChain.menu.styles.${style.level}`) }}</span>
+          </button>
         </div>
         <p v-if="draft.gameMode === 'endurance'" class="text-center text-sm font-semibold">
           {{ t('oshikuraChain.menu.estimate', { minutes: DIFFICULTY_PROFILES[draft.difficulty].estimatedMinutes }) }}
@@ -168,6 +179,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import { Coffee, Flame, Sparkles } from '@lucide/vue'
   import type { CommentStatus } from '../composables/useOshikuraChain'
   import {
     COMMENT_SOURCES,
@@ -200,6 +212,26 @@
 
   const showConfig = ref(false)
   const { t } = useI18n()
+
+  /** 配信スタイルの選択肢 (標準は 2「人気」) */
+  const STYLE_OPTIONS = [
+    { level: 1, icon: Coffee },
+    { level: 2, icon: Sparkles },
+    { level: 3, icon: Flame },
+  ] as const
+
+  /** ラジオグループの矢印キー移動 (左右で選択が移り、フォーカスも追う) */
+  const onStyleKeydown = (event: KeyboardEvent) => {
+    const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0
+    if (!delta) return
+    event.preventDefault()
+    const next = Math.min(3, Math.max(1, props.draft.difficulty + delta)) as DifficultyLevel
+    emit('difficulty', next)
+    const group = event.currentTarget as HTMLElement
+    requestAnimationFrame(() => {
+      group.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next - 1]?.focus()
+    })
+  }
 
   // 配信モードでコメントを受信できていない (接続中を含む) まま始めると、ことばが降らない。開始時に警告して、オートを案内する
   const liveWarningRequested = ref(false)

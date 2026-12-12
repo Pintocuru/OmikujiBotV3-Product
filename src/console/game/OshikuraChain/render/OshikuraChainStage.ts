@@ -22,6 +22,8 @@ import {
   playMultiplierUp,
   playDeath,
   playGameOver,
+  playBossRushStart,
+  playBossWordDrop,
   playLand,
   playScore,
   playWordBlast,
@@ -30,7 +32,7 @@ import {
   type EffectHost,
   type PopupOptions,
 } from './effectPresets'
-import { OshikuraChainAudio } from './OshikuraChainAudio'
+import { OshikuraChainAudio, playTone } from './OshikuraChainAudio'
 import { StarField } from './StarField'
 import { BOARD_BACKGROUND, drawBoard } from './draw/board'
 import { drawHero } from './draw/hero'
@@ -169,6 +171,10 @@ export class OshikuraChainStage implements EffectHost {
   /** 音階の音は OshikuraChainAudio に委譲する */
   playNote(frequency: number, delaySeconds: number): void {
     this.audio.playNote(frequency, delaySeconds)
+  }
+
+  playTone(options: { frequency: number; durationSeconds: number; volume: number }): void {
+    playTone(options)
   }
 
   popup(o: PopupOptions): void {
@@ -436,6 +442,16 @@ export class OshikuraChainStage implements EffectHost {
         this.play('gift')
         this.showGiftNotice(event.userName, event.price, event.protectSeconds, event.coolAmount)
       } else if (event.type === 'wordSpawn') {
+        if (event.kind === 'danger') this.play('dangerDrop')
+        const word = state.words.find((w) => w.id === event.id)
+        if (!word) continue
+        this.createWordView(word).fallStartedAt = clock
+      } else if (event.type === 'bonusStable') {
+        this.play('bonusStable')
+      } else if (event.type === 'bossRushStart') {
+        playBossRushStart(this)
+      } else if (event.type === 'bossWordDrop') {
+        playBossWordDrop(this, event)
         const word = state.words.find((w) => w.id === event.id)
         if (!word) continue
         this.createWordView(word).fallStartedAt = clock

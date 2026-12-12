@@ -355,6 +355,17 @@ describe('ことば', () => {
   })
 })
 
+describe('wordsOnly (ことばだけの追加)', () => {
+  it('アイコンを出さず、ことばだけ降る。初見リセットもしない', () => {
+    const result = run(stateWith({ timeLeft: 1200, multiplierResetAt: 0 }), 0.1, undefined, [
+      { atSeconds: 0, userId: 'u1', userName: 'u1', profileImage: '', comment: 'ことば', wordsOnly: true, isFirst: true },
+    ])
+    expect(result.state.icons).toHaveLength(0)
+    expect(result.state.words.length).toBeGreaterThan(0)
+    expect(result.events.some((e) => e.type === 'multiplierReset')).toBe(false)
+  })
+})
+
 describe('ことばの種類 (ボーナス語・危険語)', () => {
   const spawnKind = (elapsed: number, roll: number) => {
     const state = stateWith({ elapsed, timeLeft: 1200 })
@@ -394,6 +405,10 @@ describe('ことばの種類 (ボーナス語・危険語)', () => {
     const pushed = run(pushedOnce.state, 20)
     expect(pushed.state.words).toHaveLength(1)
     expect(pushed.state.words[0].stable).toBe(true)
+    // 安定化のイベントは、安定した瞬間に 1 回だけ出る (効果音用)
+    expect(pushedOnce.events.filter((e) => e.type === 'bonusStable')).toHaveLength(1)
+    const pushedAgain = run(pushed.state, 0.1, { dx: -1, dy: 0 })
+    expect(pushedAgain.events.filter((e) => e.type === 'bonusStable')).toHaveLength(0)
   })
 
   it('ボーナス語の得点は iconSeconds、巻き込まれたときの基本秒数も iconSeconds', () => {
@@ -533,5 +548,88 @@ describe('貢献度', () => {
       ['u2', 10, 1],
       ['u1', 5, 1],
     ])
+  })
+})
+
+describe('ボスラッシュ', () => {
+  const config2 = createConfigForDifficulty(2)
+  const config3 = createConfigForDifficulty(3)
+  const bossDrops = (events: OshikuraChainEvent[]) => events.filter((e) => e.type === 'bossWordDrop')
+
+  it('まったりでは発動しない', () => {
+    const result = run(stateWith({ timeLeft: 1800 }), 200)
+    expect(result.events.some((e) => e.type === 'bossRushStart')).toBe(false)
+    expect(bossDrops(result.events)).toHaveLength(0)
+  })
+
+  it('60 秒で発動し、4 波・各波 5〜8 語・0.25 秒間隔で降る。次は 180 秒', () => {
+    const first = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, [], config2)
+    expect(first.events.filter((e) => e.type === 'bossRushStart')).toHaveLength(1)
+    const drops = bossDrops(first.events)
+    const waves = [0, 1, 2, 3].map((wave) => drops.filter((d) => d.type === 'bossWordDrop' && d.wave === wave))
+    for (const wave of waves) {
+      expect(wave.length).toBeGreaterThanOrEqual(5)
+      expect(wave.length).toBeLessThanOrEqual(8)
+      // 波の中は 0.25 秒間隔 (刻み 0.05 秒の丸めを許容)
+      for (let i = 1; i < wave.length; i++) {
+        const prev = wave[i - 1]
+        const cur = wave[i]
+        if (prev.type === 'bossWordDrop' && cur.type === 'bossWordDrop') {
+          expect(cur.atSeconds - prev.atSeconds).toBeCloseTo(0.25, 1)
+          expect(cur.index).toBe(prev.index + 1)
+        }
+      }
+    }
+    expect(drops[0].type === 'bossWordDrop' && drops[0].atSeconds).toBeCloseTo(60, 1)
+    // 2 回目は 180 秒 (60 + 120)
+    const second = run(first.state, 200, { dx: 0, dy: 0 }, [], config2)
+    expect(second.events.filter((e) => e.type === 'bossRushStart')).toHaveLength(1)
+  })
+
+  it('波の中の語の生存時間は同じ長さ', () => {
+    const result = run(stateWith({ timeLeft: 1200 }, config2), 62, { dx: 0, dy: 0 }, [], config2)
+    const drops = bossDrops(result.events).filter((d) => d.type === 'bossWordDrop' && d.wave === 0)
+    expect(drops.length).toBeGreaterThan(0)
+    const lives = drops.map((d) => {
+      if (d.type !== 'bossWordDrop') return 0
+      const w = result.state.words.find((word) => word.id === d.id)
+      return w ? w.expiresAt - d.atSeconds : 0
+    })
+    for (const life of lives) expect(life).toBeCloseTo(lives[0], 5)
+  })
+
+  it('WORD_MAX を超えても降る (古いことばを消さない)', () => {
+    const words = Array.from({ length: 30 }, (_, i) => word(i + 1, i % 11, Math.floor(i / 11), { expiresAt: 9999 }))
+    const state = stateWith({ timeLeft: 1200, words, nextId: 31, elapsed: 59.95, nextBossAttackAt: 60 }, config2)
+    const result = run(state, 60.1, { dx: 0, dy: 0 }, [], config2)
+    expect(result.state.words.length).toBeGreaterThan(30)
+    expect(result.state.words.filter((w) => w.source === 'boss').length).toBeGreaterThan(0)
+  })
+
+  it('人気はボーナス語のみ・炎上は危険語のみが出る (専用確率)', () => {
+    const popular = run(stateWith({ timeLeft: 1200 }, config2), 90, { dx: 0, dy: 0 }, [], config2)
+    expect(bossDrops(popular.events).every((d) => d.type !== 'bossWordDrop' || d.kind !== 'danger')).toBe(true)
+    const onFire = run(stateWith({ timeLeft: 600 }, config3), 90, { dx: 0, dy: 0 }, [], config3)
+    expect(bossDrops(onFire.events).every((d) => d.type !== 'bossWordDrop' || d.kind !== 'bonus')).toBe(true)
+  })
+
+  it('ボスのことばを押し出しても貢献度に含まれない', () => {
+    const state = stateWith(
+      {
+        timeLeft: 1200,
+        words: [word(1, 4, 3, { source: 'boss', userId: 'oshikura-boss', userName: '' })],
+        hero: { col: 5, row: 3, cooldown: 0 },
+        nextId: 2,
+      },
+      config2
+    )
+    // 左へ押し続けて盤外へ出す
+    let current = state
+    for (let i = 0; i < 10 && current.words.length; i++) {
+      current = run(current, current.elapsed + 1, { dx: -1, dy: 0 }, [], config2).state
+    }
+    expect(current.words).toHaveLength(0)
+    expect(current.contributions['oshikura-boss']).toBeUndefined()
+    expect(getContributionRanking(current)).toEqual([])
   })
 })

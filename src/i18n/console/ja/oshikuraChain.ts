@@ -29,6 +29,7 @@ export const oshikuraChain = {
     pushHint: 'コメントにぶつかると押し出せます。',
     start: 'スタート（{style}・目安 約{minutes}分）',
     difficulty: '配信スタイル',
+    recommended: 'オススメ！',
     // 呼び名は DIFFICULTY_NAMES (oshikuraChainConfig.ts) の 1 か所で管理する。記録の item にも同じ名前を使う
     styles: { 1: DIFFICULTY_NAMES[1], 2: DIFFICULTY_NAMES[2], 3: DIFFICULTY_NAMES[3] },
     estimate: '1ゲームの目安：約{minutes}分',
@@ -70,6 +71,8 @@ export const oshikuraChain = {
     static: 'アイコン',
     boss: '巨大化',
   },
+  lowTimeWarning: '残り1分！',
+  bossRush: 'ボスラッシュ発動！',
   result: {
     title: 'ゲームオーバー',
     survived: '生存時間',
