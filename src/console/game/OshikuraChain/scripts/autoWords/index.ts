@@ -7,6 +7,8 @@ import { KO_AUTO_WORD_STAGES } from './ko'
 import { TH_AUTO_WORD_STAGES } from './th'
 import { ZH_CN_AUTO_WORD_STAGES } from './zh-CN'
 import { ZH_TW_AUTO_WORD_STAGES } from './zh-TW'
+import { ID_AUTO_WORD_STAGES } from './id'
+import { VI_AUTO_WORD_STAGES } from './vi'
 
 /** 言語ごとのワードプール。言語を足すときは、ここに 1 行追加する */
 const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
@@ -16,6 +18,8 @@ const AUTO_WORD_POOLS: Record<string, AutoWordStage[]> = {
   'zh-TW': ZH_TW_AUTO_WORD_STAGES,
   'zh-CN': ZH_CN_AUTO_WORD_STAGES,
   th: TH_AUTO_WORD_STAGES,
+  id: ID_AUTO_WORD_STAGES,
+  vi: VI_AUTO_WORD_STAGES,
 }
 
 const FALLBACK_LOCALE = 'ja'
