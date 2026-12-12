@@ -22,10 +22,16 @@ export const oshikuraChain = {
     abortConfirm: 'Press again to finish and record the result',
   },
   menu: {
-    description:
-      'Push user icons and comments falling onto the board out of the field! Pushing them releases fuel and adds time. Keep pushing in succession to earn chain bonuses.',
-    howTo: 'Controls:',
-    pushHint: 'Bump into comments to push them out.',
+    catch: 'Push comments out to gain time!',
+    howToTitle: 'How to play',
+    howToOperation: 'Move with WASD. Bump into icons and words to push them in a chain.',
+    howToChain: 'Pushing things out gains time. Consecutive scores build a chain that multiplies the seconds gained.',
+    howToWords:
+      'Words explode when their time runs out, taking neighbors with them and costing time. Green double borders are bonus words (push once to stabilize them), red dashed borders are danger words (triple explosion penalty).',
+    howToGift: 'Gifts protect words from exploding and cool down the heat multiplier.',
+    howToFirst: 'A first-time commenter resets the heat multiplier to ×1.',
+    howToBoss: 'In Auto mode, a Boss Rush sometimes sends words down in waves.',
+    howToRecord: 'Results are recorded in the game log, with a ranking of who generated the most time.',
     start: 'Start ({style} · approx. {minutes} min)',
     difficulty: 'Stream style',
     recommended: 'Recommended!',
@@ -47,9 +53,6 @@ export const oshikuraChain = {
     close: 'Close',
     resetConfig: 'Restore defaults',
     configNote: 'Changes are saved when you start the game',
-    resetMultiplierOnFirst: 'Reset heat multiplier for first-time commenters',
-    resetMultiplierHint:
-      'When enabled, the multiplier returns to ×1 when a first-time commenter arrives (the engine cools down). The game may last longer than estimated.',
     liveWarningError:
       'Comments are not being received, so no words will fall. Check the OneComme connection, or start in Auto mode.',
     liveWarningConnecting: 'Connecting to comments. No words will fall until the connection is ready.',
@@ -71,6 +74,7 @@ export const oshikuraChain = {
   },
   lowTimeWarning: '1 minute left!',
   bossRush: 'Boss Rush!',
+  go: 'GO!',
   result: {
     title: 'Game Over',
     survived: 'Survival Time',

@@ -29,6 +29,15 @@
       </div>
 
       <div
+        v-if="countdown !== null"
+        class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+      >
+        <span class="text-8xl font-black text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+          {{ countdown === 0 ? t('oshikuraChain.go') : countdown }}
+        </span>
+      </div>
+
+      <div
         v-if="showBossRushBanner"
         class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
       >
@@ -53,7 +62,6 @@
         @difficulty="configStore.setDifficulty"
         @gameMode="configStore.setGameMode"
         @commentSource="configStore.setCommentSource"
-        @resetMultiplier="configStore.setResetMultiplierOnFirst"
       />
 
       <OshikuraChainResult
@@ -88,6 +96,7 @@
     lowTimeWarning,
     showLowTimeBanner,
     showBossRushBanner,
+    countdown,
     state,
     activeConfig,
     ranking,

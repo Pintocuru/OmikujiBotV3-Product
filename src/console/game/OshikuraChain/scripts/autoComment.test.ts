@@ -43,9 +43,11 @@ describe('collectAutoSpawns', () => {
 })
 
 describe('autoWordCountAt', () => {
-  it('まったりは常に 1 語', () => {
+  it('まったりは 600 秒 (ヒート 3 倍) から 2 語、上限 2 語', () => {
     expect(autoWordCountAt(1, 0)).toBe(1)
-    expect(autoWordCountAt(1, 3600)).toBe(1)
+    expect(autoWordCountAt(1, 599)).toBe(1)
+    expect(autoWordCountAt(1, 600)).toBe(2)
+    expect(autoWordCountAt(1, 3600)).toBe(2)
   })
 
   it('人気は 180 秒で 2 語、360 秒で 3 語', () => {

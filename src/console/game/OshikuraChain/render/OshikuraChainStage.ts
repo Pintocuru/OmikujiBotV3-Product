@@ -124,7 +124,12 @@ export class OshikuraChainStage implements EffectHost {
 
     const board = new Actor({ pos: vec(width / 2, height / 2), width, height, z: 0 })
     board.graphics.use(
-      new Canvas({ width, height, cache: true, draw: (ctx) => drawBoard(ctx, this.grid, width, height) })
+      new Canvas({
+        width,
+        height,
+        cache: false,
+        draw: (ctx) => drawBoard(ctx, this.grid, width, height, this.source.getConfig()?.difficulty ?? 2),
+      })
     )
     this.engine.add(board)
 

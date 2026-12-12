@@ -26,8 +26,11 @@ describe('formatDifficultyLabel', () => {
     expect(formatDifficultyLabel(custom)).toBe('カスタム')
   })
 
-  it('初見コメントの倍率リセットの有無は配信スタイルの判定に含めない', () => {
-    expect(formatDifficultyLabel(createConfigForDifficulty(3, false))).toBe('炎上')
+  it('保存済みの旧項目 (初見リセット) は読み捨てる', () => {
+    const parsed = parseConfig({ difficulty: 3, resetMultiplierOnFirst: false })
+    expect(parsed.error).toBeNull()
+    expect(parsed.config.difficulty).toBe(3)
+    expect('resetMultiplierOnFirst' in parsed.config).toBe(false)
   })
 })
 

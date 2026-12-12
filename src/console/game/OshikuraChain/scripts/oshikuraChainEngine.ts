@@ -644,8 +644,8 @@ const spawnOne = (
     if (!s.bossAttack) dropWords(s, config, request, rng, events, locale)
     return
   }
-  // 初見コメントによる倍率リセットは、設定で無効にできる
-  if (config.resetMultiplierOnFirst && request.isFirst) {
+  // 初見コメントで倍率が 1 に戻る (常時 ON。配信では「初見さんが来たら助かる」期待込みの仕様)
+  if (request.isFirst) {
     if (multiplierOf(s.elapsed, s.multiplierResetAt, config) > MULTIPLIER_RESET_NOTICE_ABOVE) {
       events.push({ type: 'multiplierReset', userName: request.userName })
     }

@@ -149,18 +149,6 @@ describe('倍率', () => {
     expect(result.events.some((e) => e.type === 'multiplierReset')).toBe(true)
   })
 
-  it('初見リセット OFF のときは戻らない', () => {
-    const offConfig = createConfigForDifficulty(1, false)
-    const state = stateWith({ elapsed: 300, multiplierResetAt: 0, timeLeft: 1200 }, offConfig)
-    const result = run(
-      state,
-      300.2,
-      { dx: 0, dy: 0 },
-      [{ atSeconds: 300.05, userId: 'new', userName: 'new', profileImage: '', isFirst: true }],
-      offConfig
-    )
-    expect(result.state.multiplierResetAt).toBe(0)
-  })
 })
 
 describe('巨大アイコン', () => {
@@ -289,7 +277,7 @@ describe('ことば', () => {
   })
 
   it('タイムアタックでは獲得秒数から引き、倍率は上げない', () => {
-    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
+    const taConfig = createConfigForDifficulty(1, 'timeAttack')
     const state = stateWith(
       {
         words: [word(1, 5, 2, { expiresAt: 0 }), word(2, 6, 2)],
@@ -494,7 +482,7 @@ describe('ギフト', () => {
   })
 
   it('タイムアタックでは倍率冷却はしないが保護はする', () => {
-    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
+    const taConfig = createConfigForDifficulty(1, 'timeAttack')
     const state = stateWith({ words: [word(1, 5, 2)], nextId: 2, elapsed: 600, multiplierResetAt: 0 }, taConfig)
     const result = run(
       state,
@@ -510,7 +498,7 @@ describe('ギフト', () => {
 
 describe('タイムアタック', () => {
   it('目標秒数に達したらクリアで終わる (残り時間は使わない)', () => {
-    const taConfig = { ...createConfigForDifficulty(1, true, 'timeAttack'), targetSeconds: 10 }
+    const taConfig = { ...createConfigForDifficulty(1, 'timeAttack'), targetSeconds: 10 }
     const state = stateWith(
       { icons: [icon(1, 0, 3), icon(2, 1, 3)], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 3 },
       taConfig
@@ -524,7 +512,7 @@ describe('タイムアタック', () => {
   })
 
   it('目標未達では時間で終わらない', () => {
-    const taConfig = createConfigForDifficulty(1, true, 'timeAttack')
+    const taConfig = createConfigForDifficulty(1, 'timeAttack')
     const result = run(stateWith({}, taConfig), 5, { dx: 0, dy: 0 }, [], taConfig)
     expect(result.state.over).toBe(false)
     expect(result.state.elapsed).toBeCloseTo(5)
@@ -553,8 +541,8 @@ describe('貢献度', () => {
 
 describe('ボスラッシュ', () => {
   // オートモード専用。通常の降下 (5 秒ごと) のことばを波に置き換える
-  const config2 = createConfigForDifficulty(2, true, 'endurance', 'auto')
-  const config3 = createConfigForDifficulty(3, true, 'endurance', 'auto')
+  const config2 = createConfigForDifficulty(2, 'endurance', 'auto')
+  const config3 = createConfigForDifficulty(3, 'endurance', 'auto')
   const bossDrops = (events: OshikuraChainEvent[]) => events.filter((e) => e.type === 'bossWordDrop')
   /** オートの通常降下 (5 秒ごと。追加ワード付き) */
   const autoSpawns = (from: number, to: number): SpawnRequest[] => {
@@ -574,7 +562,7 @@ describe('ボスラッシュ', () => {
   }
 
   it('まったり・配信モードでは発動しない', () => {
-    const mattari = createConfigForDifficulty(1, true, 'endurance', 'auto')
+    const mattari = createConfigForDifficulty(1, 'endurance', 'auto')
     const a = run(stateWith({ timeLeft: 1800 }, mattari), 200, { dx: 0, dy: 0 }, autoSpawns(5, 200), mattari)
     expect(a.events.some((e) => e.type === 'bossRushStart')).toBe(false)
     const live = createConfigForDifficulty(2)
