@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
   import { computed, onBeforeUnmount, reactive, ref } from 'vue'
-  import { canPlay, getAudioContext, resumeAudio } from '@product/common/sounds/synth/audioCore'
+  import { canPlay, getAudioContext, resumeAudio } from '@product/common/sounds/audioCore'
   import { SOUND_CATALOG, SOUND_GROUP_LABELS, type SoundEntry, type SoundGroup } from './soundCatalog'
 
   const volume = ref(0.18)
