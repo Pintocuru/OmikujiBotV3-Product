@@ -60,6 +60,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'oshikuraChain',
       'wordAlchemy',
       'rollPlay',
+      'reactionRescue',
     ])
   })
 

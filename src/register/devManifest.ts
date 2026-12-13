@@ -39,6 +39,7 @@ import { deadAirView } from '@product/console/control/DeadAir/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
+import { reactionRescueView } from '@product/console/game/ReactionRescue/definition'
 import {
   cookieCounterProductLayout,
   cookieCounterProductRuntime,
@@ -124,4 +125,5 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   oshikuraChainView,
   wordAlchemyView,
   rollPlayView,
+  reactionRescueView,
 ]

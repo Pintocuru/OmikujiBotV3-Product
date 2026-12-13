@@ -8,6 +8,7 @@ import BigBangFortune from './2026-Q4/BigBangFortune/build'
 import OshikuraChain from './2026-Q4/OshikuraChain/build'
 import WordAlchemy from './wip/WordAlchemy/build'
 import RollPlay from './wip/RollPlay/build'
+import ReactionRescue from './wip/ReactionRescue/build'
 import GreedyChocolate from './common/GreedyChocolate/build'
 import CookieCounterPetit from './common/CookieCounterPetit/build'
 
@@ -34,4 +35,5 @@ export default [
   OshikuraChain,
   // WordAlchemy,
   // RollPlay,
+  // ReactionRescue,
 ]
