@@ -133,15 +133,7 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
   },
   { key: 'gameOver', label: 'gameOver(ゲームオーバー)', group: 'game', play: ({ volume }) => playGameOver({ volume }) },
   { key: 'levelUp', label: 'levelUp(レベルアップ)', group: 'game', play: ({ volume }) => playLevelUp({ volume }) },
-  {
-    key: 'combo',
-    label: 'combo(コンボ)',
-    group: 'game',
-    param: { label: '段階', min: 0, max: COMBO_MAX_STEP, step: 1, defaultValue: 0 },
-    play: ({ volume, param }) => playCombo(param, { volume }),
-  },
-  { key: 'hit', label: 'hit(打撃・衝突)', group: 'game', play: ({ volume }) => playHit({ volume }) },
-  { key: 'pop', label: 'pop(出現・弾ける)', group: 'game', play: ({ volume }) => playPop({ volume }) },
+
   { key: 'coin', label: 'coin(得点加算)', group: 'game', play: ({ volume }) => playCoin({ volume }) },
   { key: 'powerUp', label: 'powerUp(パワーアップ)', group: 'game', play: ({ volume }) => playPowerUp({ volume }) },
   { key: 'jump', label: 'jump(ジャンプ)', group: 'game', play: ({ volume }) => playJump({ volume }) },
@@ -153,14 +145,6 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
     param: { label: '秒', min: 0.2, max: 10, step: 0.1, defaultValue: 1.5 },
     play: ({ volume, param }) => playDrumRoll({ volume, durationSeconds: param }),
   },
-  {
-    key: 'applause',
-    label: 'applause(拍手・簡易版)',
-    group: 'game',
-    param: { label: '秒', min: 0.5, max: 8, step: 0.1, defaultValue: 2 },
-    play: ({ volume, param }) => playApplause({ volume, durationSeconds: param }),
-  },
-  { key: 'heartbeat', label: 'heartbeat(鼓動)', group: 'game', play: ({ volume }) => playHeartbeat({ volume }) },
   { key: 'alarm', label: 'alarm(警告)', group: 'game', play: ({ volume }) => playAlarm({ volume }) },
   {
     key: 'siren',
@@ -201,15 +185,7 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
   },
   { key: 'tettere', label: 'tettere(テッテレー)', group: 'stream', play: ({ volume }) => playTettere({ volume }) },
   { key: 'jan', label: 'jan(ジャーン)', group: 'stream', play: ({ volume }) => playJan({ volume }) },
-  {
-    key: 'dokidoki',
-    label: 'dokidoki(ドキドキ・0.5秒ごと)',
-    group: 'stream',
-    param: { label: '回数', min: 1, max: 20, step: 1, defaultValue: 4 },
-    play: ({ volume, param }) => playDokidoki({ volume, beats: param }),
-  },
   { key: 'kiraan', label: 'kiraan(キラーン)', group: 'stream', play: ({ volume }) => playKiraan({ volume }) },
-  { key: 'boyon', label: 'boyon(ボヨン)', group: 'stream', play: ({ volume }) => playBoyon({ volume }) },
   {
     key: 'pikopiko',
     label: 'pikopiko(電子音の連打)',
