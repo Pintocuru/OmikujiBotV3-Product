@@ -183,7 +183,6 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
       }
     })(),
   },
-  { key: 'tettere', label: 'tettere(テッテレー)', group: 'stream', play: ({ volume }) => playTettere({ volume }) },
   { key: 'jan', label: 'jan(ジャーン)', group: 'stream', play: ({ volume }) => playJan({ volume }) },
   { key: 'kiraan', label: 'kiraan(キラーン)', group: 'stream', play: ({ volume }) => playKiraan({ volume }) },
   {
