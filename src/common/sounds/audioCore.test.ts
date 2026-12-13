@@ -21,7 +21,7 @@ const makeContext = () => {
 describe('audioCore', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(makeContext))
+    vi.stubGlobal('AudioContext', vi.fn(function () { return makeContext() }))
   })
 
   it('AudioContext を使い回す', () => {

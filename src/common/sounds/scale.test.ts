@@ -14,7 +14,7 @@ const starts = () =>
 describe('scale', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(makeAudioContextMock))
+    vi.stubGlobal('AudioContext', vi.fn(function () { return makeAudioContextMock() }))
   })
 
   it('noteFrequency は音名を周波数にする', () => {

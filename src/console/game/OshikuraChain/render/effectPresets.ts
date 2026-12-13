@@ -5,9 +5,10 @@ import {
   BIG_CHAIN_MIN,
   BOSS_NOTE_DURATION_SECONDS,
   BOSS_NOTE_VOLUME,
-  BOSS_SCALE_FREQUENCIES,
+  BOSS_SCALE_LAST_DEGREE,
 } from '../scripts/oshikuraChainConstants'
 import type { OshikuraChainEvent } from '../scripts/oshikuraChainEngine'
+import { scaleFrequency } from '@product/common/sounds/scale'
 import { formatGain } from '../scripts/oshikuraChainRecord'
 import type { SoundKey } from './stageSounds'
 
@@ -215,20 +216,17 @@ export const playWordBlast = (
 
 // ---- 連鎖の音階 (score) ----
 
-/** 音階 (長音階。ド・レ・ミ・ファ・ソ・ラ・シ の、ドからの半音の数) */
-const MAJOR_SCALE_SEMITONES = [0, 2, 4, 5, 7, 9, 11] as const
 /** 音階の一番下の音 (高いドの周波数 Hz。C5) */
 const BASE_FREQUENCY = 523.25
 /** 上がり続ける音の数の上限 (連鎖がこれを超えても、一番上の音のまま。2 オクターブ上のドまで) */
 const MAX_NOTE_INDEX = 14
 
+/** ハ長調の、ド (C5) から degree 段目の周波数 (音階の計算は SoundTest と共通の scaleFrequency) */
+const majorNoteFrequency = (degree: number): number => scaleFrequency(BASE_FREQUENCY, 'major', degree)
+
 /** 連鎖数に応じた音の周波数 (1 連鎖がド、2 連鎖がレ、…、8 連鎖が 1 オクターブ上のド。上がり続けて、2 オクターブ上のドで止まる) */
-export const chainNoteFrequency = (chain: number): number => {
-  const index = Math.min(MAX_NOTE_INDEX, Math.max(0, Math.floor(chain) - 1))
-  const octave = Math.floor(index / MAJOR_SCALE_SEMITONES.length)
-  const semitones = MAJOR_SCALE_SEMITONES[index % MAJOR_SCALE_SEMITONES.length] + 12 * octave
-  return BASE_FREQUENCY * 2 ** (semitones / 12)
-}
+export const chainNoteFrequency = (chain: number): number =>
+  majorNoteFrequency(Math.min(MAX_NOTE_INDEX, Math.max(0, Math.floor(chain) - 1)))
 
 /** 連鎖数に応じた文字の色 (連鎖が増えるほど、黄色から赤みへ) */
 const chainColor = (chain: number): string => `hsl(${Math.round(55 - Math.min(chain, 10) * 5)}, 100%, 62%)`
@@ -378,7 +376,7 @@ export const playBossWordDrop = (
   host: EffectHost,
   event: Extract<OshikuraChainEvent, { type: 'bossWordDrop' }>
 ): void => {
-  const frequency = BOSS_SCALE_FREQUENCIES[Math.min(event.index, BOSS_SCALE_FREQUENCIES.length - 1)]
+  const frequency = majorNoteFrequency(Math.min(event.index, BOSS_SCALE_LAST_DEGREE))
   host.playTone({ frequency, durationSeconds: BOSS_NOTE_DURATION_SECONDS, volume: BOSS_NOTE_VOLUME })
   if (event.firstDangerInWave) host.play('dangerDrop')
 }

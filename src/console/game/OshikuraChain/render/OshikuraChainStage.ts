@@ -34,7 +34,8 @@ import {
   type EffectHost,
   type PopupOptions,
 } from './effectPresets'
-import { OshikuraChainAudio, playTone } from './OshikuraChainAudio'
+import { playTone } from '@product/common/sounds/audioCore'
+import { OshikuraChainAudio } from './OshikuraChainAudio'
 import { StarField } from './StarField'
 import { BOARD_BACKGROUND, drawBoard } from './draw/board'
 import { drawHero } from './draw/hero'

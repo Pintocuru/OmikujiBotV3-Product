@@ -2,13 +2,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAudioContext, resetAudioCoreForTest } from '../audioCore'
 import { makeAudioContextMock } from '../testAudioContext'
-import { playAlarm } from './playAlarm'
-import { playApplause } from './playApplause'
 import { playCharge } from './playCharge'
 import { DRUM_ROLL_MAX_SECONDS, playDrumRoll } from './playDrumRoll'
 import { playDrop } from './playDrop'
 import { playHeal } from './playHeal'
-import { playHeartbeat } from './playHeartbeat'
 import { playJump } from './playJump'
 import { playMagic } from './playMagic'
 import { playPowerUp } from './playPowerUp'
@@ -21,9 +18,6 @@ const sounds = {
   playDrop,
   playPowerUp,
   playDrumRoll,
-  playApplause,
-  playHeartbeat,
-  playAlarm,
   playSiren,
   playCharge,
   playRelease,
@@ -35,7 +29,7 @@ const sounds = {
 describe('ゲーム進行系の合成音(追加分)', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(makeAudioContextMock))
+    vi.stubGlobal('AudioContext', vi.fn(function () { return makeAudioContextMock() }))
   })
 
   it.each(Object.entries(sounds))('%s は例外なく鳴らせる(音量の境界値を含む)', (_name, play) => {
@@ -51,8 +45,7 @@ describe('ゲーム進行系の合成音(追加分)', () => {
   it.each([
     ['playCharge', playCharge],
     ['playDrumRoll', playDrumRoll],
-    ['playSiren', playSiren],
-    ['playApplause', playApplause]
+    ['playSiren', playSiren]
   ])('%s は長さの境界値・不正値でも例外にならない', (_name, play) => {
     for (const durationSeconds of [-1, 0, 0.01, 1, 1e9, Number.NaN, Infinity]) {
       expect(() => play({ durationSeconds })).not.toThrow()

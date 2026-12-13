@@ -6,9 +6,6 @@ import { playJump } from '@product/common/sounds/game/playJump'
 import { playDrop } from '@product/common/sounds/game/playDrop'
 import { playPowerUp } from '@product/common/sounds/game/playPowerUp'
 import { playDrumRoll } from '@product/common/sounds/game/playDrumRoll'
-import { playApplause } from '@product/common/sounds/game/playApplause'
-import { playHeartbeat } from '@product/common/sounds/game/playHeartbeat'
-import { playAlarm } from '@product/common/sounds/game/playAlarm'
 import { playSiren } from '@product/common/sounds/game/playSiren'
 import { playCharge } from '@product/common/sounds/game/playCharge'
 import { playRelease } from '@product/common/sounds/game/playRelease'
@@ -16,36 +13,32 @@ import { playShield } from '@product/common/sounds/game/playShield'
 import { playHeal } from '@product/common/sounds/game/playHeal'
 import { playMagic } from '@product/common/sounds/game/playMagic'
 import { playCoin } from '@product/common/sounds/game/playCoin'
-import { COMBO_MAX_STEP, playCombo } from '@product/common/sounds/game/playCombo'
 import { playCountdownBeep } from '@product/common/sounds/game/playCountdownBeep'
 import { playCountdownGo } from '@product/common/sounds/game/playCountdownGo'
-import { playGameOver } from '@product/common/sounds/game/playGameOver'
-import { playHit } from '@product/common/sounds/game/playHit'
 import { playLevelUp } from '@product/common/sounds/game/playLevelUp'
-import { playPop } from '@product/common/sounds/game/playPop'
 import { playStartJingle } from '@product/common/sounds/game/playStartJingle'
 import { playTick } from '@product/common/sounds/game/playTick'
 import { playTimeUp } from '@product/common/sounds/game/playTimeUp'
+import { playSoundFile } from '@product/common/sounds/soundFile'
+import { SOUND_FILE_DEFS, type SoundFileKey } from '@product/common/sounds/soundFileDefs'
 import { createScaleStepper, playRisingScale } from '@product/common/sounds/scale'
-import { playTettere } from '@product/common/sounds/stream/playTettere'
 import { playJan } from '@product/common/sounds/stream/playJan'
-import { playDokidoki } from '@product/common/sounds/stream/playDokidoki'
-import { playKiraan } from '@product/common/sounds/stream/playKiraan'
-import { playBoyon } from '@product/common/sounds/stream/playBoyon'
+import { playConfirm } from '@product/common/sounds/stream/playConfirm'
 import { playPikopiko } from '@product/common/sounds/stream/playPikopiko'
 import { playExplosionSmall } from '@product/common/sounds/stream/playExplosionSmall'
 import { playExplosionBig } from '@product/common/sounds/stream/playExplosionBig'
 
-export type SoundGroup = 'base' | 'game' | 'ui' | 'stream'
+export type SoundGroup = 'base' | 'game' | 'ui' | 'stream' | 'file'
 
 export const SOUND_GROUP_LABELS: Record<SoundGroup, string> = {
   base: '基盤(audioCore)',
   game: 'ゲーム進行系',
   ui: 'UI 系',
   stream: '配信演出系',
+  file: '素材ファイル(mp3)',
 }
 
-/** 段階や長さなど、音ごとの数値パラメータ(combo の段階、charge の長さなど) */
+/** 段階や長さなど、音ごとの数値パラメータ(音程の段階、charge の長さなど) */
 export type SoundParam = { label: string; min: number; max: number; step: number; defaultValue: number }
 
 export type SoundEntry = {
@@ -58,6 +51,27 @@ export type SoundEntry = {
   /** volume は 0〜1、param は param を持つ音だけ渡される */
   play: (options: { volume: number; param: number }) => void
 }
+
+/**
+ * mp3 などの素材ファイルを、カタログに 1 件足すための部品。file は sounds/ からの相対パス(例: 'core/cute.mp3')。
+ * 画面の音量スライダーは、合成音と同じく絶対値(0〜1)としてそのまま渡す
+ */
+export const fileSound = (entry: { key: string; label: string; file: string; minIntervalMs?: number }): SoundEntry => ({
+  key: entry.key,
+  label: entry.label,
+  group: 'file',
+  minIntervalMs: entry.minIntervalMs,
+  play: ({ volume }) => playSoundFile(entry.file, { volume }),
+})
+
+/** soundFileDefs.ts の素材を全部並べる(ゲームが使う素材は、そこに足すだけでここに出る)。標準音量は、スライダーで合わせて聞き比べる */
+const FILE_SOUNDS: readonly SoundEntry[] = (Object.keys(SOUND_FILE_DEFS) as SoundFileKey[]).map((key) =>
+  fileSound({
+    key,
+    label: `${key}(mp3・標準音量 ${SOUND_FILE_DEFS[key].volume})`,
+    file: SOUND_FILE_DEFS[key].file,
+  })
+)
 
 export const SOUND_CATALOG: readonly SoundEntry[] = [
   {
@@ -111,6 +125,25 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
       playTone({ frequency: 440 * 2 ** (param / 12), durationSeconds: 0.12, volume, type: 'square' }),
   },
   {
+    key: 'baseRisingScale',
+    label: 'playRisingScale(0.5秒ごとに1音ずつ上げる・8音)',
+    group: 'base',
+    param: { label: '間隔(秒)', min: 0.1, max: 1, step: 0.05, defaultValue: 0.5 },
+    play: ({ volume, param }) => playRisingScale(8, { volume, intervalSeconds: param }),
+  },
+  {
+    key: 'baseScaleStepper',
+    label: 'createScaleStepper(押すたびに1音上がる・リセットは再読込)',
+    group: 'base',
+    play: (() => {
+      const stepper = createScaleStepper({ maxDegree: 14 })
+      return ({ volume }: { volume: number }) => {
+        if (stepper.degree >= 14) stepper.reset()
+        stepper.next({ volume })
+      }
+    })(),
+  },
+  {
     key: 'countdownBeep',
     label: 'countdownBeep(3・2・1)',
     group: 'game',
@@ -131,9 +164,7 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
     group: 'game',
     play: ({ volume }) => playStartJingle({ volume }),
   },
-  { key: 'gameOver', label: 'gameOver(ゲームオーバー)', group: 'game', play: ({ volume }) => playGameOver({ volume }) },
   { key: 'levelUp', label: 'levelUp(レベルアップ)', group: 'game', play: ({ volume }) => playLevelUp({ volume }) },
-
   { key: 'coin', label: 'coin(得点加算)', group: 'game', play: ({ volume }) => playCoin({ volume }) },
   { key: 'powerUp', label: 'powerUp(パワーアップ)', group: 'game', play: ({ volume }) => playPowerUp({ volume }) },
   { key: 'jump', label: 'jump(ジャンプ)', group: 'game', play: ({ volume }) => playJump({ volume }) },
@@ -145,7 +176,6 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
     param: { label: '秒', min: 0.2, max: 10, step: 0.1, defaultValue: 1.5 },
     play: ({ volume, param }) => playDrumRoll({ volume, durationSeconds: param }),
   },
-  { key: 'alarm', label: 'alarm(警告)', group: 'game', play: ({ volume }) => playAlarm({ volume }) },
   {
     key: 'siren',
     label: 'siren(サイレン)',
@@ -164,27 +194,8 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
   { key: 'shield', label: 'shield(防御)', group: 'game', play: ({ volume }) => playShield({ volume }) },
   { key: 'heal', label: 'heal(回復)', group: 'game', play: ({ volume }) => playHeal({ volume }) },
   { key: 'magic', label: 'magic(魔法)', group: 'game', play: ({ volume }) => playMagic({ volume }) },
-  {
-    key: 'baseRisingScale',
-    label: 'playRisingScale(0.5秒ごとに1音ずつ上げる・8音)',
-    group: 'base',
-    param: { label: '間隔(秒)', min: 0.1, max: 1, step: 0.05, defaultValue: 0.5 },
-    play: ({ volume, param }) => playRisingScale(8, { volume, intervalSeconds: param }),
-  },
-  {
-    key: 'baseScaleStepper',
-    label: 'createScaleStepper(押すたびに1音上がる・リセットは再読込)',
-    group: 'base',
-    play: (() => {
-      const stepper = createScaleStepper({ maxDegree: 14 })
-      return ({ volume }: { volume: number }) => {
-        if (stepper.degree >= 14) stepper.reset()
-        stepper.next({ volume })
-      }
-    })(),
-  },
   { key: 'jan', label: 'jan(ジャーン)', group: 'stream', play: ({ volume }) => playJan({ volume }) },
-  { key: 'kiraan', label: 'kiraan(キラーン)', group: 'stream', play: ({ volume }) => playKiraan({ volume }) },
+  { key: 'confirm', label: 'confirm(決定)', group: 'ui', play: ({ volume }) => playConfirm({ volume }) },
   {
     key: 'pikopiko',
     label: 'pikopiko(電子音の連打)',
@@ -204,4 +215,5 @@ export const SOUND_CATALOG: readonly SoundEntry[] = [
     group: 'stream',
     play: ({ volume }) => playExplosionBig({ volume }),
   },
+  ...FILE_SOUNDS,
 ]

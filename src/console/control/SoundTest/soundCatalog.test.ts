@@ -1,6 +1,7 @@
 // products/src/console/control/SoundTest/soundCatalog.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { resetAudioCoreForTest } from '@/common/sounds/synth/audioCore'
+import { resetAudioCoreForTest } from '@product/common/sounds/audioCore'
+import { SOUND_FILE_DEFS } from '@product/common/sounds/soundFileDefs'
 import { SOUND_CATALOG, SOUND_GROUP_LABELS } from './soundCatalog'
 
 const makeContext = () => {
@@ -22,7 +23,7 @@ const makeContext = () => {
 describe('soundCatalog', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(makeContext))
+    vi.stubGlobal('AudioContext', vi.fn(function () { return makeContext() }))
   })
 
   it('key が重複せず、グループが定義済み', () => {
@@ -40,5 +41,25 @@ describe('soundCatalog', () => {
         expect(() => s.play({ volume: 1, param })).not.toThrow()
       }
     }
+  })
+
+  it('素材ファイルは soundFileDefs の定義から全部並び、画面の音量をそのまま渡して鳴らす', () => {
+    const created: { src: string; volume: number; play: ReturnType<typeof vi.fn> }[] = []
+    vi.stubGlobal('window', { OmikujiBot: { assetBase: './' } })
+    vi.stubGlobal(
+      'Audio',
+      vi.fn(function (src: string) {
+        const audio = { src, volume: 1, play: vi.fn(() => Promise.resolve()) }
+        created.push(audio)
+        return audio
+      })
+    )
+    const files = SOUND_CATALOG.filter((s) => s.group === 'file')
+    expect(files.map((s) => s.key)).toEqual(Object.keys(SOUND_FILE_DEFS))
+    const cute = files.find((s) => s.key === 'cute')!
+    cute.play({ volume: 0.8, param: 0 })
+    expect(created[0].src).toBe('./sounds/core/cute.mp3')
+    expect(created[0].volume).toBeCloseTo(0.8)
+    vi.unstubAllGlobals()
   })
 })

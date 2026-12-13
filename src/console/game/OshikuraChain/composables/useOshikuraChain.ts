@@ -14,7 +14,11 @@ import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { autoWordCountAt, collectAutoSpawns } from '../scripts/autoComment'
 import { lowTimeWarningOf } from '../scripts/lowTimeWarning'
-import { playTone, resumeToneAudio } from '../render/OshikuraChainAudio'
+import { resumeAudio } from '@product/common/sounds/audioCore'
+import { playCountdownBeep } from '@product/common/sounds/game/playCountdownBeep'
+import { playCountdownGo } from '@product/common/sounds/game/playCountdownGo'
+import { playSoundFile } from '@product/common/sounds/soundFile'
+import { SOUND_FILE_DEFS } from '@product/common/sounds/soundFileDefs'
 import { isMoveKey, resolveInput } from '../scripts/heroInput'
 import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
 import {
@@ -22,12 +26,9 @@ import {
   AUTO_COMMENT_USER_COUNT,
   CONTRIBUTION_EVENT_KEY,
   LOW_TIME_BANNER_SECONDS,
-  LOW_TIME_BEEP_DURATION_SECONDS,
-  LOW_TIME_BEEP_FREQUENCY,
   LOW_TIME_BEEP_INTERVAL_SECONDS,
   BOSS_RUSH_BANNER_SECONDS,
   COUNTDOWN_STEP_SECONDS,
-  LOW_TIME_BEEP_VOLUME,
   MAX_FRAME_SECONDS,
   SURVIVAL_EVENT_KEY,
   TIME_ATTACK_EVENT_KEY,
@@ -219,11 +220,7 @@ export function useOshikuraChain() {
     lowTimeWarning.value = warning
     if (showLowTimeBanner.value && gameClock >= lowTimeBannerUntil) showLowTimeBanner.value = false
     if (warning && gameClock >= nextBeepAt) {
-      playTone({
-        frequency: LOW_TIME_BEEP_FREQUENCY,
-        durationSeconds: LOW_TIME_BEEP_DURATION_SECONDS,
-        volume: LOW_TIME_BEEP_VOLUME,
-      })
+      playSoundFile(SOUND_FILE_DEFS.warn.file, { volume: SOUND_FILE_DEFS.warn.volume })
       nextBeepAt = gameClock + LOW_TIME_BEEP_INTERVAL_SECONDS
     }
   }
@@ -268,11 +265,11 @@ export function useOshikuraChain() {
     lowTimeWarning.value = false
     showLowTimeBanner.value = false
     showBossRushBanner.value = false
-    resumeToneAudio() // 開始の操作で、ブラウザの音の自動再生制限を解く
+    resumeAudio() // 開始の操作で、ブラウザの音の自動再生制限を解く
     // カウントダウン (3・2・1・GO! を各 COUNTDOWN_STEP_SECONDS)。GO! の瞬間からゲームの時計を進める
     phase.value = 'countdown'
     countdown.value = 3
-    const beep = (go: boolean) => playTone({ frequency: go ? 990 : 660, durationSeconds: 0.12, volume: 0.18 })
+    const beep = (go: boolean) => (go ? playCountdownGo() : playCountdownBeep())
     beep(false)
     if (countdownTimer) clearInterval(countdownTimer)
     countdownTimer = setInterval(() => {

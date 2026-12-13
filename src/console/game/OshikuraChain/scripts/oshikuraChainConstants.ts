@@ -122,9 +122,6 @@ export const LOW_TIME_RELEASE_SECONDS = 70
 export const LOW_TIME_BANNER_SECONDS = 2
 /** 警告ビープの間隔 (秒) と音 (ブラウザの音。控えめにする) */
 export const LOW_TIME_BEEP_INTERVAL_SECONDS = 1
-export const LOW_TIME_BEEP_FREQUENCY = 880
-export const LOW_TIME_BEEP_DURATION_SECONDS = 0.12
-export const LOW_TIME_BEEP_VOLUME = 0.15
 
 // ---- オートモードのワード数 (時間とともに増える。仮の表) ----
 /**
@@ -158,8 +155,8 @@ export const BOSS_WAVE_COUNT = 4
 export const BOSS_WAVE_WORDS_MIN = 5
 export const BOSS_WAVE_WORDS_MAX = 8
 export const BOSS_WORD_INTERVAL_SECONDS = 0.25
-/** 階音 (ハ長調、波の中の i 番目の語)。playTone で鳴らす */
-export const BOSS_SCALE_FREQUENCIES = [523, 587, 659, 698, 784, 880, 988, 1047] as const
+/** 階音 (ハ長調、波の中の i 番目の語)。一番上は 1 オクターブ上のド (度数 7)。playTone で鳴らす */
+export const BOSS_SCALE_LAST_DEGREE = 7
 export const BOSS_NOTE_DURATION_SECONDS = 0.15
 export const BOSS_NOTE_VOLUME = 0.2
 /** 「ボスラッシュ発動！」の表示時間 (秒) */
