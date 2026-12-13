@@ -4,7 +4,9 @@
   <main class="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4">
     <section class="card flex flex-col gap-3 bg-base-200 p-3 shadow-sm">
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" class="btn btn-accent btn-sm font-bold text-white" @click="enableAudio">音を有効化</button>
+        <button type="button" class="btn btn-accent btn-sm font-bold text-white" @click="enableAudio">
+          音を有効化
+        </button>
         <span class="text-xs opacity-70">AudioContext: {{ audioState }}(ブラウザは操作の後でないと鳴りません)</span>
       </div>
       <label class="flex items-center gap-2 text-xs">
@@ -15,12 +17,24 @@
         <span class="opacity-70">連打テスト</span>
         <label class="flex items-center gap-1">
           間隔
-          <input v-model.number="burstIntervalMs" type="number" min="10" step="10" class="input input-bordered input-xs w-20" />
+          <input
+            v-model.number="burstIntervalMs"
+            type="number"
+            min="10"
+            step="10"
+            class="input input-bordered input-xs w-20"
+          />
           ms
         </label>
         <label class="flex items-center gap-1">
           回数
-          <input v-model.number="burstCount" type="number" min="1" max="50" class="input input-bordered input-xs w-16" />
+          <input
+            v-model.number="burstCount"
+            type="number"
+            min="1"
+            max="50"
+            class="input input-bordered input-xs w-16"
+          />
         </label>
         <label class="flex items-center gap-1">
           <input v-model="useThrottle" type="checkbox" class="checkbox checkbox-xs" />
@@ -33,7 +47,9 @@
       <div class="text-sm font-bold">{{ group.label }}</div>
       <p v-if="group.sounds.length === 0" class="text-xs opacity-60">まだ音がありません</p>
       <div v-for="sound in group.sounds" :key="sound.key" class="flex flex-wrap items-center gap-2">
-        <button type="button" class="btn btn-sm min-w-56 justify-start" @click="play(sound)">▶ {{ sound.label }}</button>
+        <button type="button" class="btn btn-sm min-w-56 justify-start" @click="play(sound)">
+          ▶ {{ sound.label }}
+        </button>
         <label v-if="sound.param" class="flex items-center gap-1 text-xs">
           {{ sound.param.label }} {{ params[sound.key] }}
           <input
@@ -53,7 +69,7 @@
 
 <script setup lang="ts">
   import { computed, onBeforeUnmount, reactive, ref } from 'vue'
-  import { canPlay, getAudioContext, resumeAudio } from '@/common/sounds/synth/audioCore'
+  import { canPlay, getAudioContext, resumeAudio } from '@product/common/sounds/synth/audioCore'
   import { SOUND_CATALOG, SOUND_GROUP_LABELS, type SoundEntry, type SoundGroup } from './soundCatalog'
 
   const volume = ref(0.18)
