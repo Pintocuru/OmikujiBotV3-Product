@@ -1,0 +1,44 @@
+// products/src/console/control/SoundTest/soundCatalog.test.ts
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { resetAudioCoreForTest } from '@/common/sounds/synth/audioCore'
+import { SOUND_CATALOG, SOUND_GROUP_LABELS } from './soundCatalog'
+
+const makeContext = () => {
+  const param = () => ({ setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), value: 0 })
+  const node = () => ({ connect: vi.fn((n: unknown) => n) })
+  return {
+    state: 'running',
+    currentTime: 0,
+    sampleRate: 8000,
+    destination: {},
+    resume: vi.fn(),
+    createGain: vi.fn(() => ({ ...node(), gain: param() })),
+    createOscillator: vi.fn(() => ({ ...node(), frequency: param(), type: 'sine', start: vi.fn(), stop: vi.fn() })),
+    createBuffer: vi.fn((_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) })),
+    createBufferSource: vi.fn(() => ({ ...node(), buffer: null, start: vi.fn() }))
+  }
+}
+
+describe('soundCatalog', () => {
+  beforeEach(() => {
+    resetAudioCoreForTest()
+    vi.stubGlobal('AudioContext', vi.fn(makeContext))
+  })
+
+  it('key が重複せず、グループが定義済み', () => {
+    const keys = SOUND_CATALOG.map((s) => s.key)
+    expect(new Set(keys).size).toBe(keys.length)
+    for (const s of SOUND_CATALOG) expect(SOUND_GROUP_LABELS[s.group]).toBeTruthy()
+  })
+
+  it('param の範囲内に初期値があり、境界値でも例外なく鳴らせる', () => {
+    for (const s of SOUND_CATALOG) {
+      if (s.param) expect(s.param.defaultValue).toBeGreaterThanOrEqual(s.param.min)
+      const values = s.param ? [s.param.min, s.param.defaultValue, s.param.max] : [0]
+      for (const param of values) {
+        expect(() => s.play({ volume: 0, param })).not.toThrow()
+        expect(() => s.play({ volume: 1, param })).not.toThrow()
+      }
+    }
+  })
+})
