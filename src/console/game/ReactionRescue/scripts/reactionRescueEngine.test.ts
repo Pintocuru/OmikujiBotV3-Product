@@ -17,7 +17,8 @@ import {
   type GameState,
 } from './reactionRescueEngine'
 
-const flat = (n: number, kind: FilterTile['kind'] = 'mul') => Array.from({ length: FILTER_TILE_COUNT }, (): FilterTile => ({ kind, n }))
+const flat = (n: number, kind: FilterTile['kind'] = 'mul') =>
+  Array.from({ length: FILTER_TILE_COUNT }, (): FilterTile => ({ kind, n }))
 const DT = 0.05
 const run = (state: GameState, seconds: number) => {
   for (let i = 0; i < Math.round(seconds / DT); i++) stepGame(state, DT)
@@ -148,8 +149,14 @@ describe('フィルター', () => {
 
   it('タイルの出やすさ: 1 倍が 67%、フィルターのうち 0 倍は約 10%', () => {
     const total = FILTER_TILE_WEIGHTS.reduce((sum, t) => sum + t.weight, 0)
-    const plain = FILTER_TILE_WEIGHTS.filter((t) => t.tile.kind === 'mul' && t.tile.n === 1).reduce((sum, t) => sum + t.weight, 0)
-    const zero = FILTER_TILE_WEIGHTS.filter((t) => t.tile.kind === 'mul' && t.tile.n === 0).reduce((sum, t) => sum + t.weight, 0)
+    const plain = FILTER_TILE_WEIGHTS.filter((t) => t.tile.kind === 'mul' && t.tile.n === 1).reduce(
+      (sum, t) => sum + t.weight,
+      0
+    )
+    const zero = FILTER_TILE_WEIGHTS.filter((t) => t.tile.kind === 'mul' && t.tile.n === 0).reduce(
+      (sum, t) => sum + t.weight,
+      0
+    )
     expect(plain / total).toBeCloseTo(0.67, 2)
     expect(zero / (total - plain)).toBeCloseTo(0.1, 1)
   })

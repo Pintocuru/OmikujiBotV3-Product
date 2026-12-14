@@ -19,7 +19,14 @@ export const resumeAudio = (): void => {
   }
 }
 
-type Tone = { frequency: number; seconds: number; volume: number; type?: OscillatorType; delay?: number; slideTo?: number }
+type Tone = {
+  frequency: number
+  seconds: number
+  volume: number
+  type?: OscillatorType
+  delay?: number
+  slideTo?: number
+}
 
 const tone = (options: Tone): void => {
   try {
@@ -75,7 +82,8 @@ export const playAbsorb = (index: number): void =>
   tone({ frequency: SCALE[Math.min(index, SCALE.length - 1)], seconds: 0.08, volume: 0.06, delay: 0.02 })
 export const playFilter = (good: boolean): void =>
   tone({ frequency: good ? 1200 : 300, seconds: 0.05, volume: 0.04, type: 'triangle' })
-export const playVanish = (): void => tone({ frequency: 700, slideTo: 90, seconds: 0.25, volume: 0.07, type: 'sawtooth' })
+export const playVanish = (): void =>
+  tone({ frequency: 700, slideTo: 90, seconds: 0.25, volume: 0.07, type: 'sawtooth' })
 export const playScore = (value: number): void => {
   const steps = Math.min(SCALE.length, 2 + Math.floor(Math.log10(Math.max(1, value)) * 2))
   for (let i = 0; i < steps; i++) tone({ frequency: SCALE[i], seconds: 0.07, volume: 0.07, delay: i * 0.05 })

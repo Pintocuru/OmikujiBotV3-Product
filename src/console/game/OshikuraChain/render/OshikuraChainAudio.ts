@@ -5,7 +5,13 @@ import { Sound } from 'excalibur'
 import { getSoundPath } from '@/common/AppEnv'
 import { resolveAsset } from '@/common/sounds'
 import { playTone } from '@product/common/sounds/audioCore'
-import { MAX_CONCURRENT_PER_SOUND, SOUND_MIN_INTERVAL_SECONDS, SOUND_SOURCES, soundFileOf, type SoundKey } from './stageSounds'
+import {
+  MAX_CONCURRENT_PER_SOUND,
+  SOUND_MIN_INTERVAL_SECONDS,
+  SOUND_SOURCES,
+  soundFileOf,
+  type SoundKey,
+} from './stageSounds'
 
 export class OshikuraChainAudio {
   /** 読み込めた効果音 (素材がないものは null。一度だけ試して、再試行しない) */

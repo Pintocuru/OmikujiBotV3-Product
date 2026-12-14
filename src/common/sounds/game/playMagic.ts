@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playMagic.ts
+// products/src/common/sounds/game/playMagic.ts
 import { clampVolume, playNotes, type SoundOptions } from '../audioCore'
 
 const SCALE = [1047, 1319, 1568, 1760, 2093, 2637, 3136]

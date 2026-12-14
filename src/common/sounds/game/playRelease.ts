@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playRelease.ts
+// products/src/common/sounds/game/playRelease.ts
 import { clampVolume, playNoise, playTone, type SoundOptions } from '../audioCore'
 
 /** 発射・解放。溜めの解放音(ノイズと急降下) */

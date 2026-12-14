@@ -2,7 +2,8 @@
 export const reactionRescue = {
   label: 'Reaction Rescue',
   title: 'Reaction Rescue',
-  howTo: 'Stick figures carrying reactions fall from above. Catch them below and bounce them back up to score. Miss one and it explodes, costing you life.',
+  howTo:
+    'Stick figures carrying reactions fall from above. Catch them below and bounce them back up to score. Miss one and it explodes, costing you life.',
   keys: 'A / D: move left and right   S: speed up the filter',
   startLive: 'Play with live reactions',
   startAuto: 'Play on auto',

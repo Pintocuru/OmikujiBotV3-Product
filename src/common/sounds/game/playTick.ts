@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playTick.ts
+// products/src/common/sounds/game/playTick.ts
 import { canPlay, clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** 連打時に重ならない最小間隔(ミリ秒) */

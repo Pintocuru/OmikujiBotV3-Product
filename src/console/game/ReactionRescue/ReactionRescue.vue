@@ -39,6 +39,18 @@
   import ReactionRescueTopBar from './components/ReactionRescueTopBar.vue'
   import { useReactionRescue } from './composables/useReactionRescue'
 
-  const { phase, mode, hud, reactionStatus, recordStatus, recordError, stageSource, start, abort, toMenu, record, connectReactions } =
-    useReactionRescue()
+  const {
+    phase,
+    mode,
+    hud,
+    reactionStatus,
+    recordStatus,
+    recordError,
+    stageSource,
+    start,
+    abort,
+    toMenu,
+    record,
+    connectReactions,
+  } = useReactionRescue()
 </script>

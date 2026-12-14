@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/gameSounds.test.ts
+// products/src/common/sounds/game/gameSounds.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetAudioCoreForTest } from '../audioCore'
 import { playCoin } from './playCoin'
@@ -27,7 +27,7 @@ const makeContext = () => {
       return osc
     }),
     createBuffer: vi.fn((_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) })),
-    createBufferSource: vi.fn(() => ({ ...node(), buffer: null, start: vi.fn() }))
+    createBufferSource: vi.fn(() => ({ ...node(), buffer: null, start: vi.fn() })),
   }
 }
 
@@ -38,14 +38,19 @@ const simple = {
   playTimeUp,
   playStartJingle,
   playLevelUp,
-  playCoin
+  playCoin,
 }
 
 describe('ゲーム進行系の合成音', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
     oscillators.length = 0
-    vi.stubGlobal('AudioContext', vi.fn(function () { return makeContext() }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return makeContext()
+      })
+    )
   })
 
   it.each(Object.entries(simple))('%s は例外なく鳴らせる(音量の境界値を含む)', (_name, play) => {
@@ -57,7 +62,12 @@ describe('ゲーム進行系の合成音', () => {
 
   it.each(Object.entries(simple))('%s は AudioContext が無い環境でも例外にならない', (_name, play) => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(() => { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(() => {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => play()).not.toThrow()
   })
 

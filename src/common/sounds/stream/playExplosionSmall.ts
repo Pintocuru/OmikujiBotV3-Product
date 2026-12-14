@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/stream/playExplosionSmall.ts
+// products/src/common/sounds/stream/playExplosionSmall.ts
 import { clampVolume, playNoise, playTone, type SoundOptions } from '../audioCore'
 
 /** 小爆発。explosion(mp3)より短く軽い */

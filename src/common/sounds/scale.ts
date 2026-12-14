@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/scale.ts
+// products/src/common/sounds/scale.ts
 // 音階を扱う部品。「0.5 秒ごとに 1 つ音を上げて鳴らす」用途(ゲームの段階演出など)
 import { clampSeconds, clampVolume, playTone, type SoundOptions } from './audioCore'
 
@@ -9,7 +9,7 @@ export const SCALE_INTERVALS: Record<ScaleName, readonly number[]> = {
   major: [0, 2, 4, 5, 7, 9, 11],
   minor: [0, 2, 3, 5, 7, 8, 10],
   pentatonic: [0, 2, 4, 7, 9],
-  chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
 }
 
 const SEMITONES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }
@@ -60,7 +60,7 @@ const resolve = (options: ScaleOptions) => {
     interval,
     duration: clampSeconds(options.durationSeconds, 0.02, 10, Math.min(0.4, interval)),
     volume: clampVolume(options.volume),
-    type: options.type ?? 'triangle'
+    type: options.type ?? 'triangle',
   }
 }
 
@@ -74,7 +74,7 @@ export const playRisingScale = (steps: number, options: ScaleOptions = {}): void
       durationSeconds: o.duration,
       volume: o.volume,
       type: o.type,
-      delaySeconds: i * o.interval
+      delaySeconds: i * o.interval,
     })
   }
 }
@@ -94,12 +94,19 @@ export type ScaleStepper = {
  */
 export const createScaleStepper = (options: ScaleOptions & { maxDegree?: number } = {}): ScaleStepper => {
   const o = resolve(options)
-  const max = Number.isFinite(options.maxDegree) ? Math.min(MAX_STEPS, Math.max(0, Math.floor(options.maxDegree as number))) : 14
+  const max = Number.isFinite(options.maxDegree)
+    ? Math.min(MAX_STEPS, Math.max(0, Math.floor(options.maxDegree as number)))
+    : 14
   let degree = 0
   return {
     next: (nextOptions) => {
       const volume = nextOptions?.volume === undefined ? o.volume : clampVolume(nextOptions.volume)
-      playTone({ frequency: scaleFrequency(o.root, o.scale, degree), durationSeconds: o.duration, volume, type: o.type })
+      playTone({
+        frequency: scaleFrequency(o.root, o.scale, degree),
+        durationSeconds: o.duration,
+        volume,
+        type: o.type,
+      })
       degree = Math.min(max, degree + 1)
     },
     reset: () => {
@@ -107,6 +114,6 @@ export const createScaleStepper = (options: ScaleOptions & { maxDegree?: number 
     },
     get degree() {
       return degree
-    }
+    },
   }
 }

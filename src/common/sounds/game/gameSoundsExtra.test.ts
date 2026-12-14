@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/gameSoundsExtra.test.ts
+// products/src/common/sounds/game/gameSoundsExtra.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAudioContext, resetAudioCoreForTest } from '../audioCore'
 import { makeAudioContextMock } from '../testAudioContext'
@@ -23,13 +23,18 @@ const sounds = {
   playRelease,
   playShield,
   playHeal,
-  playMagic
+  playMagic,
 }
 
 describe('ゲーム進行系の合成音(追加分)', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(function () { return makeAudioContextMock() }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return makeAudioContextMock()
+      })
+    )
   })
 
   it.each(Object.entries(sounds))('%s は例外なく鳴らせる(音量の境界値を含む)', (_name, play) => {
@@ -38,14 +43,19 @@ describe('ゲーム進行系の合成音(追加分)', () => {
   })
 
   it.each(Object.entries(sounds))('%s は AudioContext が無い環境でも例外にならない', (_name, play) => {
-    vi.stubGlobal('AudioContext', vi.fn(() => { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(() => {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => play()).not.toThrow()
   })
 
   it.each([
     ['playCharge', playCharge],
     ['playDrumRoll', playDrumRoll],
-    ['playSiren', playSiren]
+    ['playSiren', playSiren],
   ])('%s は長さの境界値・不正値でも例外にならない', (_name, play) => {
     for (const durationSeconds of [-1, 0, 0.01, 1, 1e9, Number.NaN, Infinity]) {
       expect(() => play({ durationSeconds })).not.toThrow()

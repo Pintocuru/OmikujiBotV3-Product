@@ -44,9 +44,19 @@ describe('playSoundFile', () => {
   })
 
   it('Audio が使えない・再生が拒否される環境でも例外にならない', async () => {
-    vi.stubGlobal('Audio', vi.fn(function () { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'Audio',
+      vi.fn(function () {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => playSoundFile('core/cute.mp3')).not.toThrow()
-    vi.stubGlobal('Audio', vi.fn(function () { return { volume: 1, play: () => Promise.reject(new Error('blocked')) } }))
+    vi.stubGlobal(
+      'Audio',
+      vi.fn(function () {
+        return { volume: 1, play: () => Promise.reject(new Error('blocked')) }
+      })
+    )
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(() => playSoundFile('core/cute.mp3')).not.toThrow()
     await Promise.resolve()

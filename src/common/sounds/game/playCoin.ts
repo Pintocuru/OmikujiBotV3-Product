@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playCoin.ts
+// products/src/common/sounds/game/playCoin.ts
 import { clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** コイン・得点加算。高音 2 連(後ろの音を長く) */

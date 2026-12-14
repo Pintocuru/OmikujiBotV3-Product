@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/stream/playConfirm.ts
+// products/src/common/sounds/stream/playConfirm.ts
 import { clampVolume, playNotes, playTone, type SoundOptions } from '../audioCore'
 
 /** 決定音(キラーン)。高音の分散のあと、一番高い音を響かせる */

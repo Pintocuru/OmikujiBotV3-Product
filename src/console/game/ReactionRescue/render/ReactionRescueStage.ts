@@ -4,14 +4,7 @@
 // 爆発だけ、パーティクル・画面揺れ・閃光でリアルに派手にする
 import { Actor, Canvas, Color, DisplayMode, Engine, vec } from 'excalibur'
 import { reactionMap } from '@/maps/OmikujiData'
-import {
-  BOTTOM_ROW,
-  CELL_PX,
-  COLS,
-  FILTER_ROW,
-  ROWS,
-  type FilterTile,
-} from '../scripts/reactionRescueConstants'
+import { BOTTOM_ROW, CELL_PX, COLS, FILTER_ROW, ROWS, type FilterTile } from '../scripts/reactionRescueConstants'
 import {
   explosionCountOf,
   valueTier,
@@ -122,7 +115,13 @@ export class ReactionRescueStage {
         const n = (this.absorbCounts.get(event.riseId) ?? 0) + 1
         this.absorbCounts.set(event.riseId, n)
         playAbsorb(n)
-        this.popups.push({ text: `+${event.value}`, x: this.cx(event.col), y: this.cy(FILTER_ROW), age: 0, color: '#facc15' })
+        this.popups.push({
+          text: `+${event.value}`,
+          x: this.cx(event.col),
+          y: this.cy(FILTER_ROW),
+          age: 0,
+          color: '#facc15',
+        })
         break
       }
       case 'filter': {
@@ -154,7 +153,12 @@ export class ReactionRescueStage {
         playExplosion(tier)
         const count = explosionCountOf(event.value)
         for (let i = 0; i < count; i++) {
-          this.bursts.push({ delay: i * 0.12, x: this.cx(event.col) + (i ? (Math.random() - 0.5) * 40 : 0), y: this.cy(event.row), power: 1 + tier })
+          this.bursts.push({
+            delay: i * 0.12,
+            x: this.cx(event.col) + (i ? (Math.random() - 0.5) * 40 : 0),
+            y: this.cy(event.row),
+            power: 1 + tier,
+          })
         }
         this.shake = Math.max(this.shake, 4 + tier * 4)
         this.flash = Math.max(this.flash, 0.25 + tier * 0.1)
@@ -172,7 +176,16 @@ export class ReactionRescueStage {
   private addParticle(x: number, y: number, color: string, speed: number, life: number, size: number): void {
     const angle = Math.random() * Math.PI * 2
     const v = speed * (0.3 + Math.random())
-    this.particles.push({ x, y, vx: Math.cos(angle) * v, vy: Math.sin(angle) * v, age: 0, life: life * (0.6 + Math.random() * 0.6), size, color })
+    this.particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * v,
+      vy: Math.sin(angle) * v,
+      age: 0,
+      life: life * (0.6 + Math.random() * 0.6),
+      size,
+      color,
+    })
   }
 
   private tickEffects(dt: number): void {
@@ -183,7 +196,14 @@ export class ReactionRescueStage {
       this.bursts.splice(i, 1)
       const colors = ['#fef08a', '#fb923c', '#ef4444', '#fff7ed']
       for (let k = 0; k < 18 + burst.power * 10; k++) {
-        this.addParticle(burst.x, burst.y, colors[k % colors.length], 140 + burst.power * 60, 0.7, 3 + Math.random() * 4)
+        this.addParticle(
+          burst.x,
+          burst.y,
+          colors[k % colors.length],
+          140 + burst.power * 60,
+          0.7,
+          3 + Math.random() * 4
+        )
       }
       this.flash = Math.max(this.flash, 0.2)
     }

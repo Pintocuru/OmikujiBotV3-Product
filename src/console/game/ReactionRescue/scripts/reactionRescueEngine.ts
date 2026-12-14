@@ -158,7 +158,8 @@ export const valueTier = (value: number): 0 | 1 | 2 | 3 | 4 => {
 }
 
 /** 爆発の回数 (数値が大きいほど多い。1〜5 回) */
-export const explosionCountOf = (value: number): number => Math.min(5, 1 + Math.floor(Math.log10(Math.max(1, value))) * 2)
+export const explosionCountOf = (value: number): number =>
+  Math.min(5, 1 + Math.floor(Math.log10(Math.max(1, value))) * 2)
 
 /** 落下の 1 マスぶんの秒数 (降らせた数が増えるほど速い) */
 export const fallStepSeconds = (spawned: number): number => {
@@ -213,7 +214,8 @@ const judge = (state: GameState): void => {
     push(state, { kind: 'spawn', id: obj.id, col: obj.col, value: obj.value, face })
     state.pending = emptyCounts()
   }
-  if (state.spawnCol + state.spawnDir < 0 || state.spawnCol + state.spawnDir >= COLS) state.spawnDir = state.spawnDir === 1 ? -1 : 1
+  if (state.spawnCol + state.spawnDir < 0 || state.spawnCol + state.spawnDir >= COLS)
+    state.spawnDir = state.spawnDir === 1 ? -1 : 1
   state.spawnCol += state.spawnDir
 }
 

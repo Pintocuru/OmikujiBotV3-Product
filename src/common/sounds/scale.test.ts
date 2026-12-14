@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/scale.test.ts
+// products/src/common/sounds/scale.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAudioContext, resetAudioCoreForTest } from './audioCore'
 import { createScaleStepper, noteFrequency, playRisingScale, scaleFrequency } from './scale'
@@ -7,14 +7,25 @@ import { makeAudioContextMock } from './testAudioContext'
 type Mock = ReturnType<typeof makeAudioContextMock>
 const ctx = () => getAudioContext() as unknown as Mock
 const frequencies = () =>
-  ctx().createOscillator.mock.results.map((r) => (r.value as { frequency: { setValueAtTime: { mock: { calls: number[][] } } } }).frequency.setValueAtTime.mock.calls[0][0])
+  ctx().createOscillator.mock.results.map(
+    (r) =>
+      (r.value as { frequency: { setValueAtTime: { mock: { calls: number[][] } } } }).frequency.setValueAtTime.mock
+        .calls[0][0]
+  )
 const starts = () =>
-  ctx().createOscillator.mock.results.map((r) => (r.value as { start: { mock: { calls: number[][] } } }).start.mock.calls[0][0])
+  ctx().createOscillator.mock.results.map(
+    (r) => (r.value as { start: { mock: { calls: number[][] } } }).start.mock.calls[0][0]
+  )
 
 describe('scale', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(function () { return makeAudioContextMock() }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return makeAudioContextMock()
+      })
+    )
   })
 
   it('noteFrequency は音名を周波数にする', () => {
@@ -46,7 +57,9 @@ describe('scale', () => {
 
   it('playRisingScale は境界値・不正値でも例外にならず、個数が上限で止まる', () => {
     for (const steps of [-1, 0, 1, 1e9, Number.NaN, Infinity]) {
-      expect(() => playRisingScale(steps, { intervalSeconds: Number.NaN, root: 'X9', volume: Number.NaN })).not.toThrow()
+      expect(() =>
+        playRisingScale(steps, { intervalSeconds: Number.NaN, root: 'X9', volume: Number.NaN })
+      ).not.toThrow()
     }
     resetAudioCoreForTest()
     playRisingScale(1e9)
@@ -76,7 +89,12 @@ describe('scale', () => {
 
   it('createScaleStepper は AudioContext が無くても例外にならない', () => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(() => { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(() => {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => createScaleStepper().next()).not.toThrow()
   })
 })

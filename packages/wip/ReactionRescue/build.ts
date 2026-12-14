@@ -1,4 +1,4 @@
-// products/packages/wip/RollPlay/build.ts
+// products/packages/wip/ReactionRescue/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

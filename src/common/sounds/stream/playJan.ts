@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/stream/playJan.ts
+// products/src/common/sounds/stream/playJan.ts
 import { clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** 「ジャーン」。和音を長めに伸ばす */

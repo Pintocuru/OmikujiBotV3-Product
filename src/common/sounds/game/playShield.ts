@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playShield.ts
+// products/src/common/sounds/game/playShield.ts
 import { clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** 防御・ガード。金属的な短音(整数倍でない 2 音を重ねる) */

@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playTimeUp.ts
+// products/src/common/sounds/game/playTimeUp.ts
 import { clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** 時間切れ。下降するブザー(2 回) */

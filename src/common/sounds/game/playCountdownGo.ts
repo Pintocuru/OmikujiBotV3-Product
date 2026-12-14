@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playCountdownGo.ts
+// products/src/common/sounds/game/playCountdownGo.ts
 import { clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 /** カウントダウン終了(GO!)。countdownBeep より高く、少し長い */

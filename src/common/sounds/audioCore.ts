@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/audioCore.ts
+// products/src/common/sounds/audioCore.ts
 // 合成音の基盤。AudioContext の共有・resume・単音/ノイズの発音・連打間隔の制限だけを持つ。
 // 個別の音(playCoin など)は import した分だけがビルドに入るよう、別ファイルに分ける。
 
@@ -87,7 +87,13 @@ export type DurationSoundOptions = SoundOptions & {
 /** 音階を順に鳴らす(ジングル・アルペジオ用)。stepSeconds 間隔で 1 音ずつ */
 export const playNotes = (
   frequencies: readonly number[],
-  options: { stepSeconds: number; durationSeconds: number; volume?: number; type?: OscillatorType; delaySeconds?: number }
+  options: {
+    stepSeconds: number
+    durationSeconds: number
+    volume?: number
+    type?: OscillatorType
+    delaySeconds?: number
+  }
 ): void => {
   const base = Math.max(0, options.delaySeconds ?? 0)
   frequencies.forEach((frequency, i) =>
@@ -96,7 +102,7 @@ export const playNotes = (
       durationSeconds: options.durationSeconds,
       volume: options.volume,
       type: options.type,
-      delaySeconds: base + i * Math.max(0, options.stepSeconds)
+      delaySeconds: base + i * Math.max(0, options.stepSeconds),
     })
   )
 }

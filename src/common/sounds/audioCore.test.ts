@@ -1,6 +1,14 @@
-// products/src/common/sounds/synth/audioCore.test.ts
+// products/src/common/sounds/audioCore.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DEFAULT_VOLUME, canPlay, clampVolume, getAudioContext, playNoise, playTone, resetAudioCoreForTest } from './audioCore'
+import {
+  DEFAULT_VOLUME,
+  canPlay,
+  clampVolume,
+  getAudioContext,
+  playNoise,
+  playTone,
+  resetAudioCoreForTest,
+} from './audioCore'
 
 const makeContext = () => {
   const param = () => ({ setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), value: 0 })
@@ -14,14 +22,19 @@ const makeContext = () => {
     createGain: vi.fn(() => ({ ...node(), gain: param() })),
     createOscillator: vi.fn(() => ({ ...node(), frequency: param(), type: 'sine', start: vi.fn(), stop: vi.fn() })),
     createBuffer: vi.fn((_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) })),
-    createBufferSource: vi.fn(() => ({ ...node(), buffer: null, start: vi.fn() }))
+    createBufferSource: vi.fn(() => ({ ...node(), buffer: null, start: vi.fn() })),
   }
 }
 
 describe('audioCore', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(function () { return makeContext() }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return makeContext()
+      })
+    )
   })
 
   it('AudioContext を使い回す', () => {
@@ -30,13 +43,20 @@ describe('audioCore', () => {
   })
 
   it('AudioContext を作れなくても例外にならない', () => {
-    vi.stubGlobal('AudioContext', vi.fn(() => { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(() => {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => playTone({ frequency: 440, durationSeconds: 0.1 })).not.toThrow()
     expect(() => playNoise({ durationSeconds: 0.1 })).not.toThrow()
   })
 
   it('境界値でも例外にならない', () => {
-    expect(() => playTone({ frequency: 0, endFrequency: -5, durationSeconds: 0, volume: 99, delaySeconds: -1 })).not.toThrow()
+    expect(() =>
+      playTone({ frequency: 0, endFrequency: -5, durationSeconds: 0, volume: 99, delaySeconds: -1 })
+    ).not.toThrow()
     expect(() => playNoise({ durationSeconds: 0, volume: Number.NaN })).not.toThrow()
   })
 

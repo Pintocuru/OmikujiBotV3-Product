@@ -144,7 +144,8 @@ export function useReactionRescue() {
     } catch (error) {
       if (id !== runId) return // 保存中に、次のゲームが始まっていた
       recordStatus.value = 'error'
-      recordError.value = error instanceof ConnectionError ? t('reactionRescue.record.connectionError') : messageOf(error)
+      recordError.value =
+        error instanceof ConnectionError ? t('reactionRescue.record.connectionError') : messageOf(error)
     }
   }
 

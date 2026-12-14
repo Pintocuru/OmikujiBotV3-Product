@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playSiren.ts
+// products/src/common/sounds/game/playSiren.ts
 import { clampSeconds, clampVolume, playTone, type DurationSoundOptions } from '../audioCore'
 
 export const SIREN_MIN_SECONDS = 0.6
@@ -18,7 +18,7 @@ export const playSiren = (options: DurationSoundOptions = {}): void => {
       durationSeconds: SWEEP_SECONDS,
       volume,
       type: 'sawtooth',
-      delaySeconds: i * SWEEP_SECONDS
+      delaySeconds: i * SWEEP_SECONDS,
     })
   }
 }

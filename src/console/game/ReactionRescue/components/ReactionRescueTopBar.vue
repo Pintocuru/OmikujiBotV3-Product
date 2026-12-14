@@ -15,9 +15,15 @@
     <span class="tabular-nums">{{ t('reactionRescue.score') }} {{ score }}</span>
     <span class="tabular-nums">{{ formatClock(elapsed) }}</span>
     <span class="grow" />
-    <span v-if="reactionStatus === 'connecting'" class="badge badge-ghost">{{ t('reactionRescue.status.connecting') }}</span>
-    <span v-else-if="reactionStatus === 'ready'" class="badge badge-success">{{ t('reactionRescue.status.ready') }}</span>
-    <button v-else class="btn btn-xs btn-warning" @click="$emit('reconnect')">{{ t('reactionRescue.status.retry') }}</button>
+    <span v-if="reactionStatus === 'connecting'" class="badge badge-ghost">{{
+      t('reactionRescue.status.connecting')
+    }}</span>
+    <span v-else-if="reactionStatus === 'ready'" class="badge badge-success">{{
+      t('reactionRescue.status.ready')
+    }}</span>
+    <button v-else class="btn btn-xs btn-warning" @click="$emit('reconnect')">
+      {{ t('reactionRescue.status.retry') }}
+    </button>
     <button v-if="running" class="btn btn-xs" @click="$emit('abort')">{{ t('reactionRescue.abort') }}</button>
   </header>
 </template>

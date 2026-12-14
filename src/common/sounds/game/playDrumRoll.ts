@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/game/playDrumRoll.ts
+// products/src/common/sounds/game/playDrumRoll.ts
 import { clampSeconds, clampVolume, playNoise, type DurationSoundOptions } from '../audioCore'
 
 export const DRUM_ROLL_MIN_SECONDS = 0.2

@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/stream/streamSounds.test.ts
+// products/src/common/sounds/stream/streamSounds.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAudioContext, resetAudioCoreForTest } from '../audioCore'
 import { makeAudioContextMock } from '../testAudioContext'
@@ -13,7 +13,12 @@ const sounds = { playJan, playConfirm, playPikopiko, playExplosionSmall, playExp
 describe('配信演出系の合成音', () => {
   beforeEach(() => {
     resetAudioCoreForTest()
-    vi.stubGlobal('AudioContext', vi.fn(function () { return makeAudioContextMock() }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(function () {
+        return makeAudioContextMock()
+      })
+    )
   })
 
   it.each(Object.entries(sounds))('%s は例外なく鳴らせる(音量の境界値を含む)', (_name, play) => {
@@ -22,7 +27,12 @@ describe('配信演出系の合成音', () => {
   })
 
   it.each(Object.entries(sounds))('%s は AudioContext が無い環境でも例外にならない', (_name, play) => {
-    vi.stubGlobal('AudioContext', vi.fn(() => { throw new Error('unsupported') }))
+    vi.stubGlobal(
+      'AudioContext',
+      vi.fn(() => {
+        throw new Error('unsupported')
+      })
+    )
     expect(() => play()).not.toThrow()
   })
 

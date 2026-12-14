@@ -1,4 +1,4 @@
-// products/src/common/sounds/synth/stream/playPikopiko.ts
+// products/src/common/sounds/stream/playPikopiko.ts
 import { clampSeconds, clampVolume, playTone, type SoundOptions } from '../audioCore'
 
 export type PikopikoOptions = SoundOptions & {
@@ -11,6 +11,12 @@ export const playPikopiko = (options: PikopikoOptions = {}): void => {
   const volume = clampVolume(options.volume)
   const count = Math.floor(clampSeconds(options.count, 1, 30, 6))
   for (let i = 0; i < count; i++) {
-    playTone({ frequency: i % 2 === 0 ? 1568 : 1319, durationSeconds: 0.05, volume, type: 'square', delaySeconds: i * 0.08 })
+    playTone({
+      frequency: i % 2 === 0 ? 1568 : 1319,
+      durationSeconds: 0.05,
+      volume,
+      type: 'square',
+      delaySeconds: i * 0.08,
+    })
   }
 }
