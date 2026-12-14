@@ -1,30 +1,39 @@
 <!-- products/src/ui/bot/CommentBubble/components/messageBoard/ChalkBoard.vue -->
-<!-- 黒板: 木枠の黒板にチョークで書く。名前はマグネット名札。キャラは黒板の横に立つ -->
+<!-- 黒板: 木枠の黒板にチョークで書く。名前はマグネット名札。キャラは黒板の横に立つ。枠は表示領域いっぱいに可変 -->
 <template>
-  <div class="absolute bottom-0 left-0 right-0 flex items-end justify-center gap-4 pb-8">
-    <ShownImage :shown="shown" :size="settings.characterSize" class="shrink-0" />
+  <div class="absolute inset-0 flex items-stretch p-1">
+    <!-- キャラ(いるときだけ。下揃え) -->
+    <div v-if="shown && shown.layers.length > 0" class="flex shrink-0 items-end -mr-4">
+      <ShownImage :shown="shown" :size="settings.characterSize" />
+    </div>
 
-    <div class="w-140">
-      <div class="chalk-board h-60">
-        <div class="h-full p-4">
+    <!-- 黒板 + チョーク受け:残り幅・全高 -->
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div class="chalk-board min-h-0 flex-1">
+        <div class="h-full p-2">
           <BoardLines
             :displayed-comments="displayedComments"
             :remove-comment="removeComment"
             :motion="settings.bubbleMotion"
           >
             <template #default="{ speaker, message, color }">
-              <div class="chalk-line flex items-start gap-3 pb-2">
-                <!-- マグネット名札: キャラクターの背景色・名前色、accent は磁石の色 -->
-                <span
-                  v-if="speaker"
-                  class="chalk-magnet relative mt-0.5 shrink-0 rounded px-3 py-0.5 text-sm font-bold"
-                  :style="{ backgroundColor: color.background, color: color.name }"
-                >
-                  <span class="chalk-magnet-dot" :style="{ backgroundColor: color.accent }" />
-                  {{ speaker }}
-                </span>
-                <!-- 本文はチョークの白(黒板の上で読めるよう、キャラの文字色は使わない) -->
-                <div class="chalk-text wrap-break-word text-lg leading-snug" v-html="message" />
+              <div class="flex flex-col">
+                <div class="chalk-line flex items-start gap-3 pb-2">
+                  <!-- マグネット名札: indicator でドットを角に配置 -->
+                  <span v-if="speaker" class="indicator shrink-0">
+                    <span class="indicator-item status" :style="{ backgroundColor: color.accent }" />
+                    <span
+                      class="rounded px-2 py-0.5 text-sm font-bold"
+                      :style="{ backgroundColor: color.background, color: color.name }"
+                    >
+                      {{ speaker }}
+                    </span>
+                  </span>
+                  <!-- 本文はチョークの白(黒板の上で読めるよう、キャラの文字色は使わない) -->
+                  <div class="wrap-break-word text-lg text-white leading-snug" v-html="message" />
+                </div>
+                <!-- 行区切り: daisyUI divider -->
+                <div class="divider chalk-divider my-0" />
               </div>
             </template>
           </BoardLines>
@@ -32,7 +41,7 @@
       </div>
 
       <!-- チョーク受け -->
-      <div class="chalk-tray">
+      <div class="chalk-tray shrink-0">
         <span class="chalk-piece chalk-piece-white" />
         <span class="chalk-piece chalk-piece-pink" />
       </div>
@@ -64,31 +73,19 @@
       0 4px 0 #6f4a24;
   }
 
-  .chalk-line {
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  /* daisyUI divider を黒板のチョーク破線に合わせる */
+  .chalk-divider {
+    --divider-color: rgba(255, 255, 255, 0.22);
+    height: 0;
+  }
+  .chalk-divider::before,
+  .chalk-divider::after {
+    background-color: transparent;
+    border-top: 1px dashed var(--divider-color);
+    height: 0;
   }
 
-  .chalk-text {
-    color: #f4f1e6;
-    letter-spacing: 0.04em;
-    text-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
-  }
-
-  .chalk-magnet {
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
-  }
-  .chalk-magnet-dot {
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    box-shadow:
-      inset -1px -1px 2px rgba(0, 0, 0, 0.4),
-      0 1px 2px rgba(0, 0, 0, 0.5);
-  }
-
+  /* 黒板のチョーク */
   .chalk-tray {
     position: relative;
     height: 12px;

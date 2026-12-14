@@ -1,16 +1,19 @@
 <!-- products/src/ui/bot/CommentBubble/components/messageBoard/WoodBoard.vue -->
-<!-- 木の看板: 板を並べた掲示板にメモ紙をピンで留める。キャラは板の後ろから顔を出す -->
+<!-- 木の看板: 板を並べた掲示板にメモ紙をピンで留める。キャラは板の後ろから顔を出す。板は表示領域いっぱいに可変 -->
 <template>
-  <div class="absolute bottom-0 left-0 right-0 flex justify-center pb-10">
-    <div class="relative">
+  <!-- 表示領域いっぱい。キャラが顔を出す分だけ、上に余白を空ける -->
+  <div class="absolute inset-0 flex flex-col px-3 pb-4" :style="{ paddingTop: `${topSpace}px` }">
+    <div class="relative min-h-0 flex-1">
       <!-- 板の後ろから顔を出すキャラ(下側を板に隠す) -->
       <ShownImage
+        v-if="hasCharacter"
         :shown="shown"
         :size="settings.characterSize"
-        class="absolute right-10 bottom-full z-0 translate-y-6"
+        class="absolute right-10 bottom-full z-0"
+        :style="{ transform: `translateY(${PEEK_OVERLAP}px)` }"
       />
 
-      <div class="wood-board relative z-10 h-60 w-140">
+      <div class="wood-board relative z-10 h-full w-full">
         <span class="wood-nail wood-nail-tl" />
         <span class="wood-nail wood-nail-tr" />
         <span class="wood-nail wood-nail-bl" />
@@ -42,11 +45,21 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import type { CommentBubbleComponentProps } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
   import ShownImage from '@/ui/bot/CommentBubble/parts/ShownImage.vue'
   import BoardLines from './BoardLines.vue'
 
-  defineProps<CommentBubbleComponentProps>()
+  const props = defineProps<CommentBubbleComponentProps>()
+
+  // キャラが板の上辺にめり込む量(px)。残りの分だけ板の上に余白を取る
+  const PEEK_OVERLAP = 24
+  const TOP_MARGIN = 8
+
+  const hasCharacter = computed(() => !!props.shown && props.shown.layers.length > 0)
+  const topSpace = computed(() =>
+    hasCharacter.value ? Math.max(TOP_MARGIN, props.settings.characterSize - PEEK_OVERLAP) : TOP_MARGIN,
+  )
 </script>
 
 <style scoped>
