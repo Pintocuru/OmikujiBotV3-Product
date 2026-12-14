@@ -6,13 +6,13 @@ export const uiComponentMessages = {
   uiComponents: {
     commentBubble: {
       woodBoard: {
-        label: 'メッセージボード(木の看板)',
+        label: '木の看板',
       },
       chalkBoard: {
-        label: 'メッセージボード(黒板)',
+        label: '黒板',
       },
       rpgWindow: {
-        label: 'メッセージボード(RPGウィンドウ)',
+        label: 'RPGウィンドウ',
       },
     },
     flightSeat: {

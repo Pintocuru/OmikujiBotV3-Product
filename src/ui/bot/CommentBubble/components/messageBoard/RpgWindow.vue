@@ -1,7 +1,7 @@
 <!-- products/src/ui/bot/CommentBubble/components/messageBoard/RpgWindow.vue -->
 <!-- RPG ウィンドウ: 青いメッセージウィンドウ + 顔グラ枠。話者は ◆名前、最新行に ▼ が点滅する -->
 <template>
-  <div class="absolute inset-0 flex items-stretch gap-3 p-3">
+  <div class="absolute inset-0 flex items-stretch gap-2 p-2">
     <!-- 顔グラ枠(キャラがいるときだけ。下揃え) -->
     <div v-if="shown && shown.layers.length > 0" class="flex shrink-0 items-end">
       <div class="rpg-window p-1">
