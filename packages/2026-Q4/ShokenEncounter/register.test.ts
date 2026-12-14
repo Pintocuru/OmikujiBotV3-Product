@@ -14,6 +14,7 @@ import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
+import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -32,6 +33,10 @@ describe('ShokenEncounter の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['commentBubble'])
     expect([...getLayoutUis('commentBubble')!].sort()).toEqual(['characterStage', 'commentBubble'])
     expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'commentBubble'])
+  })
+
+  it('プリセットで使う UserTagRegister が登録されている', () => {
+    expect(getRegisteredGameScriptKeys()).toEqual(['UserTagRegister'])
   })
 
   it('manifest で選択した messageBoard セットだけが登録されている', () => {
