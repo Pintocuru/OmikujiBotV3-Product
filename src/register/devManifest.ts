@@ -7,8 +7,7 @@ import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
 import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
-import { userCommentRuntime } from '@/ui/comment/UserComment/definition'
-import { userCommentLayout } from '@/layout/userComment.layout'
+import { userCommentProductLayout, userCommentProductRuntime } from '@product/layout/common/userCommentVariant'
 import { gameRankingProductLayout, gameRankingProductRuntime } from '@product/layout/common/gameRankingVariant'
 import { commentBubbleProductLayout, commentBubbleProductRuntime } from '@product/layout/common/commentBubbleVariant'
 import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@product/layout/common/kujibikiPanelVariant'
@@ -69,7 +68,7 @@ const sesupinTestLayout = defineLayout({
     snipeTimerUi,
     toastWidgetsUi,
     userBoardProductRuntime,
-    userCommentRuntime,
+    userCommentProductRuntime,
   ],
 })
 
@@ -94,7 +93,7 @@ export const devManifest = defineManifest({
     cookieCounterProductLayout,
     cookieCounterPetitLayout,
     userBoardProductLayout,
-    userCommentLayout,
+    userCommentProductLayout,
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
@@ -114,6 +113,7 @@ export const devManifest = defineManifest({
     snipeTimer: ['standard'],
     toastWidgets: ['standard'],
     userBoard: ['standard', 'teams', 'battle', 'motif'],
+    userComment: ['standard', 'rpgWindow'],
   },
 })
 

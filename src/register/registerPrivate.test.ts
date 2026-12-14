@@ -65,10 +65,12 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     ])
   })
 
-  it('UserComment は本体の standard セットが登録されている', () => {
+  it('UserComment は本体の standard と Product の rpgWindow セットが登録されている', () => {
     const sets = getUiComponentSets('userComment')
-    expect(Object.keys(sets)).toEqual(['standard'])
+    expect(Object.keys(sets).sort()).toEqual(['rpgWindow', 'standard'])
     expect(Object.keys(sets.standard ?? {})).toEqual(['standard'])
+    expect(Object.keys(sets.rpgWindow ?? {})).toEqual(['rpgWindow'])
+    expect((sets.rpgWindow?.rpgWindow as { source?: string } | undefined)?.source).toBe('allComments')
   })
 
   it('Product の messageBoard / special セットが登録されている', () => {

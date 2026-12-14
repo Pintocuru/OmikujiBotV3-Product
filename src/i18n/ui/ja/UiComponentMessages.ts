@@ -174,6 +174,11 @@ export const uiComponentMessages = {
         label: '座布団(得点の数だけ積み上げる)',
       },
     },
+    userComment: {
+      rpgWindow: {
+        label: 'RPGウィンドウ(全コメント)',
+      },
+    },
     labelMaker: {
       userList: {
         label: 'ユーザーリスト(バッジ)',
