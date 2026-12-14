@@ -25,6 +25,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       expect.arrayContaining([
         'cookieCounter',
         'deadAir',
+        'eternalDoor',
         'flightSeat',
         'flashBanner',
         'labelMaker',

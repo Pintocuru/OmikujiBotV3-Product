@@ -14,7 +14,9 @@ import { kujibikiPanelProductLayout, kujibikiPanelProductRuntime } from '@produc
 import { greedyChocolateLayout } from '@product/layout/common/greedyChocolate.layout'
 import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layout'
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
+import { eternalDoorLayout } from '@product/layout/2026-Q4/eternalDoor.layout'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
+import { eternalDoorRuntime } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
 import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
@@ -56,6 +58,7 @@ const sesupinTestLayout = defineLayout({
     commentBubbleProductRuntime,
     cookieCounterProductRuntime,
     deadAirUi,
+    eternalDoorRuntime,
     flightSeatUi,
     flashBannerUi,
     gameRankingProductRuntime,
@@ -89,6 +92,7 @@ export const devManifest = defineManifest({
     kujibikiPanelProductLayout,
     lifeHourglassLayout,
     liverBingoLayout,
+    eternalDoorLayout,
     greedyChocolateLayout,
     cookieCounterProductLayout,
     cookieCounterPetitLayout,
