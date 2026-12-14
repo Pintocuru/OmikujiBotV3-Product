@@ -1,19 +1,22 @@
 <!-- products/src/ui/bot/CommentBubble/components/messageBoard/RpgWindow.vue -->
 <!-- RPG ウィンドウ: 青いメッセージウィンドウ + 顔グラ枠。話者は ◆名前、最新行に ▼ が点滅する -->
 <template>
-  <div class="absolute bottom-0 left-0 right-0 flex items-end justify-center gap-3 pb-8">
-    <!-- 顔グラ枠(キャラがいるときだけ) -->
-    <div v-if="shown && shown.layers.length > 0" class="rpg-window shrink-0 p-1">
-      <div
-        class="overflow-hidden rounded-sm bg-black/30"
-        :style="{ width: `${settings.characterSize}px`, height: `${settings.characterSize}px` }"
-      >
-        <ShownImage :shown="shown" :size="settings.characterSize" />
+  <div class="absolute inset-0 flex items-stretch gap-3 p-3">
+    <!-- 顔グラ枠(キャラがいるときだけ。下揃え) -->
+    <div v-if="shown && shown.layers.length > 0" class="flex shrink-0 items-end">
+      <div class="rpg-window p-1">
+        <div
+          class="overflow-hidden rounded-sm bg-black/30"
+          :style="{ width: `${settings.characterSize}px`, height: `${settings.characterSize}px` }"
+        >
+          <ShownImage :shown="shown" :size="settings.characterSize" />
+        </div>
       </div>
     </div>
 
-    <div class="rpg-window h-60 w-115">
-      <div class="h-full px-5 py-4">
+    <!-- メッセージウィンドウ:残り幅・全高 -->
+    <div class="rpg-window flex min-h-0 min-w-0 flex-1 flex-col">
+      <div class="min-h-0 flex-1 overflow-hidden px-5 py-4">
         <BoardLines
           :displayed-comments="displayedComments"
           :remove-comment="removeComment"
