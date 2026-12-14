@@ -30,15 +30,11 @@
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import { previewColorKey } from '@/ui/bot/CommentBubble/parts/previewColor'
 
-  const props = withDefaults(
-    defineProps<{
-      displayedComments: DisplayedBotMessage[]
-      removeComment: (id: string) => void
-      motion: EnterMotionType
-      maxLines?: number // ボード面に出す最大件数(新しい順に数える)
-    }>(),
-    { maxLines: 5 }
-  )
+  const props = defineProps<{
+    displayedComments: DisplayedBotMessage[]
+    removeComment: (id: string) => void
+    motion: EnterMotionType
+  }>()
 
   // 古い行が上端で切れるとき、ぶつ切りに見えないよう上端をぼかす
   const FADE_MASK = 'linear-gradient(to bottom, transparent 0, #000 28px)'
@@ -46,7 +42,7 @@
   const DEFAULT_COLOR = CharacterColorSchema.parse({})
 
   // displayedComments は新しい順。ボード面は新しいものが下
-  const lines = computed(() => props.displayedComments.slice(0, props.maxLines).reverse())
+  const lines = computed(() => [...props.displayedComments].reverse())
   const indexOf = (item: DisplayedBotMessage) => props.displayedComments.indexOf(item)
 
   const { getCharacterColor } = useAppCharacters()
