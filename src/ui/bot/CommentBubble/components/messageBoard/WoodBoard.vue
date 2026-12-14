@@ -2,7 +2,7 @@
 <!-- 木の看板: 板を並べた掲示板にメモ紙をピンで留める。キャラは板の後ろから顔を出す。板は表示領域いっぱいに可変 -->
 <template>
   <!-- 表示領域いっぱい。キャラが顔を出す分だけ、上に余白を空ける -->
-  <div class="absolute inset-0 flex flex-col px-3 pb-4" :style="{ paddingTop: `${topSpace}px` }">
+  <div class="absolute inset-0 flex flex-col" :style="{ paddingTop: `${topSpace}px` }">
     <div class="relative min-h-0 flex-1">
       <!-- 板の後ろから顔を出すキャラ(下側を板に隠す) -->
       <ShownImage
@@ -26,15 +26,21 @@
             :motion="settings.bubbleMotion"
           >
             <template #default="{ speaker, message, color, index }">
-              <!-- メモ紙: キャラクターの色をそのまま使い、accent はピンの色にする -->
-              <div
-                class="wood-note relative mx-2 rounded-sm px-4 pt-3 pb-2"
-                :class="index % 2 === 0 ? 'rotate-[-0.6deg]' : 'rotate-[0.5deg]'"
-                :style="{ backgroundColor: color.background, color: color.text }"
-              >
-                <span class="wood-pin" :style="{ backgroundColor: color.accent }" />
-                <div v-if="speaker" class="text-sm font-bold" :style="{ color: color.name }">{{ speaker }}</div>
-                <div class="wrap-break-word text-lg leading-snug" v-html="message" />
+              <!-- メモ紙: キャラクターの色をそのまま使い、accent はピンの色にする。
+                   indicator でピンを上辺中央に配置 -->
+              <div class="indicator w-full">
+                <span
+                  class="indicator-item indicator-top indicator-center status"
+                  :style="{ backgroundColor: color.accent }"
+                />
+                <div
+                  class="wood-note relative w-full rounded-sm px-4 pt-3 pb-2"
+                  :class="index % 2 === 0 ? 'rotate-[-0.6deg]' : 'rotate-[0.5deg]'"
+                  :style="{ backgroundColor: color.background, color: color.text }"
+                >
+                  <div v-if="speaker" class="text-sm font-bold" :style="{ color: color.name }">{{ speaker }}</div>
+                  <div class="wrap-break-word text-lg leading-snug" v-html="message" />
+                </div>
               </div>
             </template>
           </BoardLines>
@@ -58,7 +64,7 @@
 
   const hasCharacter = computed(() => !!props.shown && props.shown.layers.length > 0)
   const topSpace = computed(() =>
-    hasCharacter.value ? Math.max(TOP_MARGIN, props.settings.characterSize - PEEK_OVERLAP) : TOP_MARGIN,
+    hasCharacter.value ? Math.max(TOP_MARGIN, props.settings.characterSize - PEEK_OVERLAP) : TOP_MARGIN
   )
 </script>
 
@@ -111,14 +117,11 @@
       inset 0 -8px 12px -10px rgba(0, 0, 0, 0.2);
   }
 
-  /* メモ紙を留めるピン */
+  /* メモ紙を留めるピン: indicator-item の中央配置を微調整し、立体感を残す */
   .wood-pin {
-    position: absolute;
     top: -5px;
-    left: 50%;
     width: 11px;
     height: 11px;
-    margin-left: -5px;
     border-radius: 50%;
     box-shadow:
       inset -2px -2px 3px rgba(0, 0, 0, 0.35),
