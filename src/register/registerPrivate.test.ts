@@ -61,6 +61,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'wordAlchemy',
       'rollPlay',
       'reactionRescue',
+      'soundTest',
     ])
   })
 
@@ -72,6 +73,8 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
 
   it('Product の messageBoard / special セットが登録されている', () => {
     const bubbleSets = getUiComponentSets('commentBubble')
+    expect(Object.keys(bubbleSets)).toContain('mini')
+    expect(Object.keys(bubbleSets.mini).sort()).toEqual(['miniLeft', 'miniRight'])
     expect(Object.keys(bubbleSets)).toContain('messageBoard')
     expect(Object.keys(bubbleSets.messageBoard).sort()).toEqual(['chalkBoard', 'rpgWindow', 'woodBoard'])
     const kujibikiSets = getUiComponentSets('kujibikiPanel')
