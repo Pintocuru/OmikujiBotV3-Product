@@ -16,14 +16,14 @@
 
     <!-- メッセージウィンドウ:残り幅・全高 -->
     <div class="rpg-window flex min-h-0 min-w-0 flex-1 flex-col">
-      <div class="min-h-0 flex-1 overflow-hidden px-5 py-4">
+      <div class="min-h-0 flex-1 overflow-hidden px-4 py-2">
         <BoardLines
           :displayed-comments="displayedComments"
           :remove-comment="removeComment"
           :motion="settings.bubbleMotion"
         >
           <template #default="{ speaker, message, color, index }">
-            <div class="rpg-line relative pr-7">
+            <div class="rpg-line relative">
               <div v-if="speaker" class="rpg-name text-base font-bold" :style="{ color: color.accent }">
                 ◆ {{ speaker }}
               </div>
