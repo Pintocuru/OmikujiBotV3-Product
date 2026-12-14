@@ -174,6 +174,11 @@ export const uiComponentMessages = {
         label: 'Zabuton (one per point)',
       },
     },
+    userComment: {
+      rpgWindow: {
+        label: 'RPG window (all comments)',
+      },
+    },
     labelMaker: {
       userList: {
         label: 'User list (badges)',
