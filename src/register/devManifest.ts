@@ -100,7 +100,7 @@ export const devManifest = defineManifest({
   games: [...(coreManifest.games ?? []), ...privateGames],
   componentSets: {
     ...coreManifest.componentSets,
-    commentBubble: ['bubble', 'messageBoard'],
+    commentBubble: ['bubble', 'mini', 'messageBoard'],
     kujibikiPanel: ['standard', 'fortune', 'special'],
     gameRanking: ['standard', 'grid'],
     cookieCounter: ['standard', 'cookie', 'mini'],
