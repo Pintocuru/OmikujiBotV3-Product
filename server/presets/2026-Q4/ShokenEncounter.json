@@ -1,1 +1,1263 @@
-{"meta":{"id":"LifeHourglass-2026.11.25-3.0.0-beta2","name":"命の砂時計 LifeHourglass  LifeHourglass","description":"リスナーが配信を閲覧した時間を「砂粒」として表示する、砂時計ジェネレーター","version":"2026.11.25-3.0.0-beta2","generatorName":"omikuji-bot","generatorVersion":"3.0.0-beta15","dataVersion":3.000001,"author":"Pintocuru(せすじピンとしてます)","tags":["命の砂時計","LifeHourglass","カウントアップ","閲覧数チェック","ギフト"],"license":"利用規約に準拠","url":"https://pintocuru.booth.pm/items/9219010","banner":"https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3/refs/heads/main2026-Q4/LifeHourglass/LifeHourglass.webp"},"events":{"comments":[{"id":"FirstSagiChocolate","key":"FirstSagiChocolate","name":"初見判定","description":"初見というコメントだ！初見さんかな？","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T04:22:52.882Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"mikujiKey":"FirstSagiChocolate","kind":"comments","trigger":{"conditions":["comment","expression"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":["初見(?!さん)","はじめまして"],"expression":"SyokenSagi<<userId>> < 1","server":true}},{"id":"CheckNumberChocolate","key":"CheckNumberChocolate","name":"コメント数表示","description":"リスナーのコメントを 数えるぞ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T04:26:19.834Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメント数表示"],"mikujiKey":"CheckNumberChocolate","kind":"comments","trigger":{"conditions":["comment"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":["^コメント$"],"expression":"","server":true}},{"id":"GiftChocolate","key":"GiftChocolate","name":"ギフト","description":"ギフトを貰った！配信者は喜ぶ！","createdAt":"2025-08-11T15:34:29.297Z","updatedAt":"2026-12-14T04:26:55.457Z","order":3,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","ギフト"],"mikujiKey":"GiftChocolate","kind":"comments","trigger":{"conditions":["gift"],"usernames":[],"access":[],"gift":["all"],"giftKinds":[],"comment":[],"expression":"","server":true}},{"id":"FirstSyokenChocolate","key":"FirstSyokenChocolate","name":"初見判定ちゃん","description":"初めてコメントをした方への挨拶","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-01-12T12:21:40.811Z","order":4,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"mikujiKey":"FirstSyokenChocolate","kind":"comments","trigger":{"conditions":[],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true}},{"id":"CountStreamChocolate","key":"CountStreamChocolate","name":"コメントチェック","description":"配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-02-14T06:50:41.625Z","order":5,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメントチェック"],"mikujiKey":"CountStreamChocolate","kind":"comments","trigger":{"conditions":[],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true}}],"timers":[{"id":"YHAnQ3pabQPqTOVone0EW","key":"gEo1wkM-zvR09ttQbNT1b","name":"閲覧数表示(1min)","description":"1分ごとにさりげなく視聴数や高評価数を教えてくれます","createdAt":"2026-11-02T13:27:31.476Z","updatedAt":"2026-11-02T13:27:31.476Z","order":0,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","告知"],"mikujiKey":"ViewCountDisplayChocolate","kind":"timers","mode":"interval","intervalSeconds":60,"isBaseZero":false,"rangeMinSeconds":5,"rangeMaxSeconds":60,"expression":""}],"services":[{"id":"1294df69-4454-4878-8535-dabdb9baf495","key":"UpVotePeekChocolate","name":"高評価の増加","description":"高評価がピーク時よりも多いとき、反応します","createdAt":"2026-02-05T01:34:04.746Z","updatedAt":"2026-02-14T05:58:15.879Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","閲覧数チェック"],"mikujiKey":"UpVotePeekChocolate","kind":"services","trigger":{"condition":"upVote","upVote":{"comparison":"greaterThanPeak"}}},{"id":"3a102676-3442-4994-8cdd-e0b48122c3d0","key":"ViewerPeekChocolate","name":"視聴数の増加","description":"視聴数がピーク時よりも多いとき、反応します","createdAt":"2026-02-14T05:55:06.303Z","updatedAt":"2026-04-18T02:53:35.430Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","閲覧数チェック"],"mikujiKey":"ViewerPeekChocolate","kind":"services","trigger":{"condition":"viewer","viewer":{"comparison":"greaterThanPeak"}}}],"reactions":[{"id":"HbKa43WuBvtPwscvSXreu","key":"ReactionCountChocolate","name":"リアクションがたくさん押された時","description":"一定期間、リアクションボタンが大量に押された時のアクション","createdAt":"2026-04-07T13:28:06.041Z","updatedAt":"2026-04-18T02:55:03.821Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ"],"mikujiKey":"ReactionCountChocolate","kind":"reactions","trigger":{"platform":"youtube","reactions":["heart","smile","celebrate","surprise","praise"],"comparison":"burstReach","value":1,"triggerLevel":3}}],"pads":[]},"assets":{"mikuji":{"FirstSagiChocolate":{"id":"wKe8oISPl0v6UyTrc3XLY","key":"FirstSagiChocolate","name":"初見判定","description":"初見というコメントだ！初見さんかな？","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T04:19:53.321Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"omikuji":[{"id":"bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6","key":"bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6","name":"ホントの初見","description":"","createdAt":"2026-01-04T00:27:35.920Z","updatedAt":"2026-01-04T00:27:35.920Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["syoken"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":["syoken"],"count":{"comparison":"equal","unit":"tc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"FirstSyokenChocolateHappy","cooldownSeconds":3},{"id":"b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb","key":"b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb","name":"初見詐欺","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb","cooldownSeconds":0}]},"CheckNumberChocolate":{"id":"nMu2Jy4hXExHHlWJjKbQK","key":"CheckNumberChocolate","name":"コメント数表示","description":"リスナーのコメントを 数えるぞ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T12:34:17.165Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメント数表示"],"omikuji":[{"id":"4d17c161-f7ce-48a1-a819-863431a8b73c","key":"4d17c161-f7ce-48a1-a819-863431a8b73c","name":"コメント数表示","description":"リスナーのコメントを 数えるぞ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["count"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"upperBound","unit":"tc","value":99},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c","command":"return","variable":"","notice":{"kind":"warning","title":"","text":""}}]},"GiftChocolate":{"id":"Z9l0yDWJy6E9STZ-Lqsdm","key":"GiftChocolate","name":"ギフト","description":"リスナーからの贈り物だ！これは嬉しい！","createdAt":"2025-08-11T15:34:29.297Z","updatedAt":"2026-12-14T04:30:52.900Z","order":3,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","ギフト"],"omikuji":[{"id":"7688204f-b7de-4516-bc4d-a7cfb379dfc3","key":"7688204f-b7de-4516-bc4d-a7cfb379dfc3","name":"ギフト","description":"","createdAt":"2025-08-11T15:34:29.297Z","updatedAt":"2025-08-11T15:34:29.297Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["gift"],"usernames":[],"access":[],"gift":["all"],"giftKinds":["paid"],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3","cooldownSeconds":3},{"id":"IrQR9UBb9pYvn6mld-NDH","key":"2vbfEkLxgahJBerpKgKyy","name":"無料ギフト","description":"ツイキャス等の無料ギフトなら、クールダウンを1秒にする","createdAt":"2026-11-17T07:11:23.686Z","updatedAt":"2026-11-17T07:11:23.686Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["gift"],"usernames":[],"access":[],"gift":["all"],"giftKinds":["free"],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3","cooldownSeconds":1},{"id":"ZvwphAWe6FeqH0rnAGfNE","key":"FKvacELRKJp5I9HCSyQxz","name":"メンバー加入","description":"","createdAt":"2026-11-17T07:14:01.469Z","updatedAt":"2026-11-17T07:14:01.469Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["gift"],"usernames":[],"access":[],"gift":["all"],"giftKinds":["member"],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781","cooldownSeconds":3}]},"FirstSyokenChocolate":{"id":"sCuu93oZj-k6d912uMg_O","key":"FirstSyokenChocolate","name":"初見判定ちゃん","description":"配信で1回目のコメントを判定するぞ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T04:20:55.501Z","order":4,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"omikuji":[{"id":"315c1260-131e-44d0-8020-1ab5cd420621","key":"315c1260-131e-44d0-8020-1ab5cd420621","name":"初見","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["syoken"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":["syoken"],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"FirstSyokenChocolateHappy","cooldownSeconds":3},{"id":"1767509750837","key":"1767509750837","name":"久しぶり","description":"","createdAt":"2026-01-04T06:55:50.837Z","updatedAt":"2026-01-04T06:55:50.837Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["syoken"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":["again"],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"FirstComebackChocolateWink","cooldownSeconds":2},{"id":"1767509789237","key":"1767509789237","name":"こんにちは","description":"","createdAt":"2026-01-04T06:56:29.237Z","updatedAt":"2026-01-04T06:56:29.237Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["syoken"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":["firstVisit"],"count":{"comparison":"lowerBound","unit":"lc","value":1},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"FirstVisitChocolateBlushing","cooldownSeconds":1}]},"CountStreamChocolate":{"id":"YuSAXcD6YSCpTehDwD6df","key":"CountStreamChocolate","name":"コメントチェック","description":"配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-11-02T13:13:29.305Z","order":5,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメントチェック"],"omikuji":[{"id":"b5aac496-d7d5-4748-913b-cbcba4e34454","key":"b5aac496-d7d5-4748-913b-cbcba4e34454","name":"配信枠コメント50回","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["count"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"loop","unit":"lc","value":50},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"CountStreamChocolate","cooldownSeconds":-1},{"id":"1767511957448","key":"1767511957448","name":"個人コメント100回","description":"","createdAt":"2026-01-04T07:32:37.448Z","updatedAt":"2026-01-04T07:32:37.448Z","lottery":{"isPriority":true,"weight":1,"criteria":{"conditions":["count"],"usernames":[],"access":[],"gift":[],"giftKinds":[],"comment":[],"expression":"","server":true,"syoken":[],"count":{"comparison":"loop","unit":"tc","value":100},"timeRange":{"start":5,"end":10}}},"kind":"scenario","scenarioKey":"CountUserChocolate","cooldownSeconds":-1}]},"ViewCountDisplayChocolate":{"id":"xrTlE421rixu7Vf-Jvd-5","key":"ViewCountDisplayChocolate","name":"閲覧数表示(1min)","description":"1分ごとにさりげなく視聴数や高評価数を教えてくれます","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-11-02T13:21:40.909Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","閲覧数チェック"],"omikuji":[{"id":"70762039-889c-47fd-8195-fe2fb87da00f","key":"70762039-889c-47fd-8195-fe2fb87da00f","name":"閲覧数","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f","cooldownSeconds":-3},{"id":"09344253-0890-47c8-9df1-18426f32481f","key":"09344253-0890-47c8-9df1-18426f32481f","name":"高評価数","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f","cooldownSeconds":-3},{"id":"K9pPYSJ8U43Ch19O9KfSo","key":"K9pPYSJ8U43Ch19O9KfSo","name":"ユーザー読み上げ","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2025-08-16T09:51:49.474Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo","cooldownSeconds":-3}]},"UpVotePeekChocolate":{"id":"TX0SzFyS11MuvwrEkcD1O","key":"UpVotePeekChocolate","name":"高評価の増加","description":"高評価がピーク時よりも多いとき、反応します","createdAt":"2026-02-05T01:34:04.746Z","updatedAt":"2026-10-19T12:43:06.258Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","閲覧数チェック"],"omikuji":[{"id":"1578ab2f-5b8f-4ca1-8533-7a9aff477371","key":"1d22b839-1139-41cf-8f79-de9fb36e78f2","name":"高評価がピーク時よりも多いとき","description":"","createdAt":"2026-02-05T01:23:18.358Z","updatedAt":"2026-02-05T01:23:18.358Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2"}]},"ViewerPeekChocolate":{"id":"FaBHNk0eDGI7fdiyJzvKd","key":"ViewerPeekChocolate","name":"視聴数の増加","description":"視聴数がピーク時よりも多いとき、反応します","createdAt":"2026-02-14T05:55:06.303Z","updatedAt":"2026-11-17T07:10:46.306Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","閲覧数チェック"],"omikuji":[{"id":"2173ccc8-199e-44d4-982f-1fa0e65af2e0","key":"2d23214d-4e5d-4da7-bbf2-76d03ff4a65f","name":"視聴数がピーク時よりも多いとき","description":"","createdAt":"2026-02-14T05:02:52.611Z","updatedAt":"2026-02-14T05:02:52.611Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f","cooldownSeconds":-3}]},"ReactionCountChocolate":{"id":"pziE6srpuXucN6icze1AX","key":"ReactionCountChocolate","name":"リアクションがたくさん押された時","description":"一定期間、リアクションボタンが大量に押された時のアクション","createdAt":"2026-04-07T13:28:06.041Z","updatedAt":"2026-11-02T13:12:03.895Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ"],"omikuji":[{"id":"EjxscTtsT59NmXTxIwQi5","key":"kuVhhlOz6J1dw3uzj4Lxb","name":"レベルMAX時","description":"","createdAt":"2026-04-07T13:11:38.292Z","updatedAt":"2026-04-07T13:11:38.292Z","lottery":{"isPriority":false,"weight":1,"criteria":null},"kind":"scenario","scenarioKey":"ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb","cooldownSeconds":0}]}},"scenarios":{"FirstSyokenChocolateHappy":{"id":"1767539629815-molbgp","key":"FirstSyokenChocolateHappy","name":"初見さんいらっしゃい！","description":"初見さん が 現れた！","createdAt":"2026-01-04T15:13:49.815Z","updatedAt":"2026-12-14T12:36:10.926Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["初見判定"],"steps":{"8267db09-3866-47af-bdce-ceede1892c2f":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"happy","sound":"baseball","soundPath":"","message":"<<\n  '初見さん が 現れた！',\n  '初見さん が 来たぞー！'\n>>","id":"8267db09-3866-47af-bdce-ceede1892c2f"},"CdYVPjNyq10ahsR2tzqs0":{"delaySeconds":0.1,"kind":"variable","message":"// 初見詐欺カウント+1（ホントの初見でも付与する）\nSyokenSagi<<userId>> += 1;\nSyokenSagi_count += 1;\n","id":"CdYVPjNyq10ahsR2tzqs0"}}},"FirstComebackChocolateWink":{"id":"1767540169384-b2waaw","key":"FirstComebackChocolateWink","name":"久しぶり","description":"久しぶりの 再開！","createdAt":"2026-01-04T15:22:49.384Z","updatedAt":"2026-12-14T10:34:05.542Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"steps":{"ae3a2caf-a6bb-4008-8211-682a66cacfab":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"default","sound":"congrats","soundPath":"","message":"<<\n'<<user>>さぁん、お久しぶりねぇ♡来てくれて嬉しいわぁ、元気にしてたぁ？',\n'<<user>>さぁん、お久しぶりぃ！お姉さんちょっと安心しちゃったわぁ～♡',\n'わぁ、<<user>>さぁん、お久しぶりねぇ。待ってたわぁ、また来てくれてありがとぉ♡',\n'あらあら、<<user>>さぁん、1週間ぶりねぇ～。あたしぃ、寂しかったのよぉ♡',\n'<<user>>さぁん、来てくれてありがとぉ。また会えるのを楽しみにしてたのよぉ～♡'\n>>","id":"ae3a2caf-a6bb-4008-8211-682a66cacfab"}}},"FirstVisitChocolateBlushing":{"id":"1767540201946-kvrx6s","key":"FirstVisitChocolateBlushing","name":"こんにちは","description":"常連は今日も やってくる！","createdAt":"2026-01-04T15:23:21.946Z","updatedAt":"2026-12-14T10:34:26.378Z","order":3,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"steps":{"c6efdfb6-d73e-49ea-a51d-bc7b98256140":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"collect","soundPath":"","message":"<<\n'あらぁ、<<user>>さぁん、今日も来てくれて嬉しいわぁ♡',\n'<<user>>さぁん、いつも顔を見せてくれてぇ、ありがとぉ♡',\n'あらあら、<<user>>さぁん、今日も来てくれてるのねぇ。常連さんねぇ～♡',\n'<<user>>さぁん、いつも来てくれるからぁ、幸せよぉ♡',\n'<<user>>さぁん、今日も来てくれてるのねぇ。お姉さんの楽しみになってるわぁ♡'\n>>","id":"c6efdfb6-d73e-49ea-a51d-bc7b98256140"}}},"CountStreamChocolate":{"id":"1767540543495-x0of51","key":"CountStreamChocolate","name":"配信枠コメント50回","description":"記念の回数を 取ったのは！","createdAt":"2026-01-04T15:29:03.495Z","updatedAt":"2026-12-14T10:35:26.216Z","order":7,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメントチェック"],"steps":{"840a931b-5ee0-402c-9820-2d1eeb85c570":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"singing","sound":"baseball","soundPath":"","message":"<<\n'この配信の<<lc>>回目のコメント、<<user>>さぁんよぉ♡\n',\n'今の<<lc>>回目のコメント、<<user>>さぁんねぇ…ふふ、ありがとぉ♡',\n'<<lc>>回目のコメント、<<user>>さぁん。いいタイミングで来たわねぇ♡',\n'この<<lc>>回目、<<user>>さぁんなのねぇ。目立ってるわよぉ♡',\n'<<lc>>回目のコメント、<<user>>さぁん。しっかり届いてるわぁ♡',\n'この配信で<<lc>>回目は、<<user>>さぁん。存在感あるわねぇ♡'\n>>","id":"840a931b-5ee0-402c-9820-2d1eeb85c570"}}},"CountUserChocolate":{"id":"1767540577897-8ne654","key":"CountUserChocolate","name":"個人コメント100回","description":"素晴らしい コメント数だ！","createdAt":"2026-01-04T15:29:37.897Z","updatedAt":"2026-12-14T10:35:47.751Z","order":8,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメントチェック"],"steps":{"1092c8ae-8b70-4b06-8037-2d4ca7f8706e":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"wink","sound":"baseball","soundPath":"","message":"<<\n'<<user>>さぁんのコメント、もう<<tc>>回になったわぁ。たくさんありがとぉ♡',\n'<<user>>さぁん、コメントが<<tc>>回よぉ。こんなに来てくれて、嬉しいわぁ♡',\n'<<user>>さぁんのコメント、<<tc>>回ね。ふふ、いっぱいお話ししてくれて、ありがとぉ♡',\n'<<user>>さぁん、もう<<tc>>回もコメントしてるのねぇ。ちゃんと見てるわよ♡',\n'<<user>>さぁんのコメントが<<tc>>回！そんなに来てくれるなんて、素敵ねぇ♡',\n'<<user>>さぁん、<<tc>>回もコメントしてくれてるわぁ。いつもありがとぉ♡'\n>>","id":"1092c8ae-8b70-4b06-8037-2d4ca7f8706e"}}},"FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb":{"id":"ZbWleGcXMsMjsFkPf0gCPA","key":"FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb","name":"初見詐欺","description":"ざんねん！初見詐欺だ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T12:38:28.037Z","order":4,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"steps":{"4480a0f4-ca20-411a-aee4-1ffc749357ed":{"delaySeconds":0.1,"kind":"variable","message":"// 初見詐欺カウント+1\nSyokenSagi<<userId>> += 1;\nSyokenSagi_count += 1;\n","id":"4480a0f4-ca20-411a-aee4-1ffc749357ed"},"5a9770a7-ad52-4864-b8ce-d250bdd9134f":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"default","sound":"","soundPath":"","message":"<<\n'おや？ <<user>>よ。 はじめて このちを おとずれたのか？',\n\n'なに？ はじめてだと？ だが <<user>>よ。 おまえとは まえにも あったはずだぞ。',\n\n'また はじめてと いうのか。 しかし わしは おまえのことを おぼえておるぞ。',\n\n'<<user>>よ。 なんど はじめてといっても むだじゃ。 おぬしは すでに なじみのかおじゃ。',\n\n'はじめて……？ ふしぎなことをいう。 このまえも ここへ きておったではないか。'\n>>\n","id":"5a9770a7-ad52-4864-b8ce-d250bdd9134f"}}},"CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c":{"id":"j_X1iEPx2HztSXVkDp7W2Q","key":"CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c","name":"コメント数表示","description":"リスナーのコメントを 数えるぞ！","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T13:13:23.903Z","order":9,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","コメント数表示"],"steps":{"0d34e867-48cc-43fe-8984-457ecd355b7a":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"transition","soundPath":"","message":"<<user>>さんの コメント数は [<<tc>>]回！","id":"0d34e867-48cc-43fe-8984-457ecd355b7a"}}},"CheckNumberChocolate_K8-r_6IOHFbHbXO6_0o_0":{"id":"N2SnCvsMsEcelr8vXYVnEg","key":"CheckNumberChocolate_K8-r_6IOHFbHbXO6_0o_0","name":"コメント数表示 100-10000","description":"すごいぞ！ ","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T10:37:03.484Z","order":10,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"8452a138-2681-44ff-a09c-b1f3ac3352e1":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"transition","soundPath":"","message":"<<user>>さぁん、\n<<\n  '[<<tc>>]回！？ そんなに来てくれてるなんてぇ感激しちゃうわぁ♡',\n  'もう[<<tc>>]回なのねぇ…あなた、もう立派な常連さんじゃない♡',\n  '[<<tc>>]回もコメントしてくれたのぉ？ いつも支えてくれてありがとぉ♡',\n  '気づけばぁ[<<tc>>]回…ここまで来るとぉ相棒みたいなものねぇ♡',\n  '[<<tc>>]回も会いに来てくれてるのねぇ。あたしぃ、とっても嬉しいわぁ♡'\n>>","id":"8452a138-2681-44ff-a09c-b1f3ac3352e1"}}},"CheckNumberChocolate_A3VB_a7802HDXXdKA3FZ_":{"id":"sJYLZukpy00nuw1tUqmrmg","key":"CheckNumberChocolate_A3VB_a7802HDXXdKA3FZ_","name":"コメント数表示 10000-","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T04:18:09.429Z","order":11,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"f92cccdc-55af-4ec7-9b28-8aece4e38a5b":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"transition","soundPath":"","message":"<<user>>さぁん、\n<<\n '[<<tc>>]回!? そんな数字、なかなか見られないわよぉ～♡',\n  'もう[<<tc>>]回なのぉ？ そこまで来ると伝説級の常連さんねぇ♡',\n  '[<<tc>>]回もコメントしてくれてるなんてぇ、本当にありがとぉ♡',\n  'ここまで[<<tc>>]回も来てくれたのねぇ。あなたには頭が上がらないわぁ♡',\n  '[<<tc>>]回…ずーっと見守ってくれているのねぇ。とっても頼もしいわぁ♡'\n>>","id":"f92cccdc-55af-4ec7-9b28-8aece4e38a5b"}}},"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3":{"id":"jeRaYAHvo0kk4aNU3J9dhg","key":"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3","name":"ギフト","description":"リスナーからの贈り物だ！これは嬉しい！","createdAt":"2025-08-11T15:34:29.297Z","updatedAt":"2026-12-14T04:30:45.357Z","order":5,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","ギフト"],"steps":{"c751ce9f-e96e-463b-9f78-1ec9a6c4058a":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"cash","soundPath":"","message":"<<\n  '<<user>>さぁん、ギフトありがとぉ！配信主もきっと喜ぶわ♡',\n  'あら、<<user>>さぁんからギフトだなんて…大切に受け取らせてもらうわね♡',\n  'ふふっ、<<user>>さぁんからのギフト、とっても嬉しいわ。大事にするね♡',\n  '<<user>>さぁん、ギフトありがとぉ。あなたの優しさに癒されます♡',\n  'あらあら、<<user>>さぁんからギフトなんて…配信主も愛されてるわね。'\n>>\n","id":"c751ce9f-e96e-463b-9f78-1ec9a6c4058a"}}},"ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f":{"id":"mcl3xOIdhBDh6xYSvB_FQg","key":"ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f","name":"閲覧数","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T10:32:50.200Z","order":12,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"4a290adc-3d82-4101-b083-dd860c3280fe":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"default","sound":"cute","soundPath":"","message":"<<\n  '<<viewer>>人が見てくれているわ。ありがとぉ♡',\n  'わぁ、今は<<viewer>>人も来てくれてるのね。嬉しいわ♡',\n  '今の視聴者さんは<<viewer>>人よ。来てくれて嬉しいわ♡',\n  'ただいま<<viewer>>人よ。みんなのおかげで賑やかね♡',\n  '<<viewer>>人…ふふ、思ったより来てくれてるわね。ありがとぉ♡',\n  '今は<<viewer>>人が見てくれてるわ。ゆっくりしていってね♡',\n  '<<viewer>>人も来てくれてるなんて…ちょっと照れちゃうわね♡'\n>>\n","id":"4a290adc-3d82-4101-b083-dd860c3280fe"}}},"ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f":{"id":"7lhSJ9dzXz4fm_DOedyh2g","key":"ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f","name":"高評価数","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T10:32:50.200Z","order":13,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"9c046665-3dbd-47cd-9f97-e04dd0e2e738":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"default","sound":"cute","soundPath":"","message":"<<\n  '高評価は<<upVote>>よ。押してくれると嬉しいな♡',\n  '高評価<<upVote>>…あなたのひと押し、待ってるわ♡',\n  '今の高評価は<<upVote>>ね。もっと増えたら嬉しいな♡',\n  '高評価<<upVote>>…ふふ、ちゃんと見てるわよ♡',\n  '高評価は<<upVote>>よ。あなたも押してくれるでしょ？♡'\n>>","id":"9c046665-3dbd-47cd-9f97-e04dd0e2e738"}}},"ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo":{"id":"1OytoK2Zo2Y-IuQXuPBHaw","key":"ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo","name":"ユーザー読み上げ","description":"","createdAt":"2025-08-16T09:51:49.474Z","updatedAt":"2026-12-14T10:32:50.200Z","order":14,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"01afd5f3-ee82-435b-a6d6-bde79b41ae0e":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"default","sound":"cute","soundPath":"","message":"<<\n'【<<commenter>>人】もコメントしてくれてるのね…うれしいわ♡',\n'【<<commenter>>人】もいるなんて…にぎやかで素敵ね♡',\n'【<<commenter>>人】もコメントしてくれてるの？ふふ、幸せね♡',\n\n'登録者数【<<follower>>】人…いつもありがとぉ、愛してるわ♡',\n'登録者数【<<follower>>】人…全部、あなたたちのおかげよ♡',\n'登録者数【<<follower>>】人…これからも一緒にいてね♡'\n>>","id":"01afd5f3-ee82-435b-a6d6-bde79b41ae0e"}}},"UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2":{"id":"OlKKwdrzhMBy9Z53l-KtVQ","key":"UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2","name":"高評価がピーク時よりも多いとき","description":"","createdAt":"2026-02-05T01:23:18.358Z","updatedAt":"2026-12-14T10:32:59.515Z","order":15,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"a6b50a8a-7a5c-475c-ac86-99af20ebc1a4":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"jingle","soundPath":"","message":"高評価ありがとぉ！<<\n'お姉さん、嬉しいわぁ♡',\n'ふふっ、ありがとねぇ♡',\n'<<upVote>>個にもなったのよぉ♡',\n'ほらぁ、<<upVote>> 個まで増えてるわぁ♡',\n'配信も一段と盛り上がるわねぇ♡'\n>>","id":"a6b50a8a-7a5c-475c-ac86-99af20ebc1a4"}}},"ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f":{"id":"EMm4NeLF-CqQAFXkH0hWeA","key":"ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f","name":"視聴数がピーク時よりも多いとき","description":"","createdAt":"2026-02-14T05:02:52.611Z","updatedAt":"2026-12-14T10:33:11.965Z","order":16,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"2425e265-1df2-410e-869b-880ed2227436":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"notification","soundPath":"","message":"<<\n'あらぁ、視聴数がぐっと増えたわねぇ♡',\n'視聴数が伸びてるわぁ、うれしい♡',\n'視聴数、今どんどん増えてるわよぉ♡',\n'こんなに視聴数が増えるなんてぇ、素敵ねぇ♡',\n'視聴数が伸びてるわぁ、いい感じねぇ♡',\n'今、視聴数が上がったわねぇ♡ちゃんと見てるわよぉ～',\n'視聴数が増えてきたわぁ。もっと盛り上がりましょ♡',\n'また視聴数が増えたわねぇ、みんなのおかげよぉ♡'\n>>","id":"2425e265-1df2-410e-869b-880ed2227436"}}},"ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb":{"id":"tkaE7zQF4cLPxnopw2tFug","key":"ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb","name":"レベルMAX時","description":"","createdAt":"2026-04-07T13:11:38.292Z","updatedAt":"2026-12-14T10:33:04.789Z","order":17,"isEnabled":true,"tagColor":"primary","tags":[],"steps":{"381c23c3-64ec-4246-91ce-4ae3fece93c9":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"twinkle","soundPath":"","message":"<<\n  'リアクションいっぱいねぇ！とってもうれしいわぁ♡',\n  'わぁ♡ たくさんのリアクションで感激よぉ♡',\n  'すっごーい！こんなにリアクションあっていいのぉ！？ありがとぉ♡',\n'たくさんのリアクションねぇ！もっと盛り上げちゃってぇ♡',\n'わぁ♡ リアクションがたくさんでぇ、画面がにぎやかねぇ♡',\n'ちょっとちょっと、リアクションすごいことになってるじゃないのぉ♡',\n'リアクションの多さにびっくりよぉ！みんなありがとねぇ♡'\n>>","id":"381c23c3-64ec-4246-91ce-4ae3fece93c9"}}},"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781":{"id":"AQ--C7TkMNy4MjBtwYp1f","key":"GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781","name":"メンバー加入","description":"ようこそ 我々のギルドへ！","createdAt":"2026-11-17T07:15:03.781Z","updatedAt":"2026-12-14T04:30:07.088Z","order":6,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","ギフト"],"steps":{"c751ce9f-e96e-463b-9f78-1ec9a6c4058a":{"delaySeconds":0,"kind":"message","uiKey":"commentBubble","slots":{},"characterKey":"omiken","iconKey":"blushing","sound":"cash","soundPath":"","message":"<<\n'<<user>>さぁん、メンバー加入ありがとぉ♡ あなたを歓迎するわね♪',\n'あら、<<user>>さぁんが仲間入りしてくれたのね♡ とっても嬉しいわ♪',\n'<<user>>さぁん、ようこそぉ♡ これからもっと楽しんでいってちょうだいねぇ♡',\n'<<user>>さぁん、メンバーになってくれてありがとぉ。応援してねぇ♡',\n'あらあら、<<user>>さぁんもメンバーにぃ♡ これからよろしくねぇ♪'\n>>\n","id":"c751ce9f-e96e-463b-9f78-1ec9a6c4058a"}}}},"placeholders":{"FirstSyokenChocolate":{"id":"sr0EYeX8mVIhly7-c7HoK","key":"FirstSyokenChocolate","name":"FirstSyokenChocolate","description":"初見","createdAt":"2026-04-18T03:16:34.642Z","updatedAt":"2026-10-22T12:50:14.072Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","初見判定"],"values":["<<user>>さぁん、来てくれてありがとぉ♡ ゆっくり楽しんでねぇ～","わぁ、<<user>>さぁん、初めましてぇ！仲良くしてくれるとぉ嬉しいなぁ♡","ようこそ、<<user>>さぁん！初見さんって聞くと、ちょっとドキドキしちゃうわぁ～♡","初めまして、<<user>>さぁん。来てくれてありがとぉ、お姉さんが歓迎しちゃうねぇ♡","<<user>>さぁん、初見さんなのねぇ？ふふ、歓迎しましょ♪"]},"HondaJankenName":{"id":"HondaJankenName","key":"HondaJankenName","name":"じゃんけん:名前","description":"あたしぃの名前はぁストロベリぃー♪","createdAt":"2025-08-11T15:34:29.298Z","updatedAt":"2026-10-22T12:48:59.132Z","order":2,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","じゃんけん"],"values":["RPGウィンドウ"]},"HondaJankenOre":{"id":"HondaJankenOre","key":"HondaJankenOre","name":"じゃんけん:名前(一人称)","description":"あたしぃ！","createdAt":"2025-08-11T15:34:29.298Z","updatedAt":"2026-10-22T12:48:40.582Z","order":3,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ","じゃんけん"],"values":["あたしぃ"]}},"characters":{"omiken":{"id":"1uSV7O5qNqabtI7FVKv8x","key":"omiken","name":"RPGウィンドウ","description":"初見さんが あらわれた！","createdAt":"2026-11-04T15:50:32.352Z","updatedAt":"2026-12-14T02:05:32.620Z","order":1,"isEnabled":true,"tagColor":"primary","tags":["RPGウィンドウ"],"displayName":"","color":{"name":"#212121","text":"#212121","background":"#FFF3E0","accent":"#FF9800"},"image":{"default":{"label":"通常","src":[]}},"displayOption":{"mode":"comment","imageBase64":"","frameId":""}}}},"ui":{"layout":"commentBubble","settings":{"commentBubble":{"component":"rpgWindow","persistentCharacter":"omiken","characterSize":128,"bubbleMotion":"slideUp","autoHide":true},"lifeHourglass":{"component":"sandBowl","color":{"name":"#FFE2B8","text":"#FFFFFF","background":"#A8641C","accent":"#E0A458"},"carryOver":false}},"fontFamily":"dotGothic"},"jsonMerge":[],"settings":{"generator":{"commentType":"OneComme","soundEnabled":true,"basicDelaySeconds":1,"showCooldownNotice":true},"editor":{"locale":"ja"},"developer":{"daisyUiTheme":"corporate"}}}
+{
+  "meta": {
+    "id": "LifeHourglass-2026.11.25-3.0.0-beta2",
+    "name": "命の砂時計 LifeHourglass  LifeHourglass",
+    "description": "リスナーが配信を閲覧した時間を「砂粒」として表示する、砂時計ジェネレーター",
+    "version": "2026.11.25-3.0.0-beta2",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "3.0.0-beta15",
+    "dataVersion": 3.000001,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": ["命の砂時計", "LifeHourglass", "カウントアップ", "閲覧数チェック", "ギフト"],
+    "license": "利用規約に準拠",
+    "url": "https://pintocuru.booth.pm/items/9219010",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3/refs/heads/main2026-Q4/LifeHourglass/LifeHourglass.webp"
+  },
+  "events": {
+    "comments": [
+      {
+        "id": "FirstSagiChocolate",
+        "key": "FirstSagiChocolate",
+        "name": "初見判定",
+        "description": "初見というコメントだ！初見さんかな？",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T04:22:52.882Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "mikujiKey": "FirstSagiChocolate",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment", "expression"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["初見(?!さん)", "はじめまして"],
+          "expression": "SyokenSagi<<userId>> < 1",
+          "server": true
+        }
+      },
+      {
+        "id": "CheckNumberChocolate",
+        "key": "CheckNumberChocolate",
+        "name": "コメント数表示",
+        "description": "リスナーのコメントを 数えるぞ！",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T04:26:19.834Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメント数表示"],
+        "mikujiKey": "CheckNumberChocolate",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^コメント$"],
+          "expression": "",
+          "server": true
+        }
+      },
+      {
+        "id": "GiftChocolate",
+        "key": "GiftChocolate",
+        "name": "ギフト",
+        "description": "ギフトを貰った！配信者は喜ぶ！",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-12-14T04:26:55.457Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "ギフト"],
+        "mikujiKey": "GiftChocolate",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["gift"],
+          "usernames": [],
+          "access": [],
+          "gift": ["all"],
+          "giftKinds": [],
+          "comment": [],
+          "expression": "",
+          "server": true
+        }
+      },
+      {
+        "id": "FirstSyokenChocolate",
+        "key": "FirstSyokenChocolate",
+        "name": "初見判定ちゃん",
+        "description": "初めてコメントをした方への挨拶",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-01-12T12:21:40.811Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "mikujiKey": "FirstSyokenChocolate",
+        "kind": "comments",
+        "trigger": {
+          "conditions": [],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": [],
+          "expression": "",
+          "server": true
+        }
+      },
+      {
+        "id": "CountStreamChocolate",
+        "key": "CountStreamChocolate",
+        "name": "コメントチェック",
+        "description": "配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-02-14T06:50:41.625Z",
+        "order": 5,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメントチェック"],
+        "mikujiKey": "CountStreamChocolate",
+        "kind": "comments",
+        "trigger": {
+          "conditions": [],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": [],
+          "expression": "",
+          "server": true
+        }
+      }
+    ],
+    "timers": [
+      {
+        "id": "YHAnQ3pabQPqTOVone0EW",
+        "key": "gEo1wkM-zvR09ttQbNT1b",
+        "name": "閲覧数表示(1min)",
+        "description": "1分ごとにさりげなく視聴数や高評価数を教えてくれます",
+        "createdAt": "2026-11-02T13:27:31.476Z",
+        "updatedAt": "2026-11-02T13:27:31.476Z",
+        "order": 0,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "告知"],
+        "mikujiKey": "ViewCountDisplayChocolate",
+        "kind": "timers",
+        "mode": "interval",
+        "intervalSeconds": 60,
+        "isBaseZero": false,
+        "rangeMinSeconds": 5,
+        "rangeMaxSeconds": 60,
+        "expression": ""
+      }
+    ],
+    "services": [
+      {
+        "id": "1294df69-4454-4878-8535-dabdb9baf495",
+        "key": "UpVotePeekChocolate",
+        "name": "高評価の増加",
+        "description": "高評価がピーク時よりも多いとき、反応します",
+        "createdAt": "2026-02-05T01:34:04.746Z",
+        "updatedAt": "2026-02-14T05:58:15.879Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "閲覧数チェック"],
+        "mikujiKey": "UpVotePeekChocolate",
+        "kind": "services",
+        "trigger": { "condition": "upVote", "upVote": { "comparison": "greaterThanPeak" } }
+      },
+      {
+        "id": "3a102676-3442-4994-8cdd-e0b48122c3d0",
+        "key": "ViewerPeekChocolate",
+        "name": "視聴数の増加",
+        "description": "視聴数がピーク時よりも多いとき、反応します",
+        "createdAt": "2026-02-14T05:55:06.303Z",
+        "updatedAt": "2026-04-18T02:53:35.430Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "閲覧数チェック"],
+        "mikujiKey": "ViewerPeekChocolate",
+        "kind": "services",
+        "trigger": { "condition": "viewer", "viewer": { "comparison": "greaterThanPeak" } }
+      }
+    ],
+    "reactions": [
+      {
+        "id": "HbKa43WuBvtPwscvSXreu",
+        "key": "ReactionCountChocolate",
+        "name": "リアクションがたくさん押された時",
+        "description": "一定期間、リアクションボタンが大量に押された時のアクション",
+        "createdAt": "2026-04-07T13:28:06.041Z",
+        "updatedAt": "2026-04-18T02:55:03.821Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ"],
+        "mikujiKey": "ReactionCountChocolate",
+        "kind": "reactions",
+        "trigger": {
+          "platform": "youtube",
+          "reactions": ["heart", "smile", "celebrate", "surprise", "praise"],
+          "comparison": "burstReach",
+          "value": 1,
+          "triggerLevel": 3
+        }
+      }
+    ],
+    "pads": []
+  },
+  "assets": {
+    "mikuji": {
+      "FirstSagiChocolate": {
+        "id": "wKe8oISPl0v6UyTrc3XLY",
+        "key": "FirstSagiChocolate",
+        "name": "初見判定",
+        "description": "初見というコメントだ！初見さんかな？",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T04:19:53.321Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "omikuji": [
+          {
+            "id": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+            "key": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+            "name": "ホントの初見",
+            "description": "",
+            "createdAt": "2026-01-04T00:27:35.920Z",
+            "updatedAt": "2026-01-04T00:27:35.920Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["syoken"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": ["syoken"],
+                "count": { "comparison": "equal", "unit": "tc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "FirstSyokenChocolateHappy",
+            "cooldownSeconds": 3
+          },
+          {
+            "id": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+            "key": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+            "name": "初見詐欺",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+            "cooldownSeconds": 0
+          }
+        ]
+      },
+      "CheckNumberChocolate": {
+        "id": "nMu2Jy4hXExHHlWJjKbQK",
+        "key": "CheckNumberChocolate",
+        "name": "コメント数表示",
+        "description": "リスナーのコメントを 数えるぞ！",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T12:34:17.165Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメント数表示"],
+        "omikuji": [
+          {
+            "id": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+            "key": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+            "name": "コメント数表示",
+            "description": "リスナーのコメントを 数えるぞ！",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["count"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "upperBound", "unit": "tc", "value": 99 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c",
+            "command": "return",
+            "variable": "",
+            "notice": { "kind": "warning", "title": "", "text": "" }
+          }
+        ]
+      },
+      "GiftChocolate": {
+        "id": "Z9l0yDWJy6E9STZ-Lqsdm",
+        "key": "GiftChocolate",
+        "name": "ギフト",
+        "description": "リスナーからの贈り物だ！これは嬉しい！",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-12-14T04:30:52.900Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "ギフト"],
+        "omikuji": [
+          {
+            "id": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+            "key": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+            "name": "ギフト",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["gift"],
+                "usernames": [],
+                "access": [],
+                "gift": ["all"],
+                "giftKinds": ["paid"],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+            "cooldownSeconds": 3
+          },
+          {
+            "id": "IrQR9UBb9pYvn6mld-NDH",
+            "key": "2vbfEkLxgahJBerpKgKyy",
+            "name": "無料ギフト",
+            "description": "ツイキャス等の無料ギフトなら、クールダウンを1秒にする",
+            "createdAt": "2026-11-17T07:11:23.686Z",
+            "updatedAt": "2026-11-17T07:11:23.686Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["gift"],
+                "usernames": [],
+                "access": [],
+                "gift": ["all"],
+                "giftKinds": ["free"],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+            "cooldownSeconds": 1
+          },
+          {
+            "id": "ZvwphAWe6FeqH0rnAGfNE",
+            "key": "FKvacELRKJp5I9HCSyQxz",
+            "name": "メンバー加入",
+            "description": "",
+            "createdAt": "2026-11-17T07:14:01.469Z",
+            "updatedAt": "2026-11-17T07:14:01.469Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["gift"],
+                "usernames": [],
+                "access": [],
+                "gift": ["all"],
+                "giftKinds": ["member"],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781",
+            "cooldownSeconds": 3
+          }
+        ]
+      },
+      "FirstSyokenChocolate": {
+        "id": "sCuu93oZj-k6d912uMg_O",
+        "key": "FirstSyokenChocolate",
+        "name": "初見判定ちゃん",
+        "description": "配信で1回目のコメントを判定するぞ！",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T04:20:55.501Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "omikuji": [
+          {
+            "id": "315c1260-131e-44d0-8020-1ab5cd420621",
+            "key": "315c1260-131e-44d0-8020-1ab5cd420621",
+            "name": "初見",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["syoken"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": ["syoken"],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "FirstSyokenChocolateHappy",
+            "cooldownSeconds": 3
+          },
+          {
+            "id": "1767509750837",
+            "key": "1767509750837",
+            "name": "久しぶり",
+            "description": "",
+            "createdAt": "2026-01-04T06:55:50.837Z",
+            "updatedAt": "2026-01-04T06:55:50.837Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["syoken"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": ["again"],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "FirstComebackChocolateWink",
+            "cooldownSeconds": 2
+          },
+          {
+            "id": "1767509789237",
+            "key": "1767509789237",
+            "name": "こんにちは",
+            "description": "",
+            "createdAt": "2026-01-04T06:56:29.237Z",
+            "updatedAt": "2026-01-04T06:56:29.237Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["syoken"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": ["firstVisit"],
+                "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "FirstVisitChocolateBlushing",
+            "cooldownSeconds": 1
+          }
+        ]
+      },
+      "CountStreamChocolate": {
+        "id": "YuSAXcD6YSCpTehDwD6df",
+        "key": "CountStreamChocolate",
+        "name": "コメントチェック",
+        "description": "配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-11-02T13:13:29.305Z",
+        "order": 5,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメントチェック"],
+        "omikuji": [
+          {
+            "id": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+            "key": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+            "name": "配信枠コメント50回",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["count"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "loop", "unit": "lc", "value": 50 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "CountStreamChocolate",
+            "cooldownSeconds": -1
+          },
+          {
+            "id": "1767511957448",
+            "key": "1767511957448",
+            "name": "個人コメント100回",
+            "description": "",
+            "createdAt": "2026-01-04T07:32:37.448Z",
+            "updatedAt": "2026-01-04T07:32:37.448Z",
+            "lottery": {
+              "isPriority": true,
+              "weight": 1,
+              "criteria": {
+                "conditions": ["count"],
+                "usernames": [],
+                "access": [],
+                "gift": [],
+                "giftKinds": [],
+                "comment": [],
+                "expression": "",
+                "server": true,
+                "syoken": [],
+                "count": { "comparison": "loop", "unit": "tc", "value": 100 },
+                "timeRange": { "start": 5, "end": 10 }
+              }
+            },
+            "kind": "scenario",
+            "scenarioKey": "CountUserChocolate",
+            "cooldownSeconds": -1
+          }
+        ]
+      },
+      "ViewCountDisplayChocolate": {
+        "id": "xrTlE421rixu7Vf-Jvd-5",
+        "key": "ViewCountDisplayChocolate",
+        "name": "閲覧数表示(1min)",
+        "description": "1分ごとにさりげなく視聴数や高評価数を教えてくれます",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-11-02T13:21:40.909Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "閲覧数チェック"],
+        "omikuji": [
+          {
+            "id": "70762039-889c-47fd-8195-fe2fb87da00f",
+            "key": "70762039-889c-47fd-8195-fe2fb87da00f",
+            "name": "閲覧数",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f",
+            "cooldownSeconds": -3
+          },
+          {
+            "id": "09344253-0890-47c8-9df1-18426f32481f",
+            "key": "09344253-0890-47c8-9df1-18426f32481f",
+            "name": "高評価数",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f",
+            "cooldownSeconds": -3
+          },
+          {
+            "id": "K9pPYSJ8U43Ch19O9KfSo",
+            "key": "K9pPYSJ8U43Ch19O9KfSo",
+            "name": "ユーザー読み上げ",
+            "description": "",
+            "createdAt": "2025-08-16T09:51:49.474Z",
+            "updatedAt": "2025-08-16T09:51:49.474Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo",
+            "cooldownSeconds": -3
+          }
+        ]
+      },
+      "UpVotePeekChocolate": {
+        "id": "TX0SzFyS11MuvwrEkcD1O",
+        "key": "UpVotePeekChocolate",
+        "name": "高評価の増加",
+        "description": "高評価がピーク時よりも多いとき、反応します",
+        "createdAt": "2026-02-05T01:34:04.746Z",
+        "updatedAt": "2026-10-19T12:43:06.258Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "閲覧数チェック"],
+        "omikuji": [
+          {
+            "id": "1578ab2f-5b8f-4ca1-8533-7a9aff477371",
+            "key": "1d22b839-1139-41cf-8f79-de9fb36e78f2",
+            "name": "高評価がピーク時よりも多いとき",
+            "description": "",
+            "createdAt": "2026-02-05T01:23:18.358Z",
+            "updatedAt": "2026-02-05T01:23:18.358Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2"
+          }
+        ]
+      },
+      "ViewerPeekChocolate": {
+        "id": "FaBHNk0eDGI7fdiyJzvKd",
+        "key": "ViewerPeekChocolate",
+        "name": "視聴数の増加",
+        "description": "視聴数がピーク時よりも多いとき、反応します",
+        "createdAt": "2026-02-14T05:55:06.303Z",
+        "updatedAt": "2026-11-17T07:10:46.306Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "閲覧数チェック"],
+        "omikuji": [
+          {
+            "id": "2173ccc8-199e-44d4-982f-1fa0e65af2e0",
+            "key": "2d23214d-4e5d-4da7-bbf2-76d03ff4a65f",
+            "name": "視聴数がピーク時よりも多いとき",
+            "description": "",
+            "createdAt": "2026-02-14T05:02:52.611Z",
+            "updatedAt": "2026-02-14T05:02:52.611Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f",
+            "cooldownSeconds": -3
+          }
+        ]
+      },
+      "ReactionCountChocolate": {
+        "id": "pziE6srpuXucN6icze1AX",
+        "key": "ReactionCountChocolate",
+        "name": "リアクションがたくさん押された時",
+        "description": "一定期間、リアクションボタンが大量に押された時のアクション",
+        "createdAt": "2026-04-07T13:28:06.041Z",
+        "updatedAt": "2026-11-02T13:12:03.895Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ"],
+        "omikuji": [
+          {
+            "id": "EjxscTtsT59NmXTxIwQi5",
+            "key": "kuVhhlOz6J1dw3uzj4Lxb",
+            "name": "レベルMAX時",
+            "description": "",
+            "createdAt": "2026-04-07T13:11:38.292Z",
+            "updatedAt": "2026-04-07T13:11:38.292Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb",
+            "cooldownSeconds": 0
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "FirstSyokenChocolateHappy": {
+        "id": "1767539629815-molbgp",
+        "key": "FirstSyokenChocolateHappy",
+        "name": "初見さんいらっしゃい！",
+        "description": "初見さん が 現れた！",
+        "createdAt": "2026-01-04T15:13:49.815Z",
+        "updatedAt": "2026-12-14T12:36:10.926Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["初見判定"],
+        "steps": {
+          "8267db09-3866-47af-bdce-ceede1892c2f": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "happy",
+            "sound": "baseball",
+            "soundPath": "",
+            "message": "<<\n  '初見さん が 現れた！',\n  '初見さん が 来たぞー！'\n>>",
+            "id": "8267db09-3866-47af-bdce-ceede1892c2f"
+          },
+          "CdYVPjNyq10ahsR2tzqs0": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "// 初見詐欺カウント+1（ホントの初見でも付与する）\nSyokenSagi<<userId>> += 1;\nSyokenSagi_count += 1;\n",
+            "id": "CdYVPjNyq10ahsR2tzqs0"
+          }
+        }
+      },
+      "FirstComebackChocolateWink": {
+        "id": "1767540169384-b2waaw",
+        "key": "FirstComebackChocolateWink",
+        "name": "久しぶり",
+        "description": "久しぶりの 再開！",
+        "createdAt": "2026-01-04T15:22:49.384Z",
+        "updatedAt": "2026-12-14T10:34:05.542Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "steps": {
+          "ae3a2caf-a6bb-4008-8211-682a66cacfab": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "congrats",
+            "soundPath": "",
+            "message": "<<\n'<<user>>さぁん、お久しぶりねぇ♡来てくれて嬉しいわぁ、元気にしてたぁ？',\n'<<user>>さぁん、お久しぶりぃ！お姉さんちょっと安心しちゃったわぁ～♡',\n'わぁ、<<user>>さぁん、お久しぶりねぇ。待ってたわぁ、また来てくれてありがとぉ♡',\n'あらあら、<<user>>さぁん、1週間ぶりねぇ～。あたしぃ、寂しかったのよぉ♡',\n'<<user>>さぁん、来てくれてありがとぉ。また会えるのを楽しみにしてたのよぉ～♡'\n>>",
+            "id": "ae3a2caf-a6bb-4008-8211-682a66cacfab"
+          }
+        }
+      },
+      "FirstVisitChocolateBlushing": {
+        "id": "1767540201946-kvrx6s",
+        "key": "FirstVisitChocolateBlushing",
+        "name": "こんにちは",
+        "description": "常連は今日も やってくる！",
+        "createdAt": "2026-01-04T15:23:21.946Z",
+        "updatedAt": "2026-12-14T10:34:26.378Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "steps": {
+          "c6efdfb6-d73e-49ea-a51d-bc7b98256140": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "collect",
+            "soundPath": "",
+            "message": "<<\n'あらぁ、<<user>>さぁん、今日も来てくれて嬉しいわぁ♡',\n'<<user>>さぁん、いつも顔を見せてくれてぇ、ありがとぉ♡',\n'あらあら、<<user>>さぁん、今日も来てくれてるのねぇ。常連さんねぇ～♡',\n'<<user>>さぁん、いつも来てくれるからぁ、幸せよぉ♡',\n'<<user>>さぁん、今日も来てくれてるのねぇ。お姉さんの楽しみになってるわぁ♡'\n>>",
+            "id": "c6efdfb6-d73e-49ea-a51d-bc7b98256140"
+          }
+        }
+      },
+      "CountStreamChocolate": {
+        "id": "1767540543495-x0of51",
+        "key": "CountStreamChocolate",
+        "name": "配信枠コメント50回",
+        "description": "記念の回数を 取ったのは！",
+        "createdAt": "2026-01-04T15:29:03.495Z",
+        "updatedAt": "2026-12-14T10:35:26.216Z",
+        "order": 7,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメントチェック"],
+        "steps": {
+          "840a931b-5ee0-402c-9820-2d1eeb85c570": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "singing",
+            "sound": "baseball",
+            "soundPath": "",
+            "message": "<<\n'この配信の<<lc>>回目のコメント、<<user>>さぁんよぉ♡\n',\n'今の<<lc>>回目のコメント、<<user>>さぁんねぇ…ふふ、ありがとぉ♡',\n'<<lc>>回目のコメント、<<user>>さぁん。いいタイミングで来たわねぇ♡',\n'この<<lc>>回目、<<user>>さぁんなのねぇ。目立ってるわよぉ♡',\n'<<lc>>回目のコメント、<<user>>さぁん。しっかり届いてるわぁ♡',\n'この配信で<<lc>>回目は、<<user>>さぁん。存在感あるわねぇ♡'\n>>",
+            "id": "840a931b-5ee0-402c-9820-2d1eeb85c570"
+          }
+        }
+      },
+      "CountUserChocolate": {
+        "id": "1767540577897-8ne654",
+        "key": "CountUserChocolate",
+        "name": "個人コメント100回",
+        "description": "素晴らしい コメント数だ！",
+        "createdAt": "2026-01-04T15:29:37.897Z",
+        "updatedAt": "2026-12-14T10:35:47.751Z",
+        "order": 8,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメントチェック"],
+        "steps": {
+          "1092c8ae-8b70-4b06-8037-2d4ca7f8706e": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "wink",
+            "sound": "baseball",
+            "soundPath": "",
+            "message": "<<\n'<<user>>さぁんのコメント、もう<<tc>>回になったわぁ。たくさんありがとぉ♡',\n'<<user>>さぁん、コメントが<<tc>>回よぉ。こんなに来てくれて、嬉しいわぁ♡',\n'<<user>>さぁんのコメント、<<tc>>回ね。ふふ、いっぱいお話ししてくれて、ありがとぉ♡',\n'<<user>>さぁん、もう<<tc>>回もコメントしてるのねぇ。ちゃんと見てるわよ♡',\n'<<user>>さぁんのコメントが<<tc>>回！そんなに来てくれるなんて、素敵ねぇ♡',\n'<<user>>さぁん、<<tc>>回もコメントしてくれてるわぁ。いつもありがとぉ♡'\n>>",
+            "id": "1092c8ae-8b70-4b06-8037-2d4ca7f8706e"
+          }
+        }
+      },
+      "FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb": {
+        "id": "ZbWleGcXMsMjsFkPf0gCPA",
+        "key": "FirstSagiChocolate_b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+        "name": "初見詐欺",
+        "description": "ざんねん！初見詐欺だ！",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T12:38:28.037Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "steps": {
+          "4480a0f4-ca20-411a-aee4-1ffc749357ed": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "// 初見詐欺カウント+1\nSyokenSagi<<userId>> += 1;\nSyokenSagi_count += 1;\n",
+            "id": "4480a0f4-ca20-411a-aee4-1ffc749357ed"
+          },
+          "5a9770a7-ad52-4864-b8ce-d250bdd9134f": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "<<\n'おや？ <<user>>よ。 はじめて このちを おとずれたのか？',\n\n'なに？ はじめてだと？ だが <<user>>よ。 おまえとは まえにも あったはずだぞ。',\n\n'また はじめてと いうのか。 しかし わしは おまえのことを おぼえておるぞ。',\n\n'<<user>>よ。 なんど はじめてといっても むだじゃ。 おぬしは すでに なじみのかおじゃ。',\n\n'はじめて……？ ふしぎなことをいう。 このまえも ここへ きておったではないか。'\n>>\n",
+            "id": "5a9770a7-ad52-4864-b8ce-d250bdd9134f"
+          }
+        }
+      },
+      "CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c": {
+        "id": "j_X1iEPx2HztSXVkDp7W2Q",
+        "key": "CheckNumberChocolate_4d17c161-f7ce-48a1-a819-863431a8b73c",
+        "name": "コメント数表示",
+        "description": "リスナーのコメントを 数えるぞ！",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T13:13:23.903Z",
+        "order": 9,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "コメント数表示"],
+        "steps": {
+          "0d34e867-48cc-43fe-8984-457ecd355b7a": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "transition",
+            "soundPath": "",
+            "message": "<<user>>さんの コメント数は [<<tc>>]回！",
+            "id": "0d34e867-48cc-43fe-8984-457ecd355b7a"
+          }
+        }
+      },
+      "CheckNumberChocolate_K8-r_6IOHFbHbXO6_0o_0": {
+        "id": "N2SnCvsMsEcelr8vXYVnEg",
+        "key": "CheckNumberChocolate_K8-r_6IOHFbHbXO6_0o_0",
+        "name": "コメント数表示 100-10000",
+        "description": "すごいぞ！ ",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T10:37:03.484Z",
+        "order": 10,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "8452a138-2681-44ff-a09c-b1f3ac3352e1": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "transition",
+            "soundPath": "",
+            "message": "<<user>>さぁん、\n<<\n  '[<<tc>>]回！？ そんなに来てくれてるなんてぇ感激しちゃうわぁ♡',\n  'もう[<<tc>>]回なのねぇ…あなた、もう立派な常連さんじゃない♡',\n  '[<<tc>>]回もコメントしてくれたのぉ？ いつも支えてくれてありがとぉ♡',\n  '気づけばぁ[<<tc>>]回…ここまで来るとぉ相棒みたいなものねぇ♡',\n  '[<<tc>>]回も会いに来てくれてるのねぇ。あたしぃ、とっても嬉しいわぁ♡'\n>>",
+            "id": "8452a138-2681-44ff-a09c-b1f3ac3352e1"
+          }
+        }
+      },
+      "CheckNumberChocolate_A3VB_a7802HDXXdKA3FZ_": {
+        "id": "sJYLZukpy00nuw1tUqmrmg",
+        "key": "CheckNumberChocolate_A3VB_a7802HDXXdKA3FZ_",
+        "name": "コメント数表示 10000-",
+        "description": "",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T04:18:09.429Z",
+        "order": 11,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "f92cccdc-55af-4ec7-9b28-8aece4e38a5b": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "transition",
+            "soundPath": "",
+            "message": "<<user>>さぁん、\n<<\n '[<<tc>>]回!? そんな数字、なかなか見られないわよぉ～♡',\n  'もう[<<tc>>]回なのぉ？ そこまで来ると伝説級の常連さんねぇ♡',\n  '[<<tc>>]回もコメントしてくれてるなんてぇ、本当にありがとぉ♡',\n  'ここまで[<<tc>>]回も来てくれたのねぇ。あなたには頭が上がらないわぁ♡',\n  '[<<tc>>]回…ずーっと見守ってくれているのねぇ。とっても頼もしいわぁ♡'\n>>",
+            "id": "f92cccdc-55af-4ec7-9b28-8aece4e38a5b"
+          }
+        }
+      },
+      "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3": {
+        "id": "jeRaYAHvo0kk4aNU3J9dhg",
+        "key": "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+        "name": "ギフト",
+        "description": "リスナーからの贈り物だ！これは嬉しい！",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-12-14T04:30:45.357Z",
+        "order": 5,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "ギフト"],
+        "steps": {
+          "c751ce9f-e96e-463b-9f78-1ec9a6c4058a": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "cash",
+            "soundPath": "",
+            "message": "<<\n  '<<user>>さぁん、ギフトありがとぉ！配信主もきっと喜ぶわ♡',\n  'あら、<<user>>さぁんからギフトだなんて…大切に受け取らせてもらうわね♡',\n  'ふふっ、<<user>>さぁんからのギフト、とっても嬉しいわ。大事にするね♡',\n  '<<user>>さぁん、ギフトありがとぉ。あなたの優しさに癒されます♡',\n  'あらあら、<<user>>さぁんからギフトなんて…配信主も愛されてるわね。'\n>>\n",
+            "id": "c751ce9f-e96e-463b-9f78-1ec9a6c4058a"
+          }
+        }
+      },
+      "ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f": {
+        "id": "mcl3xOIdhBDh6xYSvB_FQg",
+        "key": "ViewCountDisplayChocolate_70762039-889c-47fd-8195-fe2fb87da00f",
+        "name": "閲覧数",
+        "description": "",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T10:32:50.200Z",
+        "order": 12,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "4a290adc-3d82-4101-b083-dd860c3280fe": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "cute",
+            "soundPath": "",
+            "message": "<<\n  '<<viewer>>人が見てくれているわ。ありがとぉ♡',\n  'わぁ、今は<<viewer>>人も来てくれてるのね。嬉しいわ♡',\n  '今の視聴者さんは<<viewer>>人よ。来てくれて嬉しいわ♡',\n  'ただいま<<viewer>>人よ。みんなのおかげで賑やかね♡',\n  '<<viewer>>人…ふふ、思ったより来てくれてるわね。ありがとぉ♡',\n  '今は<<viewer>>人が見てくれてるわ。ゆっくりしていってね♡',\n  '<<viewer>>人も来てくれてるなんて…ちょっと照れちゃうわね♡'\n>>\n",
+            "id": "4a290adc-3d82-4101-b083-dd860c3280fe"
+          }
+        }
+      },
+      "ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f": {
+        "id": "7lhSJ9dzXz4fm_DOedyh2g",
+        "key": "ViewCountDisplayChocolate_09344253-0890-47c8-9df1-18426f32481f",
+        "name": "高評価数",
+        "description": "",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T10:32:50.200Z",
+        "order": 13,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "9c046665-3dbd-47cd-9f97-e04dd0e2e738": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "cute",
+            "soundPath": "",
+            "message": "<<\n  '高評価は<<upVote>>よ。押してくれると嬉しいな♡',\n  '高評価<<upVote>>…あなたのひと押し、待ってるわ♡',\n  '今の高評価は<<upVote>>ね。もっと増えたら嬉しいな♡',\n  '高評価<<upVote>>…ふふ、ちゃんと見てるわよ♡',\n  '高評価は<<upVote>>よ。あなたも押してくれるでしょ？♡'\n>>",
+            "id": "9c046665-3dbd-47cd-9f97-e04dd0e2e738"
+          }
+        }
+      },
+      "ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo": {
+        "id": "1OytoK2Zo2Y-IuQXuPBHaw",
+        "key": "ViewCountDisplayChocolate_K9pPYSJ8U43Ch19O9KfSo",
+        "name": "ユーザー読み上げ",
+        "description": "",
+        "createdAt": "2025-08-16T09:51:49.474Z",
+        "updatedAt": "2026-12-14T10:32:50.200Z",
+        "order": 14,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "01afd5f3-ee82-435b-a6d6-bde79b41ae0e": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "cute",
+            "soundPath": "",
+            "message": "<<\n'【<<commenter>>人】もコメントしてくれてるのね…うれしいわ♡',\n'【<<commenter>>人】もいるなんて…にぎやかで素敵ね♡',\n'【<<commenter>>人】もコメントしてくれてるの？ふふ、幸せね♡',\n\n'登録者数【<<follower>>】人…いつもありがとぉ、愛してるわ♡',\n'登録者数【<<follower>>】人…全部、あなたたちのおかげよ♡',\n'登録者数【<<follower>>】人…これからも一緒にいてね♡'\n>>",
+            "id": "01afd5f3-ee82-435b-a6d6-bde79b41ae0e"
+          }
+        }
+      },
+      "UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2": {
+        "id": "OlKKwdrzhMBy9Z53l-KtVQ",
+        "key": "UpVotePeekChocolate_1d22b839-1139-41cf-8f79-de9fb36e78f2",
+        "name": "高評価がピーク時よりも多いとき",
+        "description": "",
+        "createdAt": "2026-02-05T01:23:18.358Z",
+        "updatedAt": "2026-12-14T10:32:59.515Z",
+        "order": 15,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "a6b50a8a-7a5c-475c-ac86-99af20ebc1a4": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "jingle",
+            "soundPath": "",
+            "message": "高評価ありがとぉ！<<\n'お姉さん、嬉しいわぁ♡',\n'ふふっ、ありがとねぇ♡',\n'<<upVote>>個にもなったのよぉ♡',\n'ほらぁ、<<upVote>> 個まで増えてるわぁ♡',\n'配信も一段と盛り上がるわねぇ♡'\n>>",
+            "id": "a6b50a8a-7a5c-475c-ac86-99af20ebc1a4"
+          }
+        }
+      },
+      "ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f": {
+        "id": "EMm4NeLF-CqQAFXkH0hWeA",
+        "key": "ViewerPeekChocolate_2d23214d-4e5d-4da7-bbf2-76d03ff4a65f",
+        "name": "視聴数がピーク時よりも多いとき",
+        "description": "",
+        "createdAt": "2026-02-14T05:02:52.611Z",
+        "updatedAt": "2026-12-14T10:33:11.965Z",
+        "order": 16,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "2425e265-1df2-410e-869b-880ed2227436": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "notification",
+            "soundPath": "",
+            "message": "<<\n'あらぁ、視聴数がぐっと増えたわねぇ♡',\n'視聴数が伸びてるわぁ、うれしい♡',\n'視聴数、今どんどん増えてるわよぉ♡',\n'こんなに視聴数が増えるなんてぇ、素敵ねぇ♡',\n'視聴数が伸びてるわぁ、いい感じねぇ♡',\n'今、視聴数が上がったわねぇ♡ちゃんと見てるわよぉ～',\n'視聴数が増えてきたわぁ。もっと盛り上がりましょ♡',\n'また視聴数が増えたわねぇ、みんなのおかげよぉ♡'\n>>",
+            "id": "2425e265-1df2-410e-869b-880ed2227436"
+          }
+        }
+      },
+      "ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb": {
+        "id": "tkaE7zQF4cLPxnopw2tFug",
+        "key": "ReactionCountChocolate_kuVhhlOz6J1dw3uzj4Lxb",
+        "name": "レベルMAX時",
+        "description": "",
+        "createdAt": "2026-04-07T13:11:38.292Z",
+        "updatedAt": "2026-12-14T10:33:04.789Z",
+        "order": 17,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "381c23c3-64ec-4246-91ce-4ae3fece93c9": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "twinkle",
+            "soundPath": "",
+            "message": "<<\n  'リアクションいっぱいねぇ！とってもうれしいわぁ♡',\n  'わぁ♡ たくさんのリアクションで感激よぉ♡',\n  'すっごーい！こんなにリアクションあっていいのぉ！？ありがとぉ♡',\n'たくさんのリアクションねぇ！もっと盛り上げちゃってぇ♡',\n'わぁ♡ リアクションがたくさんでぇ、画面がにぎやかねぇ♡',\n'ちょっとちょっと、リアクションすごいことになってるじゃないのぉ♡',\n'リアクションの多さにびっくりよぉ！みんなありがとねぇ♡'\n>>",
+            "id": "381c23c3-64ec-4246-91ce-4ae3fece93c9"
+          }
+        }
+      },
+      "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781": {
+        "id": "AQ--C7TkMNy4MjBtwYp1f",
+        "key": "GiftChocolate_7688204f-b7de-4516-bc4d-a7cfb379dfc3_copy_1794899703781",
+        "name": "メンバー加入",
+        "description": "ようこそ 我々のギルドへ！",
+        "createdAt": "2026-11-17T07:15:03.781Z",
+        "updatedAt": "2026-12-14T04:30:07.088Z",
+        "order": 6,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "ギフト"],
+        "steps": {
+          "c751ce9f-e96e-463b-9f78-1ec9a6c4058a": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "blushing",
+            "sound": "cash",
+            "soundPath": "",
+            "message": "<<\n'<<user>>さぁん、メンバー加入ありがとぉ♡ あなたを歓迎するわね♪',\n'あら、<<user>>さぁんが仲間入りしてくれたのね♡ とっても嬉しいわ♪',\n'<<user>>さぁん、ようこそぉ♡ これからもっと楽しんでいってちょうだいねぇ♡',\n'<<user>>さぁん、メンバーになってくれてありがとぉ。応援してねぇ♡',\n'あらあら、<<user>>さぁんもメンバーにぃ♡ これからよろしくねぇ♪'\n>>\n",
+            "id": "c751ce9f-e96e-463b-9f78-1ec9a6c4058a"
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "FirstSyokenChocolate": {
+        "id": "sr0EYeX8mVIhly7-c7HoK",
+        "key": "FirstSyokenChocolate",
+        "name": "FirstSyokenChocolate",
+        "description": "初見",
+        "createdAt": "2026-04-18T03:16:34.642Z",
+        "updatedAt": "2026-10-22T12:50:14.072Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "初見判定"],
+        "values": [
+          "<<user>>さぁん、来てくれてありがとぉ♡ ゆっくり楽しんでねぇ～",
+          "わぁ、<<user>>さぁん、初めましてぇ！仲良くしてくれるとぉ嬉しいなぁ♡",
+          "ようこそ、<<user>>さぁん！初見さんって聞くと、ちょっとドキドキしちゃうわぁ～♡",
+          "初めまして、<<user>>さぁん。来てくれてありがとぉ、お姉さんが歓迎しちゃうねぇ♡",
+          "<<user>>さぁん、初見さんなのねぇ？ふふ、歓迎しましょ♪"
+        ]
+      },
+      "HondaJankenName": {
+        "id": "HondaJankenName",
+        "key": "HondaJankenName",
+        "name": "じゃんけん:名前",
+        "description": "あたしぃの名前はぁストロベリぃー♪",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-10-22T12:48:59.132Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "じゃんけん"],
+        "values": ["RPGウィンドウ"]
+      },
+      "HondaJankenOre": {
+        "id": "HondaJankenOre",
+        "key": "HondaJankenOre",
+        "name": "じゃんけん:名前(一人称)",
+        "description": "あたしぃ！",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-10-22T12:48:40.582Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ", "じゃんけん"],
+        "values": ["あたしぃ"]
+      }
+    },
+    "characters": {
+      "omiken": {
+        "id": "1uSV7O5qNqabtI7FVKv8x",
+        "key": "omiken",
+        "name": "RPGウィンドウ",
+        "description": "初見さんが あらわれた！",
+        "createdAt": "2026-11-04T15:50:32.352Z",
+        "updatedAt": "2026-12-14T02:05:32.620Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["RPGウィンドウ"],
+        "displayName": "",
+        "color": { "name": "#212121", "text": "#212121", "background": "#FFF3E0", "accent": "#FF9800" },
+        "image": { "default": { "label": "通常", "src": [] } },
+        "displayOption": { "mode": "comment", "imageBase64": "", "frameId": "" }
+      }
+    }
+  },
+  "ui": {
+    "layout": "commentBubble",
+    "settings": {
+      "commentBubble": {
+        "component": "rpgWindow",
+        "persistentCharacter": "omiken",
+        "characterSize": 128,
+        "bubbleMotion": "slideUp",
+        "autoHide": true
+      },
+      "lifeHourglass": {
+        "component": "sandBowl",
+        "color": { "name": "#FFE2B8", "text": "#FFFFFF", "background": "#A8641C", "accent": "#E0A458" },
+        "carryOver": false
+      }
+    },
+    "fontFamily": "dotGothic"
+  },
+  "jsonMerge": [],
+  "settings": {
+    "generator": {
+      "commentType": "OneComme",
+      "soundEnabled": true,
+      "basicDelaySeconds": 1,
+      "showCooldownNotice": true
+    },
+    "editor": { "locale": "ja" },
+    "developer": { "daisyUiTheme": "corporate" }
+  }
+}
