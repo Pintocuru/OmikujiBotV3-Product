@@ -4,7 +4,14 @@ import { rect } from './paint'
 import { TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const stationConcourseBackground: BackgroundDefinition = {
-  ground: { groundA: '#d8d5cf', groundB: '#cbc8c2', track: '#6d7280', trackMark: '#5d6270', lane: '#f3d44a', border: '#3a3f4b' },
+  ground: {
+    groundA: '#d8d5cf',
+    groundB: '#cbc8c2',
+    track: '#6d7280',
+    trackMark: '#5d6270',
+    lane: '#f3d44a',
+    border: '#3a3f4b',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     rect(ctx, '#dfe3e8', 0, 0, TILE_W, 18)

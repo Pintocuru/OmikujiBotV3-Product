@@ -8,7 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おしくらチェイン', 'OshikuraChain', '協力パズル'],
   boothId: '',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 // Console 専用パッケージ (Generator の main.ts と Editor は持たない)
@@ -20,9 +20,7 @@ const VARIANTS: PackageVariant[] = [
     withGenerator: false,
     withConsole: true,
     jsonFileName: null,
-    extraFiles: [
-      { from: 'products/packages/2026-Q4/OshikuraChain/images', to: 'images/OshikuraChain' },
-    ],
+    extraFiles: [{ from: 'products/packages/2026-Q4/OshikuraChain/images', to: 'images/OshikuraChain' }],
   },
 ]
 

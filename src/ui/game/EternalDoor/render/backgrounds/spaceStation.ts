@@ -5,7 +5,14 @@ import { lcg, rect } from './paint'
 import { STAND_BOTTOM, TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const spaceStationBackground: BackgroundDefinition = {
-  ground: { groundA: '#3a4256', groundB: '#343b4e', track: '#4a5570', trackMark: '#5b6890', lane: '#59e0ff', border: '#151a2a' },
+  ground: {
+    groundA: '#3a4256',
+    groundB: '#343b4e',
+    track: '#4a5570',
+    trackMark: '#5b6890',
+    lane: '#59e0ff',
+    border: '#151a2a',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     const rnd = lcg(5150)
@@ -18,7 +25,8 @@ export const spaceStationBackground: BackgroundDefinition = {
     ctx.rect(9, 19, 46, 50)
     ctx.clip()
     rect(ctx, '#05070f', 9, 19, 46, 50)
-    for (let i = 0; i < 26; i++) rect(ctx, rnd() < 0.3 ? '#9fd6ff' : '#ffffff', 9 + Math.floor(rnd() * 46), 19 + Math.floor(rnd() * 50), 1, 1)
+    for (let i = 0; i < 26; i++)
+      rect(ctx, rnd() < 0.3 ? '#9fd6ff' : '#ffffff', 9 + Math.floor(rnd() * 46), 19 + Math.floor(rnd() * 50), 1, 1)
     const cx = 40
     const cy = 62
     const radius = 16
@@ -30,7 +38,13 @@ export const spaceStationBackground: BackgroundDefinition = {
     ctx.restore()
     rect(ctx, '#59627a', 31, 19, 2, 50)
     // リベットと下のランプ
-    for (const [x, y] of [[8, 18], [54, 18], [8, 70], [54, 70]]) rect(ctx, '#9aa3b8', x, y, 1, 1)
+    for (const [x, y] of [
+      [8, 18],
+      [54, 18],
+      [8, 70],
+      [54, 70],
+    ])
+      rect(ctx, '#9aa3b8', x, y, 1, 1)
     for (let x = 4; x < TILE_W; x += 8) rect(ctx, (x / 8) % 2 === 0 ? '#58e07a' : '#ffb347', x, 86, 2, 2)
     rect(ctx, '#1c2438', 0, 90, TILE_W, 10)
   },

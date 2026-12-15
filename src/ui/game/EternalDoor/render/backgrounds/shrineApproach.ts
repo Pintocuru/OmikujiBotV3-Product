@@ -4,7 +4,14 @@ import { rect } from './paint'
 import { STAND_BOTTOM, TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const shrineApproachBackground: BackgroundDefinition = {
-  ground: { groundA: '#c9c2b0', groundB: '#bdb5a2', track: '#a39b8c', trackMark: '#928a7b', lane: '#efe8d6', border: '#4a4338' },
+  ground: {
+    groundA: '#c9c2b0',
+    groundB: '#bdb5a2',
+    track: '#a39b8c',
+    trackMark: '#928a7b',
+    lane: '#efe8d6',
+    border: '#4a4338',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     rect(ctx, '#9fd6c4', 0, 0, TILE_W, STAND_BOTTOM)

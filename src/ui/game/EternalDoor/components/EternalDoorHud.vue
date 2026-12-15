@@ -23,7 +23,9 @@
       <div class="ed-stat pr-4"><Flag :size="iconSize(14)" :stroke-width="3" />{{ view.cleared }}</div>
       <div class="ed-stat"><Trophy :size="iconSize(14)" :stroke-width="3" />{{ view.best }}</div>
     </div>
-    <span v-if="view.newRecord" class="ed-new-record ed-pop" :style="{ fontSize: px(20), marginTop: px(4) }">NEW RECORD!!</span>
+    <span v-if="view.newRecord" class="ed-new-record ed-pop" :style="{ fontSize: px(20), marginTop: px(4) }"
+      >NEW RECORD!!</span
+    >
   </div>
 
   <!-- ドアまでの進捗バー(必須) -->

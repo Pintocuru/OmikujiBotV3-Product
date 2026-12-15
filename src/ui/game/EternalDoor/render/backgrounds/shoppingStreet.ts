@@ -4,7 +4,14 @@ import { rect } from './paint'
 import { TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const shoppingStreetBackground: BackgroundDefinition = {
-  ground: { groundA: '#b8a99a', groundB: '#a99a8b', track: '#8c7b6b', trackMark: '#7a6a5b', lane: '#e8dccd', border: '#5b4e42' },
+  ground: {
+    groundA: '#b8a99a',
+    groundB: '#a99a8b',
+    track: '#8c7b6b',
+    trackMark: '#7a6a5b',
+    lane: '#e8dccd',
+    border: '#5b4e42',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     rect(ctx, '#3b3f4a', 0, 0, TILE_W, 14)

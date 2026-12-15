@@ -7,9 +7,9 @@ const PROJECT: PackageProject = {
   title: 'エターナルドアダッシュ EternalDoor',
   description: 'ドアを突き破れ！',
   author: 'Pintocuru(せすじピンとしてます)',
-  tags: ['EternalDoor', '答えの見えるドアダッシュ'],
+  tags: ['EternalDoor', 'エターナルドアダッシュ'],
   boothId: '',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [
@@ -21,7 +21,7 @@ const VARIANTS: PackageVariant[] = [
       // サムネイル(仮)
       { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
       // キャラクター
-      { from: 'products/packages/2026-Q4/EternalDoor/images/chocolate/', to: 'images/chocolate/' },
+      { from: 'products/packages/2026-Q4/EternalDoor/images/cucumber/', to: 'images/cucumber/' },
     ],
   },
 ]

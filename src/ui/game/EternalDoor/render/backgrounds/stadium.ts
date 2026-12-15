@@ -5,7 +5,14 @@ import { lcg, rect } from './paint'
 import { STAND_BOTTOM, TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const stadiumBackground: BackgroundDefinition = {
-  ground: { groundA: '#3f9b45', groundB: '#378a3d', track: '#c9573b', trackMark: '#b04830', lane: '#f6efe2', border: '#2c5f31' },
+  ground: {
+    groundA: '#3f9b45',
+    groundB: '#378a3d',
+    track: '#c9573b',
+    trackMark: '#b04830',
+    lane: '#f6efe2',
+    border: '#2c5f31',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     const rnd = lcg(20261215)

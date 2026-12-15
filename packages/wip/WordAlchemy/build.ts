@@ -8,7 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['WordAlchemy', 'ワードアルケミー', '錬金'],
   boothId: '',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 // Console 専用パッケージ (Generator の main.ts と Editor は持たない)

@@ -55,13 +55,21 @@ export const createRecordKeeper = (options: {
         best = Math.max(best, bestScoreOf(file))
         loaded.push(...recentRunsOf(file))
       }
-      history = [...history, ...loaded]
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .slice(0, HISTORY_LIMIT)
+      history = [...history, ...loaded].sort((a, b) => b.createdAt - a.createdAt).slice(0, HISTORY_LIMIT)
     } catch (error) {
       if (!(error instanceof ConnectionError)) console.error('[EternalDoor] 記録の読み込みに失敗しました', error)
     }
   }
 
-  return { get best() { return best }, get history() { return history }, note, save, load }
+  return {
+    get best() {
+      return best
+    },
+    get history() {
+      return history
+    },
+    note,
+    save,
+    load,
+  }
 }

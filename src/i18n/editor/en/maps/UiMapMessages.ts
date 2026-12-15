@@ -31,7 +31,8 @@ export const uiMapMessages = {
     uiKind: {
       eternalDoor: {
         label: 'Eternal Door',
-        description: 'A door-dash game: move between lanes with reactions and break through the doors, guided by the lit safe lane',
+        description:
+          'A door-dash game: move between lanes with reactions and break through the doors, guided by the lit safe lane',
       },
       deadAir: {
         label: 'Dead Air',

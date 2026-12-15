@@ -8,7 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おみくじ', '巫女さんのおみくじ', '占い'],
   boothId: '',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [

@@ -8,7 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['初見さんが あらわれた！', 'ShokenEncounter', 'RPGウィンドウ', '初見判定', '初見詐欺', 'ギフト'],
   boothId: '',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [

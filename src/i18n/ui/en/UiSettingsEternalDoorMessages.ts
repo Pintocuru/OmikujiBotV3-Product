@@ -20,11 +20,13 @@ export const uiSettingsEternalDoor = {
       },
       successSound: {
         label: 'Extra success sound (mp3)',
-        description: 'Played in addition to the default sound when a door is broken. Leave empty for the default sound only',
+        description:
+          'Played in addition to the default sound when a door is broken. Leave empty for the default sound only',
       },
       failureSound: {
         label: 'Extra failure sound (mp3)',
-        description: 'Played in addition to the default sound when the trap door is hit. Leave empty for the default sound only',
+        description:
+          'Played in addition to the default sound when the trap door is hit. Leave empty for the default sound only',
       },
       soundPlaceholder: 'e.g. sounds/custom/success.mp3',
       background: {
@@ -41,7 +43,8 @@ export const uiSettingsEternalDoor = {
       },
       changeBackground: {
         label: 'Change background on game over',
-        description: 'When on, the background changes to a different one each time the game restarts after a game over (the chosen start background is not changed)',
+        description:
+          'When on, the background changes to a different one each time the game restarts after a game over (the chosen start background is not changed)',
       },
       previewHint:
         'The preview runs on simulated reactions (clicking also counts as a reaction). All timings are fixed',

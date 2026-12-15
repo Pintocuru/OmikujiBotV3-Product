@@ -18,7 +18,7 @@ export const ETERNAL_DOOR_SIZE_MIN = 48
 export const ETERNAL_DOOR_SIZE_MAX = 128
 
 /**
- * 答えの見えるドアダッシュ(EternalDoor)
+ * エターナルドアダッシュ(EternalDoor)
  * - characters: 1 枚目 = 走るキャラクター / 2〜4 枚目 = ドアの画像
  *   revealByDesign が OFF: 上のレーンから順に 1 枚ずつ / ON: 2・3 枚目 = 安全なドア、4 枚目 = ハズレのドア専用
  *   未選択の枠・画像のない枠は、代わりの絵(キャラクター)・ドット絵のドアになる

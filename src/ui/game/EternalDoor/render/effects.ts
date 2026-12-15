@@ -5,7 +5,16 @@ import { STAGE_HEIGHT, STAGE_WIDTH } from '../scripts/eternalDoorConstants'
 const W = STAGE_WIDTH
 const H = STAGE_HEIGHT
 
-export type Particle = { x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; color: string }
+export type Particle = {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  age: number
+  life: number
+  size: number
+  color: string
+}
 export type Popup = { emoji: string; x: number; y: number; age: number }
 
 const PARTICLE_GRAVITY = 420
@@ -15,7 +24,14 @@ const POPUP_RISE_SPEED = 38
 /** ドアの破片(ドット風の四角)を飛ばす。color を渡すと全部その色で、左へ弱く飛ぶ(跳ね返り) */
 export const spawnDoorBurst = (
   particles: Particle[],
-  opts: { x: number; cy: number; doorHeight: number; count: number; color: string | undefined; palette: readonly string[] }
+  opts: {
+    x: number
+    cy: number
+    doorHeight: number
+    count: number
+    color: string | undefined
+    palette: readonly string[]
+  }
 ): void => {
   const { x, cy, doorHeight, count, color, palette } = opts
   for (let i = 0; i < count; i++) {

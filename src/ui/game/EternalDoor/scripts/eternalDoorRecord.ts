@@ -26,7 +26,5 @@ export const bestScoreOf = (file: StreamGameFileType | null): number => {
 /** 1 配信ぶんのファイルから、ゲームオーバーごとの記録を取り出す */
 export const recentRunsOf = (file: StreamGameFileType | null): EternalDoorRunRecord[] => {
   const logs = file?.states[GAME_KEY]?.logs ?? []
-  return logs
-    .map((log) => ({ cleared: log.score, createdAt: log.createdAt }))
-    .sort((a, b) => b.createdAt - a.createdAt)
+  return logs.map((log) => ({ cleared: log.score, createdAt: log.createdAt })).sort((a, b) => b.createdAt - a.createdAt)
 }

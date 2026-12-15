@@ -4,7 +4,14 @@ import { rect } from './paint'
 import { STAND_BOTTOM, TILE_W, type BackgroundDefinition } from './backgroundTypes'
 
 export const schoolSportsDayBackground: BackgroundDefinition = {
-  ground: { groundA: '#d9c08a', groundB: '#cdb27a', track: '#b5653f', trackMark: '#a05734', lane: '#fffaf0', border: '#8a6f45' },
+  ground: {
+    groundA: '#d9c08a',
+    groundB: '#cdb27a',
+    track: '#b5653f',
+    trackMark: '#a05734',
+    lane: '#fffaf0',
+    border: '#8a6f45',
+  },
   /** 背景タイル 1 枚(TILE_W × STAND_BOTTOM)を描く */
   paint: (ctx) => {
     rect(ctx, '#8fd3f4', 0, 0, TILE_W, STAND_BOTTOM)

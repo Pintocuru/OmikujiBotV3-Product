@@ -1,3 +1,4 @@
+// products/src/ui/game/EternalDoor/scripts/eternalDoorRecord.test.ts
 import { describe, expect, it } from 'vitest'
 import type { StreamGameFileType } from '@/types/api'
 import { GAME_KEY } from './eternalDoorConstants'
