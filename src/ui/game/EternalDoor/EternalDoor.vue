@@ -1,6 +1,11 @@
 <!-- products/src/ui/game/EternalDoor/EternalDoor.vue -->
 <template>
-  <EternalDoorBoard :characterLayers="characterLayers" record />
+  <EternalDoorBoard
+    :characterLayers="characterLayers"
+    :doorLayers="doorLayers"
+    :size="settings.size"
+    record
+  />
 </template>
 
 <script setup lang="ts">
@@ -14,6 +19,6 @@
   const { iconSrc } = useAppCharacters()
 
   const settings = computed(() => EternalDoorSchema.parse(appStore.data.ui?.settings?.eternalDoor ?? {}))
-  // 選んだキャラクターの画像(未選択・画像なしなら空。そのときは盤面が代わりの絵を出す)
   const characterLayers = computed(() => (settings.value.characterKey ? iconSrc(settings.value.characterKey) : []))
+  const doorLayers = computed(() => (settings.value.doorKey ? iconSrc(settings.value.doorKey) : []))
 </script>
