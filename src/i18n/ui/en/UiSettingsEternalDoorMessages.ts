@@ -8,7 +8,6 @@ export const uiSettingsEternalDoor = {
         door: 'Door {n} image',
         doorSafe: 'Safe door image {n}',
         doorTrap: 'Trap door image (trap only)',
-        hint: 'When "Tell doors apart by design" is off, doors 1-3 are used from the top lane down. When on, doors 1 and 2 are the safe doors (the upper safe door is door 1) and door 3 is for the trap door only. Empty slots fall back to pixel doors (safe = blue, trap = red)',
       },
       size: {
         label: 'Size',
@@ -46,8 +45,6 @@ export const uiSettingsEternalDoor = {
         description:
           'When on, the background changes to a different one each time the game restarts after a game over (the chosen start background is not changed)',
       },
-      previewHint:
-        'The preview runs on simulated reactions (clicking also counts as a reaction). All timings are fixed',
     },
   },
 }
