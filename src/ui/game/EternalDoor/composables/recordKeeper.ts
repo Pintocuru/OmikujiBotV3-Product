@@ -1,10 +1,13 @@
 // products/src/ui/game/EternalDoor/composables/recordKeeper.ts
-// 最高記録の保存と読み込み(GameLog)。サーバーに繋がらなくても、ゲームは止めない。
+// 最高記録と直近 10 ゲームの記録を GameLog から読み書きする。
+// サーバーに繋がらなくても、ゲームは止めない。
 import { createStreamId } from '@/common/StreamId'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { GAME_KEY } from '../scripts/eternalDoorConstants'
-import { bestScoreOf, buildRunLog } from '../scripts/eternalDoorRecord'
+import { bestScoreOf, buildRunLog, recentRunsOf, type EternalDoorRunRecord } from '../scripts/eternalDoorRecord'
+
+const HISTORY_LIMIT = 10
 
 export const createRecordKeeper = (options: {
   /** false のとき(エディターのプレビュー)は、保存も読み込みもしない */
@@ -14,17 +17,22 @@ export const createRecordKeeper = (options: {
 }) => {
   const streamId = createStreamId()
   let best = 0
+  let history: EternalDoorRunRecord[] = []
   let warnedConnection = false
 
-  /** この画面で出た記録も、最高記録に数える */
-  const note = (cleared: number) => {
+  /** ゲームオーバー時の記録を追加し、自己ベスト更新かどうかを返す */
+  const note = (cleared: number, createdAt = Date.now()) => {
+    const isNewRecord = cleared > best
     best = Math.max(best, cleared)
+    history = [{ cleared, createdAt }, ...history].slice(0, HISTORY_LIMIT)
+    return isNewRecord
   }
 
-  const save = async (cleared: number) => {
-    if (!options.enabled || cleared <= 0) return
+  const save = async (cleared: number, createdAt: number) => {
+    if (!options.enabled) return
     try {
-      await gameStateApi.appendGameLog(streamId, GAME_KEY, buildRunLog(cleared))
+      // 0 枚で終了したゲームも、1 ゲームとして記録する
+      await gameStateApi.appendGameLog(streamId, GAME_KEY, buildRunLog(cleared, createdAt))
     } catch (error) {
       if (error instanceof ConnectionError) {
         if (!warnedConnection) console.warn('[EternalDoor] サーバーに接続できないため、記録を保存できません')
@@ -35,19 +43,25 @@ export const createRecordKeeper = (options: {
     }
   }
 
-  /** 過去の配信すべての記録から、最大値を探す */
+  /** 過去の配信すべてから最高記録と直近 10 ゲームを読み込む */
   const load = async () => {
     if (!options.enabled) return
     try {
       const streams = await gameStateApi.listGameStates()
+      const loaded: EternalDoorRunRecord[] = []
       for (const { streamId: id } of streams) {
         if (options.isDisposed()) return
-        note(bestScoreOf(await gameStateApi.loadGameState(id, GAME_KEY)))
+        const file = await gameStateApi.loadGameState(id, GAME_KEY)
+        best = Math.max(best, bestScoreOf(file))
+        loaded.push(...recentRunsOf(file))
       }
+      history = [...history, ...loaded]
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .slice(0, HISTORY_LIMIT)
     } catch (error) {
-      if (!(error instanceof ConnectionError)) console.error('[EternalDoor] 最高記録の読み込みに失敗しました', error)
+      if (!(error instanceof ConnectionError)) console.error('[EternalDoor] 記録の読み込みに失敗しました', error)
     }
   }
 
-  return { get best() { return best }, note, save, load }
+  return { get best() { return best }, get history() { return history }, note, save, load }
 }
