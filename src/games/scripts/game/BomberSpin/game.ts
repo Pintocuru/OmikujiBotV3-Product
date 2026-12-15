@@ -1,4 +1,7 @@
 // products/src/games/scripts/game/BomberSpin/game.ts
+import { DEFAULT_GAME_LOCALE, GameLocaleType } from '@/types/OmikujiData/common/SettingsSchema'
+import { msg } from './messages'
+import { SymbolKey, SymbolParam } from './params'
 
 // ゲーム結果のインターフェース定義
 interface GameResult {
@@ -11,21 +14,21 @@ interface GameResult {
 // 設定データの統合
 const SLOT_CONFIG = {
   symbols: [
-    { name: 'チェリー', party: 'BomberSpinCherry', payouts: [0, 0, 1, 2, 10, 40, 200, 1000] },
-    { name: 'オレンジ', party: 'BomberSpinOrange', payouts: [0, 0, 1, 2, 15, 60, 300, 1500] },
-    { name: 'ぶどう', party: 'BomberSpinPlum', payouts: [0, 0, 1, 4, 20, 80, 400, 2000] },
-    { name: 'スイカ', party: 'BomberSpinMelon', payouts: [0, 0, 2, 6, 30, 120, 600, 3000] },
-    { name: 'ベル', party: 'BomberSpinBell', payouts: [0, 1, 2, 8, 40, 160, 800, 4000] },
-    { name: 'ハット', party: 'BomberSpinHat', payouts: [0, 1, 2, 10, 50, 200, 1000, 5000] },
-    { name: 'コイン', party: 'BomberSpinBAR', payouts: [0, 1, 3, 15, 60, 240, 1200, 6000] },
-    { name: 'ダイヤモンド', party: 'BomberSpinSeven', payouts: [0, 1, 4, 30, 80, 320, 2000, 8000] },
+    { key: 'cherry' as SymbolKey, party: 'BomberSpinCherry', payouts: [0, 0, 1, 2, 10, 40, 200, 1000] },
+    { key: 'orange' as SymbolKey, party: 'BomberSpinOrange', payouts: [0, 0, 1, 2, 15, 60, 300, 1500] },
+    { key: 'plum' as SymbolKey, party: 'BomberSpinPlum', payouts: [0, 0, 1, 4, 20, 80, 400, 2000] },
+    { key: 'melon' as SymbolKey, party: 'BomberSpinMelon', payouts: [0, 0, 2, 6, 30, 120, 600, 3000] },
+    { key: 'bell' as SymbolKey, party: 'BomberSpinBell', payouts: [0, 1, 2, 8, 40, 160, 800, 4000] },
+    { key: 'hat' as SymbolKey, party: 'BomberSpinHat', payouts: [0, 1, 2, 10, 50, 200, 1000, 5000] },
+    { key: 'coin' as SymbolKey, party: 'BomberSpinBAR', payouts: [0, 1, 3, 15, 60, 240, 1200, 6000] },
+    { key: 'diamond' as SymbolKey, party: 'BomberSpinSeven', payouts: [0, 1, 4, 30, 80, 320, 2000, 8000] },
   ],
   winMessages: [
     [10000, '👑JACKPOT👑'],
     [5000, '💎EPIC WIN💎'],
     [2500, '♕FEVER♕'],
-    [1000, '🎯大当り🎯'],
-    [500, '✌あたり✌'],
+    [1000, 'win.big'],
+    [500, 'win.hit'],
   ] as [number, string][],
   spinWeights: [12, 11, 10, 9, 8, 7, 6, 5],
   symbolWeights: [14, 13, 12, 11, 10, 9, 8, 7],
@@ -44,25 +47,9 @@ function randomSpins(): number {
   return Math.max(2, Math.min(7, base - Math.floor(Math.random() * 4)))
 }
 
-function randomSymbol(symbol: string) {
-  let index = weightedSelect(SLOT_CONFIG.symbolWeights)
-  if (symbol === 'チェリー') {
-    index = 0
-  } else if (symbol === 'オレンジ') {
-    index = 1
-  } else if (symbol === 'ぶどう') {
-    index = 2
-  } else if (symbol === 'スイカ') {
-    index = 3
-  } else if (symbol === 'ベル') {
-    index = 4
-  } else if (symbol === 'ハット') {
-    index = 5
-  } else if (symbol === 'コイン') {
-    index = 6
-  } else if (symbol === 'ダイヤモンド') {
-    index = 7
-  }
+function randomSymbol(symbol: SymbolParam) {
+  const matchedIndex = symbol ? SLOT_CONFIG.symbols.findIndex((s) => s.key === symbol) : -1
+  const index = matchedIndex >= 0 ? matchedIndex : weightedSelect(SLOT_CONFIG.symbolWeights)
   return SLOT_CONFIG.symbols[index]
 }
 
@@ -90,13 +77,34 @@ function countHits(slots: number, hitRate: number): number {
     .reduce((hits) => hits + (Math.random() < hitRate ? 1 : 0), 0)
 }
 
-function createMessage(user: string, symbol: string, payouts: number[], total: number): string {
-  const payoutText = payouts.map((p, i) => (i === payouts.length - 1 ? `${p}!` : `${p}/`)).join('')
-  const winMessage = SLOT_CONFIG.winMessages.find(([threshold]) => total >= threshold)?.[1] || ''
-  return `${user}の${symbol}スピン!${payoutText}${winMessage}合計${total}枚獲得!`
+function resolveWinMessage(locale: GameLocaleType, total: number): string {
+  const entry = SLOT_CONFIG.winMessages.find(([threshold]) => total >= threshold)
+  if (!entry) return ''
+  const key = entry[1]
+  if (key === 'win.big' || key === 'win.hit') {
+    return msg(locale, key)
+  }
+  return key
 }
 
-export function playGame(user: string, symbol: string = '', spin: number | null = null): GameResult {
+function createMessage(
+  locale: GameLocaleType,
+  user: string,
+  symbolName: string,
+  payouts: number[],
+  total: number
+): string {
+  const payoutText = payouts.map((p, i) => (i === payouts.length - 1 ? `${p}!` : `${p}/`)).join('')
+  const winMessage = resolveWinMessage(locale, total)
+  return msg(locale, 'result', { user, symbol: symbolName, payoutText, winMessage, total })
+}
+
+export function playGame(
+  user: string,
+  symbol: SymbolParam = '',
+  spin: number | null = null,
+  locale: GameLocaleType = DEFAULT_GAME_LOCALE
+): GameResult {
   // 基本パラメータの決定
   const spins = spin ? spin - 1 : randomSpins()
   const symbolData = randomSymbol(symbol)
@@ -117,10 +125,12 @@ export function playGame(user: string, symbol: string = '', spin: number | null 
     totalPayout += payout
   }
 
+  const symbolName = msg(locale, `symbol.${symbolData.key}`)
+
   return {
-    symbol: symbolData.name,
+    symbol: symbolName,
     party: symbolData.party,
     payout: totalPayout,
-    message: createMessage(user, symbolData.name, payoutHistory, totalPayout),
+    message: createMessage(locale, user, symbolName, payoutHistory, totalPayout),
   }
 }

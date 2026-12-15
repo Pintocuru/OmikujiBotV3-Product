@@ -1,10 +1,12 @@
 // products/src/games/scripts/game/MultiplyBonanza/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
-import { ScriptClass, ScriptResult } from '@/games/types'
+import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
+import { DEFAULT_GAME_LOCALE } from '@/types/OmikujiData/common/SettingsSchema'
 
 import { GameParams, GameParamsSchema } from './params'
 import { GameEngine } from './game'
+import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
@@ -12,12 +14,18 @@ import { OUTPUT_PAYOUT } from './meta'
 import { WordPartySelector } from './wordPartySelector'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType): ScriptResult {
+  run(
+    queryString: string,
+    characterKey: string,
+    omiken?: OmikenCommentType,
+    ctx?: GameRunContext
+  ): ScriptResult {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const params = this.parseParams(queryString)
-    const user = prepareUserInfo(omiken)
+    const user = prepareUserInfo(omiken, msg(locale, 'botName'))
 
     // ゲームの実行
-    const gameResult = this.executeGame(user.userName, params.mode)
+    const gameResult = this.executeGame(user.userName, params.mode, locale)
 
     // ゲーム結果に基づいてWordPartyを生成
     const wordPartySteps = this.selectWordParties(gameResult.result)
@@ -43,10 +51,10 @@ export class ExecuteScript implements ScriptClass {
     }
   }
 
-  sampleRun(queryString: string): string {
+  sampleRun(queryString: string, ctx?: GameRunContext): string {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const { mode } = this.parseParams(queryString)
-    const user = prepareUserInfo()
-    return this.executeGame(user.userName, mode).message
+    return this.executeGame(msg(locale, 'sampleUser'), mode, locale).message
   }
 
   private parseParams(queryString: string): GameParams {
@@ -57,10 +65,10 @@ export class ExecuteScript implements ScriptClass {
   /**
    * ゲームの実行
    */
-  private executeGame(userName: string, mode: GameParams['mode']) {
+  private executeGame(userName: string, mode: GameParams['mode'], locale = DEFAULT_GAME_LOCALE) {
     const engine = new GameEngine()
     const result = engine.playGame(mode)
-    const message = engine.createMessage(userName, result)
+    const message = engine.createMessage(userName, result, locale)
 
     return {
       result,

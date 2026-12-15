@@ -1,9 +1,11 @@
 // products/src/games/scripts/game/DwarfBomb/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
-import { ScriptClass, ScriptResult } from '@/games/types'
+import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
+import { DEFAULT_GAME_LOCALE } from '@/types/OmikujiData/common/SettingsSchema'
 
 import { GameParams, GameParamsSchema } from './params'
+import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { generatePartyEffects, playGame } from './game/game'
@@ -11,11 +13,17 @@ import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_DAY, OUTPUT_PAYOUT } from './meta'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType): ScriptResult {
+  run(
+    queryString: string,
+    characterKey: string,
+    omiken?: OmikenCommentType,
+    ctx?: GameRunContext
+  ): ScriptResult {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const params = this.parseParams(queryString)
-    const user = prepareUserInfo(omiken)
+    const user = prepareUserInfo(omiken, msg(locale, 'botName'))
 
-    const result = playGame(user.userName, params.mode)
+    const result = playGame(user.userName, params.mode, locale)
     const partyEffects = generatePartyEffects(result)
 
     // omiken(コメント)がある場合のみランキング用メッセージを付与
@@ -45,10 +53,10 @@ export class ExecuteScript implements ScriptClass {
     }
   }
 
-  sampleRun(queryString: string): string {
+  sampleRun(queryString: string, ctx?: GameRunContext): string {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const { mode } = this.parseParams(queryString)
-    const user = prepareUserInfo()
-    return playGame(user.userName, mode).message
+    return playGame(msg(locale, 'sampleUser'), mode, locale).message
   }
 
   private parseParams(queryString: string): GameParams {

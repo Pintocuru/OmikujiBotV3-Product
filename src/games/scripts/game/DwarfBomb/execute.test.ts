@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { ExecuteScript } from './execute'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { VariablePlaceholderProcessor } from '@/engine/VariablePlaceholder/VariableProcessor'
+import { checkGameMessages } from '@/games/shared/gameMessages'
+import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
+import { dwarfBombMessages } from './messages'
+import { GameParamsSchema } from './params'
 
 describe('DwarfBomb execute', () => {
   it('結果を variable ステップ(先頭)で返し、変数名は宣言どおりユーザー別になる', () => {
@@ -30,5 +34,33 @@ describe('DwarfBomb execute', () => {
       'dwarfbomb_day_u7',
       'dwarfbomb_payout_u7',
     ])
+  })
+
+  it('messages.ts has no missing keys or placeholder mismatches across all gameLocales', () => {
+    const issues = checkGameMessages(
+      dwarfBombMessages,
+      gameLocales.map((l) => l.value)
+    )
+    expect(issues).toEqual([])
+  })
+
+  it('parses legacy Japanese mode values', () => {
+    expect(GameParamsSchema.parse({ mode: 'ツルハシ' }).mode).toBe('pickaxe')
+    expect(GameParamsSchema.parse({ mode: 'TNT' }).mode).toBe('tnt')
+    expect(GameParamsSchema.parse({ mode: 'ツルハシTNT' }).mode).toBe('pickaxeTnt')
+  })
+
+  it('outputs localized messages in sampleRun', () => {
+    const ja = new ExecuteScript().sampleRun('')
+    expect(ja).toContain('[ユーザー名]は🐰')
+    expect(ja).toContain('枚獲得!')
+
+    const en = new ExecuteScript().sampleRun('', { locale: 'en' })
+    expect(en).toContain('[User name] went to the mine with 🐰')
+    expect(en).toContain('coins won!')
+
+    const ko = new ExecuteScript().sampleRun('', { locale: 'ko' })
+    expect(ko).toContain('[사용자 이름]님은 🐰')
+    expect(ko).toContain('코인 획득!')
   })
 })

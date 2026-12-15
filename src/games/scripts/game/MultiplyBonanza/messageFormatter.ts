@@ -1,5 +1,7 @@
 // products/src/games/scripts/game/MultiplyBonanza/messageFormatter.ts
+import { DEFAULT_GAME_LOCALE, GameLocaleType } from '@/types/OmikujiData/common/SettingsSchema'
 import { GAME_CONFIG, SYMBOLS, WIN_MESSAGES, GameResult } from './gameConfig'
+import { msg, MessageKey } from './messages'
 
 /**
  * メッセージ生成を管理するクラス
@@ -8,22 +10,30 @@ export class MessageFormatter {
   /**
    * ゲーム結果からメッセージを生成する
    */
-  createMessage(user: string, result: GameResult): string {
+  createMessage(user: string, result: GameResult, locale: GameLocaleType = DEFAULT_GAME_LOCALE): string {
     if (result.payout === 0) {
-      return `${user}の桜吹雪スピン!残念、配当0でした。`
+      return msg(locale, 'lose', { user })
     }
 
     const symbol = SYMBOLS[result.symbolIdx]
     const waysStr = result.ways.join('×')
     const basePayout = this.getBasePayout(symbol, result.ways.length)
     const totalLines = this.calculateTotalLines(result.ways)
-    const winMessage = this.getWinMessage(result.payout)
+    const winMessage = this.getWinMessage(result.payout, locale)
+    const symbolKey = `symbol.${result.symbolIdx}` as MessageKey
+    const symbolName = msg(locale, symbolKey)
 
-    return (
-      `${user}の${result.hasBoost ? '⚡️' : ''}${result.symbol}${result.name}スピン!` +
-      `${basePayout}配当、${waysStr}=${totalLines}通り。` +
-      `${winMessage}${result.payout}枚獲得!`
-    )
+    return msg(locale, 'win', {
+      user,
+      boost: result.hasBoost ? '⚡️' : '',
+      symbol: result.symbol,
+      name: symbolName,
+      basePayout,
+      waysStr,
+      totalLines,
+      winMessage,
+      payout: result.payout,
+    })
   }
 
   /**
@@ -44,8 +54,13 @@ export class MessageFormatter {
   /**
    * 配当額に応じた勝利メッセージを取得する
    */
-  private getWinMessage(payout: number): string {
+  private getWinMessage(payout: number, locale: GameLocaleType): string {
     const winMessageEntry = WIN_MESSAGES.find(([threshold]) => payout >= threshold)
-    return winMessageEntry ? winMessageEntry[1] : ''
+    if (!winMessageEntry) return ''
+    const raw = winMessageEntry[1]
+    if (raw === '🌟MAX WIN🌟 上限の') return msg(locale, 'win.max')
+    if (raw === '🎯大当り🎯') return msg(locale, 'win.big')
+    if (raw === '✌あたり✌') return msg(locale, 'win.hit')
+    return raw
   }
 }

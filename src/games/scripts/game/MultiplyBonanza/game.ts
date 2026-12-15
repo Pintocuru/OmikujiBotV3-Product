@@ -1,4 +1,5 @@
 // products/src/games/scripts/game/MultiplyBonanza/game.ts
+import { DEFAULT_GAME_LOCALE, GameLocaleType } from '@/types/OmikujiData/common/SettingsSchema'
 import { GAME_CONFIG, GameResult, TOTAL_WEIGHT } from './gameConfig'
 import { ReelGenerator } from './reelGenerator'
 import { PayoutCalculator } from './payoutCalculator'
@@ -16,12 +17,12 @@ export class GameEngine {
   playGame(mode: string = ''): GameResult {
     let attempt = 1
     let luckyBoost = false
-    if (mode === '風神') {
+    if (mode === 'wind') {
       attempt = 2
-    } else if (mode === '雷神') {
+    } else if (mode === 'thunder') {
       luckyBoost = true
       attempt = 2
-    } else if (mode === '風雷神') {
+    } else if (mode === 'windThunder') {
       attempt = 3
     }
 
@@ -44,8 +45,8 @@ export class GameEngine {
   /**
    * ゲーム結果からメッセージを生成する
    */
-  createMessage(user: string, result: GameResult): string {
-    return this.messageFormatter.createMessage(user, result)
+  createMessage(user: string, result: GameResult, locale: GameLocaleType = DEFAULT_GAME_LOCALE): string {
+    return this.messageFormatter.createMessage(user, result, locale)
   }
 
   /**
