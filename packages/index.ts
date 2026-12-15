@@ -19,9 +19,9 @@ export default [
    * 2026-Q4
    */
   // LifeHourglass,
-  //  MaidenOmikuji
-  ShokenEncounter,
-  // EternalDoor, // 非売品。server/presets/2026-Q4/EternalDoor.json を用意してから有効化する
+  // MaidenOmikuji
+  // ShokenEncounter,
+  EternalDoor,
 
   /**
    * Common
@@ -36,7 +36,7 @@ export default [
   // BigBangFortune,
 
   // Console 専用パッケージ (withGenerator: false)
-  OshikuraChain,
+  // OshikuraChain,
   // WordAlchemy,
   // RollPlay,
   // ReactionRescue,

@@ -2,10 +2,10 @@
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
-// 非売品(自分の配信テスト専用)。説明文は未定のため空欄
+// 非売品(自分の配信テスト専用)
 const PROJECT: PackageProject = {
-  title: '答えの見えるドアダッシュ EternalDoor',
-  description: '',
+  title: 'エターナルドアダッシュ EternalDoor',
+  description: 'ドアを突き破れ！',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['EternalDoor', '答えの見えるドアダッシュ'],
   boothId: '',
@@ -17,7 +17,12 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withEditor: true,
     jsonFileName: 'EternalDoor.json',
-    extraFiles: [],
+    extraFiles: [
+      // サムネイル(仮)
+      { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
+      // キャラクター
+      { from: 'products/packages/2026-Q4/EternalDoor/images/chocolate/', to: 'images/chocolate/' },
+    ],
   },
 ]
 
