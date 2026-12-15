@@ -44,7 +44,9 @@
   <!-- 遊び方(常時、小さく) -->
   <div class="absolute" :style="howToStyle">
     <span class="ed-chip ed-stat" :style="chipStyle">
-      <Heart :size="iconSize(9)" :stroke-width="3" /><MessageCircle :size="iconSize(9)" :stroke-width="3" />{{ TEXT.howTo }}
+      <Heart :size="iconSize(9)" :stroke-width="3" /><MessageCircle :size="iconSize(9)" :stroke-width="3" />{{
+        TEXT.howTo
+      }}
     </span>
   </div>
 

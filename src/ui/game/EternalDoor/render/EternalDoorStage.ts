@@ -4,7 +4,14 @@
 // ドアは DoorField、背景の選択は BackgroundSelector。ここは、それらと演出(破片・絵文字・画面揺れ)をつなぐ。
 import { Actor, Canvas, Color, DisplayMode, Engine, vec } from 'excalibur'
 import type { EternalDoorBackgroundType } from '@product/types/ui'
-import { HIT_X, STAGE_HEIGHT, STAGE_WIDTH, laneFootY, laneShiftX, type DoorDesignKey } from '../scripts/eternalDoorConstants'
+import {
+  HIT_X,
+  STAGE_HEIGHT,
+  STAGE_WIDTH,
+  laneFootY,
+  laneShiftX,
+  type DoorDesignKey,
+} from '../scripts/eternalDoorConstants'
 import type { GameEvent, GameState } from '../scripts/eternalDoorEngine'
 import { BackgroundSelector } from './BackgroundSelector'
 import { DoorField, type StageDoor } from './DoorField'
@@ -149,7 +156,13 @@ export class EternalDoorStage {
   }
 
   /** ドアの破片を飛ばす */
-  private burstDoor(lane: number, trapLane: number, count: number, color: string | undefined, design: DoorDesignKey): void {
+  private burstDoor(
+    lane: number,
+    trapLane: number,
+    count: number,
+    color: string | undefined,
+    design: DoorDesignKey
+  ): void {
     const d = DOOR_DESIGNS[design]
     const doorHeight = this.doors.boxOf(this.doors.slotFor(lane, trapLane)).height
     spawnDoorBurst(this.particles, {

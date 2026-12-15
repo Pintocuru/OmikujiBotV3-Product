@@ -139,7 +139,10 @@
 
   // 4 枠ぶん並べる(未設定の枠は空の設定)
   const slots = computed(() =>
-    Array.from({ length: ETERNAL_DOOR_SLOT_COUNT }, (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({}))
+    Array.from(
+      { length: ETERNAL_DOOR_SLOT_COUNT },
+      (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({})
+    )
   )
   // 当落の見分けが ON のとき、2・3 枠目は安全なドア、4 枠目はハズレ専用(枠の数え方は 1 始まり)
   const slotLabel = (n: number) => {

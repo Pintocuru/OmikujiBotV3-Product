@@ -84,7 +84,12 @@ export class DoorField {
   leaveAfterBreak(breakLane: number, trapLane: number): void {
     for (let lane = 0; lane < LANE_COUNT; lane++) {
       if (lane === breakLane) continue
-      this.leaving.push({ x: HIT_X + laneShiftX(lane), lane, trap: lane === trapLane, slot: this.slotFor(lane, trapLane) })
+      this.leaving.push({
+        x: HIT_X + laneShiftX(lane),
+        lane,
+        trap: lane === trapLane,
+        slot: this.slotFor(lane, trapLane),
+      })
     }
   }
 
