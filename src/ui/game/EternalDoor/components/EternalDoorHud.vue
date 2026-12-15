@@ -66,7 +66,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { ArrowRight, Check, Footprints, Flag, Heart, Lightbulb, Trophy, X } from '@lucide/vue'
+  import { Footprints, Flag, Heart, Trophy } from '@lucide/vue'
   import type { EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
 
@@ -104,12 +104,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-  }
-  .ed-ok {
-    color: #8dff9c;
-  }
-  .ed-ng {
-    color: #ff8a80;
   }
   .ed-bar {
     background: rgba(0, 0, 0, 0.55);
