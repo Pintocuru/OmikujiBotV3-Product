@@ -3,7 +3,9 @@ import { describe, it, expect } from 'vitest'
 import { checkGameMessages } from '@/games/shared/gameMessages'
 import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
 import { multiplyBonanzaMessages } from './messages'
-import { GameParamsSchema } from './params'
+import { containsJapanese } from '@/games/shared/containsJapanese'
+import { symbolKeys } from './logic/config'
+import { GameParamsSchema, bonanzaModes } from './params'
 import executeScript from './execute'
 
 describe('MultiplyBonanza', () => {
@@ -15,10 +17,24 @@ describe('MultiplyBonanza', () => {
     expect(issues).toEqual([])
   })
 
-  it('parses legacy Japanese mode values', () => {
-    expect(GameParamsSchema.parse({ mode: '風神' }).mode).toBe('wind')
-    expect(GameParamsSchema.parse({ mode: '雷神' }).mode).toBe('thunder')
-    expect(GameParamsSchema.parse({ mode: '風雷神' }).mode).toBe('windThunder')
+  it('mode は英字の識別子だけを受け付け、それ以外は指定なしになる', () => {
+    expect(GameParamsSchema.parse({ mode: 'both' }).mode).toBe('both')
+    expect(GameParamsSchema.parse({ mode: '風神' }).mode).toBe('')
+  })
+
+  it('en / ko の出力に日本語が混ざらない(モードを変えて繰り返す)', () => {
+    for (const locale of ['en', 'ko'] as const) {
+      for (const mode of bonanzaModes) {
+        for (let i = 0; i < 50; i++) {
+          const text = executeScript.sampleRun(`mode=${mode}`, { locale })
+          expect(containsJapanese(text), `${locale}: ${text}`).toBe(false)
+        }
+      }
+    }
+  })
+
+  it('シンボルのメッセージキーが、シンボルの識別子と1対1で対応する', () => {
+    for (const key of symbolKeys) expect(Object.keys(multiplyBonanzaMessages.ja)).toContain(`symbol.${key}`)
   })
 
   it('outputs localized messages in sampleRun', () => {

@@ -1,29 +1,33 @@
 // products/src/games/scripts/game/HugEmAll/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
-import { ScriptClass, ScriptResult } from '@/games/types'
+import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
+import { resolveLocale } from '@/games/shared/gameLocale'
 
 import { GameParams, GameParamsSchema } from './params'
-import { GameEngine } from './game'
+import { playGame } from './logic/game'
+import { buildMessage } from './message'
+import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_PAYOUT } from './meta'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType): ScriptResult {
+  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+    const locale = resolveLocale(ctx)
     const params = this.parseParams(queryString)
-    const user = prepareUserInfo(omiken)
+    const user = prepareUserInfo(omiken, msg(locale, 'botName'))
 
     // ゲームの実行
-    const gameResult = this.executeGame(user.userName, params.mode)
+    const result = playGame(params.mode)
 
     // omiken(コメント)がある場合のみランキング用メッセージを付与
     const rankingMessages = omiken
       ? [
           buildBotMessageRanking({
             user,
-            score: gameResult.result.payout,
+            score: result.payout,
             symbol: '',
             gameKey: 'HugEmAll',
           }),
@@ -32,36 +36,21 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_PAYOUT, value: gameResult.result.payout }], omiken?.userId),
-        ...this.buildSteps(characterKey, gameResult.message),
+        buildVariableStep([{ variable: OUTPUT_PAYOUT, value: result.payout }], omiken?.userId),
+        ...this.buildSteps(characterKey, buildMessage(locale, user.userName, result)),
       ],
       rankingMessages,
     }
   }
 
-  sampleRun(queryString: string): string {
-    const params = this.parseParams(queryString)
-    const user = prepareUserInfo()
-    return this.executeGame(user.userName, params.mode).message
+  sampleRun(queryString: string, ctx?: GameRunContext): string {
+    const locale = resolveLocale(ctx)
+    const { mode } = this.parseParams(queryString)
+    return buildMessage(locale, msg(locale, 'sampleUser'), playGame(mode))
   }
 
   private parseParams(queryString: string): GameParams {
-    const paramsObject = parseQueryString(queryString)
-    return GameParamsSchema.parse(paramsObject)
-  }
-
-  /**
-   * ゲームの実行
-   */
-  private executeGame(userName: string, mode: GameParams['mode']) {
-    const engine = new GameEngine()
-    const result = engine.playGame(mode)
-    const message = engine.createMessage(userName, result)
-
-    return {
-      result,
-      message,
-    }
+    return GameParamsSchema.parse(parseQueryString(queryString))
   }
 
   /**

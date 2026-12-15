@@ -6,7 +6,8 @@ import { VariablePlaceholderProcessor } from '@/engine/VariablePlaceholder/Varia
 import { checkGameMessages } from '@/games/shared/gameMessages'
 import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
 import { dwarfBombMessages } from './messages'
-import { GameParamsSchema } from './params'
+import { containsJapanese } from '@/games/shared/containsJapanese'
+import { GameParamsSchema, dwarfModes } from './params'
 
 describe('DwarfBomb execute', () => {
   it('結果を variable ステップ(先頭)で返し、変数名は宣言どおりユーザー別になる', () => {
@@ -44,10 +45,20 @@ describe('DwarfBomb execute', () => {
     expect(issues).toEqual([])
   })
 
-  it('parses legacy Japanese mode values', () => {
-    expect(GameParamsSchema.parse({ mode: 'ツルハシ' }).mode).toBe('pickaxe')
-    expect(GameParamsSchema.parse({ mode: 'TNT' }).mode).toBe('tnt')
-    expect(GameParamsSchema.parse({ mode: 'ツルハシTNT' }).mode).toBe('pickaxeTnt')
+  it('mode は英字の識別子だけを受け付け、それ以外は指定なしになる', () => {
+    expect(GameParamsSchema.parse({ mode: 'both' }).mode).toBe('both')
+    expect(GameParamsSchema.parse({ mode: 'ツルハシ' }).mode).toBe('')
+  })
+
+  it('en / ko の出力に日本語が混ざらない(アイテムなしの結果も含め繰り返す)', () => {
+    for (const locale of ['en', 'ko'] as const) {
+      for (const mode of dwarfModes) {
+        for (let i = 0; i < 30; i++) {
+          const text = new ExecuteScript().sampleRun(`mode=${mode}`, { locale })
+          expect(containsJapanese(text), `${locale}: ${text}`).toBe(false)
+        }
+      }
+    }
   })
 
   it('outputs localized messages in sampleRun', () => {

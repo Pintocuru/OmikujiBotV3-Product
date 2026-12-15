@@ -1,9 +1,10 @@
 // products/src/games/scripts/game/BomberSpin/execute.test.ts
 import { describe, it, expect } from 'vitest'
 import { checkGameMessages } from '@/games/shared/gameMessages'
+import { containsJapanese } from '@/games/shared/containsJapanese'
 import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
 import { bomberSpinMessages } from './messages'
-import { GameParamsSchema } from './params'
+import { symbol as symbolOptions } from './params'
 import executeScript from './execute'
 
 describe('BomberSpin', () => {
@@ -13,11 +14,6 @@ describe('BomberSpin', () => {
       gameLocales.map((l) => l.value)
     )
     expect(issues).toEqual([])
-  })
-
-  it('parses legacy Japanese symbol values', () => {
-    expect(GameParamsSchema.parse({ symbol: 'チェリー', spin: 3 }).symbol).toBe('cherry')
-    expect(GameParamsSchema.parse({ symbol: 'ダイヤモンド', spin: 3 }).symbol).toBe('diamond')
   })
 
   it('outputs localized messages in sampleRun', () => {
@@ -34,9 +30,28 @@ describe('BomberSpin', () => {
     expect(ko).toContain('코인 획득!')
   })
 
+  it('en / ko の出力に日本語が混ざらない(絵柄・回数を変えて繰り返す)', () => {
+    for (const locale of ['en', 'ko'] as const) {
+      for (const symbol of symbolOptions) {
+        for (let spin = 3; spin <= 8; spin++) {
+          const text = executeScript.sampleRun(`symbol=${symbol}&spin=${spin}`, { locale })
+          expect(containsJapanese(text), `${locale}: ${text}`).toBe(false)
+        }
+      }
+    }
+  })
+
   it('uses localized botName when omiken is omitted in run', () => {
     const enResult = executeScript.run('symbol=cherry&spin=3', 'char1', undefined, { locale: 'en' })
     const messageStep = enResult.steps.find((s) => s.kind === 'message')
     expect(messageStep?.kind === 'message' && messageStep.message).toContain("OmikujiBOT's Cherry spin!")
+  })
+
+  it('ランキングの絵柄は言語によらない(絵文字)', () => {
+    const omiken = { userId: 'u1', userName: 'テスト' } as never
+    for (const locale of ['ja', 'en', 'ko'] as const) {
+      const ranking = executeScript.run('symbol=cherry&spin=3', 'char1', omiken, { locale }).rankingMessages[0]
+      expect(ranking.slots.symbol).toBe('🍒')
+    }
   })
 })

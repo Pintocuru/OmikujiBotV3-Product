@@ -1,4 +1,5 @@
-// products/src/games/scripts/game/HugEmAll/gameConfig.ts
+// products/src/games/scripts/game/HugEmAll/logic/config.ts
+import type { WinThresholds } from '@/games/shared/winTier'
 
 // ゲーム設定
 export const MAX_WIN = 20000
@@ -65,31 +66,30 @@ export const MODE_LIFE_COST = {
 
 // 敵のテーブル
 export const ENEMY_PATTERNS = [
-  { weight: 9, enemyLife: [2, 2, 2, 3, 4, 5, 6, 12], name: '通常A' },
-  { weight: 8, enemyLife: [2, 3, 2, 3, 5, 4, 6, 12], name: '通常B' },
-  { weight: 7, enemyLife: [1, 1, 2, 4, 5, 7, 8, 12], name: '前半チャンスA' },
-  { weight: 6, enemyLife: [1, 1, 1, 2, 7, 8, 9, 12], name: '前半チャンスB' },
-  { weight: 5, enemyLife: [3, 5, 7, 4, 4, 3, 3, 12], name: '後半チャンスA' },
-  { weight: 4, enemyLife: [5, 6, 7, 4, 3, 2, 1, 12], name: '後半チャンスB' },
-  { weight: 3, enemyLife: [4, 4, 4, 4, 4, 4, 4, 12], name: '同じ敵' },
-  { weight: 2, enemyLife: [10, 1, 1, 1, 1, 1, 1, 12], name: 'ソードマスターヤマト' },
+  { weight: 9, enemyLife: [2, 2, 2, 3, 4, 5, 6, 12] }, // 通常A
+  { weight: 8, enemyLife: [2, 3, 2, 3, 5, 4, 6, 12] }, // 通常B
+  { weight: 7, enemyLife: [1, 1, 2, 4, 5, 7, 8, 12] }, // 前半チャンスA
+  { weight: 6, enemyLife: [1, 1, 1, 2, 7, 8, 9, 12] }, // 前半チャンスB
+  { weight: 5, enemyLife: [3, 5, 7, 4, 4, 3, 3, 12] }, // 後半チャンスA
+  { weight: 4, enemyLife: [5, 6, 7, 4, 3, 2, 1, 12] }, // 後半チャンスB
+  { weight: 3, enemyLife: [4, 4, 4, 4, 4, 4, 4, 12] }, // 同じ敵
+  { weight: 2, enemyLife: [10, 1, 1, 1, 1, 1, 1, 12] }, // ソードマスターヤマト
 ] as const
 
 // 報酬テーブル
 export const STAGE_REWARDS = [10, 50, 100, 500, 1000, 5000, 10000] as const
 
-// 勝利メッセージテーブル
-export const WIN_MESSAGES = [
-  [MAX_WIN, '🌟MAX WIN🌟 上限の'],
-  [10000, '👑JACKPOT👑'],
-  [5000, '💎EPIC WIN💎'],
-  [2500, '♕FEVER♕'],
-  [1000, '🎯大当り🎯'],
-  [500, '✌あたり✌'],
-] as const
+// 勝利ラベルの閾値(ラベル自体は shared/winTier)
+export const WIN_THRESHOLDS = [
+  [MAX_WIN, 'max'],
+  [10000, 'jackpot'],
+  [5000, 'epic'],
+  [2500, 'fever'],
+  [1000, 'big'],
+  [500, 'hit'],
+] as const satisfies WinThresholds
 
 // 型定義
-export type GameMode = '' | 'lucky' | 'berserker' | 'shield'
 export type EnemyPattern = (typeof ENEMY_PATTERNS)[number]
 export type AttackType = keyof typeof ATTACK_EFFECTS
 
@@ -98,9 +98,9 @@ export interface BattleResult {
   enemyLife: number
 }
 
+/** ゲームの結果。文言は含めず、言語ごとの文章は message.ts が作る */
 export interface GameResult {
   stage: number
-  name: string
-  ways: number[]
+  ways: number[] // ステージごとの報酬
   payout: number
 }

@@ -1,18 +1,15 @@
 // products/src/games/scripts/game/DwarfBomb/game/game.ts
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData/'
-import { DEFAULT_GAME_LOCALE, GameLocaleType } from '@/types/OmikujiData/common/SettingsSchema'
-import { GameResult, GAME_CONFIG, RewardType } from './gameConfigs'
-import { createDwarfs, getTotalGold, createMessage } from './dwarfUtils'
+import type { DwarfMode } from '../params'
+import { GAME_CONFIG } from './config'
+import { RewardType, type GameResult } from './types'
+import { createDwarfs, getTotalGold } from './dwarfs'
 import { selectReward, applyReward } from './rewards'
 import { applySpecialEffects } from './specialEffects'
 
 // ---- ゲームループ ----
 
-export function playGame(
-  userName: string,
-  mode: string = '',
-  locale: GameLocaleType = DEFAULT_GAME_LOCALE
-): GameResult {
+export function playGame(mode: DwarfMode = ''): GameResult {
   const dwarfs = createDwarfs(mode)
   let life: number = GAME_CONFIG.INITIAL_LIFE
   let items = ''
@@ -47,9 +44,8 @@ export function playGame(
   }
 
   const payout = Math.min(getTotalGold(dwarfs), GAME_CONFIG.MAX_WIN)
-  const message = createMessage(userName, day, dwarfs, items, payout, locale)
 
-  return { day, payout, message, dwarfs, items, specialEffectCount }
+  return { day, payout, dwarfs, items, specialEffectCount }
 }
 
 // ---- WordParty 演出生成 ----

@@ -1,5 +1,6 @@
 // products/src/games/scripts/game/DwarfBomb/game/rewards.ts
-import { Dwarf, RewardType, GAME_CONFIG } from './gameConfigs'
+import { GAME_CONFIG } from './config'
+import { RewardType, type Dwarf } from './types'
 
 // ---- 重み付き抽選 ----
 
@@ -17,11 +18,7 @@ function getGoldAmount(rewardKey: keyof typeof GAME_CONFIG.GOLD_REWARDS): number
 }
 
 export function selectReward(): RewardType {
-  const totalWeight = GAME_CONFIG.REWARD_ITEMS.reduce((sum, item) => sum + item.weight, 0)
-  const rand = Math.random() * totalWeight
-  let sum = 0
-  const index = GAME_CONFIG.REWARD_ITEMS.findIndex((item) => (sum += item.weight) > rand)
-  return index as RewardType
+  return weightedSelect(GAME_CONFIG.REWARD_WEIGHTS) as RewardType
 }
 
 // ---- 報酬適用 ----

@@ -1,4 +1,4 @@
-// products/src/games/scripts/game/GoogolClover/sub/stepBuilder.ts
+// products/src/games/scripts/game/GoogolClover/steps.ts
 import { ScenarioStepType, ScenarioStepMessageSchema } from '@/types/OmikujiData'
 
 /**
@@ -7,7 +7,7 @@ import { ScenarioStepType, ScenarioStepMessageSchema } from '@/types/OmikujiData
 
 interface StepBuildParams {
   bubble: string
-  score: number
+  isSuccess: boolean
   characterKey: string
 }
 
@@ -15,7 +15,7 @@ interface StepBuildParams {
  * ゲーム結果に基づいてステップを構築
  */
 export function buildSteps(params: StepBuildParams): ScenarioStepType[] {
-  const { bubble, score, characterKey } = params
+  const { bubble, isSuccess, characterKey } = params
 
   // メッセージ
   const messageAction = ScenarioStepMessageSchema.parse({
@@ -43,8 +43,6 @@ export function buildSteps(params: StepBuildParams): ScenarioStepType[] {
     { kind: 'wordParty', delaySeconds: 1, wordPartyId: 'GoogolCloverFail', repeat: 1 },
   ]
 
-  // Score が0より大きければ成功、そうでなければ失敗
-  const isSuccess = score > 0
   const resultActions = isSuccess ? successActions : failureActions
 
   return [...commonActions, ...resultActions, messageAction]

@@ -1,0 +1,77 @@
+// products/src/games/scripts/game/GoogolClover/execute.test.ts
+import { describe, it, expect } from 'vitest'
+import { checkGameMessages } from '@/games/shared/gameMessages'
+import { containsJapanese } from '@/games/shared/containsJapanese'
+import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
+import { ExecuteScript } from './execute'
+import { googolCloverMessages } from './messages'
+import { splitFunds } from './logic/format'
+import { playTurn } from './logic/game'
+import { INITIAL_STATE } from './logic/types'
+
+describe('GoogolClover', () => {
+  it('messages.ts has no missing keys or placeholder mismatches across all gameLocales', () => {
+    expect(
+      checkGameMessages(
+        googolCloverMessages,
+        gameLocales.map((l) => l.value)
+      )
+    ).toEqual([])
+  })
+
+  it('outputs localized messages in sampleRun', () => {
+    const script = new ExecuteScript()
+    expect(script.sampleRun('')).toContain('[ユーザー名]は')
+    expect(script.sampleRun('', { locale: 'en' })).toContain('[User name] rolls the dice!')
+    expect(script.sampleRun('', { locale: 'ko' })).toContain('[사용자 이름]님이 주사위를 굴립니다!')
+  })
+
+  it('en / ko の出力に日本語が混ざらない(成功も失敗も含め繰り返す)', () => {
+    const script = new ExecuteScript()
+    for (const locale of ['en', 'ko'] as const) {
+      for (let i = 0; i < 100; i++) {
+        const text = script.sampleRun('', { locale })
+        expect(containsJapanese(text), `${locale}: ${text}`).toBe(false)
+      }
+    }
+  })
+
+  it('sampleRun は状態を残さない', () => {
+    const script = new ExecuteScript()
+    for (let i = 0; i < 20; i++) script.sampleRun('')
+    expect((script as unknown as { userStates: Map<string, unknown> }).userStates.size).toBe(0)
+  })
+
+  it('成功が続く間は状態を引き継ぎ、失敗したら消える。ランキングの絵柄は言語によらない', () => {
+    const script = new ExecuteScript()
+    const omiken = { userId: 'u1', userName: 'テスト' } as never
+    let sawFailure = false
+    for (let i = 0; i < 300 && !sawFailure; i++) {
+      const { rankingMessages } = script.run('', 'char1', omiken, { locale: 'en' })
+      const slots = rankingMessages[0].slots
+      expect(slots.symbol).toMatch(/^#\d+$/)
+      if (slots.score === 0) sawFailure = true
+    }
+    expect(sawFailure).toBe(true)
+  })
+
+  it('結果を variable ステップ(先頭)で返す', () => {
+    const first = new ExecuteScript().run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps[0]
+    expect(first.kind === 'variable' && first.message).toMatch(/^googolclover_score_u7 = /)
+  })
+})
+
+describe('GoogolClover logic', () => {
+  it('playTurn は成功か失敗のどちらかを返し、倍率は SPINS 以内', () => {
+    for (let i = 0; i < 200; i++) {
+      const turn = playTurn(INITIAL_STATE)
+      expect(turn.multipliers.length).toBeLessThanOrEqual(5)
+      if (turn.kind === 'success') expect(turn.state.successCount).toBe(1)
+    }
+  })
+
+  it('splitFunds は桁が小さいうちは仮数部だけを返す', () => {
+    expect(splitFunds(3.7, 4)).toEqual({ base: '4', exp: null })
+    expect(splitFunds(1.234, 56)).toEqual({ base: '1.23', exp: 56 })
+  })
+})

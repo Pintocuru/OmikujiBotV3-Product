@@ -34,23 +34,42 @@ export const scenarioMapMessages = {
     // ゲームの入力欄・出力変数の説明 (宣言は src/games/scripts/**/meta.ts)
     gameParams: {
       BomberSpin: {
-        symbol: { label: '絵柄', description: '指定する絵柄。空欄なら指定なし' },
+        symbol: {
+          label: '絵柄',
+          description: '指定する絵柄。空欄なら指定なし',
+          options: {
+            cherry: 'チェリー',
+            orange: 'オレンジ',
+            plum: 'ぶどう',
+            melon: 'スイカ',
+            bell: 'ベル',
+            hat: 'ハット',
+            coin: 'コイン',
+            diamond: 'ダイヤモンド',
+          },
+        },
         spin: { label: 'スピン数', description: '3〜8。空欄なら指定なし' },
       },
       DwarfBomb: {
         mode: {
           label: '開始時のアイテム',
           description: '最初のドワーフが持つアイテム。空欄なら、なしで始まります',
+          options: { pickaxe: 'ツルハシ', tnt: 'TNT', both: 'ツルハシ+TNT' },
         },
       },
       MultiplyBonanza: {
-        mode: { label: 'モード', description: '空欄なら通常' },
+        mode: {
+          label: 'モード',
+          description: '空欄なら通常',
+          options: { wind: '風神', thunder: '雷神', both: '風雷神' },
+        },
       },
       HugEmAll: {
         mode: {
           label: 'モード',
           description:
             '空欄: 通常 / lucky: 初期体力+1・クリティカル確率UP / berserker: ダメージ2倍・体力消費2倍 / shield: 体力消費なし・ダメージ半減',
+          options: { lucky: 'ラッキー', berserker: 'バーサーカー', shield: 'シールド' },
         },
       },
       FortuneRanking: {

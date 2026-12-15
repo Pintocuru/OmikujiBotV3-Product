@@ -2,28 +2,24 @@
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
-import { DEFAULT_GAME_LOCALE } from '@/types/OmikujiData/common/SettingsSchema'
+import { resolveLocale } from '@/games/shared/gameLocale'
 
 import { GameParams, GameParamsSchema } from './params'
 import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
-import { generatePartyEffects, playGame } from './game/game'
+import { generatePartyEffects, playGame } from './logic/game'
+import { buildMessage } from './message'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_DAY, OUTPUT_PAYOUT } from './meta'
 
 export class ExecuteScript implements ScriptClass {
-  run(
-    queryString: string,
-    characterKey: string,
-    omiken?: OmikenCommentType,
-    ctx?: GameRunContext
-  ): ScriptResult {
-    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
+  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+    const locale = resolveLocale(ctx)
     const params = this.parseParams(queryString)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
 
-    const result = playGame(user.userName, params.mode, locale)
+    const result = playGame(params.mode)
     const partyEffects = generatePartyEffects(result)
 
     // omiken(コメント)がある場合のみランキング用メッセージを付与
@@ -48,15 +44,18 @@ export class ExecuteScript implements ScriptClass {
     )
 
     return {
-      steps: [variableStep, ...this.buildSteps(partyEffects, characterKey, result.message)],
+      steps: [
+        variableStep,
+        ...this.buildSteps(partyEffects, characterKey, buildMessage(locale, user.userName, result)),
+      ],
       rankingMessages,
     }
   }
 
   sampleRun(queryString: string, ctx?: GameRunContext): string {
-    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
+    const locale = resolveLocale(ctx)
     const { mode } = this.parseParams(queryString)
-    return playGame(msg(locale, 'sampleUser'), mode, locale).message
+    return buildMessage(locale, msg(locale, 'sampleUser'), playGame(mode))
   }
 
   private parseParams(queryString: string): GameParams {

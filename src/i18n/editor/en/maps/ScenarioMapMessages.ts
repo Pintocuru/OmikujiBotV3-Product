@@ -35,23 +35,42 @@ export const scenarioMapMessages = {
     // Descriptions of game input fields and output variables (declared in src/games/scripts/**/meta.ts)
     gameParams: {
       BomberSpin: {
-        symbol: { label: 'Symbol', description: 'The symbol to use. Leave blank for no preference' },
+        symbol: {
+          label: 'Symbol',
+          description: 'The symbol to use. Leave blank for no preference',
+          options: {
+            cherry: 'Cherry',
+            orange: 'Orange',
+            plum: 'Plum',
+            melon: 'Melon',
+            bell: 'Bell',
+            hat: 'Hat',
+            coin: 'Coin',
+            diamond: 'Diamond',
+          },
+        },
         spin: { label: 'Spins', description: '3 to 8. Leave blank for no preference' },
       },
       DwarfBomb: {
         mode: {
           label: 'Starting item',
           description: 'The item the first dwarf holds. Leave blank to start with none',
+          options: { pickaxe: 'Pickaxe', tnt: 'TNT', both: 'Pickaxe + TNT' },
         },
       },
       MultiplyBonanza: {
-        mode: { label: 'Mode', description: 'Leave blank for normal' },
+        mode: {
+          label: 'Mode',
+          description: 'Leave blank for normal',
+          options: { wind: 'Wind', thunder: 'Thunder', both: 'Wind + Thunder' },
+        },
       },
       HugEmAll: {
         mode: {
           label: 'Mode',
           description:
             'Blank: normal / lucky: +1 initial HP and higher critical chance / berserker: double damage and double HP cost / shield: no HP cost and half damage',
+          options: { lucky: 'Lucky', berserker: 'Berserker', shield: 'Shield' },
         },
       },
       FortuneRanking: {

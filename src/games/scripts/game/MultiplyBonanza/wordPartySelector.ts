@@ -1,5 +1,5 @@
 // products/src/games/scripts/game/MultiplyBonanza/wordPartySelector.ts
-import { GameResult } from './gameConfig'
+import type { GameResult } from './logic/types'
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData'
 
 /**

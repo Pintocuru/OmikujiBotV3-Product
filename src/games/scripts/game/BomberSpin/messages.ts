@@ -2,11 +2,9 @@
 import { defineGameMessages, type GameMessageCatalog } from '@/games/shared/gameMessages'
 
 const ja = {
-  result: '{user}の{symbol}スピン!{payoutText}{winMessage}合計{total}枚獲得!',
+  result: '{user}の{symbol}スピン!{payoutText}{win}合計{total}枚獲得!',
   sampleUser: '[ユーザー名]',
   botName: 'おみくじBOT',
-  'win.big': '🎯大当り🎯',
-  'win.hit': '✌あたり✌',
   'symbol.cherry': 'チェリー',
   'symbol.orange': 'オレンジ',
   'symbol.plum': 'ぶどう',
@@ -22,11 +20,9 @@ export type MessageKey = keyof typeof ja
 export const bomberSpinMessages: GameMessageCatalog<MessageKey> = {
   ja,
   en: {
-    result: "{user}'s {symbol} spin! {payoutText}{winMessage} Total {total} coins won!",
+    result: "{user}'s {symbol} spin! {payoutText} {win}Total {total} coins won!",
     sampleUser: '[User name]',
     botName: 'OmikujiBOT',
-    'win.big': '🎯BIG WIN🎯',
-    'win.hit': '✌WIN✌',
     'symbol.cherry': 'Cherry',
     'symbol.orange': 'Orange',
     'symbol.plum': 'Plum',
@@ -37,11 +33,9 @@ export const bomberSpinMessages: GameMessageCatalog<MessageKey> = {
     'symbol.diamond': 'Diamond',
   },
   ko: {
-    result: '{user}님의 {symbol} 스핀! {payoutText}{winMessage} 총 {total}코인 획득!',
+    result: '{user}님의 {symbol} 스핀! {payoutText} {win}총 {total}코인 획득!',
     sampleUser: '[사용자 이름]',
     botName: '오미쿠지 BOT',
-    'win.big': '🎯대박🎯',
-    'win.hit': '✌당첨✌',
     'symbol.cherry': '체리',
     'symbol.orange': '오렌지',
     'symbol.plum': '포도',

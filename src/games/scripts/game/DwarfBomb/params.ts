@@ -3,22 +3,12 @@ import { z } from 'zod'
 
 /**
  * params
- * mode は保存される識別子(英字)
+ * mode は保存される識別子(英字)。最初のドワーフが持つアイテム: pickaxe=ツルハシ / tnt=TNT / both=両方。表示名はエディターの文言に置く
  */
-export const dwarfModes = ['', 'pickaxe', 'tnt', 'pickaxeTnt'] as const
+export const dwarfModes = ['', 'pickaxe', 'tnt', 'both'] as const
 export type DwarfMode = (typeof dwarfModes)[number]
 
-// 旧形式(日本語)の値は読み替える
-const LEGACY_MODES: Record<string, DwarfMode> = {
-  ツルハシ: 'pickaxe',
-  TNT: 'tnt',
-  ツルハシTNT: 'pickaxeTnt',
-}
-
 export const GameParamsSchema = z.object({
-  mode: z
-    .preprocess((v) => (typeof v === 'string' ? (LEGACY_MODES[v] ?? v) : v), z.enum(dwarfModes))
-    .default('')
-    .catch(''),
+  mode: z.enum(dwarfModes).default('').catch(''),
 })
 export type GameParams = z.infer<typeof GameParamsSchema>

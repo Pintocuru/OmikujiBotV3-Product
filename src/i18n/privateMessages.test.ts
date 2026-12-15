@@ -20,6 +20,7 @@ const collectLeafKeys = (value: unknown, prefix = ''): string[] => {
 const identicalValueAllowList: Record<string, string> = {
   'uiMapMessages.mapText.uiLayout.greedyChocolate.label': '固有名詞 (Greedy Chocolate)',
   'uiMapMessages.mapText.uiLayout.cookieCounterPetit.label': '固有名詞 (CookieCounter Petit)',
+  'scenarioMapMessages.mapText.gameParams.DwarfBomb.mode.options.tnt': '固有名詞 (TNT)',
 }
 
 describe('Product editor i18n message modules', () => {
