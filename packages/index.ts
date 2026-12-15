@@ -20,8 +20,8 @@ export default [
    */
   // LifeHourglass,
   // MaidenOmikuji
-  // ShokenEncounter,
-  EternalDoor,
+  ShokenEncounter,
+  // EternalDoor,
 
   /**
    * Common
