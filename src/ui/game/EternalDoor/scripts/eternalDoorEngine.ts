@@ -1,7 +1,8 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorEngine.ts
 // ゲーム進行(純粋な TypeScript)。描画・音・保存は知らない。時間は advance(dt) で進め、リアクションは pressReaction で渡す。
-// 起きたことは events に積む。呼び出し側(useEternalDoor)が受け取って、音・保存・演出に使う
 import {
+  COUNTDOWN_LABELS,
+  COUNTDOWN_STEP_SECONDS,
   DOOR_SECONDS,
   DOOR_VISIBLE_SECONDS,
   HINT_SECONDS,
@@ -16,37 +17,37 @@ export type Rng = () => number
 export type GameEvent =
   | { type: 'laneMove'; from: number; to: number }
   | { type: 'hint'; lane: number }
-  /** 安全なドアを突き破った(cleared は突破した後の数) */
   | { type: 'break'; lane: number; trapLane: number; cleared: number }
-  /** ハズレのドアに跳ね返された */
   | { type: 'bounce'; lane: number; trapLane: number }
-  /** ゲームオーバー(cleared はこの回の突破数) */
   | { type: 'gameOver'; cleared: number }
   | { type: 'restart' }
+  | { type: 'countdown'; label: string; step: number }
+  | { type: 'countdownDone' }
 
 export type GameState = {
-  phase: 'running' | 'gameOver'
-  /** キャラクターのいるレーン(0 = 上、1 = 真ん中、2 = 下) */
+  phase: 'countdown' | 'running' | 'gameOver'
+  countdownStep: number
+  countdownLeft: number
   lane: number
-  /** ハズレのドアのレーン */
   trapLane: number
-  /** 今のドアに向かって進んだ秒数(0 〜 DOOR_SECONDS) */
   progress: number
-  /** レーン移動のクールダウンの残り秒 */
   cooldown: number
-  /** 光っているレーン(hintLeft が 0 のときは意味なし) */
   hintLane: number
   hintLeft: number
-  /** この回の突破数 */
   cleared: number
-  /** ゲームオーバー後、再開までの残り秒 */
   restartLeft: number
 }
 
 const randomLane = (rng: Rng): number => Math.min(LANE_COUNT - 1, Math.floor(rng() * LANE_COUNT))
 
+const startCountdown = (): Pick<GameState, 'phase' | 'countdownStep' | 'countdownLeft'> => ({
+  phase: 'countdown',
+  countdownStep: 0,
+  countdownLeft: COUNTDOWN_STEP_SECONDS,
+})
+
 export const createGame = (rng: Rng): GameState => ({
-  phase: 'running',
+  ...startCountdown(),
   lane: START_LANE,
   trapLane: randomLane(rng),
   progress: 0,
@@ -57,14 +58,13 @@ export const createGame = (rng: Rng): GameState => ({
   restartLeft: 0,
 })
 
-/** 突破できる(ハズレでない)レーン */
 export const safeLanes = (trapLane: number): number[] =>
   Array.from({ length: LANE_COUNT }, (_, lane) => lane).filter((lane) => lane !== trapLane)
 
 /**
  * リアクション 1 回ぶん。
- * - 答えの光: 今光っていなければ、突破できる 2 レーンのどちらかを選んで光らせる。光っている間は同じレーンのまま、その時点から HINT_SECONDS に延ばす
- * - レーン移動: クールダウン中でなければ、下へ 1 つ(上→中→下→上)。絵文字の種類は関係ない
+ * - 答えの光: 今光っていなければ、突破できる 2 レーンのうち 1 つだけを選んで光らせる
+ * - レーン移動: クールダウン中でなければ、下へ 1 つ
  */
 export const pressReaction = (game: GameState, rng: Rng, events: GameEvent[]): void => {
   if (game.phase !== 'running') return
@@ -86,7 +86,6 @@ export const pressReaction = (game: GameState, rng: Rng, events: GameEvent[]): v
 
 const EPSILON = 1e-9
 
-/** ドアに着いたときの判定 */
 const resolveDoor = (game: GameState, rng: Rng, events: GameEvent[]): void => {
   if (game.lane === game.trapLane) {
     game.phase = 'gameOver'
@@ -102,17 +101,34 @@ const resolveDoor = (game: GameState, rng: Rng, events: GameEvent[]): void => {
   const trapLane = game.trapLane
   game.cleared += 1
   events.push({ type: 'break', lane, trapLane, cleared: game.cleared })
-  // 次のドア: 真ん中から再開。答えの光は消える。クールダウンはそのまま続く
-  game.lane = START_LANE
+  // 前回いたレーンのまま次のドアへ
   game.trapLane = randomLane(rng)
   game.progress = 0
   game.hintLeft = 0
 }
 
-/** 時間を dt 秒進める(大きな dt でも、ドアの境目をまたいで正しく進む) */
 export const advance = (game: GameState, dt: number, rng: Rng, events: GameEvent[]): void => {
   let remaining = Math.max(0, dt)
   while (remaining > EPSILON) {
+    if (game.phase === 'countdown') {
+      const step = Math.min(remaining, game.countdownLeft)
+      game.countdownLeft -= step
+      remaining -= step
+      if (game.countdownLeft <= EPSILON) {
+        if (game.countdownStep >= COUNTDOWN_LABELS.length - 1) {
+          game.phase = 'running'
+          game.countdownLeft = 0
+          events.push({ type: 'countdownDone' })
+        } else {
+          game.countdownStep += 1
+          game.countdownLeft = COUNTDOWN_STEP_SECONDS
+          const label = COUNTDOWN_LABELS[game.countdownStep]
+          events.push({ type: 'countdown', label, step: game.countdownStep })
+        }
+      }
+      continue
+    }
+
     if (game.phase === 'gameOver') {
       const step = Math.min(remaining, game.restartLeft)
       game.restartLeft -= step
@@ -133,8 +149,8 @@ export const advance = (game: GameState, dt: number, rng: Rng, events: GameEvent
   }
 }
 
-/** ドアが見えている間の進み(0 = 右端に現れた、1 = キャラクターに着いた)。見えていないときは null */
 export const doorApproach = (game: GameState): number | null => {
+  if (game.phase === 'countdown') return null
   const start = DOOR_SECONDS - DOOR_VISIBLE_SECONDS
   if (game.progress < start) return null
   return Math.min(1, (game.progress - start) / DOOR_VISIBLE_SECONDS)
