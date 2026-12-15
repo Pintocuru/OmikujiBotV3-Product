@@ -2,15 +2,10 @@
 export const uiSettingsEternalDoor = {
   uiSettings: {
     eternalDoor: {
-      character: {
-        label: 'Running character',
-        description: 'The character that runs across the screen. If none is chosen, a placeholder picture runs instead',
-        clear: 'Clear selection',
-      },
-      door: {
-        label: 'Door image',
-        description: 'Character image used for doors. If none is chosen, a pixel door is drawn',
-        clear: 'Clear selection',
+      slots: {
+        title: 'Character & doors',
+        player: 'Running character',
+        door: 'Door {n} image',
       },
       size: {
         label: 'Size',

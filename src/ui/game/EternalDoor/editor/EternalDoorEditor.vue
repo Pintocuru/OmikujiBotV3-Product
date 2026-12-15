@@ -3,53 +3,22 @@
   <HudPreview>
     <div class="mx-auto" :style="{ width: '640px', height: '480px' }">
       <EternalDoorBoard
-        :characterLayers="characterLayers"
-        :doorLayers="doorLayers"
+        :characterLayers="layers.characterLayers"
+        :doorLayers="layers.doorLayers"
         :size="eternalDoor.size"
         demo
       />
     </div>
   </HudPreview>
 
-  <SettingItem
-    labelKey="uiSettings.eternalDoor.character.label"
-    descriptionKey="uiSettings.eternalDoor.character.description"
-    layout="vertical"
-  >
-    <CharacterIconPicker
-      :characterKey="eternalDoor.characterKey"
-      :isIconKey="false"
-      @select="(payload) => update('characterKey', payload.characterKey)"
-    />
-    <button
-      v-if="eternalDoor.characterKey"
-      type="button"
-      class="btn btn-ghost btn-sm mt-2"
-      @click="update('characterKey', '')"
-    >
-      {{ t('uiSettings.eternalDoor.character.clear') }}
-    </button>
-  </SettingItem>
-
-  <SettingItem
-    labelKey="uiSettings.eternalDoor.door.label"
-    descriptionKey="uiSettings.eternalDoor.door.description"
-    layout="vertical"
-  >
-    <CharacterIconPicker
-      :characterKey="eternalDoor.doorKey"
-      :isIconKey="false"
-      @select="(payload) => update('doorKey', payload.characterKey)"
-    />
-    <button
-      v-if="eternalDoor.doorKey"
-      type="button"
-      class="btn btn-ghost btn-sm mt-2"
-      @click="update('doorKey', '')"
-    >
-      {{ t('uiSettings.eternalDoor.door.clear') }}
-    </button>
-  </SettingItem>
+  <!-- 1 枠目 = 走るキャラクター、2〜4 枠目 = ドアの画像(上のレーンから順) -->
+  <CharacterSlotsDialog
+    class="mt-4"
+    :title="t('uiSettings.eternalDoor.slots.title')"
+    :characters="slots"
+    :slot-label="slotLabel"
+    @select="setCharacter"
+  />
 
   <SettingItem
     labelKey="uiSettings.eternalDoor.size.label"
@@ -76,30 +45,46 @@
   import { useI18n } from 'vue-i18n'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useCharacters } from '@/common/characters/useCharacters'
+  import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
   import { EternalDoorSchema, type EternalDoorType } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
-  import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
+  import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'
+  import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
   import EternalDoorBoard from '../components/EternalDoorBoard.vue'
+  import { resolveEternalDoorLayers } from '../scripts/eternalDoorCharacters'
+
+  const SLOT_COUNT = 4
 
   const { t } = useI18n()
   const omikujiStore = useOmikujiStore()
   const { data } = storeToRefs(omikujiStore)
   const { updateItemSettings } = omikujiStore
-  const { iconSrc } = useCharacters(() => data.value.assets.characters)
+  const appCharacters = useCharacters(() => data.value.assets.characters)
 
   const eternalDoor = computed(() => EternalDoorSchema.parse(data.value.ui.settings.eternalDoor ?? {}))
-  const characterLayers = computed(() =>
-    eternalDoor.value.characterKey ? iconSrc(eternalDoor.value.characterKey) : []
+  const layers = computed(() => resolveEternalDoorLayers(eternalDoor.value.characters, appCharacters))
+
+  // 4 枠ぶん並べる(未設定の枠は空の設定)
+  const slots = computed(() =>
+    Array.from({ length: SLOT_COUNT }, (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({}))
   )
-  const doorLayers = computed(() => (eternalDoor.value.doorKey ? iconSrc(eternalDoor.value.doorKey) : []))
+  const slotLabel = (n: number) =>
+    n === 1 ? t('uiSettings.eternalDoor.slots.player') : t('uiSettings.eternalDoor.slots.door', { n: n - 1 })
 
   const update = <K extends keyof EternalDoorType>(field: K, value: EternalDoorType[K]) => {
-    updateItemSettings('eternalDoor', { [field]: value })
+    updateItemSettings('eternalDoor', { ...eternalDoor.value, [field]: value })
+  }
+
+  // 指定の番号まで空で埋めて、その番号だけ差し替える
+  const setCharacter = (index: number, payload: SelectPayload) => {
+    const next = [...eternalDoor.value.characters]
+    while (next.length <= index) next.push(CharacterReferenceSchema.parse({}))
+    next[index] = CharacterReferenceSchema.parse(payload)
+    update('characters', next)
   }
 
   const onSizeInput = (event: Event) => {
-    const value = Number((event.target as HTMLInputElement).value)
-    update('size', value)
+    update('size', Number((event.target as HTMLInputElement).value))
   }
 </script>

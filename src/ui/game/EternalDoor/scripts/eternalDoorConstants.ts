@@ -11,7 +11,7 @@ export const START_LANE = 1
 /** ドア 1 組に着くまでの秒数 */
 export const DOOR_SECONDS = 20
 /** ドアが画面に見えている秒数(DOOR_SECONDS の最後) */
-export const DOOR_VISIBLE_SECONDS = 1
+export const DOOR_VISIBLE_SECONDS = 0.5
 /** レーン移動のクールダウン(全体で共通) */
 export const MOVE_COOLDOWN_SECONDS = 1
 /** 答え(光るレーン)の表示秒数 */
@@ -22,6 +22,13 @@ export const RESTART_SECONDS = 5
 export const COUNTDOWN_STEP_SECONDS = 0.5
 /** カウントダウン表示(最後が GO!) */
 export const COUNTDOWN_LABELS = ['3', '2', '1', 'GO!'] as const
+
+/**
+ * 背景・地面が流れる速さ(内部解像度 px/秒)。ゲームオーバーで止まる。
+ * 遠い背景(観客席)ほどゆっくり、手前の地面(芝・トラック)ほど速い
+ */
+export const BACKGROUND_SCROLL_SPEED = 15
+export const GROUND_SCROLL_SPEED = 240
 
 /** 内部解像度(4:3)。ドット絵は、この小さい解像度で描いて拡大する */
 export const STAGE_WIDTH = 320
@@ -41,6 +48,18 @@ export const DOOR_HEIGHT = 36
 export const LANE_TOP = 112
 export const LANE_HEIGHT = 40
 export const laneCenterY = (lane: number): number => LANE_TOP + LANE_HEIGHT * lane + LANE_HEIGHT / 2
+/** キャラクター・ドアの足元(下揃え)。レーンの下の線から、少し上に立たせる */
+export const LANE_FOOT_MARGIN = 6
+export const laneFootY = (lane: number): number => LANE_TOP + LANE_HEIGHT * (lane + 1) - LANE_FOOT_MARGIN
+/** 下のレーンほど右へずらす量(キャラクターとドアで共通。ドアが縦一直線に並ばないように) */
+export const LANE_SHIFT_X = 12
+export const laneShiftX = (lane: number): number => LANE_SHIFT_X * lane
+
+/** ドアの当たり位置までの、プレイヤー・ドア共通のサイズ(size)から決まるドアの箱。画像ドアは size 四方、ドット絵ドアは比例 */
+export const doorBox = (size: number, hasImage: boolean): { width: number; height: number } => {
+  const s = scaledSize(size)
+  return hasImage ? { width: s.character, height: s.character } : { width: s.doorWidth, height: s.doorHeight }
+}
 
 /** 設定 size から、内部解像度での実サイズを求める */
 export const scaledSize = (size: number) => {

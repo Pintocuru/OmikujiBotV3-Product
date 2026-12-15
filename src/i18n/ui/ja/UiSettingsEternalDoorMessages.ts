@@ -2,15 +2,10 @@
 export const uiSettingsEternalDoor = {
   uiSettings: {
     eternalDoor: {
-      character: {
-        label: '走るキャラクター',
-        description: '画面を走らせるキャラクター。選ばないときは、代わりの絵が走ります',
-        clear: '選択を外す',
-      },
-      door: {
-        label: 'ドアの画像',
-        description: 'ドアに使うキャラクター画像。選ばないときは、ドット絵のドアになります',
-        clear: '選択を外す',
+      slots: {
+        title: 'キャラクター・ドア',
+        player: '走るキャラクター',
+        door: 'ドア {n} の画像',
       },
       size: {
         label: '大きさ',

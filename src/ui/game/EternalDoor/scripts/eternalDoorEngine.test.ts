@@ -27,7 +27,7 @@ const gameWithTrap = (trapLane: number): GameState => createGame(seq((trapLane +
 
 const skipCountdown = (game: GameState, rng: () => number = seq(0)) => {
   const total = COUNTDOWN_LABELS.length * COUNTDOWN_STEP_SECONDS
-  advance(game, total + 0.01, rng, [])
+  advance(game, total, rng, [])
   expect(game.phase).toBe('running')
 }
 
@@ -101,15 +101,27 @@ describe('pressReaction', () => {
     expect(game.hintLane).toBe(hintLane)
   })
 
-  it('光が消えたあとに押すと、突破できる 2 レーンから 1 つを選び直す', () => {
+  it('光が消えたあとに押しても、同じ安全レーンが光る(もう 1 つの安全レーンは光らない)', () => {
     const game = gameWithTrap(2)
     skipCountdown(game)
-    pressReaction(game, seq(0.99), [])
-    expect(game.hintLane).toBe(1)
+    const events: GameEvent[] = []
+    pressReaction(game, seq(0.99), events)
+    const hintLane = game.hintLane
+    expect(safeLanes(2)).toContain(hintLane)
     advance(game, HINT_SECONDS, seq(0), [])
     expect(game.hintLeft).toBe(0)
-    pressReaction(game, seq(0), [])
-    expect(game.hintLane).toBe(0)
+    pressReaction(game, seq(0), events)
+    expect(game.hintLane).toBe(hintLane)
+    expect(events.filter((e) => e.type === 'hint').every((e) => e.type === 'hint' && e.lane === hintLane)).toBe(true)
+  })
+
+  it('次のドア組では、そのドアの安全レーンのどちらかを光らせる(ハズレは光らない)', () => {
+    const game = gameWithTrap(0)
+    skipCountdown(game)
+    advance(game, DOOR_SECONDS, seq(1 / 3 + 0.01), [])
+    expect(game.cleared).toBe(1)
+    expect(safeLanes(game.trapLane)).toContain(game.hintLane)
+    expect(game.hintLane).not.toBe(game.trapLane)
   })
 
   it('カウントダウン中・ゲームオーバー中は何も起きない', () => {

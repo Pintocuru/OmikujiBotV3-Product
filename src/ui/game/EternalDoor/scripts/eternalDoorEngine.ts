@@ -38,7 +38,21 @@ export type GameState = {
   restartLeft: number
 }
 
-const randomLane = (rng: Rng): number => Math.min(LANE_COUNT - 1, Math.floor(rng() * LANE_COUNT))
+export const safeLanes = (trapLane: number): number[] =>
+  Array.from({ length: LANE_COUNT }, (_, lane) => lane).filter((lane) => lane !== trapLane)
+
+/**
+ * ドア 1 組ぶんの、ハズレとヒントのレーンを決める(乱数 1 回)。
+ * ヒントは「そのドア組で光るレーン」を最初から 1 つに決めておく。光が消えたあとに押しても同じレーンが光る
+ * (もう 1 つの安全レーンは、絶対に光らない)
+ */
+const pickDoor = (rng: Rng): { trapLane: number; hintLane: number } => {
+  const r = Math.min(0.999999999, Math.max(0, rng())) * LANE_COUNT
+  const trapLane = Math.floor(r)
+  const safe = safeLanes(trapLane)
+  const hintLane = safe[Math.min(safe.length - 1, Math.floor((r - trapLane) * safe.length))]
+  return { trapLane, hintLane }
+}
 
 const startCountdown = (): Pick<GameState, 'phase' | 'countdownStep' | 'countdownLeft'> => ({
   phase: 'countdown',
@@ -49,31 +63,23 @@ const startCountdown = (): Pick<GameState, 'phase' | 'countdownStep' | 'countdow
 export const createGame = (rng: Rng): GameState => ({
   ...startCountdown(),
   lane: START_LANE,
-  trapLane: randomLane(rng),
+  ...pickDoor(rng),
   progress: 0,
   cooldown: 0,
-  hintLane: START_LANE,
   hintLeft: 0,
   cleared: 0,
   restartLeft: 0,
 })
 
-export const safeLanes = (trapLane: number): number[] =>
-  Array.from({ length: LANE_COUNT }, (_, lane) => lane).filter((lane) => lane !== trapLane)
-
 /**
  * リアクション 1 回ぶん。
- * - 答えの光: 今光っていなければ、突破できる 2 レーンのうち 1 つだけを選んで光らせる
+ * - 答えの光: ドア 1 組につき光るレーンは 1 つだけ(pickDoor で決定済み)。消えたあとに押されても同じレーンを光らせる
  * - レーン移動: クールダウン中でなければ、下へ 1 つ
  */
-export const pressReaction = (game: GameState, rng: Rng, events: GameEvent[]): void => {
+export const pressReaction = (game: GameState, _rng: Rng, events: GameEvent[]): void => {
   if (game.phase !== 'running') return
 
-  if (game.hintLeft <= 0) {
-    const safe = safeLanes(game.trapLane)
-    game.hintLane = safe[Math.min(safe.length - 1, Math.floor(rng() * safe.length))]
-    events.push({ type: 'hint', lane: game.hintLane })
-  }
+  if (game.hintLeft <= 0) events.push({ type: 'hint', lane: game.hintLane })
   game.hintLeft = HINT_SECONDS
 
   if (game.cooldown <= 0) {
@@ -102,7 +108,7 @@ const resolveDoor = (game: GameState, rng: Rng, events: GameEvent[]): void => {
   game.cleared += 1
   events.push({ type: 'break', lane, trapLane, cleared: game.cleared })
   // 前回いたレーンのまま次のドアへ
-  game.trapLane = randomLane(rng)
+  Object.assign(game, pickDoor(rng))
   game.progress = 0
   game.hintLeft = 0
 }

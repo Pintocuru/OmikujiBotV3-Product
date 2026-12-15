@@ -3,19 +3,25 @@
 // ドット絵は、内部解像度(320×240)に整数座標の矩形で描き、拡大して見せる。登録キャラクター・進捗バー・各種表示は DOM(EternalDoorBoard.vue)
 import { Actor, Canvas, Color, DisplayMode, Engine, vec } from 'excalibur'
 import {
-  DOOR_HEIGHT,
+  BACKGROUND_SCROLL_SPEED,
+  CHARACTER_SIZE,
+  GROUND_SCROLL_SPEED,
   DOOR_VISIBLE_SECONDS,
-  DOOR_WIDTH,
   HIT_X,
-  HINT_SECONDS,
   LANE_COUNT,
   LANE_HEIGHT,
   LANE_TOP,
   STAGE_HEIGHT,
   STAGE_WIDTH,
+  doorBox,
   laneCenterY,
+  laneFootY,
+  laneShiftX,
 } from '../scripts/eternalDoorConstants'
 import { doorApproach, type GameEvent, type GameState } from '../scripts/eternalDoorEngine'
+
+/** 画像で描くドア 1 枚の位置(内部解像度。x は中心、footY は足元) */
+export type StageDoor = { lane: number; x: number; footY: number }
 
 /** 盤面が読み取るゲームの窓口(読み取り専用) */
 export type EternalDoorStageSource = {
@@ -29,13 +35,11 @@ export type EternalDoorStageSource = {
 const W = STAGE_WIDTH
 const H = STAGE_HEIGHT
 
-/** 背景(観客席)・トラックの流れる速さ(px/秒)。遠い背景ほどゆっくり */
-const STAND_SPEED = 30
-const TRACK_SPEED = 150
-/** ドアが右端から HIT_X まで進む速さ(DOOR_VISIBLE_SECONDS で着く) */
-const DOOR_START_X = W + DOOR_WIDTH / 2
-const DOOR_SPEED = (DOOR_START_X - HIT_X) / DOOR_VISIBLE_SECONDS
-
+/** ドアを通過した瞬間の画面揺れ(成功・失敗とも同じ)。振れ幅(内部解像度 px)と、収まる速さ(1 秒あたり) */
+const SHAKE_AMPLITUDE = 6
+const SHAKE_DECAY = 2.2
+/** ヒントの光り方(ゆっくり 1 周 約 3 秒) */
+const HINT_GLOW_SPEED = 2
 // パレット(競技場: 屋根・観客席・芝・トラック。ドアは 3 枚とも同じ色)
 const COLOR = {
   sky: '#8fd3f4',
@@ -134,21 +138,24 @@ const buildStandTile = (): HTMLCanvasElement => {
   return tile
 }
 
-const drawDoor = (ctx: CanvasRenderingContext2D, cx: number, cy: number): void => {
-  const x = Math.round(cx - DOOR_WIDTH / 2)
-  const y = Math.round(cy - DOOR_HEIGHT / 2)
+/** ドット絵のドア(画像が無いとき)。28×36 を基準に、幅に比例して拡縮する */
+const drawPixelDoor = (ctx: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number): void => {
+  const r = w / 28
+  const u = (n: number) => Math.max(1, Math.round(n * r))
+  const x = Math.round(cx - w / 2)
+  const y = Math.round(cy - h) // cy は足元(下揃え)
   ctx.fillStyle = COLOR.doorOutline
-  ctx.fillRect(x, y, DOOR_WIDTH, DOOR_HEIGHT)
+  ctx.fillRect(x, y, w, h)
   ctx.fillStyle = COLOR.doorBody
-  ctx.fillRect(x + 2, y + 2, DOOR_WIDTH - 4, DOOR_HEIGHT - 4)
+  ctx.fillRect(x + u(2), y + u(2), w - u(4), h - u(4))
   ctx.fillStyle = COLOR.doorPanel
-  ctx.fillRect(x + 5, y + 5, DOOR_WIDTH - 10, 11)
-  ctx.fillRect(x + 5, y + 19, DOOR_WIDTH - 10, 12)
+  ctx.fillRect(x + u(5), y + u(5), w - u(10), u(11))
+  ctx.fillRect(x + u(5), y + u(19), w - u(10), u(12))
   ctx.fillStyle = COLOR.doorLight
-  ctx.fillRect(x + 2, y + 2, 2, DOOR_HEIGHT - 4)
-  ctx.fillRect(x + 5, y + 5, DOOR_WIDTH - 10, 1)
+  ctx.fillRect(x + u(2), y + u(2), u(2), h - u(4))
+  ctx.fillRect(x + u(5), y + u(5), w - u(10), u(1))
   ctx.fillStyle = COLOR.doorKnob
-  ctx.fillRect(x + DOOR_WIDTH - 8, y + Math.round(DOOR_HEIGHT / 2), 3, 3)
+  ctx.fillRect(x + w - u(8), y + Math.round(h / 2), u(3), u(3))
 }
 
 export class EternalDoorStage {
@@ -157,14 +164,23 @@ export class EternalDoorStage {
   private readonly particles: Particle[] = []
   private readonly popups: Popup[] = []
   private readonly leaving: LeavingDoor[] = []
+  /** レーンごとに、ドアを画像(DOM)で出すか。画像のレーンは、盤面ではなく onDoors で位置を渡して、Vue が描く */
+  private domDoorLanes: boolean[] = []
+  private lastDomCount = 0
+  private size = CHARACTER_SIZE
   private clock = 0
+  /** 背景・地面が流れる時間。キャラクターが走っていない(ゲームオーバー)間は進めない */
+  private scrollClock = 0
   private shake = 0
+  private shakeTarget: HTMLElement | null = null
   private flash = 0
   private disposed = false
 
   constructor(
     canvas: HTMLCanvasElement,
-    private readonly source: EternalDoorStageSource
+    private readonly source: EternalDoorStageSource,
+    /** 画像のドアの、いまの位置(毎フレーム)。画像は DOM で出す(canvas に描くと、別オリジンの画像で描画が失敗するため) */
+    private readonly onDoors: (doors: StageDoor[]) => void = () => {}
   ) {
     this.standTile = buildStandTile()
     this.engine = new Engine({
@@ -183,10 +199,48 @@ export class EternalDoorStage {
     void this.engine.start()
   }
 
+  /** 画面揺れを与える要素(盤面の canvas とキャラクターをまとめた層)。揺れは盤面の大きさに比例させる */
+  setShakeTarget(el: HTMLElement | null): void {
+    this.shakeTarget = el
+  }
+
+  /** プレイヤー・ドア共通のサイズ(内部解像度ベース) */
+  setSize(size: number): void {
+    this.size = size
+  }
+
+  /** 画像のドアにするレーン(true のレーンは DOM で描く。false はドット絵) */
+  setDomDoorLanes(lanes: readonly boolean[]): void {
+    this.domDoorLanes = [...lanes]
+  }
+
+  /** そのレーンのドアの大きさ(画像は size 四方、ドット絵は比例) */
+  private doorOf(lane: number) {
+    return doorBox(this.size, this.domDoorLanes[lane] === true)
+  }
+
+  private get doorStartX(): number {
+    const widest = Math.max(...Array.from({ length: LANE_COUNT }, (_, lane) => this.doorOf(lane).width))
+    return W + widest / 2 + laneShiftX(LANE_COUNT - 1)
+  }
+
+  private get doorSpeed(): number {
+    return (this.doorStartX - HIT_X) / DOOR_VISIBLE_SECONDS
+  }
+
+  /** 画面に出ていない間は、盤面の更新・描画を止める(再び出たら続きから) */
+  setRunning(running: boolean): void {
+    if (this.disposed) return
+    if (running && !this.engine.isRunning) void this.engine.start()
+    else if (!running && this.engine.isRunning) this.engine.stop()
+  }
+
   /** 画面を片付ける(Vue の onBeforeUnmount から呼ぶ) */
   dispose(): void {
     if (this.disposed) return
     this.disposed = true
+    if (this.shakeTarget) this.shakeTarget.style.transform = ''
+    this.shakeTarget = null
     this.engine.stop()
     this.engine.dispose()
     this.particles.length = 0
@@ -198,6 +252,7 @@ export class EternalDoorStage {
   private update(dt: number): void {
     if (this.disposed) return
     this.clock += dt
+    if (this.source.getState().phase !== 'gameOver') this.scrollClock += dt
     for (const event of this.source.drainEvents()) this.onEvent(event)
     for (const emoji of this.source.drainPopups()) {
       this.popups.push({ emoji, x: 40 + Math.random() * (W - 80), y: H - 24, age: 0 })
@@ -218,22 +273,41 @@ export class EternalDoorStage {
     }
     for (let i = this.popups.length - 1; i >= 0; i--) if (this.popups[i].age >= 2) this.popups.splice(i, 1)
 
-    for (const door of this.leaving) door.x -= DOOR_SPEED * dt
-    for (let i = this.leaving.length - 1; i >= 0; i--) if (this.leaving[i].x < -DOOR_WIDTH) this.leaving.splice(i, 1)
+    const speed = this.doorSpeed
+    for (const door of this.leaving) door.x -= speed * dt
+    for (let i = this.leaving.length - 1; i >= 0; i--)
+      if (this.leaving[i].x < -this.doorOf(this.leaving[i].lane).width) this.leaving.splice(i, 1)
 
-    this.shake = Math.max(0, this.shake - dt * 14)
+    this.shake = Math.max(0, this.shake - dt * SHAKE_DECAY)
+    this.applyShake()
     this.flash = Math.max(0, this.flash - dt * 2.5)
+  }
+
+  /** 揺れを DOM に反映(振れ幅は内部解像度 px。少し拡大して、端の隙間を隠す) */
+  private applyShake(): void {
+    const el = this.shakeTarget
+    if (!el) return
+    if (this.shake <= 0) {
+      el.style.transform = ''
+      return
+    }
+    const unit = el.clientHeight / H
+    const amp = this.shake * SHAKE_AMPLITUDE * unit
+    const dx = (Math.random() - 0.5) * 2 * amp
+    const dy = (Math.random() - 0.5) * 2 * amp
+    el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.04)`
   }
 
   private onEvent(event: GameEvent): void {
     if (event.type === 'break') {
       this.burstDoor(event.lane, 22)
-      this.shake = 1.5
+      this.shake = 1
       // 突破しなかったほかのドアは、そのまま左へ流れていく
-      for (let lane = 0; lane < LANE_COUNT; lane++) if (lane !== event.lane) this.leaving.push({ x: HIT_X, lane })
+      for (let lane = 0; lane < LANE_COUNT; lane++)
+        if (lane !== event.lane) this.leaving.push({ x: HIT_X + laneShiftX(lane), lane })
     } else if (event.type === 'bounce') {
       this.burstDoor(event.lane, 8, '#ffffff')
-      this.shake = 2.5
+      this.shake = 1
       this.flash = 1
     } else if (event.type === 'restart') {
       this.leaving.length = 0
@@ -244,11 +318,12 @@ export class EternalDoorStage {
   /** ドアの破片(ドット風の四角)を飛ばす */
   private burstDoor(lane: number, count: number, color?: string): void {
     const palette = [COLOR.doorBody, COLOR.doorPanel, COLOR.doorLight, COLOR.doorKnob, COLOR.doorOutline]
-    const cy = laneCenterY(lane)
+    const doorHeight = this.doorOf(lane).height
+    const cy = laneFootY(lane) - doorHeight / 2
     for (let i = 0; i < count; i++) {
       this.particles.push({
-        x: HIT_X + (Math.random() - 0.5) * 8,
-        y: cy + (Math.random() - 0.5) * DOOR_HEIGHT,
+        x: HIT_X + laneShiftX(lane) + (Math.random() - 0.5) * 8,
+        y: cy + (Math.random() - 0.5) * doorHeight,
         vx: color ? (Math.random() - 0.7) * 160 : 40 + Math.random() * 190,
         vy: -60 - Math.random() * 150,
         age: 0,
@@ -266,12 +341,6 @@ export class EternalDoorStage {
     const state = this.source.getState()
 
     ctx.save()
-    if (this.shake > 0)
-      ctx.translate(
-        Math.round((Math.random() - 0.5) * 2 * this.shake),
-        Math.round((Math.random() - 0.5) * 2 * this.shake)
-      )
-
     this.drawBackground(ctx)
     this.drawTrack(ctx)
     this.drawHint(ctx, state)
@@ -288,12 +357,12 @@ export class EternalDoorStage {
 
   /** 屋根・観客席・芝(右から左へ流れる。観客は静止) */
   private drawBackground(ctx: CanvasRenderingContext2D): void {
-    const offset = Math.floor(this.clock * STAND_SPEED) % TILE_W
+    const offset = Math.floor(this.scrollClock * BACKGROUND_SCROLL_SPEED) % TILE_W
     for (let x = -offset; x < W; x += TILE_W) ctx.drawImage(this.standTile, x, 0)
 
     // 芝(縞が流れる)
     const stripe = 16
-    const grassOffset = Math.floor(this.clock * TRACK_SPEED) % (stripe * 2)
+    const grassOffset = Math.floor(this.scrollClock * GROUND_SCROLL_SPEED) % (stripe * 2)
     ctx.fillStyle = COLOR.grassA
     ctx.fillRect(0, GRASS_TOP, W, LANE_TOP - GRASS_TOP)
     ctx.fillStyle = COLOR.grassB
@@ -306,7 +375,7 @@ export class EternalDoorStage {
     ctx.fillRect(0, LANE_TOP, W, LANE_HEIGHT * LANE_COUNT)
 
     const markSpacing = 40
-    const offset = Math.floor(this.clock * TRACK_SPEED) % markSpacing
+    const offset = Math.floor(this.scrollClock * GROUND_SCROLL_SPEED) % markSpacing
     ctx.fillStyle = COLOR.trackMark
     for (let lane = 0; lane < LANE_COUNT; lane++) {
       const y = laneCenterY(lane)
@@ -319,11 +388,10 @@ export class EternalDoorStage {
     ctx.fillRect(0, TRACK_BOTTOM, W, H - TRACK_BOTTOM)
   }
 
-  /** 答えが光るレーン(レーン全体。消える直前の 1 秒は点滅) */
+  /** 答えが光るレーン(安全レーン 1 つだけ。ゆっくり明るさが変わるだけで、点滅はしない) */
   private drawHint(ctx: CanvasRenderingContext2D, state: GameState): void {
     if (state.phase !== 'running' || state.hintLeft <= 0) return
-    const ending = state.hintLeft < Math.min(1, HINT_SECONDS)
-    const blink = ending ? (Math.floor(this.clock * 10) % 2 === 0 ? 1 : 0.35) : 0.75 + 0.25 * Math.sin(this.clock * 8)
+    const blink = 0.7 + 0.3 * Math.sin(this.clock * HINT_GLOW_SPEED)
     const y = LANE_TOP + state.hintLane * LANE_HEIGHT
     ctx.fillStyle = `rgba(255, 227, 110, ${(0.5 * blink).toFixed(3)})`
     ctx.fillRect(0, y, W, LANE_HEIGHT)
@@ -332,14 +400,27 @@ export class EternalDoorStage {
     ctx.fillRect(0, y + LANE_HEIGHT - 2, W, 2)
   }
 
-  /** 3 枚のドア(同じ色)。最後の 1 秒だけ右端から現れる。ゲームオーバー中は、跳ね返された位置で止まる */
+  /** 3 枚のドア。最後の 1 秒だけ右端から現れる。ゲームオーバー中は、跳ね返された位置で止まる。画像のレーンは位置だけ onDoors で渡す */
   private drawDoors(ctx: CanvasRenderingContext2D, state: GameState): void {
+    const dom: StageDoor[] = []
+    const place = (lane: number, x: number) => {
+      const footY = laneFootY(lane)
+      if (this.domDoorLanes[lane]) dom.push({ lane, x, footY })
+      else {
+        const { width, height } = this.doorOf(lane)
+        drawPixelDoor(ctx, x, footY, width, height)
+      }
+    }
     const approach = state.phase === 'gameOver' ? 1 : doorApproach(state)
     if (approach !== null) {
-      const x = Math.round(DOOR_START_X + (HIT_X - DOOR_START_X) * approach)
-      for (let lane = 0; lane < LANE_COUNT; lane++) drawDoor(ctx, x, laneCenterY(lane))
+      const startX = this.doorStartX
+      const x = Math.round(startX + (HIT_X - startX) * approach)
+      // 下のレーンほど右へずらして、斜めに並べる(全レーンが同じ速さで動くので、ずれは保たれる)
+      for (let lane = 0; lane < LANE_COUNT; lane++) place(lane, x + laneShiftX(lane))
     }
-    for (const door of this.leaving) drawDoor(ctx, Math.round(door.x), laneCenterY(door.lane))
+    for (const door of this.leaving) place(door.lane, Math.round(door.x))
+    if (dom.length > 0 || this.lastDomCount > 0) this.onDoors(dom)
+    this.lastDomCount = dom.length
   }
 
   private drawParticles(ctx: CanvasRenderingContext2D): void {

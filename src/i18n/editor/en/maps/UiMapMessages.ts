@@ -2,6 +2,10 @@
 export const uiMapMessages = {
   mapText: {
     uiLayout: {
+      eternalDoor: {
+        label: 'Eternal Door',
+        description: 'A door-dash game: move between lanes with reactions and break through the doors',
+      },
       sesupinTest: {
         label: 'For Sesupin (admin)',
         description: 'A layout that shows every UI',
@@ -25,6 +29,10 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
+      eternalDoor: {
+        label: 'Eternal Door',
+        description: 'A door-dash game: move between lanes with reactions and break through the doors, guided by the lit safe lane',
+      },
       deadAir: {
         label: 'Dead Air',
         description:

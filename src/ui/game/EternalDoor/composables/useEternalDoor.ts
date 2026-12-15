@@ -13,6 +13,7 @@ import { ConnectionError } from '@/manager/services/baseApiClient'
 import { COUNTDOWN_LABELS, DOOR_SECONDS, GAME_KEY } from '../scripts/eternalDoorConstants'
 import { advance, createGame, pressReaction, type GameEvent, type GameState } from '../scripts/eternalDoorEngine'
 import { bestScoreOf, buildRunLog } from '../scripts/eternalDoorRecord'
+import { ETERNAL_DOOR_TEXT } from '../scripts/eternalDoorText'
 import type { EternalDoorStageSource } from '../render/EternalDoorStage'
 
 export type EternalDoorOptions = {
@@ -51,6 +52,9 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   let lastTime = 0
   let demoTimer: ReturnType<typeof setTimeout> | undefined
   let disposed = false
+  /** 画面に出ている間だけ true。出ていないときは、時計・疑似リアクション・音をすべて止める */
+  let active = false
+  let started = false
   let passLabel: string | null = null
   let passLabelLeft = 0
 
@@ -105,7 +109,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
       if (event.type === 'laneMove') playJump()
       if (event.type === 'break') {
         playSoundResolved('explosion')
-        passLabel = `${event.cleared}枚通過！`
+        passLabel = ETERNAL_DOOR_TEXT.pass(event.cleared)
         passLabelLeft = PASS_LABEL_SECONDS
       }
       if (event.type === 'gameOver') {
@@ -126,7 +130,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   }
 
   const tick = (time: number) => {
-    if (disposed) return
+    if (disposed || !active) return
     const dt = lastTime ? Math.min(MAX_FRAME_SECONDS, (time - lastTime) / 1000) : 0
     lastTime = time
     advance(game, dt, rng, events)
@@ -140,6 +144,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   }
 
   const react = (labels: readonly string[] = []) => {
+    if (!active) return
     pressReaction(game, rng, events)
     for (const label of labels.slice(0, MAX_POPUPS_PER_REACTION)) popups.push(emojiOf(label))
     handleEvents()
@@ -147,6 +152,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   }
 
   const onReactions = (aggregated: Record<string, number>) => {
+    if (!active) return
     const labels: string[] = []
     for (const [label, count] of Object.entries(aggregated)) {
       for (let i = 0; i < count && labels.length < MAX_POPUPS_PER_REACTION; i++) labels.push(label)
@@ -158,7 +164,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   const scheduleDemo = () => {
     demoTimer = setTimeout(
       () => {
-        if (disposed) return
+        if (disposed || !active) return
         react([DEMO_EMOJIS[Math.floor(rng() * DEMO_EMOJIS.length)]])
         scheduleDemo()
       },
@@ -166,13 +172,26 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     )
   }
 
-  onMounted(() => {
-    frame = requestAnimationFrame(tick)
-    playCountdownSound(COUNTDOWN_LABELS[0])
-    if (options.demo) {
-      scheduleDemo()
+  /** 画面に出たら始める・続ける / 出なくなったら止める(止めている間は音も鳴らない)。最初に出たときに「3」の音を鳴らす */
+  const setActive = (value: boolean) => {
+    if (disposed || value === active) return
+    active = value
+    if (!active) {
+      cancelAnimationFrame(frame)
+      clearTimeout(demoTimer)
+      lastTime = 0 // 再開したとき、止めていた時間ぶんを一度に進めない
       return
     }
+    frame = requestAnimationFrame(tick)
+    if (!started) {
+      started = true
+      playCountdownSound(COUNTDOWN_LABELS[0])
+    }
+    if (options.demo) scheduleDemo()
+  }
+
+  onMounted(() => {
+    if (options.demo) return
     void loadBest()
     GetReactions(onReactions).catch((error) => console.error('[EternalDoor] リアクションの購読に失敗しました', error))
   })
@@ -190,5 +209,5 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     drainPopups: () => popups.splice(0),
   }
 
-  return { view, stageSource, react }
+  return { view, stageSource, react, setActive }
 }

@@ -4,21 +4,57 @@
 <template>
   <div ref="areaRef" class="flex h-full w-full items-center justify-center overflow-hidden bg-black/0">
     <div class="eternal-door relative overflow-hidden" :style="boxStyle" @click="onClick">
-      <div class="absolute inset-0">
-        <canvas ref="canvasRef" />
+      <!-- 画面揺れの層(盤面とキャラクターだけを揺らす。文字・バーは揺らさない) -->
+      <div ref="shakeRef" class="absolute inset-0" style="will-change: transform">
+        <div class="absolute inset-0">
+          <canvas ref="canvasRef" />
+        </div>
+
+        <!-- 画像のドア(DOM)。位置は盤面(Stage)から毎フレーム受け取る。足元(下揃え)がレーンの足元 -->
+        <div
+          v-for="(door, i) in domDoors"
+          :key="i"
+          class="absolute"
+          :style="{
+            left: `${(door.x / STAGE_WIDTH) * 100}%`,
+            top: `${(door.footY / STAGE_HEIGHT) * 100}%`,
+            transform: 'translate(-50%, -100%)',
+          }"
+        >
+          <LayerImage :layers="doorLayers[door.lane] ?? []" :size="characterPx" />
+        </div>
+
+        <!-- 走るキャラクター。レーン移動は瞬間移動(transition なし)、走っている間は上下に弾む -->
+        <div class="absolute" :style="characterStyle">
+          <div class="ed-character" :class="view.phase === 'gameOver' ? 'ed-knocked' : 'ed-running'" :key="view.runId">
+            <LayerImage v-if="characterLayers.length > 0" :layers="characterLayers" :size="characterPx" />
+            <img
+              v-else
+              :src="fallbackUrl"
+              alt=""
+              class="block"
+              :style="{ width: `${characterPx}px`, height: `${characterPx}px`, imageRendering: 'pixelated' }"
+            />
+          </div>
+        </div>
       </div>
 
-      <!-- 走るキャラクター。レーン移動は瞬間移動(transition なし)、走っている間は上下に弾む -->
-      <div class="absolute" :style="characterStyle">
-        <div class="ed-character" :class="view.phase === 'gameOver' ? 'ed-knocked' : 'ed-running'" :key="view.runId">
-          <LayerImage v-if="characterLayers.length > 0" :layers="characterLayers" :size="characterPx" />
-          <img
-            v-else
-            :src="fallbackUrl"
-            alt=""
-            class="block"
-            :style="{ width: `${characterPx}px`, height: `${characterPx}px`, imageRendering: 'pixelated' }"
-          />
+      <!-- 開始カウントダウン(3 2 1 GO!)。ラベルが変わるたびに作り直して、ポンと出す -->
+      <div v-if="view.countdownLabel" class="ed-overlay">
+        <span :key="view.countdownLabel" class="ed-pop ed-big" :style="{ fontSize: px(56) }">{{ view.countdownLabel }}</span>
+      </div>
+
+      <!-- 通過時の「N枚通過!」(大きく、上寄り) -->
+      <div v-if="view.passLabel && view.phase === 'running'" class="ed-overlay ed-overlay-top">
+        <span :key="view.passLabel" class="ed-pop ed-big ed-pass" :style="{ fontSize: px(34) }">{{ view.passLabel }}</span>
+      </div>
+
+      <!-- ゲームオーバー(中央)+ リザルト -->
+      <div v-if="view.phase === 'gameOver'" class="ed-overlay ed-over" :style="{ gap: px(6) }">
+        <span class="ed-pop ed-big ed-gameover" :style="{ fontSize: px(40) }">{{ TEXT.gameOver }}</span>
+        <div class="ed-result" :style="{ fontSize: px(14), padding: `${px(4)} ${px(10)}`, borderRadius: px(3) }">
+          <div>{{ TEXT.result }}: {{ view.cleared }}{{ TEXT.unit }}</div>
+          <div>{{ TEXT.best }}: {{ view.best }}{{ TEXT.unit }}</div>
         </div>
       </div>
 
@@ -45,30 +81,42 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+  import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import { getDiceBearUrl } from '@/common/DiceBear/getDiceBearUrl'
   import { useEternalDoor } from '../composables/useEternalDoor'
-  import { EternalDoorStage } from '../render/EternalDoorStage'
-  import { CHARACTER_SIZE, CHARACTER_X, STAGE_HEIGHT, STAGE_WIDTH, laneCenterY } from '../scripts/eternalDoorConstants'
+  import { EternalDoorStage, type StageDoor } from '../render/EternalDoorStage'
+  import {
+    CHARACTER_SIZE,
+    CHARACTER_X,
+    STAGE_HEIGHT,
+    STAGE_WIDTH,
+    laneFootY,
+    laneShiftX,
+    scaledSize,
+  } from '../scripts/eternalDoorConstants'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
 
   const props = withDefaults(
     defineProps<{
       /** 走らせるキャラクターの画像(重ねる順)。空のときは代わりの絵を出す */
       characterLayers?: string[]
+      /** ドアの画像(レーンごと。上のレーンから順。重ねる順)。空のレーンはドット絵のドア */
+      doorLayers?: string[][]
+      /** プレイヤーとドアの共通サイズ(内部解像度ベース) */
+      size?: number
       /** 最高記録を GameLog に保存・読み込みする(配信画面) */
       record?: boolean
       /** 疑似リアクションで動かす(エディターのプレビュー。クリックでもリアクションになる) */
       demo?: boolean
     }>(),
-    { characterLayers: () => [], record: false, demo: false }
+    { characterLayers: () => [], doorLayers: () => [], size: CHARACTER_SIZE, record: false, demo: false }
   )
 
   // キャラクター未選択・画像なしのときの代わりの絵(DiceBear の pixel-art。種が同じなら、いつも同じ絵)
   const fallbackUrl = getDiceBearUrl('pixel-art', 'EternalDoor')
 
-  const { view, stageSource, react } = useEternalDoor({ record: props.record, demo: props.demo })
+  const { view, stageSource, react, setActive } = useEternalDoor({ record: props.record, demo: props.demo })
 
   // ---- 盤面の大きさ(4:3 で、はみ出さない最大) ----
   const areaRef = ref<HTMLElement | null>(null)
@@ -89,12 +137,17 @@
   const px = (internal: number) => `${(internal * unit.value).toFixed(2)}px`
 
   const boxStyle = computed(() => ({ width: `${boxWidth.value}px`, height: `${boxHeight.value}px` }))
-  const characterPx = computed(() => Math.round(CHARACTER_SIZE * unit.value))
+  const characterSize = computed(() => scaledSize(props.size).character)
+  const characterPx = computed(() => Math.round(characterSize.value * unit.value))
   const characterStyle = computed(() => ({
-    left: `${(CHARACTER_X / STAGE_WIDTH) * 100}%`,
-    top: `${(laneCenterY(view.value.lane) / STAGE_HEIGHT) * 100}%`,
-    transform: 'translate(-50%, -50%)',
+    left: `${((CHARACTER_X + laneShiftX(view.value.lane)) / STAGE_WIDTH) * 100}%`,
+    // 足元(下揃え)をレーンの足元に合わせる。レーンを走っている・置いているように見せる
+    top: `${(laneFootY(view.value.lane) / STAGE_HEIGHT) * 100}%`,
+    transform: 'translate(-50%, -100%)',
     '--u': `${unit.value}px`,
+    // ゲームオーバーで、画面の外まで飛ぶ距離(内部解像度)。キャラの左端が盤面の外に出るまで
+    '--out-x': String(-(CHARACTER_X + laneShiftX(view.value.lane) + characterSize.value + 40)),
+    '--out-y': String(-(laneFootY(view.value.lane) + characterSize.value)),
   }))
   const chipStyle = computed(() => ({
     fontSize: px(8),
@@ -108,7 +161,18 @@
 
   // ---- 盤面(Excalibur)----
   const canvasRef = ref<HTMLCanvasElement | null>(null)
+  const shakeRef = ref<HTMLElement | null>(null)
   let stage: EternalDoorStage | null = null
+  /** 画像で出すドアの、いまの位置(盤面から毎フレーム届く) */
+  const domDoors = shallowRef<StageDoor[]>([])
+  const domDoorLanes = () => props.doorLayers.map((layers) => layers.length > 0)
+
+  // ---- 画面に出ている間だけ動かす(音・時計・盤面)。常時マウントされていても、見えていないときは鳴らさない ----
+  let visibility: IntersectionObserver | null = null
+  const applyActive = (active: boolean) => {
+    setActive(active)
+    stage?.setRunning(active)
+  }
 
   onMounted(() => {
     fit()
@@ -116,11 +180,37 @@
       observer = new ResizeObserver(fit)
       observer.observe(areaRef.value)
     }
-    if (canvasRef.value) stage = new EternalDoorStage(canvasRef.value, stageSource)
+    if (canvasRef.value) {
+      stage = new EternalDoorStage(canvasRef.value, stageSource, (doors) => (domDoors.value = doors))
+      stage.setShakeTarget(shakeRef.value)
+      stage.setSize(props.size)
+      stage.setDomDoorLanes(domDoorLanes())
+    }
+    if (areaRef.value && typeof IntersectionObserver !== 'undefined') {
+      // 最初の通知(出ている / 出ていない)で、開始か待機かが決まる
+      visibility = new IntersectionObserver((entries) => {
+        const last = entries[entries.length - 1]
+        if (last) applyActive(last.isIntersecting)
+      })
+      visibility.observe(areaRef.value)
+    } else {
+      applyActive(true)
+    }
   })
+  watch(
+    () => props.size,
+    (size) => stage?.setSize(size)
+  )
+  watch(
+    () => props.doorLayers,
+    () => stage?.setDomDoorLanes(domDoorLanes()),
+    { deep: true }
+  )
   onBeforeUnmount(() => {
     observer?.disconnect()
     observer = null
+    visibility?.disconnect()
+    visibility = null
     stage?.dispose()
     stage = null
   })
@@ -166,16 +256,65 @@
     }
   }
 
-  /* ハズレのドアに跳ね返される */
+  /* ハズレのドアに当たって、場外まで吹っ飛ぶ(左上へ回転しながら。盤面は overflow:hidden) */
   .ed-knocked {
-    animation: ed-knocked 0.45s ease-out forwards;
+    animation: ed-knocked 0.9s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
   }
   @keyframes ed-knocked {
     0% {
       transform: translate(0, 0) rotate(0deg);
     }
     100% {
-      transform: translate(calc(var(--u) * -34), calc(var(--u) * -6)) rotate(-28deg);
+      transform: translate(calc(var(--u) * var(--out-x)), calc(var(--u) * var(--out-y))) rotate(-900deg);
+    }
+  }
+
+  /* 中央・上寄りの大きな表示 */
+  .ed-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ed-overlay-top {
+    justify-content: flex-start;
+    padding-top: 18%;
+  }
+  .ed-big {
+    color: #fff;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    -webkit-text-stroke: 0.06em #1b2a52;
+    paint-order: stroke fill;
+    text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.55);
+  }
+  .ed-pass {
+    color: #ffd34d;
+  }
+  .ed-gameover {
+    color: #ff5a4d;
+  }
+  .ed-result {
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .ed-pop {
+    animation: ed-pop 0.25s ease-out;
+  }
+  @keyframes ed-pop {
+    0% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
     }
   }
 </style>

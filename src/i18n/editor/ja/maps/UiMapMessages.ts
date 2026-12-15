@@ -2,6 +2,10 @@
 export const uiMapMessages = {
   mapText: {
     uiLayout: {
+      eternalDoor: {
+        label: 'エターナルドア',
+        description: '正解のレーンが光るドアを、リアクションでレーンを移動しながら突破していくゲーム',
+      },
       sesupinTest: {
         label: 'せすぴん(管理者)用',
         description: 'すべてのUIを表示するレイアウト',
@@ -25,6 +29,10 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
+      eternalDoor: {
+        label: 'エターナルドア',
+        description: '正解のレーンが光るドアを、リアクションでレーンを移動しながら突破していくゲーム',
+      },
       deadAir: {
         label: '15分後に初見が来ないと',
         description: '条件未達成で爆発する爆弾タイマー。コメントや配信の数値で時間を回復できます',
