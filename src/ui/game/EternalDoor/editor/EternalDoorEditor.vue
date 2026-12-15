@@ -48,8 +48,8 @@
     <input
       type="range"
       class="range range-sm"
-      min="48"
-      max="128"
+      :min="ETERNAL_DOOR_SIZE_MIN"
+      :max="ETERNAL_DOOR_SIZE_MAX"
       step="4"
       :value="eternalDoor.size"
       @input="onSizeInput"
@@ -118,6 +118,8 @@
   import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
   import {
     ETERNAL_DOOR_BACKGROUNDS,
+    ETERNAL_DOOR_SIZE_MAX,
+    ETERNAL_DOOR_SIZE_MIN,
     EternalDoorSchema,
     type EternalDoorBackgroundType,
     type EternalDoorType,

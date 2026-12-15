@@ -17,6 +17,9 @@ export type EternalDoorOptions = {
   extraSounds?: ExtraSounds
 }
 
+/** ドア 1 枚の結果。n = そのドアの番号(通過なら通過後の突破数、ハズレなら挑んだドアの番号) */
+export type DoorResult = { ok: boolean; n: number }
+
 export type EternalDoorView = {
   phase: GameState['phase']
   lane: number
@@ -26,8 +29,12 @@ export type EternalDoorView = {
   runId: number
   countdownLabel: string | null
   passLabel: string | null
+  /** 直近のドアの結果(新しい順。最大 HISTORY_LIMIT 件) */
+  history: DoorResult[]
 }
 
+/** 履歴に残すドアの数 */
+const HISTORY_LIMIT = 5
 const MAX_POPUPS_PER_REACTION = 6
 const MAX_FRAME_SECONDS = 0.25
 const PASS_LABEL_SECONDS = 1.2
@@ -52,6 +59,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   let active = false
   let started = false
   let passLabel: string | null = null
+  let history: DoorResult[] = []
   let passLabelLeft = 0
 
   const makeView = (): EternalDoorView => ({
@@ -63,17 +71,24 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     runId,
     countdownLabel: game.phase === 'countdown' ? COUNTDOWN_LABELS[game.countdownStep] : null,
     passLabel,
+    history,
   })
   const view = shallowRef<EternalDoorView>(makeView())
+
+  const pushHistory = (result: DoorResult) => {
+    history = [result, ...history].slice(0, HISTORY_LIMIT)
+  }
 
   const handleEvents = () => {
     for (const event of events) {
       if (event.type === 'laneMove') sound.laneMove()
       if (event.type === 'break') {
         sound.success()
+        pushHistory({ ok: true, n: event.cleared })
         passLabel = ETERNAL_DOOR_TEXT.pass(event.cleared)
         passLabelLeft = PASS_LABEL_SECONDS
       }
+      if (event.type === 'bounce') pushHistory({ ok: false, n: game.cleared + 1 })
       if (event.type === 'gameOver') {
         record.note(event.cleared)
         runId += 1

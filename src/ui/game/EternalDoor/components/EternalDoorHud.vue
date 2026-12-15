@@ -3,26 +3,31 @@
 <template>
   <!-- 開始カウントダウン(3 2 1 GO!)。ラベルが変わるたびに作り直して、ポンと出す -->
   <div v-if="view.countdownLabel" class="ed-overlay">
-    <span :key="view.countdownLabel" class="ed-pop ed-big" :style="{ fontSize: px(56) }">{{ view.countdownLabel }}</span>
+    <span :key="view.countdownLabel" class="ed-pop ed-big" :style="{ fontSize: px(56) }">{{
+      view.countdownLabel
+    }}</span>
   </div>
 
   <!-- 通過時の「N枚通過!」(大きく、上寄り) -->
   <div v-if="view.passLabel && view.phase === 'running'" class="ed-overlay ed-overlay-top">
-    <span :key="view.passLabel" class="ed-pop ed-big ed-pass" :style="{ fontSize: px(34) }">{{ view.passLabel }}</span>
+    <span class="ed-pop ed-big ed-pass" :style="{ fontSize: px(48) }">突破!!</span>
+    <span :key="view.passLabel" class="ed-pop ed-big ed-pass flex gap-2 pt-3" :style="{ fontSize: px(36) }"
+      ><Flag :size="iconSize(36)" :stroke-width="3" />{{ view.passLabel }}</span
+    >
   </div>
 
   <!-- ゲームオーバー(中央)+ リザルト -->
   <div v-if="view.phase === 'gameOver'" class="ed-overlay ed-over" :style="{ gap: px(6) }">
     <span class="ed-pop ed-big ed-gameover" :style="{ fontSize: px(40) }">{{ TEXT.gameOver }}</span>
     <div class="ed-result" :style="{ fontSize: px(14), padding: `${px(4)} ${px(10)}`, borderRadius: px(3) }">
-      <div>{{ TEXT.result }}: {{ view.cleared }}{{ TEXT.unit }}</div>
-      <div>{{ TEXT.best }}: {{ view.best }}{{ TEXT.unit }}</div>
+      <div class="ed-stat pr-4"><Flag :size="iconSize(14)" :stroke-width="3" />{{ view.cleared }}</div>
+      <div class="ed-stat"><Trophy :size="iconSize(14)" :stroke-width="3" />{{ view.best }}</div>
     </div>
   </div>
 
   <!-- ドアまでの進捗バー(必須) -->
   <div class="absolute flex items-center" :style="progressStyle">
-    <span class="ed-chip" :style="chipStyle">{{ TEXT.progress }}</span>
+    <span class="ed-chip ed-stat" :style="chipStyle"><DoorOpen :size="iconSize(9)" :stroke-width="3" /></span>
     <div class="ed-bar" :style="barStyle">
       <div class="ed-bar-fill" :style="{ width: `${Math.min(100, view.progress * 100)}%` }" />
     </div>
@@ -30,18 +35,39 @@
 
   <!-- 現在の突破数と最高記録 -->
   <div class="absolute flex" :style="scoreStyle">
-    <span class="ed-chip" :style="chipStyle">{{ TEXT.cleared }} {{ view.cleared }}{{ TEXT.unit }}</span>
-    <span class="ed-chip" :style="chipStyle">{{ TEXT.best }} {{ view.best }}{{ TEXT.unit }}</span>
+    <span class="ed-chip ed-stat" :style="chipStyle"
+      ><Flag :size="iconSize(9)" :stroke-width="3" />{{ view.cleared }}</span
+    >
+    <span class="ed-chip ed-stat" :style="chipStyle"
+      ><Trophy :size="iconSize(9)" :stroke-width="3" />{{ view.best }}</span
+    >
   </div>
 
   <!-- 遊び方(常時、小さく) -->
   <div class="absolute" :style="howToStyle">
-    <span class="ed-chip" :style="chipStyle">{{ TEXT.howTo }}</span>
+    <span class="ed-chip ed-stat" :style="chipStyle">
+      <Heart :size="iconSize(9)" :stroke-width="3" />{{ TEXT.howTo }}
+    </span>
+  </div>
+
+  <!-- 直近のドアの結果(右端。新しい順に上から) -->
+  <div class="absolute flex flex-col items-end" :style="historyStyle">
+    <span
+      v-for="(item, i) in view.history"
+      :key="`${view.history.length}-${i}-${item.n}`"
+      class="ed-chip ed-stat"
+      :class="item.ok ? 'ed-ok' : 'ed-ng'"
+      :style="{ ...chipStyle, opacity: 1 - i * 0.12 }"
+    >
+      <Check v-if="item.ok" :size="iconSize(9)" :stroke-width="3.5" />
+      <X v-else :size="iconSize(9)" :stroke-width="3.5" />{{ item.n }}
+    </span>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { ArrowRight, Check, DoorOpen, Flag, Heart, Lightbulb, Trophy, X } from '@lucide/vue'
   import type { EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
 
@@ -52,6 +78,8 @@
   }>()
 
   const px = (internal: number) => `${(internal * props.unit).toFixed(2)}px`
+  /** Lucide アイコンの大きさ(内部解像度 → 画面 px の数値) */
+  const iconSize = (internal: number) => Math.max(6, Math.round(internal * props.unit * 100) / 100)
 
   const chipStyle = computed(() => ({
     fontSize: px(8),
@@ -62,6 +90,8 @@
   const barStyle = computed(() => ({ height: px(7), flex: '1 1 0%', borderWidth: px(1) }))
   const scoreStyle = computed(() => ({ left: px(6), top: px(18), gap: px(4) }))
   const howToStyle = computed(() => ({ left: px(6), bottom: px(3) }))
+  // 右端。進捗バー(top: 5)・スコア(top: 18)の下から並べる
+  const historyStyle = computed(() => ({ right: px(4), top: px(34), gap: px(2) }))
 </script>
 
 <style scoped>
@@ -70,6 +100,17 @@
     color: #fff;
     line-height: 1.2;
     white-space: nowrap;
+  }
+  .ed-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+  .ed-ok {
+    color: #8dff9c;
+  }
+  .ed-ng {
+    color: #ff8a80;
   }
   .ed-bar {
     background: rgba(0, 0, 0, 0.55);

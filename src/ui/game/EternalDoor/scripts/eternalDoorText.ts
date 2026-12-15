@@ -1,12 +1,9 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorText.ts
 // 配信画面の表示文言。配信画面(Generator)は翻訳辞書を持たないので、ここにまとめる。
+// 説明はなるべくアイコン(Lucide。EternalDoorHud.vue)に任せ、文字は最小限にする。
 export const ETERNAL_DOOR_TEXT = {
-  progress: 'ドアまで',
-  cleared: '突破',
-  best: '最高記録',
-  unit: '枚',
-  howTo: 'リアクションで正解レーンが光る! でも押すたびに下のレーンへ移動するよ',
+  /** 遊び方(ハートのアイコンの横。リアクションを押す) */
+  howTo: 'リアクション押してね',
   gameOver: 'GAME OVER',
-  result: '結果',
-  pass: (n: number) => `${n}枚通過！`,
+  pass: (n: number) => `${n}`,
 } as const

@@ -13,6 +13,10 @@ export const ETERNAL_DOOR_BACKGROUNDS = [
 ] as const
 export type EternalDoorBackgroundType = (typeof ETERNAL_DOOR_BACKGROUNDS)[number]
 
+/** size の範囲(エディターのスライダー・表示サイズの上限と共通) */
+export const ETERNAL_DOOR_SIZE_MIN = 48
+export const ETERNAL_DOOR_SIZE_MAX = 128
+
 /**
  * 答えの見えるドアダッシュ(EternalDoor)
  * - characters: 1 枚目 = 走るキャラクター / 2〜4 枚目 = ドアの画像
@@ -27,7 +31,7 @@ export type EternalDoorBackgroundType = (typeof ETERNAL_DOOR_BACKGROUNDS)[number
  */
 export const EternalDoorSchema = z.object({
   characters: z.array(CharacterReferenceSchema).max(4).default([]),
-  size: z.number().min(48).max(128).default(64).catch(64),
+  size: z.number().min(ETERNAL_DOOR_SIZE_MIN).max(ETERNAL_DOOR_SIZE_MAX).default(64).catch(64),
   revealByDesign: z.boolean().default(false).catch(false),
   successSoundPath: z.string().default('').catch(''),
   failureSoundPath: z.string().default('').catch(''),

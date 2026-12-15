@@ -1,5 +1,6 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorConstants.ts
 // ルールの固定値。設定にはしない(仕様: 突破数が増えても速くならない)
+import { ETERNAL_DOOR_SIZE_MAX } from '@product/types/ui'
 
 /** GameLog の eventKey */
 export const GAME_KEY = 'eternalDoor'
@@ -61,9 +62,9 @@ export const doorBox = (size: number, hasImage: boolean): { width: number; heigh
   return hasImage ? { width: s.character, height: s.character } : { width: s.doorWidth, height: s.doorHeight }
 }
 
-/** 設定 size から、内部解像度での実サイズを求める */
+/** 設定 size から、内部解像度での実サイズを求める(範囲は設定スキーマと同じ) */
 export const scaledSize = (size: number) => {
-  const s = Math.max(16, Math.min(96, size || CHARACTER_SIZE))
+  const s = Math.max(16, Math.min(ETERNAL_DOOR_SIZE_MAX, size || CHARACTER_SIZE))
   const ratio = s / CHARACTER_SIZE
   return {
     character: s,
