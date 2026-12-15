@@ -32,14 +32,14 @@ import {
   WORD_SECONDS_MIN,
 } from './oshikuraChainConstants'
 import type { GameMode, OshikuraChainConfig } from './oshikuraChainConfig'
-import { NO_INPUT, type HeroInput } from './heroInput'
+import { NO_INPUT, type HeroInput } from '../../common/heroInput'
 import { getGiantIconTraits, getParticipantIconTraits, type ParticipantIconTraits } from './participantIconTraits'
 import { giftCoolAmountOf, giftProtectSecondsOf } from './oshikuraChainGift'
 import { bossProfileOf, bossWaveLifeSeconds, bossWaveWordCount, nextBossAttackAt } from './bossAttack'
 import { pickBossWord } from './bossWords'
 import { pickWordCell, type Cell } from './wordPlacement'
 import { splitWords } from './wordSplit'
-import type { Rng } from './rng'
+import type { Rng } from '../../common/rng'
 
 export type GridSize = { cols: number; rows: number }
 export const DEFAULT_GRID: GridSize = { cols: GRID_COLS, rows: GRID_ROWS }

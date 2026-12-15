@@ -1,6 +1,6 @@
 // products/src/console/game/OshikuraChain/scripts/wordPlacement.ts
 // ことばを降らせるマスの選び方 (純粋関数)。短い間に降ったことばの横に並ぶようにして、押し出しのチャンスを作る
-import type { Rng } from './rng'
+import type { Rng } from '../../common/rng'
 
 export type Cell = { col: number; row: number }
 

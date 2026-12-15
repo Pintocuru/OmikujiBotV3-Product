@@ -1,7 +1,7 @@
 // products/src/console/game/ReactionRescue/scripts/reactionRescueEngine.test.ts
 import { describe, expect, it } from 'vitest'
 import { autoReactionCounts } from './autoReaction'
-import { createRng } from './rng'
+import { createRng } from '../../common/rng'
 import { COLS, FILTER_TILE_COUNT, FILTER_TILE_WEIGHTS, MAX_HP, type FilterTile } from './reactionRescueConstants'
 import {
   addReactions,

@@ -1,7 +1,7 @@
 // products/src/console/game/OshikuraChain/scripts/bossWords/index.ts
 // ボスラッシュのことばの選択。言語ごとのプールを持ち、該当言語がなければ ja に落とす
 import type { DifficultyLevel } from '../oshikuraChainConfig'
-import type { Rng } from '../rng'
+import type { Rng } from '../../../common/rng'
 import { EN_BOSS_WORDS_ON_FIRE, EN_BOSS_WORDS_POPULAR } from './en'
 import { JA_BOSS_WORDS_ON_FIRE, JA_BOSS_WORDS_POPULAR } from './ja'
 import { KO_BOSS_WORDS_ON_FIRE, KO_BOSS_WORDS_POPULAR } from './ko'
