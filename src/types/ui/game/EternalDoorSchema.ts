@@ -27,7 +27,7 @@ export type EternalDoorBackgroundType = (typeof ETERNAL_DOOR_BACKGROUNDS)[number
  */
 export const EternalDoorSchema = z.object({
   characters: z.array(CharacterReferenceSchema).max(4).default([]),
-  size: z.number().min(16).max(96).default(44).catch(44),
+  size: z.number().min(48).max(128).default(64).catch(64),
   revealByDesign: z.boolean().default(false).catch(false),
   successSoundPath: z.string().default('').catch(''),
   failureSoundPath: z.string().default('').catch(''),

@@ -16,15 +16,15 @@ export const uiSettingsEternalDoor = {
       },
       revealByDesign: {
         label: 'ドアのデザインで当落を見分ける',
-        description: 'ONにすると、安全なドア2枚とハズレのドア1枚で見た目が変わります。OFFのときは、見た目では分かりません',
+        description: 'ONにすると、正解とハズレのドアが見た目で分かります',
       },
       successSound: {
-        label: '成功時の追加効果音(mp3)',
-        description: 'ドアを突破したとき、既定の効果音に加えて鳴らします。空欄なら既定の効果音だけです',
+        label: '成功時の追加効果音',
+        description: 'ドアを突破したときの効果音',
       },
       failureSound: {
-        label: '失敗時の追加効果音(mp3)',
-        description: 'ハズレのドアに当たったとき、既定の効果音に加えて鳴らします。空欄なら既定の効果音だけです',
+        label: '失敗時の追加効果音',
+        description: 'ハズレのドアに当たったときの効果音',
       },
       soundPlaceholder: '例: sounds/custom/success.mp3',
       background: {
@@ -41,7 +41,7 @@ export const uiSettingsEternalDoor = {
       },
       changeBackground: {
         label: 'ゲームオーバーで背景を変える',
-        description: 'ONにすると、ゲームオーバーからの再開ごとに、いまとは別の背景へ変わります(選んだ開始背景の設定は変わりません)',
+        description: '再開ごとに背景が変わります',
       },
       previewHint: 'プレビューは疑似リアクションで動きます(クリックでもリアクションになります)。ルールの秒数は固定です',
     },

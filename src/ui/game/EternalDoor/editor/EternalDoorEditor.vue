@@ -14,7 +14,26 @@
         demo
       />
     </div>
+    <template #hudLeft>
+      <div class="badge badge-xs">クリックでリアクションが発動します</div>
+    </template>
   </HudPreview>
+
+  <!-- 背景 -->
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.background.label"
+    descriptionKey="uiSettings.eternalDoor.background.description"
+  >
+    <select
+      class="select select-bordered w-full max-w-xs"
+      :value="eternalDoor.background"
+      @change="(e) => update('background', (e.target as HTMLSelectElement).value as EternalDoorBackgroundType)"
+    >
+      <option v-for="key in ETERNAL_DOOR_BACKGROUNDS" :key="key" :value="key">
+        {{ t(`uiSettings.eternalDoor.backgrounds.${key}`) }}
+      </option>
+    </select>
+  </SettingItem>
 
   <!-- 1 枠目 = 走るキャラクター、2〜4 枠目 = ドアの画像(上のレーンから順) -->
   <CharacterSlotsDialog
@@ -24,18 +43,14 @@
     :slot-label="slotLabel"
     @select="setCharacter"
   />
-  <p class="text-sm opacity-70">{{ t('uiSettings.eternalDoor.slots.hint') }}</p>
 
-  <SettingItem
-    labelKey="uiSettings.eternalDoor.size.label"
-    descriptionKey="uiSettings.eternalDoor.size.description"
-  >
+  <SettingItem labelKey="uiSettings.eternalDoor.size.label" descriptionKey="uiSettings.eternalDoor.size.description">
     <input
       type="range"
       class="range range-sm"
-      min="16"
-      max="96"
-      step="1"
+      min="48"
+      max="128"
+      step="4"
       :value="eternalDoor.size"
       @input="onSizeInput"
     />
@@ -81,21 +96,6 @@
     />
   </SettingItem>
 
-  <!-- 背景 -->
-  <SettingItem
-    labelKey="uiSettings.eternalDoor.background.label"
-    descriptionKey="uiSettings.eternalDoor.background.description"
-  >
-    <select
-      class="select select-bordered w-full max-w-xs"
-      :value="eternalDoor.background"
-      @change="(e) => update('background', (e.target as HTMLSelectElement).value as EternalDoorBackgroundType)"
-    >
-      <option v-for="key in ETERNAL_DOOR_BACKGROUNDS" :key="key" :value="key">
-        {{ t(`uiSettings.eternalDoor.backgrounds.${key}`) }}
-      </option>
-    </select>
-  </SettingItem>
   <SettingItem
     labelKey="uiSettings.eternalDoor.changeBackground.label"
     descriptionKey="uiSettings.eternalDoor.changeBackground.description"
@@ -107,8 +107,6 @@
       @change="(e) => update('changeBackgroundOnGameOver', (e.target as HTMLInputElement).checked)"
     />
   </SettingItem>
-
-  <p class="text-sm opacity-70">{{ t('uiSettings.eternalDoor.previewHint') }}</p>
 </template>
 
 <script setup lang="ts">
