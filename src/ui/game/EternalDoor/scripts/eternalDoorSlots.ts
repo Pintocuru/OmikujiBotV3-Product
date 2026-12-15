@@ -3,7 +3,8 @@
 // - 当落の見分け OFF: レーンの順(上から 枠 0・1・2)。見た目では当落が分からない
 // - 当落の見分け ON : 安全なドアは 枠 0・1(上のドアが 枠 0)、ハズレのドアは 枠 2 専用
 // 画像のない枠は、ドット絵のドアになる(安全なドアだけは、もう一方の安全用の枠に画像があれば、それを使う)
-import { LANE_COUNT, TRAP_DOOR_SLOT } from './eternalDoorConstants'
+import { TRAP_DOOR_SLOT } from './eternalDoorConstants'
+import { safeLanes } from './eternalDoorEngine'
 
 /** そのドアが使う画像の枠(0〜2)。画像がなければ null(ドット絵のドア) */
 export const doorSlotOf = (
@@ -14,8 +15,7 @@ export const doorSlotOf = (
 ): number | null => {
   if (!revealByDesign) return hasImage(lane) ? lane : null
   if (lane === trapLane) return hasImage(TRAP_DOOR_SLOT) ? TRAP_DOOR_SLOT : null
-  const safeLanes = Array.from({ length: LANE_COUNT }, (_, l) => l).filter((l) => l !== trapLane)
-  const order = safeLanes.indexOf(lane) // 0 = 上の安全なドア / 1 = 下の安全なドア
+  const order = safeLanes(trapLane).indexOf(lane) // 0 = 上の安全なドア / 1 = 下の安全なドア
   const primary = order
   const other = 1 - order
   if (hasImage(primary)) return primary

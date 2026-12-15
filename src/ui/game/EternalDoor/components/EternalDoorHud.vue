@@ -10,7 +10,7 @@
 
   <!-- 通過時の「N枚通過!」(大きく、上寄り) -->
   <div v-if="view.passLabel && view.phase === 'running'" class="ed-overlay ed-overlay-top">
-    <span class="ed-pop ed-big ed-pass" :style="{ fontSize: px(48) }">突破!!</span>
+    <span class="ed-pop ed-big ed-pass" :style="{ fontSize: px(48) }">{{ TEXT.breakthrough }}</span>
     <span :key="view.passLabel" class="ed-pop ed-big ed-pass flex gap-2 pt-3" :style="{ fontSize: px(36) }"
       ><Flag :size="iconSize(36)" :stroke-width="3" />{{ view.passLabel }}</span
     >
@@ -23,18 +23,13 @@
       <div class="ed-stat pr-4"><Flag :size="iconSize(14)" :stroke-width="3" />{{ view.cleared }}</div>
       <div class="ed-stat"><Trophy :size="iconSize(14)" :stroke-width="3" />{{ view.best }}</div>
     </div>
-    <span v-if="view.newRecord" class="ed-new-record ed-pop" :style="{ fontSize: px(20), marginTop: px(4) }"
-      >NEW RECORD!!</span
-    >
+    <span v-if="view.newRecord" class="ed-new-record ed-pop" :style="{ fontSize: px(20), marginTop: px(4) }">{{
+      TEXT.newRecord
+    }}</span>
   </div>
 
-  <!-- ドアまでの進捗バー(必須) -->
-  <div class="absolute flex items-center" :style="progressStyle">
-    <span class="ed-chip ed-stat" :style="chipStyle"><Footprints :size="iconSize(9)" :stroke-width="3" /></span>
-    <div class="ed-bar" :style="barStyle">
-      <div class="ed-bar-fill" :style="{ width: `${Math.min(100, view.progress * 100)}%` }" />
-    </div>
-  </div>
+  <!-- ドアまでの進捗バー(必須)。毎フレーム変わるので、別コンポーネントにして、ここは描き直さない -->
+  <EternalDoorProgress :source="progressSource" :unit="unit" />
 
   <!-- 現在の突破数と最高記録 -->
   <div class="absolute flex" :style="scoreStyle">
@@ -68,12 +63,15 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { Footprints, Flag, Heart, Trophy } from '@lucide/vue'
-  import type { EternalDoorView } from '../composables/useEternalDoor'
+  import { Flag, Heart, Trophy } from '@lucide/vue'
+  import type { EternalDoorProgressSource, EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
+  import EternalDoorProgress from './EternalDoorProgress.vue'
 
   const props = defineProps<{
     view: EternalDoorView
+    /** ドアまでの進捗(毎フレーム変わる) */
+    progressSource: EternalDoorProgressSource
     /** 内部解像度 1px あたりの、画面上の px */
     unit: number
   }>()
@@ -87,8 +85,6 @@
     padding: `${px(1)} ${px(4)}`,
     borderRadius: px(2),
   }))
-  const progressStyle = computed(() => ({ left: px(6), right: px(6), top: px(5), gap: px(4) }))
-  const barStyle = computed(() => ({ height: px(7), flex: '1 1 0%', borderWidth: px(1) }))
   const scoreStyle = computed(() => ({ left: px(6), top: px(18), gap: px(4) }))
   const howToStyle = computed(() => ({ left: px(6), bottom: px(3) }))
   // 右端。進捗バー(top: 5)・スコア(top: 18)の下から並べる
@@ -106,16 +102,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-  }
-  .ed-bar {
-    background: rgba(0, 0, 0, 0.55);
-    border-style: solid;
-    border-color: #fff;
-    overflow: hidden;
-  }
-  .ed-bar-fill {
-    height: 100%;
-    background: #ffd34d;
   }
 
   /* 中央・上寄りの大きな表示 */

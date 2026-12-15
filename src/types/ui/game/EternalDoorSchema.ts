@@ -13,9 +13,13 @@ export const ETERNAL_DOOR_BACKGROUNDS = [
 ] as const
 export type EternalDoorBackgroundType = (typeof ETERNAL_DOOR_BACKGROUNDS)[number]
 
-/** size の範囲(エディターのスライダー・表示サイズの上限と共通) */
+/** size の範囲と初期値(エディターのスライダー・表示サイズの範囲と共通。サイズの正は、このスキーマ) */
 export const ETERNAL_DOOR_SIZE_MIN = 48
 export const ETERNAL_DOOR_SIZE_MAX = 128
+export const ETERNAL_DOOR_SIZE_DEFAULT = 64
+
+/** characters の枠の数(1 枠目 = 走るキャラクター + 残りがドア = レーンの数) */
+export const ETERNAL_DOOR_SLOT_COUNT = 4
 
 /**
  * エターナルドアダッシュ(EternalDoor)
@@ -30,8 +34,13 @@ export const ETERNAL_DOOR_SIZE_MAX = 128
  * 秒数などのルールは固定で、設定にはしない
  */
 export const EternalDoorSchema = z.object({
-  characters: z.array(CharacterReferenceSchema).max(4).default([]),
-  size: z.number().min(ETERNAL_DOOR_SIZE_MIN).max(ETERNAL_DOOR_SIZE_MAX).default(64).catch(64),
+  characters: z.array(CharacterReferenceSchema).max(ETERNAL_DOOR_SLOT_COUNT).default([]),
+  size: z
+    .number()
+    .min(ETERNAL_DOOR_SIZE_MIN)
+    .max(ETERNAL_DOOR_SIZE_MAX)
+    .default(ETERNAL_DOOR_SIZE_DEFAULT)
+    .catch(ETERNAL_DOOR_SIZE_DEFAULT),
   revealByDesign: z.boolean().default(false).catch(false),
   successSoundPath: z.string().default('').catch(''),
   failureSoundPath: z.string().default('').catch(''),

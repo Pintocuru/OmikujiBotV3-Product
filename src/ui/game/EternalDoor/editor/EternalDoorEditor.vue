@@ -5,12 +5,7 @@
       <EternalDoorBoard
         :characterLayers="layers.characterLayers"
         :doorLayers="layers.doorLayers"
-        :size="eternalDoor.size"
-        :revealByDesign="eternalDoor.revealByDesign"
-        :background="eternalDoor.background"
-        :changeBackgroundOnGameOver="eternalDoor.changeBackgroundOnGameOver"
-        :successSoundPath="eternalDoor.successSoundPath"
-        :failureSoundPath="eternalDoor.failureSoundPath"
+        :settings="eternalDoor"
         :fontFamily="data.ui.fontFamily"
         demo
       />
@@ -121,6 +116,7 @@
     ETERNAL_DOOR_BACKGROUNDS,
     ETERNAL_DOOR_SIZE_MAX,
     ETERNAL_DOOR_SIZE_MIN,
+    ETERNAL_DOOR_SLOT_COUNT,
     EternalDoorSchema,
     type EternalDoorBackgroundType,
     type EternalDoorType,
@@ -131,8 +127,6 @@
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
   import EternalDoorBoard from '../components/EternalDoorBoard.vue'
   import { resolveEternalDoorLayers } from '../scripts/eternalDoorCharacters'
-
-  const SLOT_COUNT = 4
 
   const { t } = useI18n()
   const omikujiStore = useOmikujiStore()
@@ -145,13 +139,13 @@
 
   // 4 枠ぶん並べる(未設定の枠は空の設定)
   const slots = computed(() =>
-    Array.from({ length: SLOT_COUNT }, (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({}))
+    Array.from({ length: ETERNAL_DOOR_SLOT_COUNT }, (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({}))
   )
   // 当落の見分けが ON のとき、2・3 枠目は安全なドア、4 枠目はハズレ専用(枠の数え方は 1 始まり)
   const slotLabel = (n: number) => {
     if (n === 1) return t('uiSettings.eternalDoor.slots.player')
     if (!eternalDoor.value.revealByDesign) return t('uiSettings.eternalDoor.slots.door', { n: n - 1 })
-    return n === 4
+    return n === ETERNAL_DOOR_SLOT_COUNT
       ? t('uiSettings.eternalDoor.slots.doorTrap')
       : t('uiSettings.eternalDoor.slots.doorSafe', { n: n - 1 })
   }

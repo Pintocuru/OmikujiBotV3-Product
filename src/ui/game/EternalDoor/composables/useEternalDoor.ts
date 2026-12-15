@@ -1,6 +1,6 @@
 // products/src/ui/game/EternalDoor/composables/useEternalDoor.ts
 // ゲームの進行を、時計・リアクション・音・最高記録につなぐ。
-import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
+import { onBeforeUnmount, onMounted, ref, shallowRef, type Ref } from 'vue'
 import { reactionMap } from '@/maps/OmikujiData'
 import { GetReactions, unsubscribeReactions } from '@/sdk/subscribe/GetReactions'
 import { COUNTDOWN_LABELS, DOOR_SECONDS } from '../scripts/eternalDoorConstants'
@@ -18,10 +18,12 @@ export type EternalDoorOptions = {
   extraSounds?: ExtraSounds
 }
 
+/** ドアまでの進捗(0〜1)。毎フレーム変わるので、view とは別にして、バーだけが描き直されるようにする */
+export type EternalDoorProgressSource = { progress: Ref<number> }
+
 export type EternalDoorView = {
   phase: GameState['phase']
   lane: number
-  progress: number
   cleared: number
   best: number
   runId: number
@@ -36,6 +38,18 @@ export type EternalDoorView = {
 const MAX_POPUPS_PER_REACTION = 6
 const MAX_FRAME_SECONDS = 0.25
 const PASS_LABEL_SECONDS = 1.2
+
+/** 画面に関わる値が変わっていないか(変わっていなければ、view を作り直さず、HUD などを描き直させない) */
+const sameView = (a: EternalDoorView, b: EternalDoorView): boolean =>
+  a.phase === b.phase &&
+  a.lane === b.lane &&
+  a.cleared === b.cleared &&
+  a.best === b.best &&
+  a.runId === b.runId &&
+  a.countdownLabel === b.countdownLabel &&
+  a.passLabel === b.passLabel &&
+  a.history === b.history &&
+  a.newRecord === b.newRecord
 
 const emojiOf = (label: string): string => (reactionMap.youtube as Record<string, string>)[label] ?? label
 
@@ -63,7 +77,6 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   const makeView = (): EternalDoorView => ({
     phase: game.phase,
     lane: game.lane,
-    progress: game.phase === 'running' || game.phase === 'gameOver' ? game.progress / DOOR_SECONDS : 0,
     cleared: game.cleared,
     best: Math.max(record.best, game.cleared),
     runId,
@@ -72,7 +85,15 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     history: record.history,
     newRecord,
   })
+  const progressOf = () => (game.phase === 'running' || game.phase === 'gameOver' ? game.progress / DOOR_SECONDS : 0)
   const view = shallowRef<EternalDoorView>(makeView())
+  const progressSource: EternalDoorProgressSource = { progress: ref(progressOf()) }
+  /** 変わったときだけ view を差し替える。進捗は毎フレーム、別に更新する */
+  const commitView = () => {
+    const next = makeView()
+    if (!sameView(view.value, next)) view.value = next
+    progressSource.progress.value = progressOf()
+  }
 
   const handleEvents = () => {
     for (const event of events) {
@@ -90,12 +111,12 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
         else sound.failure()
         void record.save(event.cleared, createdAt)
       }
-      if (event.type === 'countdown') sound.countdown(event.label)
+      if (event.type === 'countdown') sound.countdown(event.step)
       if (event.type === 'restart') {
         passLabel = null
         passLabelLeft = 0
         newRecord = false
-        sound.countdown(COUNTDOWN_LABELS[0])
+        sound.countdown(0)
       }
     }
     stageEvents.push(...events)
@@ -112,7 +133,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
       if (passLabelLeft <= 0) passLabel = null
     }
     handleEvents()
-    view.value = makeView()
+    commitView()
     frame = requestAnimationFrame(tick)
   }
 
@@ -121,7 +142,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     pressReaction(game, rng, events)
     for (const label of labels.slice(0, MAX_POPUPS_PER_REACTION)) popups.push(emojiOf(label))
     handleEvents()
-    view.value = makeView()
+    commitView()
   }
 
   const onReactions = (aggregated: Record<string, number>) => {
@@ -158,7 +179,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     frame = requestAnimationFrame(tick)
     if (!started) {
       started = true
-      sound.countdown(COUNTDOWN_LABELS[0])
+      sound.countdown(0)
     }
     if (options.demo) scheduleDemo()
   }
@@ -182,5 +203,5 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     drainPopups: () => popups.splice(0),
   }
 
-  return { view, stageSource, react, setActive }
+  return { view, progressSource, stageSource, react, setActive }
 }

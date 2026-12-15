@@ -1,11 +1,17 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorConstants.ts
 // ルールの固定値。設定にはしない(仕様: 突破数が増えても速くならない)
-import { ETERNAL_DOOR_SIZE_MAX } from '@product/types/ui'
+import {
+  ETERNAL_DOOR_SIZE_DEFAULT,
+  ETERNAL_DOOR_SIZE_MAX,
+  ETERNAL_DOOR_SIZE_MIN,
+  ETERNAL_DOOR_SLOT_COUNT,
+} from '@product/types/ui'
 
 /** GameLog の eventKey */
 export const GAME_KEY = 'eternalDoor'
 
-export const LANE_COUNT = 3
+/** レーンの数 = ドアの数(characters の枠から、走るキャラクターの 1 枠を除いた数) */
+export const LANE_COUNT = ETERNAL_DOOR_SLOT_COUNT - 1
 /** 初回・再開時のレーン(真ん中) */
 export const START_LANE = 1
 
@@ -37,11 +43,14 @@ export const STAGE_HEIGHT = 240
 
 /** キャラクターの横位置(左から) */
 export const CHARACTER_X = 64
-/** キャラクターの表示の高さ(デフォルト。設定の size で上書き) */
-export const CHARACTER_SIZE = 44
+/**
+ * ドア(DOOR_WIDTH / DOOR_HEIGHT)の寸法を決めたときの、基準のキャラクターサイズ(拡縮の比の分母)。
+ * 設定の初期値・範囲ではない(それはスキーマの ETERNAL_DOOR_SIZE_*)
+ */
+export const DOOR_BASE_SIZE = 44
 /** ドアに当たる位置(ドアの中心。キャラクターの右側) */
 export const HIT_X = CHARACTER_X + 24
-/** ドアの大きさ(デフォルト。size に比例) */
+/** ドアの大きさ(DOOR_BASE_SIZE のときの値。size に比例して拡縮) */
 export const DOOR_WIDTH = 28
 export const DOOR_HEIGHT = 36
 
@@ -56,16 +65,10 @@ export const laneFootY = (lane: number): number => LANE_TOP + LANE_HEIGHT * (lan
 export const LANE_SHIFT_X = 12
 export const laneShiftX = (lane: number): number => LANE_SHIFT_X * lane
 
-/** ドアの当たり位置までの、プレイヤー・ドア共通のサイズ(size)から決まるドアの箱。画像ドアは size 四方、ドット絵ドアは比例 */
-export const doorBox = (size: number, hasImage: boolean): { width: number; height: number } => {
-  const s = scaledSize(size)
-  return hasImage ? { width: s.character, height: s.character } : { width: s.doorWidth, height: s.doorHeight }
-}
-
-/** 設定 size から、内部解像度での実サイズを求める(範囲は設定スキーマと同じ) */
+/** 設定 size から、内部解像度での実サイズを求める(範囲・初期値は設定スキーマと同じ) */
 export const scaledSize = (size: number) => {
-  const s = Math.max(16, Math.min(ETERNAL_DOOR_SIZE_MAX, size || CHARACTER_SIZE))
-  const ratio = s / CHARACTER_SIZE
+  const s = Math.max(ETERNAL_DOOR_SIZE_MIN, Math.min(ETERNAL_DOOR_SIZE_MAX, size || ETERNAL_DOOR_SIZE_DEFAULT))
+  const ratio = s / DOOR_BASE_SIZE
   return {
     character: s,
     doorWidth: Math.round(DOOR_WIDTH * ratio),
@@ -74,16 +77,25 @@ export const scaledSize = (size: number) => {
   }
 }
 
+/** プレイヤー・ドア共通のサイズ(size)から決まるドアの箱。画像ドアは size 四方、ドット絵ドアは比例 */
+export const doorBox = (size: number, hasImage: boolean): { width: number; height: number } => {
+  const s = scaledSize(size)
+  return hasImage ? { width: s.character, height: s.character } : { width: s.doorWidth, height: s.doorHeight }
+}
+
 /**
  * ドアのデザインの割り当て(1 か所にまとめる。差し替えるときは、ここだけ直す)
  * - 当落の見分けが OFF: 全部のドアが NEUTRAL
  * - 当落の見分けが ON: 安全な 2 枚が SAFE、ハズレ 1 枚が TRAP(毎回変えない)
- * デザインの中身(色・模様)は render/EternalDoorStage.ts の DOOR_DESIGNS
+ * デザインの中身(色・模様)は render/doorDesign.ts の DOOR_DESIGNS
  */
-/** 当落の見分けが ON のとき、ハズレのドアに使う画像の枠(ドアの画像は 3 枠 = 設定の 2〜4 枚目。最後の枠) */
-export const TRAP_DOOR_SLOT = 2
-
 export type DoorDesignKey = 'blue' | 'red'
+/** 当落の見分けが OFF のときの、全部のドアのデザイン */
 export const DOOR_DESIGN_NEUTRAL: DoorDesignKey = 'blue'
+/** 当落の見分けが ON のときの、安全なドアのデザイン */
 export const DOOR_DESIGN_SAFE: DoorDesignKey = 'blue'
+/** 当落の見分けが ON のときの、ハズレのドアのデザイン */
 export const DOOR_DESIGN_TRAP: DoorDesignKey = 'red'
+
+/** 当落の見分けが ON のとき、ハズレのドアに使う画像の枠(ドアの画像の最後の枠 = 設定の最後の 1 枚) */
+export const TRAP_DOOR_SLOT = LANE_COUNT - 1

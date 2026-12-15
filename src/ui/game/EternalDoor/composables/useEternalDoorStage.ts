@@ -1,14 +1,12 @@
 // products/src/ui/game/EternalDoor/composables/useEternalDoorStage.ts
 // 盤面(Excalibur の EternalDoorStage)の生成・設定の反映・片付けと、「画面に出ている間だけ動かす」制御。
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch, type Ref } from 'vue'
-import type { EternalDoorBackgroundType } from '@product/types/ui'
+import type { EternalDoorType } from '@product/types/ui'
 import { EternalDoorStage, type EternalDoorStageSource, type StageDoor } from '../render/EternalDoorStage'
 
 export type EternalDoorStageProps = Readonly<{
-  size: number
-  revealByDesign: boolean
-  background: EternalDoorBackgroundType
-  changeBackgroundOnGameOver: boolean
+  /** 設定(盤面が使うのは size・revealByDesign・background・changeBackgroundOnGameOver) */
+  settings: EternalDoorType
   doorLayers: string[][]
 }>
 
@@ -40,10 +38,10 @@ export const useEternalDoorStage = (params: {
     if (canvasRef.value) {
       stage = new EternalDoorStage(canvasRef.value, stageSource, (doors) => (domDoors.value = doors))
       stage.setShakeTarget(shakeRef.value)
-      stage.setSize(props.size)
+      stage.setSize(props.settings.size)
       stage.setDoorSlotImages(slotImages())
-      stage.setRevealByDesign(props.revealByDesign)
-      stage.setBackground(props.background, props.changeBackgroundOnGameOver)
+      stage.setRevealByDesign(props.settings.revealByDesign)
+      stage.setBackground(props.settings.background, props.settings.changeBackgroundOnGameOver)
     }
     if (areaRef.value && typeof IntersectionObserver !== 'undefined') {
       // 最初の通知(出ている / 出ていない)で、開始か待機かが決まる
@@ -58,15 +56,15 @@ export const useEternalDoorStage = (params: {
   })
 
   watch(
-    () => props.size,
+    () => props.settings.size,
     (size) => stage?.setSize(size)
   )
   watch(
-    () => props.revealByDesign,
+    () => props.settings.revealByDesign,
     (reveal) => stage?.setRevealByDesign(reveal)
   )
   watch(
-    () => [props.background, props.changeBackgroundOnGameOver] as const,
+    () => [props.settings.background, props.settings.changeBackgroundOnGameOver] as const,
     ([background, change]) => stage?.setBackground(background, change)
   )
   watch(

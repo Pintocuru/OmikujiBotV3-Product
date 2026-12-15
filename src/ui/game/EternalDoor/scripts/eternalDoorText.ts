@@ -5,5 +5,9 @@ export const ETERNAL_DOOR_TEXT = {
   /** 遊び方(ハートのアイコンの横。リアクションを押す) */
   howTo: 'リアクション押してね',
   gameOver: 'GAME OVER',
+  /** 通過したときの大きな見出し(下に pass の数が続く) */
+  breakthrough: '突破!!',
+  newRecord: 'NEW RECORD!!',
+  /** 通過した累計枚数の表示(数字のみ。アイコンは EternalDoorHud.vue) */
   pass: (n: number) => `${n}`,
 } as const

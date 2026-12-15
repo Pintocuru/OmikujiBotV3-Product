@@ -8,6 +8,8 @@ import { GAME_KEY } from '../scripts/eternalDoorConstants'
 import { bestScoreOf, buildRunLog, recentRunsOf, type EternalDoorRunRecord } from '../scripts/eternalDoorRecord'
 
 const HISTORY_LIMIT = 10
+/** 過去の配信ファイルを同時に読む数(配信が増えても、1 件ずつ待たない) */
+const LOAD_CONCURRENCY = 5
 
 export const createRecordKeeper = (options: {
   /** false のとき(エディターのプレビュー)は、保存も読み込みもしない */
@@ -49,11 +51,15 @@ export const createRecordKeeper = (options: {
     try {
       const streams = await gameStateApi.listGameStates()
       const loaded: EternalDoorRunRecord[] = []
-      for (const { streamId: id } of streams) {
+      for (let i = 0; i < streams.length; i += LOAD_CONCURRENCY) {
         if (options.isDisposed()) return
-        const file = await gameStateApi.loadGameState(id, GAME_KEY)
-        best = Math.max(best, bestScoreOf(file))
-        loaded.push(...recentRunsOf(file))
+        const files = await Promise.all(
+          streams.slice(i, i + LOAD_CONCURRENCY).map(({ streamId: id }) => gameStateApi.loadGameState(id, GAME_KEY))
+        )
+        for (const file of files) {
+          best = Math.max(best, bestScoreOf(file))
+          loaded.push(...recentRunsOf(file))
+        }
       }
       history = [...history, ...loaded].sort((a, b) => b.createdAt - a.createdAt).slice(0, HISTORY_LIMIT)
     } catch (error) {
