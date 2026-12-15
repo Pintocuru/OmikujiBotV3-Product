@@ -72,3 +72,17 @@ export const scaledSize = (size: number) => {
     ratio,
   }
 }
+
+/**
+ * ドアのデザインの割り当て(1 か所にまとめる。差し替えるときは、ここだけ直す)
+ * - 当落の見分けが OFF: 全部のドアが NEUTRAL
+ * - 当落の見分けが ON: 安全な 2 枚が SAFE、ハズレ 1 枚が TRAP(毎回変えない)
+ * デザインの中身(色・模様)は render/EternalDoorStage.ts の DOOR_DESIGNS
+ */
+/** 当落の見分けが ON のとき、ハズレのドアに使う画像の枠(ドアの画像は 3 枠 = 設定の 2〜4 枚目。最後の枠) */
+export const TRAP_DOOR_SLOT = 2
+
+export type DoorDesignKey = 'blue' | 'red'
+export const DOOR_DESIGN_NEUTRAL: DoorDesignKey = 'blue'
+export const DOOR_DESIGN_SAFE: DoorDesignKey = 'blue'
+export const DOOR_DESIGN_TRAP: DoorDesignKey = 'red'

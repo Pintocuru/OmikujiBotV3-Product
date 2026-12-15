@@ -6,6 +6,11 @@
         :characterLayers="layers.characterLayers"
         :doorLayers="layers.doorLayers"
         :size="eternalDoor.size"
+        :revealByDesign="eternalDoor.revealByDesign"
+        :background="eternalDoor.background"
+        :changeBackgroundOnGameOver="eternalDoor.changeBackgroundOnGameOver"
+        :successSoundPath="eternalDoor.successSoundPath"
+        :failureSoundPath="eternalDoor.failureSoundPath"
         demo
       />
     </div>
@@ -19,6 +24,7 @@
     :slot-label="slotLabel"
     @select="setCharacter"
   />
+  <p class="text-sm opacity-70">{{ t('uiSettings.eternalDoor.slots.hint') }}</p>
 
   <SettingItem
     labelKey="uiSettings.eternalDoor.size.label"
@@ -36,6 +42,72 @@
     <span class="ml-2 text-sm tabular-nums">{{ eternalDoor.size }}</span>
   </SettingItem>
 
+  <!-- ドアの見た目で当落を見分けられるか(OFF: 全部同じ見た目 / ON: 安全な 2 枚とハズレ 1 枚でデザインが違う) -->
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.revealByDesign.label"
+    descriptionKey="uiSettings.eternalDoor.revealByDesign.description"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="eternalDoor.revealByDesign"
+      @change="(e) => update('revealByDesign', (e.target as HTMLInputElement).checked)"
+    />
+  </SettingItem>
+
+  <!-- 成功・失敗のときに、既定音に加えて鳴らす mp3(空なら既定音だけ) -->
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.successSound.label"
+    descriptionKey="uiSettings.eternalDoor.successSound.description"
+  >
+    <input
+      type="text"
+      class="input input-bordered w-full max-w-md"
+      :placeholder="t('uiSettings.eternalDoor.soundPlaceholder')"
+      :value="eternalDoor.successSoundPath"
+      @change="(e) => update('successSoundPath', (e.target as HTMLInputElement).value.trim())"
+    />
+  </SettingItem>
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.failureSound.label"
+    descriptionKey="uiSettings.eternalDoor.failureSound.description"
+  >
+    <input
+      type="text"
+      class="input input-bordered w-full max-w-md"
+      :placeholder="t('uiSettings.eternalDoor.soundPlaceholder')"
+      :value="eternalDoor.failureSoundPath"
+      @change="(e) => update('failureSoundPath', (e.target as HTMLInputElement).value.trim())"
+    />
+  </SettingItem>
+
+  <!-- 背景 -->
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.background.label"
+    descriptionKey="uiSettings.eternalDoor.background.description"
+  >
+    <select
+      class="select select-bordered w-full max-w-xs"
+      :value="eternalDoor.background"
+      @change="(e) => update('background', (e.target as HTMLSelectElement).value as EternalDoorBackgroundType)"
+    >
+      <option v-for="key in ETERNAL_DOOR_BACKGROUNDS" :key="key" :value="key">
+        {{ t(`uiSettings.eternalDoor.backgrounds.${key}`) }}
+      </option>
+    </select>
+  </SettingItem>
+  <SettingItem
+    labelKey="uiSettings.eternalDoor.changeBackground.label"
+    descriptionKey="uiSettings.eternalDoor.changeBackground.description"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="eternalDoor.changeBackgroundOnGameOver"
+      @change="(e) => update('changeBackgroundOnGameOver', (e.target as HTMLInputElement).checked)"
+    />
+  </SettingItem>
+
   <p class="text-sm opacity-70">{{ t('uiSettings.eternalDoor.previewHint') }}</p>
 </template>
 
@@ -46,7 +118,12 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useCharacters } from '@/common/characters/useCharacters'
   import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
-  import { EternalDoorSchema, type EternalDoorType } from '@product/types/ui'
+  import {
+    ETERNAL_DOOR_BACKGROUNDS,
+    EternalDoorSchema,
+    type EternalDoorBackgroundType,
+    type EternalDoorType,
+  } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'
@@ -69,8 +146,14 @@
   const slots = computed(() =>
     Array.from({ length: SLOT_COUNT }, (_, i) => eternalDoor.value.characters[i] ?? CharacterReferenceSchema.parse({}))
   )
-  const slotLabel = (n: number) =>
-    n === 1 ? t('uiSettings.eternalDoor.slots.player') : t('uiSettings.eternalDoor.slots.door', { n: n - 1 })
+  // 当落の見分けが ON のとき、2・3 枠目は安全なドア、4 枠目はハズレ専用(枠の数え方は 1 始まり)
+  const slotLabel = (n: number) => {
+    if (n === 1) return t('uiSettings.eternalDoor.slots.player')
+    if (!eternalDoor.value.revealByDesign) return t('uiSettings.eternalDoor.slots.door', { n: n - 1 })
+    return n === 4
+      ? t('uiSettings.eternalDoor.slots.doorTrap')
+      : t('uiSettings.eternalDoor.slots.doorSafe', { n: n - 1 })
+  }
 
   const update = <K extends keyof EternalDoorType>(field: K, value: EternalDoorType[K]) => {
     updateItemSettings('eternalDoor', { ...eternalDoor.value, [field]: value })

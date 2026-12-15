@@ -21,7 +21,7 @@
             transform: 'translate(-50%, -100%)',
           }"
         >
-          <LayerImage :layers="doorLayers[door.lane] ?? []" :size="characterPx" />
+          <LayerImage :layers="doorLayers[door.slot] ?? []" :size="characterPx" />
         </div>
 
         <!-- 走るキャラクター。レーン移動は瞬間移動(transition なし)、走っている間は上下に弾む -->
@@ -86,6 +86,7 @@
   import { getDiceBearUrl } from '@/common/DiceBear/getDiceBearUrl'
   import { useEternalDoor } from '../composables/useEternalDoor'
   import { EternalDoorStage, type StageDoor } from '../render/EternalDoorStage'
+  import type { EternalDoorBackgroundType } from '@product/types/ui'
   import {
     CHARACTER_SIZE,
     CHARACTER_X,
@@ -101,22 +102,46 @@
     defineProps<{
       /** 走らせるキャラクターの画像(重ねる順)。空のときは代わりの絵を出す */
       characterLayers?: string[]
-      /** ドアの画像(レーンごと。上のレーンから順。重ねる順)。空のレーンはドット絵のドア */
+      /** ドアの画像(3 枠 = 設定の 2〜4 枚目。重ねる順)。空の枠はドット絵のドア。使い分けは scripts/eternalDoorSlots.ts */
       doorLayers?: string[][]
       /** プレイヤーとドアの共通サイズ(内部解像度ベース) */
       size?: number
+      /** ドアのデザインで、安全なドアとハズレのドアを見分けられるようにする */
+      revealByDesign?: boolean
+      /** 開始時の背景 */
+      background?: EternalDoorBackgroundType
+      /** ゲームオーバーからの再開ごとに、別の背景へ変える */
+      changeBackgroundOnGameOver?: boolean
+      /** 成功・失敗のときに、既定音に加えて鳴らす mp3 のパス(空なら既定音だけ) */
+      successSoundPath?: string
+      failureSoundPath?: string
       /** 最高記録を GameLog に保存・読み込みする(配信画面) */
       record?: boolean
       /** 疑似リアクションで動かす(エディターのプレビュー。クリックでもリアクションになる) */
       demo?: boolean
     }>(),
-    { characterLayers: () => [], doorLayers: () => [], size: CHARACTER_SIZE, record: false, demo: false }
+    {
+      characterLayers: () => [],
+      doorLayers: () => [],
+      size: CHARACTER_SIZE,
+      revealByDesign: false,
+      background: 'stadium',
+      changeBackgroundOnGameOver: false,
+      successSoundPath: '',
+      failureSoundPath: '',
+      record: false,
+      demo: false,
+    }
   )
 
   // キャラクター未選択・画像なしのときの代わりの絵(DiceBear の pixel-art。種が同じなら、いつも同じ絵)
   const fallbackUrl = getDiceBearUrl('pixel-art', 'EternalDoor')
 
-  const { view, stageSource, react, setActive } = useEternalDoor({ record: props.record, demo: props.demo })
+  const { view, stageSource, react, setActive } = useEternalDoor({
+    record: props.record,
+    demo: props.demo,
+    extraSounds: () => ({ success: props.successSoundPath, failure: props.failureSoundPath }),
+  })
 
   // ---- 盤面の大きさ(4:3 で、はみ出さない最大) ----
   const areaRef = ref<HTMLElement | null>(null)
@@ -165,7 +190,7 @@
   let stage: EternalDoorStage | null = null
   /** 画像で出すドアの、いまの位置(盤面から毎フレーム届く) */
   const domDoors = shallowRef<StageDoor[]>([])
-  const domDoorLanes = () => props.doorLayers.map((layers) => layers.length > 0)
+  const slotImages = () => props.doorLayers.map((layers) => layers.length > 0)
 
   // ---- 画面に出ている間だけ動かす(音・時計・盤面)。常時マウントされていても、見えていないときは鳴らさない ----
   let visibility: IntersectionObserver | null = null
@@ -184,7 +209,9 @@
       stage = new EternalDoorStage(canvasRef.value, stageSource, (doors) => (domDoors.value = doors))
       stage.setShakeTarget(shakeRef.value)
       stage.setSize(props.size)
-      stage.setDomDoorLanes(domDoorLanes())
+      stage.setDoorSlotImages(slotImages())
+      stage.setRevealByDesign(props.revealByDesign)
+      stage.setBackground(props.background, props.changeBackgroundOnGameOver)
     }
     if (areaRef.value && typeof IntersectionObserver !== 'undefined') {
       // 最初の通知(出ている / 出ていない)で、開始か待機かが決まる
@@ -202,8 +229,16 @@
     (size) => stage?.setSize(size)
   )
   watch(
+    () => props.revealByDesign,
+    (reveal) => stage?.setRevealByDesign(reveal)
+  )
+  watch(
+    () => [props.background, props.changeBackgroundOnGameOver] as const,
+    ([background, change]) => stage?.setBackground(background, change)
+  )
+  watch(
     () => props.doorLayers,
-    () => stage?.setDomDoorLanes(domDoorLanes()),
+    () => stage?.setDoorSlotImages(slotImages()),
     { deep: true }
   )
   onBeforeUnmount(() => {

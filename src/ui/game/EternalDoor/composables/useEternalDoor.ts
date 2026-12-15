@@ -19,6 +19,8 @@ import type { EternalDoorStageSource } from '../render/EternalDoorStage'
 export type EternalDoorOptions = {
   record: boolean
   demo: boolean
+  /** 成功・失敗のときに、既定音に加えて鳴らす mp3 のパス(空なら鳴らさない)。設定が変わっても追えるよう、関数で受け取る */
+  extraSounds?: () => { success: string; failure: string }
 }
 
 export type EternalDoorView = {
@@ -99,6 +101,17 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     }
   }
 
+  /** 既定音に加えて、指定された mp3 を鳴らす。読み込み・再生に失敗しても、ゲームは止めない */
+  const playExtra = (path: string | undefined) => {
+    const trimmed = path?.trim()
+    if (!trimmed) return
+    try {
+      playSoundResolved('', trimmed)
+    } catch (error) {
+      console.warn('[EternalDoor] 追加の効果音を鳴らせませんでした', error)
+    }
+  }
+
   const playCountdownSound = (label: string) => {
     if (label === 'GO!') playCountdownGo()
     else playCountdownBeep()
@@ -109,6 +122,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
       if (event.type === 'laneMove') playJump()
       if (event.type === 'break') {
         playSoundResolved('explosion')
+        playExtra(options.extraSounds?.().success)
         passLabel = ETERNAL_DOOR_TEXT.pass(event.cleared)
         passLabelLeft = PASS_LABEL_SECONDS
       }
@@ -116,6 +130,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
         bestRecord = Math.max(bestRecord, event.cleared)
         runId += 1
         playSoundResolved('fail')
+        playExtra(options.extraSounds?.().failure)
         void saveRun(event.cleared)
       }
       if (event.type === 'countdown') playCountdownSound(event.label)

@@ -10,7 +10,7 @@ type CharacterResolver = Pick<ReturnType<typeof useCharacters>, 'hasImage' | 're
 export type EternalDoorLayers = {
   /** 走るキャラクター(1 枠目)。画像がなければ空 */
   characterLayers: string[]
-  /** ドアの画像(2〜4 枠目 = 上のレーンから順)。画像がないレーンは空(ドット絵のドア) */
+  /** ドアの画像(2〜4 枠目 = 3 枠)。画像がない枠は空(ドット絵のドア)。枠の使い分けは eternalDoorSlots.ts */
   doorLayers: string[][]
 }
 

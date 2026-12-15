@@ -2,15 +2,36 @@
 import { z } from 'zod'
 import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
 
+/** 背景の種類(先頭が初期値) */
+export const ETERNAL_DOOR_BACKGROUNDS = [
+  'stadium', // 競技場
+  'schoolSportsDay', // 学校の運動会
+  'shoppingStreet', // 商店街
+  'stationConcourse', // 駅のコンコース
+  'shrineApproach', // 神社の参道
+  'spaceStation', // 宇宙ステーション
+] as const
+export type EternalDoorBackgroundType = (typeof ETERNAL_DOOR_BACKGROUNDS)[number]
+
 /**
  * 答えの見えるドアダッシュ(EternalDoor)
- * - characters: 1 枚目 = 走るキャラクター / 2〜4 枚目 = ドアの画像(上のレーンから順に 1 枚ずつ)
+ * - characters: 1 枚目 = 走るキャラクター / 2〜4 枚目 = ドアの画像
+ *   revealByDesign が OFF: 上のレーンから順に 1 枚ずつ / ON: 2・3 枚目 = 安全なドア、4 枚目 = ハズレのドア専用
  *   未選択の枠・画像のない枠は、代わりの絵(キャラクター)・ドット絵のドアになる
  * - size: プレイヤーとドアの共通サイズ(内部解像度ベース)
+ * - revealByDesign: true のとき、安全なドア 2 枚とハズレ 1 枚を、ドアのデザインで見分けられる(固定デザイン)
+ * - successSoundPath / failureSoundPath: 成功・失敗のときに、既定音に加えて鳴らす mp3 のパス(空なら既定音だけ)
+ * - background: 開始時の背景
+ * - changeBackgroundOnGameOver: true のとき、ゲームオーバーからの再開ごとに、別の背景へ変える(実行中だけの状態。background は書き換えない)
  * 秒数などのルールは固定で、設定にはしない
  */
 export const EternalDoorSchema = z.object({
   characters: z.array(CharacterReferenceSchema).max(4).default([]),
   size: z.number().min(16).max(96).default(44).catch(44),
+  revealByDesign: z.boolean().default(false).catch(false),
+  successSoundPath: z.string().default('').catch(''),
+  failureSoundPath: z.string().default('').catch(''),
+  background: z.enum(ETERNAL_DOOR_BACKGROUNDS).default('stadium').catch('stadium'),
+  changeBackgroundOnGameOver: z.boolean().default(false).catch(false),
 })
 export type EternalDoorType = z.infer<typeof EternalDoorSchema>

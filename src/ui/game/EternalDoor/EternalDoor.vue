@@ -4,6 +4,11 @@
     :characterLayers="layers.characterLayers"
     :doorLayers="layers.doorLayers"
     :size="settings.size"
+    :revealByDesign="settings.revealByDesign"
+    :background="settings.background"
+    :changeBackgroundOnGameOver="settings.changeBackgroundOnGameOver"
+    :successSoundPath="settings.successSoundPath"
+    :failureSoundPath="settings.failureSoundPath"
     record
   />
 </template>

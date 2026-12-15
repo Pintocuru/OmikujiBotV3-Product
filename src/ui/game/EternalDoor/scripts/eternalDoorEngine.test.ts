@@ -1,5 +1,7 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorEngine.test.ts
 import { describe, it, expect } from 'vitest'
+import { pickNextBackground } from './eternalDoorBackground'
+import { doorSlotOf } from './eternalDoorSlots'
 import {
   COUNTDOWN_LABELS,
   COUNTDOWN_STEP_SECONDS,
@@ -203,5 +205,43 @@ describe('doorApproach', () => {
   it('カウントダウン中は null', () => {
     const game = gameWithTrap(0)
     expect(doorApproach(game)).toBeNull()
+  })
+})
+
+describe('pickNextBackground', () => {
+  const keys = ['a', 'b', 'c'] as const
+  it('いまの背景以外から選ぶ(同じ背景は連続しない)', () => {
+    for (const current of keys) {
+      for (const r of [0, 0.34, 0.67, 0.999]) expect(pickNextBackground(current, keys, () => r)).not.toBe(current)
+    }
+  })
+  it('選べる背景が 1 つだけなら、そのまま', () => {
+    expect(pickNextBackground('a', ['a'], () => 0.5)).toBe('a')
+  })
+})
+
+describe('doorSlotOf', () => {
+  const all = () => true
+  const none = () => false
+  it('見分け OFF: レーンの順に枠 0・1・2(ハズレの位置は関係ない)', () => {
+    for (const trap of [0, 1, 2]) for (const lane of [0, 1, 2]) expect(doorSlotOf(lane, trap, false, all)).toBe(lane)
+  })
+  it('見分け ON: ハズレは枠 2 専用、安全な 2 枚は上から枠 0・1', () => {
+    expect(doorSlotOf(0, 0, true, all)).toBe(2)
+    expect(doorSlotOf(1, 0, true, all)).toBe(0)
+    expect(doorSlotOf(2, 0, true, all)).toBe(1)
+    expect(doorSlotOf(0, 1, true, all)).toBe(0)
+    expect(doorSlotOf(1, 1, true, all)).toBe(2)
+    expect(doorSlotOf(2, 1, true, all)).toBe(1)
+    expect(doorSlotOf(0, 2, true, all)).toBe(0)
+    expect(doorSlotOf(1, 2, true, all)).toBe(1)
+    expect(doorSlotOf(2, 2, true, all)).toBe(2)
+  })
+  it('画像のない枠はドット絵(null)。安全なドアは、もう一方の安全用の枠の画像で代わりになる。ハズレは代わりにならない', () => {
+    expect(doorSlotOf(0, 2, true, none)).toBeNull()
+    expect(doorSlotOf(0, 2, true, (s) => s === 1)).toBe(1)
+    expect(doorSlotOf(0, 2, true, (s) => s === 0 || s === 1)).toBe(0)
+    expect(doorSlotOf(2, 2, true, (s) => s !== 2)).toBeNull()
+    expect(doorSlotOf(1, 0, false, (s) => s === 0)).toBeNull()
   })
 })
