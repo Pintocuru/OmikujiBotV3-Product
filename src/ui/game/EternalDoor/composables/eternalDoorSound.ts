@@ -1,6 +1,7 @@
 // products/src/ui/game/EternalDoor/composables/eternalDoorSound.ts
-// ゲームの音。既定音に加えて、設定で指定された mp3 を鳴らす。読み込み・再生に失敗しても、ゲームは止めない。
+// ゲームの音。読み込み・再生に失敗しても、ゲームは止めない。
 import { playSoundResolved } from '@/common/sounds'
+import { getSoundPath } from '@/common/AppEnv'
 import { playJump } from '@product/common/sounds/game/playJump'
 import { playCountdownBeep } from '@product/common/sounds/game/playCountdownBeep'
 import { playCountdownGo } from '@product/common/sounds/game/playCountdownGo'
@@ -30,5 +31,6 @@ export const createEternalDoorSound = (extraSounds?: ExtraSounds) => {
       playSoundResolved('fail')
       playExtra(extraSounds?.().failure)
     },
+    newRecord: () => playSoundResolved('', getSoundPath('core/applause.mp3')),
   }
 }

@@ -23,6 +23,7 @@
       <div class="ed-stat pr-4"><Flag :size="iconSize(14)" :stroke-width="3" />{{ view.cleared }}</div>
       <div class="ed-stat"><Trophy :size="iconSize(14)" :stroke-width="3" />{{ view.best }}</div>
     </div>
+    <span v-if="view.newRecord" class="ed-new-record ed-pop" :style="{ fontSize: px(20), marginTop: px(4) }">NEW RECORD!!</span>
   </div>
 
   <!-- ドアまでの進捗バー(必須) -->
@@ -50,24 +51,22 @@
     </span>
   </div>
 
-  <!-- 直近のドアの結果(右端。新しい順に上から) -->
+  <!-- 直近 10 ゲームの記録(右端。新しい順に上から) -->
   <div class="absolute flex flex-col items-end" :style="historyStyle">
     <span
       v-for="(item, i) in view.history"
-      :key="`${view.history.length}-${i}-${item.n}`"
+      :key="`${item.createdAt}-${i}`"
       class="ed-chip ed-stat"
-      :class="item.ok ? 'ed-ok' : 'ed-ng'"
-      :style="{ ...chipStyle, opacity: 1 - i * 0.12 }"
+      :style="{ ...chipStyle, opacity: 1 - i * 0.055 }"
     >
-      <Check v-if="item.ok" :size="iconSize(9)" :stroke-width="3.5" />
-      <X v-else :size="iconSize(9)" :stroke-width="3.5" />{{ item.n }}
+      <Flag :size="iconSize(9)" :stroke-width="3" />{{ item.cleared }}
     </span>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { ArrowRight, Check, Footprints, Flag, Heart, Lightbulb, Trophy, X } from '@lucide/vue'
+  import { Footprints, Flag, Heart, Trophy } from '@lucide/vue'
   import type { EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
 
@@ -105,12 +104,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-  }
-  .ed-ok {
-    color: #8dff9c;
-  }
-  .ed-ng {
-    color: #ff8a80;
   }
   .ed-bar {
     background: rgba(0, 0, 0, 0.55);
@@ -151,6 +144,14 @@
   }
   .ed-gameover {
     color: #ff5a4d;
+  }
+  .ed-new-record {
+    color: #ffe36a;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 0.04em #6b3f00;
+    paint-order: stroke fill;
+    text-shadow: 0 0.08em 0 rgba(0, 0, 0, 0.65);
   }
   .ed-result {
     background: rgba(0, 0, 0, 0.65);
