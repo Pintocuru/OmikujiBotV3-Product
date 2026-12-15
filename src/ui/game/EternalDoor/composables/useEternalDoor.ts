@@ -1,8 +1,10 @@
 // products/src/ui/game/EternalDoor/composables/useEternalDoor.ts
-// ゲームの進行を、時計・リアクション・音・最高記録につなぐ。
+// ゲームの進行を、時計・リアクション・コメント・音・最高記録につなぐ。
 import { onBeforeUnmount, onMounted, ref, shallowRef, type Ref } from 'vue'
 import { reactionMap } from '@/maps/OmikujiData'
 import { GetReactions, unsubscribeReactions } from '@/sdk/subscribe/GetReactions'
+import type { RecentCommentsManager } from '@/generator/stores/RecentComments/RecentCommentsManager'
+import type { OmikenCommentType } from '@/types/OmikenComment'
 import { COUNTDOWN_LABELS, DOOR_SECONDS } from '../scripts/eternalDoorConstants'
 import { advance, createGame, pressReaction, type GameEvent, type GameState } from '../scripts/eternalDoorEngine'
 import { ETERNAL_DOOR_TEXT } from '../scripts/eternalDoorText'
@@ -16,6 +18,8 @@ export type EternalDoorOptions = {
   demo: boolean
   /** 成功・失敗のときに、既定音に加えて鳴らす mp3 のパス(空なら鳴らさない)。設定が変わっても追えるよう、関数で受け取る */
   extraSounds?: ExtraSounds
+  /** 新着コメントの受け皿。スマホからリアクションを送れない視聴者のため、コメントも押下として扱う */
+  commentSource?: Pick<RecentCommentsManager, 'subscribeNew'>
 }
 
 /** ドアまでの進捗(0〜1)。毎フレーム変わるので、view とは別にして、バーだけが描き直されるようにする */
@@ -66,6 +70,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   let frame = 0
   let lastTime = 0
   let demoTimer: ReturnType<typeof setTimeout> | undefined
+  let unsubscribeComments: (() => void) | undefined
   let disposed = false
   /** 画面に出ている間だけ true。出ていないときは、時計・疑似リアクション・音をすべて止める */
   let active = false
@@ -154,6 +159,11 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     if (labels.length > 0) react(labels)
   }
 
+  const onComments = (comments: OmikenCommentType[]) => {
+    if (!active || comments.length === 0) return
+    react()
+  }
+
   const DEMO_EMOJIS = ['heart', 'smile', 'celebrate', 'surprise', 'praise']
   const scheduleDemo = () => {
     demoTimer = setTimeout(
@@ -188,12 +198,14 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     if (options.demo) return
     void record.load()
     GetReactions(onReactions).catch((error) => console.error('[EternalDoor] リアクションの購読に失敗しました', error))
+    unsubscribeComments = options.commentSource?.subscribeNew(onComments)
   })
 
   onBeforeUnmount(() => {
     disposed = true
     cancelAnimationFrame(frame)
     clearTimeout(demoTimer)
+    unsubscribeComments?.()
     if (!options.demo) unsubscribeReactions()
   })
 

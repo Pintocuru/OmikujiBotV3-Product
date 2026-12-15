@@ -49,6 +49,7 @@
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import type { FontFamilyType } from '@/types/OmikujiData'
+  import type { RecentCommentsManager } from '@/generator/stores/RecentComments/RecentCommentsManager'
   import { EternalDoorSchema, type EternalDoorType } from '@product/types/ui'
   import { useBoardFit } from '../composables/useBoardFit'
   import { useEternalDoor } from '../composables/useEternalDoor'
@@ -71,6 +72,8 @@
       demo?: boolean
       /** 全体設定のフォント */
       fontFamily?: FontFamilyType
+      /** 新着コメントの受け皿(配信画面)。コメントもリアクションと同じ押下として扱う */
+      commentSource?: Pick<RecentCommentsManager, 'subscribeNew'>
     }>(),
     {
       characterLayers: () => [],
@@ -79,12 +82,14 @@
       record: false,
       demo: false,
       fontFamily: undefined,
+      commentSource: undefined,
     }
   )
 
   const { view, progressSource, stageSource, react, setActive } = useEternalDoor({
     record: props.record,
     demo: props.demo,
+    commentSource: props.commentSource,
     extraSounds: () => ({ success: props.settings.successSoundPath, failure: props.settings.failureSoundPath }),
   })
 
