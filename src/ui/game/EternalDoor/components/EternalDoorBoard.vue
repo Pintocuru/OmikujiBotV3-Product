@@ -69,7 +69,7 @@
       failureSoundPath?: string
       /** 最高記録を GameLog に保存・読み込みする(配信画面) */
       record?: boolean
-      /** 疑似リアクションで動かす(エディターのプレビュー。クリックでもリアクションになる) */
+      /** 疑似リアクションで動かす(エディターのプレビュー) */
       demo?: boolean
     }>(),
     {
@@ -100,9 +100,9 @@
   const characterSize = computed(() => scaledSize(props.size).character)
   const characterPx = computed(() => Math.round(characterSize.value * unit.value))
 
-  /** プレビューでは、クリックもリアクションとして扱う(試すため) */
+  /** テストしやすいよう、画面クリックも常時リアクションとして扱う */
   const onClick = () => {
-    if (props.demo) react(['heart'])
+    react(['heart'])
   }
 </script>
 
