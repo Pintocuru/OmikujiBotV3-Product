@@ -27,7 +27,7 @@
 
   <!-- ドアまでの進捗バー(必須) -->
   <div class="absolute flex items-center" :style="progressStyle">
-    <span class="ed-chip ed-stat" :style="chipStyle"><DoorOpen :size="iconSize(9)" :stroke-width="3" /></span>
+    <span class="ed-chip ed-stat" :style="chipStyle"><Footprints :size="iconSize(9)" :stroke-width="3" /></span>
     <div class="ed-bar" :style="barStyle">
       <div class="ed-bar-fill" :style="{ width: `${Math.min(100, view.progress * 100)}%` }" />
     </div>
@@ -67,7 +67,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { ArrowRight, Check, DoorOpen, Flag, Heart, Lightbulb, Trophy, X } from '@lucide/vue'
+  import { ArrowRight, Check, Footprints, Flag, Heart, Lightbulb, Trophy, X } from '@lucide/vue'
   import type { EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
 
