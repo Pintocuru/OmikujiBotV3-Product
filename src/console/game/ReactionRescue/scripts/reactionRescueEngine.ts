@@ -2,7 +2,7 @@
 // リアクションレスキューの進行 (純粋なロジック。描画・音・入力は持たない)。
 // - createGame で状態を作り、stepGame(state, dt) で進める。リアクションは addReactions で足す
 // - 演出が要る出来事は state.events に溜まる。描画側が drainEvents で受け取る
-import { createRng, type Rng } from './rng'
+import { createRng, type Rng } from '../../common/rng'
 import {
   BOTTOM_ROW,
   COLS,

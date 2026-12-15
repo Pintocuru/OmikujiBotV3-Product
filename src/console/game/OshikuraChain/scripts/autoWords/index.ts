@@ -1,6 +1,6 @@
 // products/src/console/game/OshikuraChain/scripts/autoWords/index.ts
 // オートモード専用ワードの選択。言語ごとのプールを持ち、該当言語がなければ ja に落とす
-import type { Rng } from '../rng'
+import type { Rng } from '../../../common/rng'
 import { EN_AUTO_WORD_STAGES } from './en'
 import { JA_AUTO_WORD_STAGES, type AutoWordStage } from './ja'
 import { KO_AUTO_WORD_STAGES } from './ko'

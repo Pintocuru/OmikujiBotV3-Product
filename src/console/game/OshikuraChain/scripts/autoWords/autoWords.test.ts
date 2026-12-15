@@ -1,6 +1,6 @@
 // products/src/console/game/OshikuraChain/scripts/autoWords/autoWords.test.ts
 import { describe, expect, it } from 'vitest'
-import { createRng } from '../rng'
+import { createRng } from '../../../common/rng'
 import { pickAutoWord } from './index'
 import { EN_AUTO_WORD_STAGES } from './en'
 import { JA_AUTO_WORD_STAGES } from './ja'

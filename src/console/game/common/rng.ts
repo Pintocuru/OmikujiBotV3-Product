@@ -1,9 +1,9 @@
-// products/src/console/game/ReactionRescue/scripts/rng.ts
+// products/src/console/game/common/rng.ts
 // 種から作る乱数と、文字列のハッシュ (純粋関数。同じ入力なら同じ値になる)
 
 export type Rng = () => number
 
-/** 種から作る乱数 (mulberry32)。UserRace の createRng と同じ。ゲーム同士で依存しないよう、ここに持つ */
+/** 種から作る乱数 (mulberry32)。コンソールゲーム共通 */
 export const createRng = (seed: number): Rng => {
   let a = seed >>> 0
   return () => {

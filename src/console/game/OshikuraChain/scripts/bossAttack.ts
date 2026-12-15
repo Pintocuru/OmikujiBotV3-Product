@@ -9,7 +9,7 @@ import {
   type BossAttackProfile,
 } from './oshikuraChainConstants'
 import type { DifficultyLevel } from './oshikuraChainConfig'
-import type { Rng } from './rng'
+import type { Rng } from '../../common/rng'
 
 /** 配信スタイル別のボスラッシュの設定。まったり (1) は null (発動しない) */
 export const bossProfileOf = (difficulty: DifficultyLevel): BossAttackProfile | null =>

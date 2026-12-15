@@ -2,7 +2,7 @@
 // オート降下: 実際のリアクションが来ないときに、疑似リアクションを 1 秒ぶん作る (純粋関数)
 import { REACTION_KEYS } from './reactionRescueConstants'
 import type { ReactionCounts } from './reactionRescueEngine'
-import type { Rng } from './rng'
+import type { Rng } from '../../common/rng'
 
 /** 経過時間 (秒) が長いほど、1 秒あたりの数が少しずつ増える (仮。1 → 最大 6 くらい) */
 export const autoReactionCounts = (rng: Rng, elapsedSeconds: number): ReactionCounts => {

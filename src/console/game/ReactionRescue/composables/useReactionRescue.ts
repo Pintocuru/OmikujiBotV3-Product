@@ -20,7 +20,7 @@ import {
   type GameState,
 } from '../scripts/reactionRescueEngine'
 import { SCORE_EVENT_KEY, buildScoreLog } from '../scripts/reactionRescueRecord'
-import { createRng, type Rng } from '../scripts/rng'
+import { createRng, type Rng } from '../../common/rng'
 import { resumeAudio } from '../render/ReactionRescueAudio'
 import type { ReactionRescueStageSource } from '../render/ReactionRescueStage'
 

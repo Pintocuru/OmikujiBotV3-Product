@@ -19,7 +19,7 @@ import { playCountdownBeep } from '@product/common/sounds/game/playCountdownBeep
 import { playCountdownGo } from '@product/common/sounds/game/playCountdownGo'
 import { playSoundFile } from '@product/common/sounds/soundFile'
 import { SOUND_FILE_DEFS } from '@product/common/sounds/soundFileDefs'
-import { isMoveKey, resolveInput } from '../scripts/heroInput'
+import { isMoveKey, resolveInput } from '../../common/heroInput'
 import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
 import {
   AUTO_COMMENT_INTERVAL_SECONDS,
@@ -48,7 +48,7 @@ import {
   buildTimeAttackLog,
   type RecordTexts,
 } from '../scripts/oshikuraChainRecord'
-import { createRng, type Rng } from '../scripts/rng'
+import { createRng, type Rng } from '../../common/rng'
 import { useOshikuraChainConfig } from './useOshikuraChainConfig'
 import { resolveInitialGameLanguage, setGameLanguage, useGameI18n } from '../i18n'
 import type { GameLanguageSelection } from '../scripts/gameLanguage'
