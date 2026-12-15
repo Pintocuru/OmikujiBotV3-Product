@@ -3,7 +3,12 @@
 <!-- 盤面のドット絵は Excalibur(../render/EternalDoorStage.ts)。キャラクター = EternalDoorCharacter / 文字・バー = EternalDoorHud -->
 <template>
   <div ref="areaRef" class="flex h-full w-full items-center justify-center overflow-hidden bg-black/0">
-    <div class="eternal-door relative overflow-hidden" :style="boxStyle" @click="onClick">
+    <div
+      class="eternal-door relative overflow-hidden"
+      :class="useFontFamily(fontFamily)"
+      :style="boxStyle"
+      @click="onClick"
+    >
       <!-- 画面揺れの層(盤面とキャラクターだけを揺らす。文字・バーは揺らさない) -->
       <div ref="shakeRef" class="absolute inset-0" style="will-change: transform">
         <div class="absolute inset-0">
@@ -41,7 +46,9 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
+  import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
+  import type { FontFamilyType } from '@/types/OmikujiData'
   import type { EternalDoorBackgroundType } from '@product/types/ui'
   import { useBoardFit } from '../composables/useBoardFit'
   import { useEternalDoor } from '../composables/useEternalDoor'
@@ -71,6 +78,8 @@
       record?: boolean
       /** 疑似リアクションで動かす(エディターのプレビュー) */
       demo?: boolean
+      /** 全体設定のフォント */
+      fontFamily?: FontFamilyType
     }>(),
     {
       characterLayers: () => [],
@@ -83,6 +92,7 @@
       failureSoundPath: '',
       record: false,
       demo: false,
+      fontFamily: undefined,
     }
   )
 
@@ -108,7 +118,6 @@
 
 <style scoped>
   .eternal-door {
-    font-family: 'DotGothic16', 'Press Start 2P', monospace, sans-serif;
     user-select: none;
   }
 </style>

@@ -11,6 +11,7 @@
         :changeBackgroundOnGameOver="eternalDoor.changeBackgroundOnGameOver"
         :successSoundPath="eternalDoor.successSoundPath"
         :failureSoundPath="eternalDoor.failureSoundPath"
+        :fontFamily="data.ui.fontFamily"
         demo
       />
     </div>

@@ -9,6 +9,7 @@
     :changeBackgroundOnGameOver="settings.changeBackgroundOnGameOver"
     :successSoundPath="settings.successSoundPath"
     :failureSoundPath="settings.failureSoundPath"
+    :fontFamily="appStore.data.ui.fontFamily"
     record
   />
 </template>
