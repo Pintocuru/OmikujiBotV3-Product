@@ -18,9 +18,6 @@ export type EternalDoorOptions = {
   extraSounds?: ExtraSounds
 }
 
-/** ドア 1 枚の結果。n = そのドアの番号(通過なら通過後の突破数、ハズレなら挑んだドアの番号) */
-export type DoorResult = { ok: boolean; n: number }
-
 export type EternalDoorView = {
   phase: GameState['phase']
   lane: number
