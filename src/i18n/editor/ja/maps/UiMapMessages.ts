@@ -3,8 +3,8 @@ export const uiMapMessages = {
   mapText: {
     uiLayout: {
       eternalDoor: {
-        label: 'エターナルドア',
-        description: '正解のレーンが光るドアを、リアクションでレーンを移動しながら突破していくゲーム',
+        label: 'エターナルドアダッシュ',
+        description: 'リアクションでレーンを移動しながら、ドアを突破していくゲーム',
       },
       sesupinTest: {
         label: 'せすぴん(管理者)用',
@@ -30,8 +30,8 @@ export const uiMapMessages = {
     },
     uiKind: {
       eternalDoor: {
-        label: 'エターナルドア',
-        description: '正解のレーンが光るドアを、リアクションでレーンを移動しながら突破していくゲーム',
+        label: 'エターナルドアダッシュ',
+        description: 'リアクションでレーンを移動しながら、ドアを突破していくゲーム',
       },
       deadAir: {
         label: '15分後に初見が来ないと',
