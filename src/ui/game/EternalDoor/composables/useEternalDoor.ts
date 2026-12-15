@@ -7,6 +7,7 @@ import { COUNTDOWN_LABELS, DOOR_SECONDS } from '../scripts/eternalDoorConstants'
 import { advance, createGame, pressReaction, type GameEvent, type GameState } from '../scripts/eternalDoorEngine'
 import { ETERNAL_DOOR_TEXT } from '../scripts/eternalDoorText'
 import type { EternalDoorStageSource } from '../render/EternalDoorStage'
+import type { EternalDoorRunRecord } from '../scripts/eternalDoorRecord'
 import { createEternalDoorSound, type ExtraSounds } from './eternalDoorSound'
 import { createRecordKeeper } from './recordKeeper'
 
@@ -29,12 +30,12 @@ export type EternalDoorView = {
   runId: number
   countdownLabel: string | null
   passLabel: string | null
-  /** 直近のドアの結果(新しい順。最大 HISTORY_LIMIT 件) */
-  history: DoorResult[]
+  /** 直近のゲームオーバー記録(新しい順。最大 10 件) */
+  history: EternalDoorRunRecord[]
+  /** 今回のゲームオーバーで自己ベストを更新した */
+  newRecord: boolean
 }
 
-/** 履歴に残すドアの数 */
-const HISTORY_LIMIT = 5
 const MAX_POPUPS_PER_REACTION = 6
 const MAX_FRAME_SECONDS = 0.25
 const PASS_LABEL_SECONDS = 1.2
@@ -59,7 +60,7 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
   let active = false
   let started = false
   let passLabel: string | null = null
-  let history: DoorResult[] = []
+  let newRecord = false
   let passLabelLeft = 0
 
   const makeView = (): EternalDoorView => ({
@@ -71,34 +72,32 @@ export const useEternalDoor = (options: EternalDoorOptions) => {
     runId,
     countdownLabel: game.phase === 'countdown' ? COUNTDOWN_LABELS[game.countdownStep] : null,
     passLabel,
-    history,
+    history: record.history,
+    newRecord,
   })
   const view = shallowRef<EternalDoorView>(makeView())
-
-  const pushHistory = (result: DoorResult) => {
-    history = [result, ...history].slice(0, HISTORY_LIMIT)
-  }
 
   const handleEvents = () => {
     for (const event of events) {
       if (event.type === 'laneMove') sound.laneMove()
       if (event.type === 'break') {
         sound.success()
-        pushHistory({ ok: true, n: event.cleared })
         passLabel = ETERNAL_DOOR_TEXT.pass(event.cleared)
         passLabelLeft = PASS_LABEL_SECONDS
       }
-      if (event.type === 'bounce') pushHistory({ ok: false, n: game.cleared + 1 })
       if (event.type === 'gameOver') {
-        record.note(event.cleared)
+        const createdAt = Date.now()
+        newRecord = record.note(event.cleared, createdAt)
         runId += 1
-        sound.failure()
-        void record.save(event.cleared)
+        if (newRecord) sound.newRecord()
+        else sound.failure()
+        void record.save(event.cleared, createdAt)
       }
       if (event.type === 'countdown') sound.countdown(event.label)
       if (event.type === 'restart') {
         passLabel = null
         passLabelLeft = 0
+        newRecord = false
         sound.countdown(COUNTDOWN_LABELS[0])
       }
     }
