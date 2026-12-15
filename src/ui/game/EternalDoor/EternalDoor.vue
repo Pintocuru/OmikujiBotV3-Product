@@ -5,6 +5,7 @@
     :doorLayers="layers.doorLayers"
     :settings="settings"
     :fontFamily="appStore.data.ui.fontFamily"
+    :commentSource="appStore.recentComments"
     record
   />
 </template>

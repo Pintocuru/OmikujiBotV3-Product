@@ -44,7 +44,7 @@
   <!-- 遊び方(常時、小さく) -->
   <div class="absolute" :style="howToStyle">
     <span class="ed-chip ed-stat" :style="chipStyle">
-      <Heart :size="iconSize(9)" :stroke-width="3" />{{ TEXT.howTo }}
+      <Heart :size="iconSize(9)" :stroke-width="3" /><MessageCircle :size="iconSize(9)" :stroke-width="3" />{{ TEXT.howTo }}
     </span>
   </div>
 
@@ -63,7 +63,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { Flag, Heart, Trophy } from '@lucide/vue'
+  import { Flag, Heart, MessageCircle, Trophy } from '@lucide/vue'
   import type { EternalDoorProgressSource, EternalDoorView } from '../composables/useEternalDoor'
   import { ETERNAL_DOOR_TEXT as TEXT } from '../scripts/eternalDoorText'
   import EternalDoorProgress from './EternalDoorProgress.vue'
