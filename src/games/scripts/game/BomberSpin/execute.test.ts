@@ -1,5 +1,6 @@
 // products/src/games/scripts/game/BomberSpin/execute.test.ts
 import { describe, it, expect } from 'vitest'
+import { evaluateGameVariables } from '@/games/shared/testUtils'
 import { checkGameMessages } from '@/games/shared/gameMessages'
 import { containsJapanese } from '@/games/shared/containsJapanese'
 import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
@@ -52,6 +53,20 @@ describe('BomberSpin', () => {
     for (const locale of ['ja', 'en', 'ko'] as const) {
       const ranking = executeScript.run('symbol=cherry&spin=3', 'char1', omiken, { locale }).rankingMessages[0]
       expect(ranking.slots.symbol).toBe('🍒')
+    }
+  })
+})
+
+describe('BomberSpin の出力変数(シナリオの gameRanking へ渡す値)', () => {
+  it('score と symbol が rankingMessages と一致する。symbol は言語によらない', () => {
+    const omiken = { userId: 'u1', userName: 'テスト' } as never
+    for (const locale of ['ja', 'en', 'ko'] as const) {
+      const result = executeScript.run('symbol=cherry&spin=3', 'char1', omiken, { locale })
+      const vars = evaluateGameVariables(result.steps)
+      const slots = result.rankingMessages[0].slots
+      expect(vars.bomberspin_payout_u1).toBe(slots.score)
+      expect(vars.bomberspin_symbol_u1).toBe(slots.symbol)
+      expect(vars.bomberspin_symbol_u1).toBe('🍒')
     }
   })
 })

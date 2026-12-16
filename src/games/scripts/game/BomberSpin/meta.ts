@@ -4,10 +4,12 @@ import { symbol } from './params'
 
 export const OUTPUT_PAYOUT: GameOutputVariable = { name: 'bomberspin_payout', perUser: true }
 
+export const OUTPUT_SYMBOL: GameOutputVariable = { name: 'bomberspin_symbol', perUser: true, valueType: 'string' }
+
 export const bomberSpinMeta: GameScriptMeta = {
   inputs: [
     { key: 'symbol', type: 'enum', options: symbol, default: '' },
     { key: 'spin', type: 'number', min: 3, max: 8 },
   ],
-  outputs: [OUTPUT_PAYOUT],
+  outputs: [OUTPUT_PAYOUT, OUTPUT_SYMBOL],
 }

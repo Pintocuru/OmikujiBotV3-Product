@@ -267,6 +267,24 @@
             "queryString": "",
             "id": "b582ca46-fc0d-42c4-a092-b180d92fae31"
           },
+          "04wnPWeWKvGLOl0gv3FM0": {
+            "delaySeconds": 2.5,
+            "kind": "message",
+            "uiKey": "gameRanking",
+            "slots": {
+              "slot0": "GouseiSuika",
+              "slot1": "",
+              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
+              "slot3": "[[gouseisuika_points_<<userId>>]]",
+              "slot4": "[[gouseisuika_points_<<userId>>]]"
+            },
+            "characterKey": "",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "04wnPWeWKvGLOl0gv3FM0"
+          },
           "761895d3-7417-419c-aec2-52b5abb5ce3d": {
             "delaySeconds": 0.1,
             "kind": "variable",
@@ -320,6 +338,24 @@
             "characterKey": "omiken",
             "queryString": "mode=カボチャ",
             "id": "444603ac-1a7d-4a19-bdc9-fbb2a168de7e"
+          },
+          "2QTAJY48WOtpxjQhPgYu3": {
+            "delaySeconds": 2.5,
+            "kind": "message",
+            "uiKey": "gameRanking",
+            "slots": {
+              "slot0": "GouseiSuika",
+              "slot1": "",
+              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
+              "slot3": "[[gouseisuika_points_<<userId>>]]",
+              "slot4": "[[gouseisuika_points_<<userId>>]]"
+            },
+            "characterKey": "",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "2QTAJY48WOtpxjQhPgYu3"
           }
         }
       },
@@ -342,6 +378,24 @@
             "characterKey": "omiken",
             "queryString": "mode=クジラ",
             "id": "0f0dae30-fe68-4586-a140-aac700d05089"
+          },
+          "iNB0yn_N0giZP22GZPX7_": {
+            "delaySeconds": 2.5,
+            "kind": "message",
+            "uiKey": "gameRanking",
+            "slots": {
+              "slot0": "GouseiSuika",
+              "slot1": "",
+              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
+              "slot3": "[[gouseisuika_points_<<userId>>]]",
+              "slot4": "[[gouseisuika_points_<<userId>>]]"
+            },
+            "characterKey": "",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "iNB0yn_N0giZP22GZPX7_"
           }
         }
       }

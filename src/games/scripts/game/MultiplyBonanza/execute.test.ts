@@ -7,6 +7,7 @@ import { containsJapanese } from '@/games/shared/containsJapanese'
 import { symbolKeys } from './logic/config'
 import { GameParamsSchema, bonanzaModes } from './params'
 import executeScript from './execute'
+import { evaluateGameVariables } from '@/games/shared/testUtils'
 
 describe('MultiplyBonanza', () => {
   it('messages.ts has no missing keys or placeholder mismatches across all gameLocales', () => {
@@ -46,5 +47,18 @@ describe('MultiplyBonanza', () => {
 
     const ko = executeScript.sampleRun('', { locale: 'ko' })
     expect(ko).toContain('[사용자 이름]님의 ')
+  })
+})
+
+describe('MultiplyBonanza の出力変数(シナリオの gameRanking へ渡す値)', () => {
+  it('score と symbol(絵柄列)が rankingMessages と一致する', () => {
+    const omiken = { userId: 'u1', userName: 'テスト' } as never
+    for (let i = 0; i < 50; i++) {
+      const result = executeScript.run('', 'char1', omiken)
+      const vars = evaluateGameVariables(result.steps)
+      const slots = result.rankingMessages[0].slots
+      expect(vars.multiplybonanza_payout_u1).toBe(slots.score)
+      expect(vars.multiplybonanza_symbol_u1).toBe(slots.symbol)
+    }
   })
 })

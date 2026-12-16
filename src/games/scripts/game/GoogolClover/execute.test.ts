@@ -1,5 +1,6 @@
 // products/src/games/scripts/game/GoogolClover/execute.test.ts
 import { describe, it, expect } from 'vitest'
+import { evaluateGameVariables } from '@/games/shared/testUtils'
 import { checkGameMessages } from '@/games/shared/gameMessages'
 import { containsJapanese } from '@/games/shared/containsJapanese'
 import { gameLocales } from '@/types/OmikujiData/common/SettingsSchema'
@@ -73,5 +74,31 @@ describe('GoogolClover logic', () => {
   it('splitFunds は桁が小さいうちは仮数部だけを返す', () => {
     expect(splitFunds(3.7, 4)).toEqual({ base: '4', exp: null })
     expect(splitFunds(1.234, 56)).toEqual({ base: '1.23', exp: 56 })
+  })
+})
+
+describe('GoogolClover の出力変数(シナリオの gameRanking へ渡す値)', () => {
+  it('symbol・scoreText・rankingScore が rankingMessages と一致する(成功も失敗も)', () => {
+    const script = new ExecuteScript()
+    const omiken = { userId: 'u1', userName: 'テスト' } as never
+    let sawFailure = false
+    for (let i = 0; i < 300; i++) {
+      const result = script.run('', 'char1', omiken)
+      const vars = evaluateGameVariables(result.steps)
+      const slots = result.rankingMessages[0].slots
+      expect(vars.googolclover_symbol_u1).toBe(slots.symbol)
+      expect(vars.googolclover_scoreText_u1).toBe(slots.scoreText)
+      // 文字列で届いても、toRankingEntry は数値として読める
+      expect(Number(vars.googolclover_rankingScore_u1)).toBe(slots.score)
+      if (slots.score === 0) sawFailure = true
+    }
+    expect(sawFailure).toBe(true)
+  })
+
+  it('指数表記の scoreText(e+)も文字列のまま届く', () => {
+    const steps = [
+      { kind: 'variable', message: "googolclover_scoreText_u1 = '1.234567890e+11'" },
+    ]
+    expect(evaluateGameVariables(steps).googolclover_scoreText_u1).toBe('1.234567890e+11')
   })
 })

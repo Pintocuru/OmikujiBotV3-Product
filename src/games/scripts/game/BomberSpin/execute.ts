@@ -11,7 +11,7 @@ import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
-import { OUTPUT_PAYOUT } from './meta'
+import { OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
 
 export class ExecuteScript implements ScriptClass {
   /**
@@ -37,7 +37,13 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_PAYOUT, value: gameResult.total }], omiken?.userId),
+        buildVariableStep(
+          [
+            { variable: OUTPUT_PAYOUT, value: gameResult.total },
+            { variable: OUTPUT_SYMBOL, value: gameResult.symbol.icon }, // 言語によらない絵柄
+          ],
+          omiken?.userId
+        ),
         ...this.buildSteps(gameResult, buildMessage(locale, user.userName, gameResult), characterKey),
       ],
       rankingMessages,

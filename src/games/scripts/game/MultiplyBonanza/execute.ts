@@ -12,7 +12,7 @@ import { msg } from './messages'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
-import { OUTPUT_PAYOUT } from './meta'
+import { OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
 import { WordPartySelector } from './wordPartySelector'
 
 export class ExecuteScript implements ScriptClass {
@@ -39,7 +39,13 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_PAYOUT, value: result.payout }], omiken?.userId),
+        buildVariableStep(
+          [
+            { variable: OUTPUT_PAYOUT, value: result.payout },
+            { variable: OUTPUT_SYMBOL, value: result.icons }, // 言語によらない絵柄
+          ],
+          omiken?.userId
+        ),
         ...this.buildSteps(result, message, characterKey),
       ],
       rankingMessages,

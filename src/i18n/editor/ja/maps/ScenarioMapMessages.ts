@@ -89,11 +89,16 @@ export const scenarioMapMessages = {
       },
     },
     gameOutputs: {
-      BomberSpin: { bomberspin_payout: '獲得額' },
+      BomberSpin: { bomberspin_payout: '獲得額', bomberspin_symbol: '絵柄(ランキングの記号)' },
       DwarfBomb: { dwarfbomb_payout: '獲得額', dwarfbomb_day: '経過日数' },
-      MultiplyBonanza: { multiplybonanza_payout: '獲得額' },
+      MultiplyBonanza: { multiplybonanza_payout: '獲得額', multiplybonanza_symbol: '絵柄(ランキングの記号)' },
       HugEmAll: { hugemall_payout: '獲得額' },
-      GoogolClover: { googolclover_score: '得点' },
+      GoogolClover: {
+        googolclover_score: '得点',
+        googolclover_symbol: '成功回数(ランキングの記号)',
+        googolclover_scoreText: '得点の表示用テキスト',
+        googolclover_rankingScore: 'ランキング用の得点(上限なし)',
+      },
     },
   },
 } as const

@@ -6,7 +6,7 @@ import { resolveLocale } from '@/games/shared/gameLocale'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { buildVariableStep } from '@/games/shared/variableStep'
 
-import { OUTPUT_SCORE } from './meta'
+import { OUTPUT_RANKING_SCORE, OUTPUT_SCORE, OUTPUT_SCORE_TEXT, OUTPUT_SYMBOL } from './meta'
 import { calculateScoreValue, formatScoreText } from './logic/format'
 import { playTurn } from './logic/game'
 import { INITIAL_STATE, type TurnResult, type UserState } from './logic/types'
@@ -37,7 +37,15 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_SCORE, value: ranking.slots.score }], omiken?.userId),
+        buildVariableStep(
+          [
+            { variable: OUTPUT_SCORE, value: ranking.slots.score },
+            { variable: OUTPUT_SYMBOL, value: ranking.slots.symbol },
+            { variable: OUTPUT_SCORE_TEXT, value: ranking.slots.scoreText },
+            { variable: OUTPUT_RANKING_SCORE, value: String(ranking.slots.score) },
+          ],
+          omiken?.userId
+        ),
         ...buildSteps({
           bubble: buildMessage(locale, user.userName, turn),
           isSuccess: turn.kind === 'success',
