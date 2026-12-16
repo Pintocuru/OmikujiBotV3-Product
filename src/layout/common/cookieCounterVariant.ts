@@ -20,9 +20,3 @@ export const cookieCounterProductLayout = defineLayout({
   ...cookieCounterLayout,
   uis: [cookieCounterProductRuntime],
 })
-
-export const cookieCounterPetitLayout = defineLayout({
-  key: 'cookieCounterPetit',
-  loader: () => import('@product/layout/common/CookieCounterPetit.vue'),
-  uis: [cookieCounterProductRuntime],
-})

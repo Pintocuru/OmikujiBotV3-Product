@@ -42,17 +42,13 @@ import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
 import { soundTestView } from '@product/console/control/SoundTest/definition'
 import { reactionRescueView } from '@product/console/game/ReactionRescue/definition'
-import {
-  cookieCounterProductLayout,
-  cookieCounterProductRuntime,
-  cookieCounterPetitLayout,
-} from '@product/layout/common/cookieCounterVariant'
+import { cookieCounterProductLayout, cookieCounterProductRuntime } from '@product/layout/common/cookieCounterVariant'
 
 /** Product のレイアウト定義に、配置ディレクトリ由来のカテゴリを付与する */
-const withLayoutCategory = <K extends string>(
-  layout: LayoutDefinition<K>,
-  category: string
-): LayoutDefinition<K> => ({ ...layout, category })
+const withLayoutCategory = <K extends string>(layout: LayoutDefinition<K>, category: string): LayoutDefinition<K> => ({
+  ...layout,
+  category,
+})
 
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
 // 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
@@ -102,7 +98,6 @@ export const devManifest = defineManifest({
     withLayoutCategory(eternalDoorLayout, '2026-Q4'),
     withLayoutCategory(greedyChocolateLayout, 'common'),
     withLayoutCategory(cookieCounterProductLayout, 'common'),
-    withLayoutCategory(cookieCounterPetitLayout, 'common'),
     withLayoutCategory(userBoardProductLayout, 'common'),
     withLayoutCategory(userCommentProductLayout, 'common'),
     sesupinTestLayout,
