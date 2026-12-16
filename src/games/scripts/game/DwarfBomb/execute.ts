@@ -33,10 +33,7 @@ export class ExecuteScript implements ScriptClass {
     )
 
     return {
-      steps: [
-        variableStep,
-        ...this.buildSteps(partyEffects),
-      ],
+      steps: [variableStep, ...this.buildSteps(partyEffects)],
     }
   }
 

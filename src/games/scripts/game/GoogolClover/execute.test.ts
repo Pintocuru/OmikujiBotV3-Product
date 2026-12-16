@@ -98,9 +98,7 @@ describe('GoogolClover の出力変数(シナリオの gameRanking へ渡す値)
   })
 
   it('指数表記の scoreText(e+)も文字列のまま届く', () => {
-    const steps = [
-      { kind: 'variable', message: "googolclover_scoreText_u1 = '1.234567890e+11'" },
-    ]
+    const steps = [{ kind: 'variable', message: "googolclover_scoreText_u1 = '1.234567890e+11'" }]
     expect(evaluateGameVariables(steps).googolclover_scoreText_u1).toBe('1.234567890e+11')
   })
 })
@@ -113,7 +111,9 @@ describe('googolclover の本文(message step は返さず、出力変数で渡�
 
   it('本文が googolclover_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
     const name = `a'b\\c;d\ne😀<<user>>[[x]]`
-    const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps)
+    const vars = evaluateGameVariables(
+      new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps
+    )
     expect(vars.googolclover_message_u7).toContain(name)
   })
 

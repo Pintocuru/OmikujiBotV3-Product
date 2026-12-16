@@ -16,7 +16,9 @@ describe('DwarfBomb execute', () => {
     const first = steps[0]
     expect(first.kind).toBe('variable')
     if (first.kind !== 'variable') return
-    expect(first.message).toMatch(/^dwarfbomb_payout_u7 = -?\d+(\.\d+)?; dwarfbomb_day_u7 = \d+; dwarfbomb_message_u7 = '.*'$/s)
+    expect(first.message).toMatch(
+      /^dwarfbomb_payout_u7 = -?\d+(\.\d+)?; dwarfbomb_day_u7 = \d+; dwarfbomb_message_u7 = '.*'$/s
+    )
   })
 
   it('コメントなしのときは userId = test の変数名になる', () => {
@@ -86,7 +88,9 @@ describe('dwarfbomb の本文(message step は返さず、出力変数で渡す)
 
   it('本文が dwarfbomb_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
     const name = `a'b\\c;d\ne😀<<user>>[[x]]`
-    const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps)
+    const vars = evaluateGameVariables(
+      new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps
+    )
     expect(vars.dwarfbomb_message_u7).toContain(name)
   })
 

@@ -36,13 +36,17 @@ const scripts = { GouseiSuika: gouseiSuika, GoogolClover: googolClover }
 const run = async (scenarioKey: string, withComment: boolean) => {
   const processor = new OmikujiResultProcessor(
     preset,
-    async (step, o) => scripts[step.scriptKey as keyof typeof scripts].run(step.queryString, step.characterKey, o, { locale: 'ja' }),
+    async (step, o) =>
+      scripts[step.scriptKey as keyof typeof scripts].run(step.queryString, step.characterKey, o, { locale: 'ja' }),
     new PlaceholderVariable()
   )
   const steps = Object.values(preset.assets.scenarios[scenarioKey].steps)
   const deferred: BotMessageType[] = []
-  const first = await processor.processTimeline(steps, withComment ? { user: 'テスト', userId: 'u9' } : {}, withComment ? omiken : undefined, (m) =>
-    deferred.push(...m)
+  const first = await processor.processTimeline(
+    steps,
+    withComment ? { user: 'テスト', userId: 'u9' } : {},
+    withComment ? omiken : undefined,
+    (m) => deferred.push(...m)
   )
   await vi.advanceTimersByTimeAsync(5000)
   return { immediate: first.messages, deferred }

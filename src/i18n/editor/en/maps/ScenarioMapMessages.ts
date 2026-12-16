@@ -97,9 +97,17 @@ export const scenarioMapMessages = {
       },
     },
     gameOutputs: {
-      BomberSpin: { bomberspin_payout: 'Payout', bomberspin_symbol: 'Symbol (ranking mark)', bomberspin_message: 'Result message' },
+      BomberSpin: {
+        bomberspin_payout: 'Payout',
+        bomberspin_symbol: 'Symbol (ranking mark)',
+        bomberspin_message: 'Result message',
+      },
       DwarfBomb: { dwarfbomb_payout: 'Payout', dwarfbomb_day: 'Days elapsed', dwarfbomb_message: 'Result message' },
-      MultiplyBonanza: { multiplybonanza_payout: 'Payout', multiplybonanza_symbol: 'Symbols (ranking mark)', multiplybonanza_message: 'Result message' },
+      MultiplyBonanza: {
+        multiplybonanza_payout: 'Payout',
+        multiplybonanza_symbol: 'Symbols (ranking mark)',
+        multiplybonanza_message: 'Result message',
+      },
       HugEmAll: { hugemall_payout: 'Payout', hugemall_message: 'Result message' },
       GoogolClover: {
         googolclover_score: 'Score',
