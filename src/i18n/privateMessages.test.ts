@@ -19,7 +19,6 @@ const collectLeafKeys = (value: unknown, prefix = ''): string[] => {
 // 値が ja と同一文字列のまま残っていることを許容するキー (理由付き)
 const identicalValueAllowList: Record<string, string> = {
   'uiMapMessages.mapText.uiLayout.greedyChocolate.label': '固有名詞 (Greedy Chocolate)',
-  'uiMapMessages.mapText.uiLayout.cookieCounterPetit.label': '固有名詞 (CookieCounter Petit)',
   'scenarioMapMessages.mapText.gameParams.DwarfBomb.mode.options.tnt': '固有名詞 (TNT)',
 }
 
