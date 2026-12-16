@@ -112,7 +112,7 @@
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import { withDisplay } from '@/ui/common/useBotDisplay'
   import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import { getRandomToastCharacterKey, toastIconLayers } from '../toastCharacter'
 
   const { t } = useI18n()

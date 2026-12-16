@@ -24,7 +24,7 @@
   import { ToastWidgetsSchema } from '@product/types/ui'
   import type { BotMessageSlotsType } from '@product/types/generator'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import { resolveToastCharacterKey, toastIconLayers } from '../toastCharacter'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import ToastBubbleSelector from '@product/ui/bot/ToastWidgets/ToastBubbleSelector.vue'
