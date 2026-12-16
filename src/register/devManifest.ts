@@ -2,7 +2,7 @@
 // 開発用「全部入り」の定義(registerAllPrivate が使う)。配布パッケージは import しない
 // エディター定義は manifest から導出される(productEditorAttachments が Product 固有 UI を添付表に登録する)
 import { defineManifest } from '@/register/manifest/defineManifest'
-import { defineLayout } from '@/register/define/defineLayout'
+import { defineLayout, type LayoutDefinition } from '@/register/define/defineLayout'
 import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 import type { ConsoleViewDefinition } from '@/register/define/defineConsoleView'
 import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
@@ -48,10 +48,17 @@ import {
   cookieCounterPetitLayout,
 } from '@product/layout/common/cookieCounterVariant'
 
+/** Product のレイアウト定義に、配置ディレクトリ由来のカテゴリを付与する */
+const withLayoutCategory = <K extends string>(
+  layout: LayoutDefinition<K>,
+  category: string
+): LayoutDefinition<K> => ({ ...layout, category })
+
 // 全 UI を並べるだけの開発用レイアウト(Vue は自由に差し替えてよい)
 // 同じ UI は、他のレイアウトと同じ定義オブジェクトを使う(別オブジェクトだと登録時に例外になる)
 const sesupinTestLayout = defineLayout({
   key: 'sesupinTest',
+  category: 'common',
   loader: () => import('@product/layout/common/SesupinTest.vue'),
   uis: [
     characterStageRuntime,
@@ -87,17 +94,17 @@ const privateGames: GameScriptDefinition[] = [
 
 export const devManifest = defineManifest({
   layouts: [
-    commentBubbleProductLayout,
-    gameRankingProductLayout,
-    kujibikiPanelProductLayout,
-    lifeHourglassLayout,
-    liverBingoLayout,
-    eternalDoorLayout,
-    greedyChocolateLayout,
-    cookieCounterProductLayout,
-    cookieCounterPetitLayout,
-    userBoardProductLayout,
-    userCommentProductLayout,
+    withLayoutCategory(commentBubbleProductLayout, 'common'),
+    withLayoutCategory(gameRankingProductLayout, 'common'),
+    withLayoutCategory(kujibikiPanelProductLayout, 'common'),
+    withLayoutCategory(lifeHourglassLayout, '2026-Q4'),
+    withLayoutCategory(liverBingoLayout, '2026-Q4'),
+    withLayoutCategory(eternalDoorLayout, '2026-Q4'),
+    withLayoutCategory(greedyChocolateLayout, 'common'),
+    withLayoutCategory(cookieCounterProductLayout, 'common'),
+    withLayoutCategory(cookieCounterPetitLayout, 'common'),
+    withLayoutCategory(userBoardProductLayout, 'common'),
+    withLayoutCategory(userCommentProductLayout, 'common'),
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],
