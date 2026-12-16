@@ -39,7 +39,6 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [variableAction, messageAction],
-      rankingMessages: [],
     }
   }
 

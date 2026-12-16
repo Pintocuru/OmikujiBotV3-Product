@@ -8,7 +8,7 @@ import { GameParams, GameParamsSchema } from './params'
 import { playGame } from './logic/game'
 import { buildMessage } from './message'
 import { msg } from './messages'
-import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
+import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_PAYOUT } from './meta'
@@ -22,24 +22,11 @@ export class ExecuteScript implements ScriptClass {
     // ゲームの実行
     const result = playGame(params.mode)
 
-    // omiken(コメント)がある場合のみランキング用メッセージを付与
-    const rankingMessages = omiken
-      ? [
-          buildBotMessageRanking({
-            user,
-            score: result.payout,
-            symbol: '',
-            gameKey: 'HugEmAll',
-          }),
-        ]
-      : []
-
     return {
       steps: [
         buildVariableStep([{ variable: OUTPUT_PAYOUT, value: result.payout }], omiken?.userId),
         ...this.buildSteps(characterKey, buildMessage(locale, user.userName, result)),
       ],
-      rankingMessages,
     }
   }
 

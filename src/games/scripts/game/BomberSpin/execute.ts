@@ -8,7 +8,7 @@ import { GameParams, GameParamsSchema } from './params'
 import { playGame, type GameResult } from './logic/game'
 import { buildMessage } from './message'
 import { msg } from './messages'
-import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
+import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
@@ -23,18 +23,6 @@ export class ExecuteScript implements ScriptClass {
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
     const gameResult = playGame(symbol, spin)
 
-    // omiken(コメント)がある場合のみランキング用メッセージを付与
-    const rankingMessages = omiken
-      ? [
-          buildBotMessageRanking({
-            user,
-            score: gameResult.total,
-            symbol: gameResult.symbol.icon, // 言語によらない絵柄
-            gameKey: 'BomberSpin',
-          }),
-        ]
-      : []
-
     return {
       steps: [
         buildVariableStep(
@@ -46,7 +34,6 @@ export class ExecuteScript implements ScriptClass {
         ),
         ...this.buildSteps(gameResult, buildMessage(locale, user.userName, gameResult), characterKey),
       ],
-      rankingMessages,
     }
   }
 

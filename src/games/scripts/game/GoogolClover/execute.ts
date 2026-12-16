@@ -1,9 +1,8 @@
 // products/src/games/scripts/game/GoogolClover/execute.ts
-import { OmikenCommentType, UserNameType } from '@/types/OmikenComment'
-import { BotMessageRankingType } from '@/types/generator'
+import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
 import { resolveLocale } from '@/games/shared/gameLocale'
-import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
+import { prepareUserInfo } from '@/games/shared/userInfo'
 import { buildVariableStep } from '@/games/shared/variableStep'
 
 import { OUTPUT_RANKING_SCORE, OUTPUT_SCORE, OUTPUT_SCORE_TEXT, OUTPUT_SYMBOL } from './meta'
@@ -13,8 +12,6 @@ import { INITIAL_STATE, type TurnResult, type UserState } from './logic/types'
 import { buildMessage } from './message'
 import { msg } from './messages'
 import { buildSteps } from './steps'
-
-const GAME_KEY = 'GoogolClover'
 
 export class ExecuteScript implements ScriptClass {
   // 成功を続けている間だけ残る、ユーザーごとの状態
@@ -33,16 +30,16 @@ export class ExecuteScript implements ScriptClass {
     if (turn.kind === 'failure') this.userStates.delete(user.userId)
     else this.userStates.set(user.userId, turn.state)
 
-    const ranking = this.buildRanking(user, turn)
+    const result = this.buildResult(turn)
 
     return {
       steps: [
         buildVariableStep(
           [
-            { variable: OUTPUT_SCORE, value: ranking.slots.score },
-            { variable: OUTPUT_SYMBOL, value: ranking.slots.symbol },
-            { variable: OUTPUT_SCORE_TEXT, value: ranking.slots.scoreText },
-            { variable: OUTPUT_RANKING_SCORE, value: String(ranking.slots.score) },
+            { variable: OUTPUT_SCORE, value: result.score },
+            { variable: OUTPUT_SYMBOL, value: result.symbol },
+            { variable: OUTPUT_SCORE_TEXT, value: result.scoreText },
+            { variable: OUTPUT_RANKING_SCORE, value: String(result.score) },
           ],
           omiken?.userId
         ),
@@ -52,7 +49,6 @@ export class ExecuteScript implements ScriptClass {
           characterKey,
         }),
       ],
-      rankingMessages: [ranking],
     }
   }
 
@@ -65,27 +61,19 @@ export class ExecuteScript implements ScriptClass {
   }
 
   /**
-   * ランキング用メッセージ。絵柄には回数を言語によらない形(#3)で渡す
+   * 出力変数の値。symbol には回数を言語によらない形(#3)で渡す
    */
-  private buildRanking(user: UserNameType, turn: TurnResult): BotMessageRankingType {
+  private buildResult(turn: TurnResult): { score: number; symbol: string; scoreText: string } {
     if (turn.kind === 'failure') {
-      return buildBotMessageRanking({
-        user,
-        score: 0,
-        symbol: `#${turn.successCount}`,
-        scoreText: '0',
-        gameKey: GAME_KEY,
-      })
+      return { score: 0, symbol: `#${turn.successCount}`, scoreText: '0' }
     }
 
     const { funds, exp, successCount } = turn.state
-    return buildBotMessageRanking({
-      user,
+    return {
       score: calculateScoreValue(funds, exp) * 1000000,
       symbol: `#${successCount}`,
       scoreText: formatScoreText(funds, exp),
-      gameKey: GAME_KEY,
-    })
+    }
   }
 }
 

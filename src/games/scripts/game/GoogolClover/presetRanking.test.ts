@@ -51,21 +51,20 @@ const run = async (scenarioKey: string, withComment: boolean) => {
 describe('プリセット sesupinOnly の gameRanking', () => {
   afterEach(() => vi.useRealTimers())
 
-  it('GoogolClover: symbol・scoreText・score が、従来と同じ値でランキングに届く(成功も失敗も)', async () => {
+  it('GoogolClover: symbol・scoreText・score が、ランキングに届く(成功も失敗も)', async () => {
     vi.useFakeTimers()
     const key = 'GoogolClover_1759673656457'
     let sawFailure = false
     for (let i = 0; i < 60; i++) {
       const { immediate, deferred } = await run(key, true)
-      // 従来のランキング (GameScript が直接出す rankingMessages。段階4で止める)
-      const legacy = immediate.map(toRankingEntry).filter((e) => e !== null)[0]
+      // GameScript は直接ランキングを出さない。即時分に gameRanking が無ければ、二重表示にならない
+      expect(immediate.map(toRankingEntry).filter((e) => e !== null)).toHaveLength(0)
       const entries = deferred.map(toRankingEntry).filter((e) => e !== null)
       expect(entries).toHaveLength(1)
       const [entry] = entries
       expect(entry.slots.gameKey).toBe('GoogolClover')
-      expect(entry.slots.symbol).toBe(legacy.slots.symbol)
-      expect(entry.slots.scoreText).toBe(legacy.slots.scoreText)
-      expect(entry.slots.score).toBe(legacy.slots.score)
+      expect(entry.slots.symbol).toMatch(/^#\d+$/)
+      expect(entry.slots.scoreText).not.toBe('')
       expect(entry.user.userId).toBe('u9')
       if (entry.slots.score === 0) sawFailure = true
     }

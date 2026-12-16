@@ -48,24 +48,15 @@ describe('BomberSpin', () => {
     expect(messageStep?.kind === 'message' && messageStep.message).toContain("OmikujiBOT's Cherry spin!")
   })
 
-  it('ランキングの絵柄は言語によらない(絵文字)', () => {
-    const omiken = { userId: 'u1', userName: 'テスト' } as never
-    for (const locale of ['ja', 'en', 'ko'] as const) {
-      const ranking = executeScript.run('symbol=cherry&spin=3', 'char1', omiken, { locale }).rankingMessages[0]
-      expect(ranking.slots.symbol).toBe('🍒')
-    }
-  })
 })
 
 describe('BomberSpin の出力変数(シナリオの gameRanking へ渡す値)', () => {
-  it('score と symbol が rankingMessages と一致する。symbol は言語によらない', () => {
+  it('payout は数値、symbol は言語によらない絵柄で出る', () => {
     const omiken = { userId: 'u1', userName: 'テスト' } as never
     for (const locale of ['ja', 'en', 'ko'] as const) {
       const result = executeScript.run('symbol=cherry&spin=3', 'char1', omiken, { locale })
       const vars = evaluateGameVariables(result.steps)
-      const slots = result.rankingMessages[0].slots
-      expect(vars.bomberspin_payout_u1).toBe(slots.score)
-      expect(vars.bomberspin_symbol_u1).toBe(slots.symbol)
+      expect(typeof vars.bomberspin_payout_u1).toBe('number')
       expect(vars.bomberspin_symbol_u1).toBe('🍒')
     }
   })

@@ -7,7 +7,7 @@ import { parseQueryString } from '@/games/shared/parseQueryString'
 import { parseSnipeTime } from '@/common/SnipeTimer/parseSnipeTime'
 import { resolveLimits } from './params'
 
-const EMPTY_RESULT: ScriptResult = { steps: [], rankingMessages: [] }
+const EMPTY_RESULT: ScriptResult = { steps: [] }
 
 export class ExecuteScript implements ScriptClass {
   /**
@@ -27,7 +27,7 @@ export class ExecuteScript implements ScriptClass {
       slots: { [SnipeTimerSlotMap.targetAt.slot]: String(target.getTime()) },
       message: '',
     })
-    return { steps: [step], rankingMessages: [] }
+    return { steps: [step] }
   }
 
   /**

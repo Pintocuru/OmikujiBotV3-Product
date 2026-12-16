@@ -6,7 +6,7 @@ import { resolveLocale } from '@/games/shared/gameLocale'
 
 import { GameParams, GameParamsSchema } from './params'
 import { msg } from './messages'
-import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
+import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { generatePartyEffects, playGame } from './logic/game'
 import { buildMessage } from './message'
@@ -22,18 +22,6 @@ export class ExecuteScript implements ScriptClass {
     const result = playGame(params.mode)
     const partyEffects = generatePartyEffects(result)
 
-    // omiken(コメント)がある場合のみランキング用メッセージを付与
-    const rankingMessages = omiken
-      ? [
-          buildBotMessageRanking({
-            user,
-            score: result.payout,
-            symbol: '',
-            gameKey: 'DwarfBomb',
-          }),
-        ]
-      : []
-
     // 結果を変数に書き込む(後続ステップで [[dwarfbomb_payout_<<userId>>]] のように表示できる)
     const variableStep = buildVariableStep(
       [
@@ -48,7 +36,6 @@ export class ExecuteScript implements ScriptClass {
         variableStep,
         ...this.buildSteps(partyEffects, characterKey, buildMessage(locale, user.userName, result)),
       ],
-      rankingMessages,
     }
   }
 

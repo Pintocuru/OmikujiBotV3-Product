@@ -43,15 +43,14 @@ describe('GoogolClover', () => {
     expect((script as unknown as { userStates: Map<string, unknown> }).userStates.size).toBe(0)
   })
 
-  it('成功が続く間は状態を引き継ぎ、失敗したら消える。ランキングの絵柄は言語によらない', () => {
+  it('成功が続く間は状態を引き継ぎ、失敗したら消える。symbol は言語によらない', () => {
     const script = new ExecuteScript()
     const omiken = { userId: 'u1', userName: 'テスト' } as never
     let sawFailure = false
     for (let i = 0; i < 300 && !sawFailure; i++) {
-      const { rankingMessages } = script.run('', 'char1', omiken, { locale: 'en' })
-      const slots = rankingMessages[0].slots
-      expect(slots.symbol).toMatch(/^#\d+$/)
-      if (slots.score === 0) sawFailure = true
+      const vars = evaluateGameVariables(script.run('', 'char1', omiken, { locale: 'en' }).steps)
+      expect(vars.googolclover_symbol_u1).toMatch(/^#\d+$/)
+      if (vars.googolclover_score_u1 === 0) sawFailure = true
     }
     expect(sawFailure).toBe(true)
   })
@@ -78,19 +77,22 @@ describe('GoogolClover logic', () => {
 })
 
 describe('GoogolClover の出力変数(シナリオの gameRanking へ渡す値)', () => {
-  it('symbol・scoreText・rankingScore が rankingMessages と一致する(成功も失敗も)', () => {
+  it('symbol・scoreText・rankingScore が出る(成功も失敗も)', () => {
     const script = new ExecuteScript()
     const omiken = { userId: 'u1', userName: 'テスト' } as never
     let sawFailure = false
     for (let i = 0; i < 300; i++) {
       const result = script.run('', 'char1', omiken)
       const vars = evaluateGameVariables(result.steps)
-      const slots = result.rankingMessages[0].slots
-      expect(vars.googolclover_symbol_u1).toBe(slots.symbol)
-      expect(vars.googolclover_scoreText_u1).toBe(slots.scoreText)
+      expect(vars.googolclover_symbol_u1).toMatch(/^#\d+$/)
+      expect(typeof vars.googolclover_scoreText_u1).toBe('string')
       // 文字列で届いても、toRankingEntry は数値として読める
-      expect(Number(vars.googolclover_rankingScore_u1)).toBe(slots.score)
-      if (slots.score === 0) sawFailure = true
+      const score = Number(vars.googolclover_rankingScore_u1)
+      expect(Number.isNaN(score)).toBe(false)
+      if (score === 0) {
+        expect(vars.googolclover_scoreText_u1).toBe('0')
+        sawFailure = true
+      }
     }
     expect(sawFailure).toBe(true)
   })

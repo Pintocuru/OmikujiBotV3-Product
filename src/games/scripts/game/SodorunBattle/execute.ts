@@ -4,7 +4,7 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult } from '@/games/types'
 import { SodorunBattle } from './game'
 
-const EMPTY_RESULT: ScriptResult = { steps: [], rankingMessages: [] }
+const EMPTY_RESULT: ScriptResult = { steps: [] }
 
 export class ExecuteScript implements ScriptClass {
   private readonly battle = new SodorunBattle()
@@ -29,7 +29,6 @@ export class ExecuteScript implements ScriptClass {
           sound: 'decision',
         }),
       ],
-      rankingMessages: [],
     }
   }
 
