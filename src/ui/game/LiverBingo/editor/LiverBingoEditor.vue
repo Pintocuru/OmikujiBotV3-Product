@@ -34,44 +34,44 @@
   </SettingItem>
 
   <!-- 保存パターン -->
-  <SectionCard
+  <SubSection
     icon="Layers"
-    labelKey="uiSettings.liverBingo.patterns.label"
-    descriptionKey="uiSettings.liverBingo.patterns.description"
+    title-key="uiSettings.liverBingo.patterns.label"
+    description-key="uiSettings.liverBingo.patterns.description"
   >
     <LiverBingoPatterns :current="patternContent" :isServer="isServerConnected" @apply="applyPattern" />
-  </SectionCard>
+  </SubSection>
 
   <!-- お題パック -->
-  <SectionCard
+  <SubSection
     icon="Package"
-    labelKey="uiSettings.liverBingo.packs.label"
-    descriptionKey="uiSettings.liverBingo.packs.description"
+    title-key="uiSettings.liverBingo.packs.label"
+    description-key="uiSettings.liverBingo.packs.description"
   >
     <LiverBingoPacks :randomSeeds="liverBingo.randomSeeds" :cardSize="liverBingo.cardSize" @apply="applyPack" />
-  </SectionCard>
+  </SubSection>
 
   <!-- 固定項目 -->
-  <SectionCard
+  <SubSection
     icon="LayoutGrid"
-    labelKey="uiSettings.liverBingo.fixedItems.label"
-    descriptionKey="uiSettings.liverBingo.fixedItems.description"
+    title-key="uiSettings.liverBingo.fixedItems.label"
+    description-key="uiSettings.liverBingo.fixedItems.description"
   >
     <LiverBingoFixedItems
       :seeds="liverBingo.seeds"
       :cardSize="liverBingo.cardSize"
       @update="(seeds) => update('seeds', seeds)"
     />
-  </SectionCard>
+  </SubSection>
 
   <!-- ランダム項目 -->
-  <SectionCard
+  <SubSection
     icon="ListChecks"
-    labelKey="uiSettings.liverBingo.randomItems.label"
-    descriptionKey="uiSettings.liverBingo.randomItems.description"
+    title-key="uiSettings.liverBingo.randomItems.label"
+    description-key="uiSettings.liverBingo.randomItems.description"
   >
     <LiverBingoRandomItems :items="liverBingo.randomSeeds" @update="(items) => update('randomSeeds', items)" />
-  </SectionCard>
+  </SubSection>
 </template>
 
 <script setup lang="ts">
@@ -81,7 +81,7 @@
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import { LiverBingoSchema, type LiverBingoPatternContentType, type LiverBingoType } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import SectionCard from '@/editor/parts/SectionCard.vue'
+  import SubSection from '@/editor/parts/SubSection.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
   import LiverBingoBoard from '../components/LiverBingoBoard.vue'
