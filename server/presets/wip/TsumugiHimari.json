@@ -1,0 +1,3916 @@
+{
+  "meta": {
+    "id": "TsumugiHimari-ver2026.03.19-2.9.0-beta5",
+    "name": "ズッ友!つむぎ&ひまり ネットミームマシマシver  TsumugiHimari-PRO",
+    "description": "つむぎとひまりがノリノリでリスナーを歓迎してくれるジェネレーター",
+    "version": "ver2026.03.19-2.9.0-beta5",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "2.9.0-beta5",
+    "dataVersion": 2.20090002005,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": [
+      "VOICEVOX",
+      "春日部つむぎ",
+      "冥鳴ひまり",
+      "初見判定",
+      "初見詐欺",
+      "ギフト",
+      "コメント数表示",
+      "コメントチェック",
+      "閲覧数チェック",
+      "閲覧数チェック",
+      "告知"
+    ],
+    "license": "CC-BY 4.0",
+    "url": "https://pintocuru.booth.pm/items/7530206",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main/2025-Q4/TsumugiHimari/TsumugiHimari.gif"
+  },
+  "jsonMerge": [
+    {
+      "id": "1760505815078",
+      "key": "1760505815078",
+      "name": "タロットカード",
+      "createdAt": "2025-10-15T05:23:35.078Z",
+      "updatedAt": "2025-10-15T05:23:35.078Z",
+      "order": 0,
+      "tags": [],
+      "accessLevel": "basic",
+      "sourceFile": "TarotCard.json",
+      "keySuffix": "",
+      "remaps": [
+        { "fromCharacterKey": "omiken", "toCharacterKey": "himari", "fromIconKey": "default", "toIconKey": "thinking" }
+      ]
+    },
+    {
+      "id": "1760505815078",
+      "key": "1760505815078",
+      "name": "超おみくじ",
+      "createdAt": "2025-10-15T05:23:35.078Z",
+      "updatedAt": "2025-10-15T05:23:35.078Z",
+      "order": 0,
+      "tags": [],
+      "accessLevel": "basic",
+      "sourceFile": "BigBangFortune.json",
+      "keySuffix": "",
+      "remaps": [
+        { "fromCharacterKey": "omiken", "toCharacterKey": "tsumugi", "fromIconKey": "default", "toIconKey": "excited" }
+      ]
+    }
+  ],
+  "comments": {
+    "SyokenSagiTsumugi": {
+      "id": "SyokenSagiTsumugi",
+      "key": "SyokenSagiTsumugi",
+      "name": "初見詐欺",
+      "description": "初見詐欺でもいいよ♪だって、コメントしてくれると嬉しいから☆",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:26:49.540Z",
+      "order": 1,
+      "isEnabled": true,
+      "editorColor": "#8B5CF6",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "key": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "name": "やれやれ。僕は初見詐欺した。",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "laughing",
+              "messageContent": "<<user>>っち、<<SyokenSagiTsumugiA>>",
+              "messageToast": "",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "<<SyokenSagiHimariA>>",
+              "sound": "fail",
+              "actionType": "message"
+            }
+          ],
+          "weight": 48
+        },
+        {
+          "id": "50cd2806-7eb9-4acc-92cd-eb1df9891cbc",
+          "key": "50cd2806-7eb9-4acc-92cd-eb1df9891cbc",
+          "name": "ブルータス、お前もか",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "wink",
+              "messageContent": "<<user>>っち、何度目でも初めてって言っていいんだよ☆あーしもしたくなるし～",
+              "messageToast": "",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "つむぎ先輩、お前もか！",
+              "sound": "fail",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "e54a3983-9cd0-41a8-999e-fcbe2526f8e1",
+          "key": "e54a3983-9cd0-41a8-999e-fcbe2526f8e1",
+          "name": "やばいクレーマーのSUSURU TV",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "<<user>>っち、初見ありが",
+              "messageToast": "",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 3.3,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "angry",
+              "messageContent": "コラ～！キミは<<tc>>回もコメントくれてるよ～！",
+              "sound": "explosion",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "ちなみに、<<user>>さんが土下座している様子は ぜひサブチャンネルをご覧ください",
+              "sound": "carnival",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "8b66efe1-008b-4dfb-a878-7b5c06c14b9e",
+          "key": "8b66efe1-008b-4dfb-a878-7b5c06c14b9e",
+          "name": "バカが考えた株の漫画",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "全然わからない…俺たちは雰囲気で初見詐欺をやっている",
+              "sound": "negative",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "thinking",
+              "messageContent": "ひまっち、初見詐欺って雰囲気でやるものなの！？",
+              "messageToast": "",
+              "sound": "transition",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "3f7b6e2f-b120-49f2-9c88-72c33bfbacce",
+          "key": "3f7b6e2f-b120-49f2-9c88-72c33bfbacce",
+          "name": "ボーボボ",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "許さねえぞ…よくもオレ様をここまで初見詐欺してくれたな 殺してやる…",
+              "sound": "bubble",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "殺してやるぞ天の助",
+              "sound": "explosion",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "surprised",
+              "messageContent": "誰ーーーーーーーー！？",
+              "messageToast": "",
+              "sound": "negative",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "b5e6193d-cc5e-4673-ac45-39ace4f9104c",
+          "key": "b5e6193d-cc5e-4673-ac45-39ace4f9104c",
+          "name": "ヒストリエ",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "<<user>>さん、はじめまして。配信楽しんでって下さいね。",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "・・・・・・だました・・・・・・",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "よくもだましたアアアア！！",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "だましてくれたなアアアアア！！",
+              "sound": "cute",
+              "actionType": "toast"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "c21dd442-4dfc-4740-828d-5f5938c797a6",
+          "key": "c21dd442-4dfc-4740-828d-5f5938c797a6",
+          "name": "最近、妹のようすがちょっとおかしいんだが。",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "本配信には初見行為のように見える描写が含まれておりますが、配信者の意向によりTV放送と同内容を配信致します。ご了承下さい。",
+              "sound": "news",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "laughing",
+              "messageContent": "思いっきり初見って書いてあるよ！？",
+              "messageToast": "",
+              "sound": "transition",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "b2dfb76a-9ebd-4bdc-bfdb-4297ffa4cc78",
+          "key": "b2dfb76a-9ebd-4bdc-bfdb-4297ffa4cc78",
+          "name": "ちくわ大明神",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "{{select(ちくわ大明神,そんなことよりおなかがすいたよ。)}}",
+              "sound": "bubble",
+              "actionType": "toast"
+            }
+          ],
+          "weight": 2
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["count", "comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "tc", "value": 6 },
+        "comment": ["初見(?!さん)", "所見", "はじめまして"]
+      },
+      "limits": {
+        "cooldownSeconds": 3,
+        "drawLimit": 0,
+        "drawLimitExceeded": "showMessage",
+        "drawLimitMessage": "騙され過ぎた四国めたんが可愛そうです。また次回の配信で試してね。",
+        "isRepeatAllowed": true
+      }
+    },
+    "SyokenHontoTsumugi": {
+      "id": "SyokenHontoTsumugi",
+      "key": "SyokenHontoTsumugi",
+      "name": "ホントの初見",
+      "description": "いい初見だ。感動的だな……だが無意味だ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:27:25.543Z",
+      "order": 2,
+      "isEnabled": true,
+      "editorColor": "#8B5CF6",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "3da79999-6145-4dfb-8386-6883840d2f8c",
+          "key": "3da79999-6145-4dfb-8386-6883840d2f8c",
+          "name": "ホントの初見1",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "<<user>>っち、<<FirstCounterSyokenTsumugiA>>",
+              "messageToast": "",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "<<FirstCounterSyokenHimariA>>",
+              "sound": "fanfare",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["count", "comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "upperBound", "unit": "tc", "value": 5 },
+        "comment": ["初見", "所見", "はじめまして"]
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "GiftLowTsumugi": {
+      "id": "GiftLowTsumugi",
+      "key": "GiftLowTsumugi",
+      "name": "ギフトLow(1-499円)",
+      "description": "ギフトを貰ったときの感謝コメント",
+      "createdAt": "2025-08-11T15:34:29.297Z",
+      "updatedAt": "2025-12-06T08:31:28.563Z",
+      "order": 3,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "key": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "name": "ギフトLow(1-499円)",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionSetKey": "GiftIntro",
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "sound": "cash",
+              "actionType": "actionSet"
+            },
+            {
+              "delaySeconds": 0.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<GiftTsumugi>>",
+              "messageToast": "",
+              "sound": "carnival",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "<<GiftLowHimari>>",
+              "sound": "collect",
+              "actionType": "message"
+            }
+          ],
+          "weight": 9
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["gift"],
+        "syoken": [],
+        "access": [],
+        "gift": ["blue", "lightBlue"],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "GiftHighTsumugi": {
+      "id": "GiftHighTsumugi",
+      "key": "GiftHighTsumugi",
+      "name": "ギフトMiddle(500円-)",
+      "description": "大きなギフトを貰ったときの感謝コメント",
+      "createdAt": "2025-08-11T15:34:29.297Z",
+      "updatedAt": "2025-12-06T08:32:05.164Z",
+      "order": 4,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "4aa4e58c-00fb-4c2c-9405-38d45bd5212f",
+          "key": "4aa4e58c-00fb-4c2c-9405-38d45bd5212f",
+          "name": "ギフトMiddle(500円-)",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionSetKey": "GiftIntro",
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "sound": "cash",
+              "actionType": "actionSet"
+            },
+            {
+              "delaySeconds": 0.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<GiftTsumugi>>",
+              "messageToast": "",
+              "sound": "carnival",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "<<GiftHighHimari>>",
+              "sound": "collect",
+              "actionType": "message"
+            }
+          ],
+          "weight": 9
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["gift"],
+        "syoken": [],
+        "access": [],
+        "gift": ["yellow"],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "CheckNumberTsumugi": {
+      "id": "CheckNumberTsumugi",
+      "key": "CheckNumberTsumugi",
+      "name": "コメント数表示",
+      "description": "コメント数、マジ気になるよね～☆",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:32:44.889Z",
+      "order": 5,
+      "isEnabled": true,
+      "editorColor": "#10B981",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "key": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "name": "コメント数(つむぎ)",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "thinking",
+              "messageContent": "",
+              "messageToast": "<<user>>は[<<tc>>] 回コメントしてるよ☆",
+              "sound": "transition",
+              "actionType": "toast"
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "id": "fe628691-b50a-4415-b253-079d0a62a999",
+          "key": "fe628691-b50a-4415-b253-079d0a62a999",
+          "name": "コメント数(ひまり)",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "",
+              "messageToast": "<<user>>は[<<tc>>] 回です。<<CheckNumberHimari>>",
+              "sound": "transition",
+              "actionType": "toast"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": ["^コメント$"]
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "sketchTsumugi": {
+      "id": "sketchTsumugi",
+      "key": "sketchTsumugi",
+      "name": "コント:つむぎ",
+      "description": "あーしを呼んでくれた？マジ感謝だよっ",
+      "createdAt": "2025-10-01T04:39:05.252Z",
+      "updatedAt": "2025-12-06T08:42:27.332Z",
+      "order": 6,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "1759292043766",
+          "key": "1759292043766",
+          "name": "RTA動画1",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "今日はどんなことして過ごしてた？あーしは、RTA動画見てたよ～♪",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "つむぎ先輩、楽しそうですね～！",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "2f48c6de-4cca-4077-8f1d-ff5a36a59feb",
+          "key": "2f48c6de-4cca-4077-8f1d-ff5a36a59feb",
+          "name": "RTA動画2",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "今日はどんなことして過ごしてた？あーしは、RTA動画見てたよ～♪",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "この配信はbiim兄貴リスペクトです",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "angry",
+              "messageContent": "ひまっち、違うからね!?",
+              "sound": "fail",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "8fa14c40-1983-4164-b299-a922120b1fb5",
+          "key": "8fa14c40-1983-4164-b299-a922120b1fb5",
+          "name": "RTA動画3",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "今日はどんなことして過ごしてた？あーしは、RTA動画見てたよ～♪",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "ではさっそく始めていきます",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "名前は入力速度を考慮してホモとします",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "angry",
+              "messageContent": "いまはひまっちのRTA配信じゃないからね!?",
+              "sound": "fail",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dbd49473-667b-4824-b847-4d29592d6e83",
+          "key": "dbd49473-667b-4824-b847-4d29592d6e83",
+          "name": "RTA動画4",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "今日はどんなことして過ごしてた？あーしは、RTA動画見てたよ～♪",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "私のRTA動画をつむぎ先輩が見てくれてた…",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "濡れるッ!",
+              "sound": "nya",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "blushing",
+              "messageContent": "ひまっちー、心の声が漏れてるぞー",
+              "sound": "bounce",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "e8f93143-f5a2-4a87-a8fa-608246d8434c",
+          "key": "e8f93143-f5a2-4a87-a8fa-608246d8434c",
+          "name": "ボカロ曲1",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "最近お気に入りの曲ってある？あーしボカロ曲とか好き☆",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 4.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "<<sketchTsumugiVOCALOID>>～",
+              "sound": "jingle",
+              "actionType": "message"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "651476f5-5eb3-462c-bd7b-081a3963cd15",
+          "key": "651476f5-5eb3-462c-bd7b-081a3963cd15",
+          "name": "ボカロ曲2",
+          "createdAt": "2025-10-01T04:14:03.766Z",
+          "updatedAt": "2025-10-01T04:14:03.766Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "最近お気に入りの曲ってある？あーしボカロ曲とか好き☆",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 4.2,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 4.4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 4.6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 4.8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 5.2,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 5.4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "",
+              "messageToast": "鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆鈍痛☆",
+              "sound": "cute",
+              "actionType": "toast"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "angry",
+              "messageContent": "ひまっち、ここで弾幕貼っちゃダメだよ!?",
+              "sound": "fail",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "1759360803392",
+          "key": "1759360803392",
+          "name": "埼玉:秩父",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "秩父夜祭、マジで華やかでド迫力〜‼冬の埼玉って言ったらコレっしょ🎆",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "わらじカツ丼も有名ですよ！",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "b9466fdd-2759-4c9e-b8a4-b8cccfa059ca",
+          "key": "b9466fdd-2759-4c9e-b8a4-b8cccfa059ca",
+          "name": "埼玉:狭山",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "singing",
+              "messageContent": "狭山茶って飲んだことある〜？埼玉の特産で香りヤバいし、めっちゃ美味しみ〜🍵",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "日本三大銘茶の一つですね！ちょっと一服狭山茶～",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "c68a7feb-cc46-413f-8172-69dff416a29c",
+          "key": "c68a7feb-cc46-413f-8172-69dff416a29c",
+          "name": "埼玉:大宮",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "鉄道博物館、大宮にあるの知ってた〜？鉄オタっちにはたまんないスポットだよん🚃",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "氷川神社は大宮の地名の元になったんですよ～",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "a776a185-c760-4fa2-b60f-04064559bfc6",
+          "key": "a776a185-c760-4fa2-b60f-04064559bfc6",
+          "name": "埼玉:羽生",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "羽生の水郷公園、水族館に淡水魚いっぱいいるし〜🐟癒しスポットって感じ〜✨",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "羽生はゆるキャラも有名です！ギネス記録も持ってますよ",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "27980315-3084-4061-932b-f7ae8a5eabfa",
+          "key": "27980315-3084-4061-932b-f7ae8a5eabfa",
+          "name": "埼玉:長瀞",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "長瀞のライン下り、夏の風物詩って感じで荒川の清流がバチ気持ちいい〜🌊",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "大トロは美味しいですよね！",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "surprised",
+              "messageContent": "ながとろだよ、ひまっち！",
+              "sound": "negative",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dcd3dd33-c78a-4263-abbd-3e56b7012d6c",
+          "key": "dcd3dd33-c78a-4263-abbd-3e56b7012d6c",
+          "name": "埼玉:熊谷",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "熊谷うちわ祭り、暑さぶっ飛ばす勢いでテンアゲ〜‼迫力マジ満点🔥",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "2019年にラグビーワールドカップもありましたね～",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "000500fc-cef4-4075-84dc-20a01be159d3",
+          "key": "000500fc-cef4-4075-84dc-20a01be159d3",
+          "name": "埼玉:川越",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "wink",
+              "messageContent": "川越の古い町並み、ギャルでも風情感じちゃうレベルで素敵すぎ〜🎀",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "{{select(小江戸とも呼ばれてます！戦火を免れたんですね。,ぶっぽるぎゃるぴるぎゃっぽっぱぁーっ!)}}",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "00ffb113-8b6b-42ce-839c-672b1dfb248a",
+          "key": "00ffb113-8b6b-42ce-839c-672b1dfb248a",
+          "name": "埼玉:所沢",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "所沢航空記念公園、日本の航空のはじまりってエモすぎ〜✈️飛行機好きは絶対チェック〜‼",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "ベルーナドームは雨で濡れます！",
+              "sound": "negative",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "3b57e9ab-4357-4448-b895-ef5e91a8eeef",
+          "key": "3b57e9ab-4357-4448-b895-ef5e91a8eeef",
+          "name": "埼玉:越谷",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "laughing",
+              "messageContent": "越谷レイクタウン、行ったことある〜？人工湖デカすぎてギャルもびっくりだし〜🏞️",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "逃走中のロケ地でも有名ですね～",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "075320ee-6ff6-4de1-a8aa-b9194907b5df",
+          "key": "075320ee-6ff6-4de1-a8aa-b9194907b5df",
+          "name": "埼玉:深谷",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "深谷ねぎ、太くて立派すぎて鍋に入れたら優勝〜‼埼玉の冬はこれで決まり〜🍲",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "多種多様な百合も有名です(つむぎ先輩…♡)",
+              "sound": "nya",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dd2d4f49-ff7b-4ac2-9810-43fbc3f8a3bf",
+          "key": "dd2d4f49-ff7b-4ac2-9810-43fbc3f8a3bf",
+          "name": "埼玉:行田",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "wink",
+              "messageContent": "行田の蓮園、古代蓮の里ってロマンあるし〜🌸行田タワーも映えスポットだよん📸",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "埼玉県民にはそこらへんの草でも食わせておけ!",
+              "sound": "explosion",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "36fa545e-4241-4be9-a5ba-df49bc05e518",
+          "key": "36fa545e-4241-4be9-a5ba-df49bc05e518",
+          "name": "埼玉:行田(コピー)",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "wink",
+              "messageContent": "行田の蓮園、古代蓮の里ってロマンあるし〜🌸行田タワーも映えスポットだよん📸",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "埼玉県民にはそこらへんの草でも食わせておけ!",
+              "sound": "explosion",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "singing",
+              "messageContent": "で、春日部には「そこらへんの草天丼」っていう人気商品あるんだなーこれが🌿",
+              "sound": "reveal_full",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 12.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "いや草、つむぎ先輩、マジでそれ草です",
+              "sound": "nya",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "b7e105b1-7f31-42c5-acaa-3079868af58b",
+          "key": "b7e105b1-7f31-42c5-acaa-3079868af58b",
+          "name": "埼玉:日高",
+          "createdAt": "2025-10-01T23:20:03.392Z",
+          "updatedAt": "2025-10-01T23:20:03.392Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "wink",
+              "messageContent": "日高の巾着田曼珠沙華公園！秋には真っ赤な彼岸花が咲き乱れるの‼映えすぎてヤバい〜📸",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "「豚のテーマパーク」もあって、ハム・ベーコンはギフトに良いですよ～",
+              "sound": "congrats",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": ["つむぎ", "春日部", "tumugi", "tsumugi"]
+      },
+      "limits": { "cooldownSeconds": 5, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "sketchHimari": {
+      "id": "sketchHimari",
+      "key": "sketchHimari",
+      "name": "コント:ひまり",
+      "description": "なおガ",
+      "createdAt": "2025-10-01T05:15:26.841Z",
+      "updatedAt": "2025-12-06T08:50:55.677Z",
+      "order": 7,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "1759295780713",
+          "key": "1759295780713",
+          "name": "ずん子の太もも写真集",
+          "createdAt": "2025-10-01T05:16:20.713Z",
+          "updatedAt": "2025-10-01T05:16:20.713Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "皆さん、チャンネル登録と高評価すると、つむぎ先輩の太もも写真集がプレゼントされます!お早めに!",
+              "actionType": "message",
+              "sound": "nya"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "surprised",
+              "messageContent": "ひまっち、いつの間にそんな写真集を…！？",
+              "actionType": "message",
+              "sound": "negative"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759297189462",
+          "key": "1759297189462",
+          "name": "ワッフルワッフル",
+          "createdAt": "2025-10-01T05:39:49.462Z",
+          "updatedAt": "2025-10-01T05:39:49.462Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "駅で階段見上げたら女子中学生がいてさ、スカートの中見ちゃったんだよ。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "そんでその女子中学生にいきなり",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "全てを読むにはワッフルワッフルと書き込んでください",
+              "actionType": "message",
+              "sound": "nya"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "laughing",
+              "messageContent": "あー、あーしは別にいいかな…",
+              "actionType": "message",
+              "sound": "negative"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759298992347",
+          "key": "1759298992347",
+          "name": "水素の音ォ〜！！",
+          "createdAt": "2025-10-01T06:09:52.347Z",
+          "updatedAt": "2025-10-01T06:09:52.347Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "ほら！これ！すごいでしょ！",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 2.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "sleepy",
+              "messageContent": "なんですかこれぇ？",
+              "actionType": "message",
+              "sound": "collect"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "パンパンでそ！パンパン！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "laughing",
+              "messageContent": "すごい全然違うホラ～！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "開けてみたいでしょぉ～？",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "ｳﾝ見た～い！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "行きますよぉ～！せーのっ！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 11.5,
+              "wordParty": "!bombfire",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 12.4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "あぁ～！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 13,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "singing",
+              "messageContent": "水素の音ォ〜！！",
+              "actionType": "message"
+            },
+            {
+              "actionType": "sounds",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "delaySeconds": 12,
+              "wordParty": "",
+              "sound": "explosion"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759304301811",
+          "key": "1759304301811",
+          "name": "示談の条件",
+          "createdAt": "2025-10-01T07:38:21.811Z",
+          "updatedAt": "2025-10-01T07:38:21.811Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "試合を終えて家路へ向かう<<user>>。疲れからか、不幸にも黒塗りの高級車に追突してしまう。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 6.8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "後輩をかばいすべての責任を負った三浦に対し、車の主、暴力団員谷岡が言い渡した示談の条件とは…。",
+              "actionType": "message"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759368543552",
+          "key": "1759368543552",
+          "name": "城之内死す",
+          "createdAt": "2025-10-02T01:29:03.552Z",
+          "updatedAt": "2025-10-02T01:29:03.552Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "やめて！ラーの翼神竜の特殊能力で、ギルフォード・ザ・ライトニングを焼き払われたら、",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 5.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "闇のゲームでモンスターと繋がってる城之内の精神まで燃え尽きちゃう！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "お願い、死なないで城之内！あんたが今ここで倒れたら、舞さんや遊戯との約束はどうなっちゃうの？",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 15.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "ライフはまだ残ってる。ここを耐えれば、マリクに勝てるんだから！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 19.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "次回、「城之内死す」。デュエルスタンバイ！",
+              "actionType": "message"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759369059189",
+          "key": "1759369059189",
+          "name": "速 さ が 足 り な い",
+          "createdAt": "2025-10-02T01:37:39.189Z",
+          "updatedAt": "2025-10-02T01:37:39.189Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "それがお前が向こう側で得た力か!",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 3.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "だが足りない、足りないぞ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "配信に足りないものは、それは――",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "情熱思想理念頭脳気品優雅さ勤勉さ!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "そして何よりも ――",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 11,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "速さが足りない!!",
+              "actionType": "message",
+              "sound": "warn"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "92a322fe-2834-4732-9193-e1b4c28c386e",
+          "key": "92a322fe-2834-4732-9193-e1b4c28c386e",
+          "name": "死 ぬ が よ い",
+          "createdAt": "2025-10-02T01:37:39.189Z",
+          "updatedAt": "2025-10-02T01:37:39.189Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "よくもここまで来たものだ。貴様等は私のすべてを奪ってしまった。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "これは許されざる反逆行為と言えよう。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "この最終鬼畜兵器をもって貴様等の罪に私自らが処罰を与える。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 11.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "死ぬがよい。",
+              "actionType": "message"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "ae3c27b7-bf6d-4624-b456-daecdc5796a7",
+          "key": "ae3c27b7-bf6d-4624-b456-daecdc5796a7",
+          "name": "もぅﾏﾁﾞ無理。",
+          "createdAt": "2025-10-02T01:37:39.189Z",
+          "updatedAt": "2025-10-02T01:37:39.189Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "もぅﾏﾁﾞ無理。彼氏が別れた。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "どんどん分裂してぃまゎ8体になってる。ぅちに勝ち目ゎなぃんだって。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "完全にかこまれてる。っょぃ。勝てなぃ",
+              "actionType": "message"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "5a1583fe-a6b2-4ccf-91e2-61e16ab8aa77",
+          "key": "5a1583fe-a6b2-4ccf-91e2-61e16ab8aa77",
+          "name": "あれは私のベンツですけど。",
+          "createdAt": "2025-10-01T06:09:52.347Z",
+          "updatedAt": "2025-10-01T06:09:52.347Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "煙草吸ってもよろしいですか？",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 3,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "どうぞ。ところで一日に何本くらいお吸いに？",
+              "actionType": "message",
+              "sound": "collect"
+            },
+            {
+              "delaySeconds": 5.7,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "ふた箱くらいですね。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "thinking",
+              "messageContent": "喫煙年数はどれくらいですか？",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "30年くらいですね。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 11,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "thinking",
+              "messageContent": "なるほど。あそこにベンツが停まってますね。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 13.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "停まってますね。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 15.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "singing",
+              "messageContent": "もしあなたが煙草を吸わなければ、あれくらい買えたんですよ。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 19,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "あれは私のベンツですけど。",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "410716dd-2805-4465-90c3-6efb0c7ef45e",
+          "key": "410716dd-2805-4465-90c3-6efb0c7ef45e",
+          "name": "すごい一体感を感じる",
+          "createdAt": "2025-10-01T06:09:52.347Z",
+          "updatedAt": "2025-10-01T06:09:52.347Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "すごい一体感を感じる。今までにない何か熱い一体感を。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 4.8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "風・・・なんだろう吹いてきてる確実に、着実に、俺たちのほうに。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "中途半端はやめよう、とにかく最後までやってやろうじゃん。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 12.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "ネットの画面の向こうには沢山の仲間がいる。決して一人じゃない。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 16,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "信じよう。そしてともに戦おう。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 18.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "工作員や邪魔は入るだろうけど、絶対に流されるなよ。",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "91f92a66-d7cd-49a4-9f7f-330c9928d7c7",
+          "key": "91f92a66-d7cd-49a4-9f7f-330c9928d7c7",
+          "name": "すごい一斗缶を感じる",
+          "createdAt": "2025-10-01T06:09:52.347Z",
+          "updatedAt": "2025-10-01T06:09:52.347Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "すごい一斗缶を感じる。今までにない何か便利な一斗缶を。",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 4.8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "形状・・・なんだろう定められている日本工業規格（JIS規格）に。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "天板、地板は一辺の長さが238.0±2.0mm、高さは349.0±2.0mm、",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 17.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "質量は1140±60g、容量は19.25±0.45リットルと定められている。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 24,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "規格の大元は、一斗=十升（約18.039リットル）を基準に考案されている。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 30.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "5ガロン缶とも呼ばれていた時期もある。(1ガロン = 3.7854118リットル) ",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 35.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "5ガロンと18リットルで、5月18日は18リットル缶の日だよ。",
+              "actionType": "message"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "cb42e7f2-f623-473d-ae14-6d48fb169372",
+          "key": "cb42e7f2-f623-473d-ae14-6d48fb169372",
+          "name": "良い子の諸君！",
+          "createdAt": "2025-10-01T06:09:52.347Z",
+          "updatedAt": "2025-10-01T06:09:52.347Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "良い子の諸君！",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 3.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "早起きは三文の得というが、",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "今のお金にすると60円くらいだ。",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "寝てたほうがマシだな。",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "1759368661016",
+          "key": "1759368661016",
+          "name": "ルイズコピペ",
+          "createdAt": "2025-10-02T01:31:01.016Z",
+          "updatedAt": "2025-10-02T01:31:01.016Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "ルイズ!ルイズ!ルイズ!ルイズぅぅうううわぁああああああああああああああああああああああん!!!",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "あぁああああ…ああ…あっあっー!あぁああああああ!!!ルイズルイズルイズぅううぁわぁああああ!!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 12,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "あぁクンカクンカ!クンカクンカ!スーハースーハー!スーハースーハー!いい匂いだなぁ…くんくん",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 18,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "んはぁっ!ルイズ・フランソワーズたんの桃色ブロンドの髪をクンカクンカしたいお!クンカクンカ!あぁあ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 24,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "間違えた!モフモフしたいお!モフモフ!モフモフ!髪髪モフモフ!カリカリモフモフ…きゅんきゅんきゅい!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 30,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "小説12巻のルイズたんかわいかったよぅ!!あぁぁああ…あああ…あっあぁああああ!!ふぁぁあああんんっ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 36,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "アニメ2期放送されて良かったねルイズたん!あぁあああああ!かわいい!ルイズたん!かわいい!あっああぁああ!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 42,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "コミック2巻も発売されて嬉し…いやぁああああああ!!!にゃああああああああん!!ぎゃああああああああ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 48,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "ぐあああああああああああ!!!コミックなんて現実じゃない!!!!あ…小説もアニメもよく考えたら…",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 54,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "ルイズちゃんは現実じゃない？にゃあああああああああああああん!!うぁああああああああああ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 60,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "そんなぁああああああ!!いやぁぁぁあああああああああ!!はぁああああああん!!ハルケギニアぁああああ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 66,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "この!ちきしょー!やめてやる!!現実なんかやめ…て…え!？見…てる？表紙絵のルイズちゃんが僕を見てる？",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 72,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "表紙絵のルイズちゃんが僕を見てるぞ!ルイズちゃんが僕を見てるぞ!挿絵のルイズちゃんが僕を見てるぞ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 78,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "アニメのルイズちゃんが僕に話しかけてるぞ!!!よかった…世の中まだまだ捨てたモンじゃないんだねっ!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 84,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "いやっほぉおおおおおおお!!!僕にはルイズちゃんがいる!!やったよケティ!!ひとりでできるもん!!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 90,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "あ、コミックのルイズちゃああああああああああああああん!!いやぁあああああああああああああああ!!!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 96,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "あっあんああっああんあアン様ぁあ!!シ、シエスター!!アンリエッタぁああああああ!!!タバサｧぁあああ!!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 102,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "wink",
+              "messageContent": "ううっうぅうう!!俺の想いよルイズへ届け!!ハルゲニアのルイズへ届け!",
+              "actionType": "message"
+            }
+          ],
+          "weight": 0
+        },
+        {
+          "id": "1759304090945",
+          "key": "1759304090945",
+          "name": "なぜかキレる(「冥鳴ひまりexVOICE」収録音声一覧より)",
+          "createdAt": "2025-10-01T07:34:50.945Z",
+          "updatedAt": "2025-10-01T07:34:50.945Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "angry",
+              "messageContent": "{{select(あ？なんだ？やるか？,はいクソ―,馬鹿がよお)}}",
+              "actionType": "message",
+              "sound": "explosion"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": ["ひまり", "冥鳴", "himari"]
+      },
+      "limits": { "cooldownSeconds": 5, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "sketchHimariWaffle": {
+      "id": "sketchHimariWaffle",
+      "key": "sketchHimariWaffle",
+      "name": "コント:ひまり:ワッフルワッフル",
+      "description": "いなりが入ってないやん",
+      "createdAt": "2025-10-01T23:03:40.335Z",
+      "updatedAt": "2025-12-06T08:51:23.852Z",
+      "order": 8,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "c51b6693-b456-4733-87ec-9377e21df0c4",
+          "key": "c51b6693-b456-4733-87ec-9377e21df0c4",
+          "name": "あーもうめちゃくちゃだよ",
+          "createdAt": "2025-10-01T22:30:26.236Z",
+          "updatedAt": "2025-10-01T22:30:26.237Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "{{select(人間の屑がこの野郎…,あーめんどくせーマジで,あほくさ,あーもうめちゃくちゃだよ,なんだこのオッサン！？,これもうわかんねぇな)}}",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": ["ワッフルワッフル"]
+      },
+      "limits": { "cooldownSeconds": 3, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "HimariJanken": {
+      "id": "HimariJanken",
+      "key": "HimariJanken",
+      "name": "じゃんけん:ひまり",
+      "description": "お前等やる気ないだろ。本気でかかってきやがれ",
+      "createdAt": "2025-10-04T15:11:23.941Z",
+      "updatedAt": "2025-12-06T08:51:59.385Z",
+      "order": 9,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "1759590055723",
+          "key": "1759590055723",
+          "name": "置物のほうがマシだったな･･･",
+          "createdAt": "2025-10-04T15:00:55.723Z",
+          "updatedAt": "2025-10-04T15:00:55.723Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 1,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "singing",
+              "messageContent": "じゃんけんぽん!",
+              "messageToast": "",
+              "actionType": "message",
+              "sound": "carnival"
+            },
+            {
+              "delaySeconds": 1.4,
+              "wordParty": "HondaJanken_{{rand(1,3)}}",
+              "characterKey": "omiken",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 2.9,
+              "wordParty": "HondaJankenLose",
+              "characterKey": "omiken",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sleepy",
+              "messageContent": "私の勝ち!なんで負けたか、明日まで考えといてください。そしたら何かが見えてくるはずです。",
+              "messageToast": "",
+              "actionType": "message",
+              "sound": "decision"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["comment"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": ["^じゃんけん", "^janken"]
+      },
+      "limits": { "cooldownSeconds": 3, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "FirstCounterSyokenTsumugi": {
+      "id": "FirstCounterSyokenTsumugi",
+      "key": "FirstCounterSyokenTsumugi",
+      "name": "初見",
+      "description": "初めてコメントをした方への挨拶",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:28:23.056Z",
+      "order": 10,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "key": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "name": "初見さんへの挨拶1",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "FirstSyoken",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "",
+              "actionType": "wordParty"
+            },
+            {
+              "delaySeconds": 1.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "<<user>>っち、<<FirstCounterSyokenTsumugiA>>",
+              "messageToast": "",
+              "sound": "baseball",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 6.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "<<FirstCounterSyokenHimariA>>",
+              "sound": "fanfare",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["syoken"],
+        "syoken": ["syoken"],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "FirstCounterAgainTsumugi": {
+      "id": "FirstCounterAgainTsumugi",
+      "key": "FirstCounterAgainTsumugi",
+      "name": "久しぶり",
+      "description": "7日以上コメントがなかったユーザーへの挨拶",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:29:18.790Z",
+      "order": 11,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "96e9902f-8a5a-49b5-a1fe-998632148237",
+          "key": "96e9902f-8a5a-49b5-a1fe-998632148237",
+          "name": "久しぶり",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "<<FirstCounterAgainTsumugiA>>",
+              "messageToast": "",
+              "sound": "congrats",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "excited",
+              "messageContent": "<<FirstCounterAgainHimariA>>",
+              "sound": "jingle",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["syoken"],
+        "syoken": ["again"],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "FirstCounterFirstVisitTsumugi": {
+      "id": "FirstCounterFirstVisitTsumugi",
+      "key": "FirstCounterFirstVisitTsumugi",
+      "name": "こんにちは",
+      "description": "配信枠での1回目のコメントをしたユーザーへの挨拶",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:30:09.270Z",
+      "order": 12,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "c972e5f7-5229-40f5-b6a0-96eb60315f7a",
+          "key": "c972e5f7-5229-40f5-b6a0-96eb60315f7a",
+          "name": "挨拶1",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "happy",
+              "messageContent": "<<FirstCounterFirstVisitTsumugiA>>",
+              "messageToast": "",
+              "sound": "collect",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "happy",
+              "messageContent": "<<FirstCounterFirstVisitHimariA>>",
+              "sound": "notification",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["syoken"],
+        "syoken": ["firstVisit"],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "lowerBound", "unit": "lc", "value": 1 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "UserCountTriggerTsumugi": {
+      "id": "UserCountTriggerTsumugi",
+      "key": "UserCountTriggerTsumugi",
+      "name": "個別コメント数チェック",
+      "description": "個人の総合コメントが100回ごとにトースト表示でお知らせ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:55:13.551Z",
+      "order": 14,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "655e1d8b-a85b-4b57-97f4-62abb74a6a5c",
+          "key": "655e1d8b-a85b-4b57-97f4-62abb74a6a5c",
+          "name": "100回コメントA",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<UserCountTriggerTsumugi>>",
+              "actionType": "message",
+              "sound": "baseball"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "<<CountTriggerHimari>>",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "da66894a-83b9-4a9c-9831-3bb547ddc19c",
+          "key": "da66894a-83b9-4a9c-9831-3bb547ddc19c",
+          "name": "100回コメントB",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<UserCountTriggerTsumugi>>",
+              "actionType": "message",
+              "sound": "baseball"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "<<UserCountTriggerHimari>>",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["count"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "loop", "unit": "tc", "value": 100 },
+        "comment": ["test"]
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    },
+    "StreamCountTriggerTsumugi": {
+      "id": "StreamCountTriggerTsumugi",
+      "key": "StreamCountTriggerTsumugi",
+      "name": "配信内コメント数チェック:100回毎",
+      "description": "配信でのコメントが100回ごとにトースト表示でお知らせ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:56:37.310Z",
+      "order": 13,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "key": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "name": "100回コメント",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<StreamCountTriggerTsumugi>>",
+              "actionType": "message",
+              "sound": "baseball"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "<<CountTriggerHimari>>",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 5
+        },
+        {
+          "id": "a03da291-a272-4c62-ab98-2af8bcf32915",
+          "key": "a03da291-a272-4c62-ab98-2af8bcf32915",
+          "name": "100回コメントB",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "excited",
+              "messageContent": "<<StreamCountTriggerTsumugi>>",
+              "actionType": "message",
+              "sound": "baseball"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "laughing",
+              "messageContent": "<<StreamCountTriggerHimari>>",
+              "actionType": "message",
+              "sound": "nya"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "1759298004824",
+          "key": "1759298004824",
+          "name": "パインアメ",
+          "createdAt": "2025-10-01T05:53:24.824Z",
+          "updatedAt": "2025-10-01T05:53:24.824Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "…… きこえますか… きこえますか…",
+              "actionType": "toast",
+              "sound": "cute"
+            },
+            {
+              "delaySeconds": 2,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "みなさん… 冥鳴ひまりです…",
+              "actionType": "toast",
+              "sound": "cute"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "私は今… みなさんの心に…",
+              "actionType": "toast",
+              "sound": "cute"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "直接… 呼びかけています…",
+              "actionType": "toast",
+              "sound": "cute"
+            },
+            {
+              "delaySeconds": 8,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<lc>>回目のコメントは…",
+              "actionType": "toast",
+              "sound": "cute"
+            },
+            {
+              "delaySeconds": 10,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<user>>さん…でした",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "id": "1759298246775",
+          "key": "1759298246775",
+          "name": "メタルギアソリッドⅤ",
+          "createdAt": "2025-10-01T05:57:26.775Z",
+          "updatedAt": "2025-10-01T05:57:26.775Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "いいですか、落ち着いて聞いてください",
+              "actionType": "message",
+              "sound": "congrats"
+            },
+            {
+              "delaySeconds": 2.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "<<lc>>回目のコメントは<<user>>さんです、つむぎ先輩ではありません",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 5.5,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "surprised",
+              "messageContent": "…!!",
+              "actionType": "message",
+              "sound": "cancel"
+            },
+            {
+              "delaySeconds": 6,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "surprised",
+              "messageContent": "まずい！",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 7,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "νοσοκόμα! νοσοκόμα! νοσοκόμα!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 8.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "sad",
+              "messageContent": "ナース!",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 9.5,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "大丈夫、大丈夫",
+              "actionType": "message"
+            },
+            {
+              "delaySeconds": 11,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "blushing",
+              "messageContent": "落ち着いて、大丈夫です 休んで…",
+              "actionType": "message"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "comments",
+      "threshold": {
+        "conditions": ["count"],
+        "syoken": [],
+        "access": [],
+        "gift": [],
+        "count": { "comparison": "loop", "unit": "lc", "value": 100 },
+        "comment": []
+      },
+      "limits": { "cooldownSeconds": 0, "drawLimit": 0, "drawLimitExceeded": "showMessage", "isRepeatAllowed": true }
+    }
+  },
+  "timers": {
+    "ViewCountDisplayTsumugi": {
+      "id": "ViewCountDisplayTsumugi",
+      "key": "ViewCountDisplayTsumugi",
+      "name": "閲覧数表示(1min)",
+      "description": "1分ごとにさりげなく視聴数を教えてくれます",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2025-12-06T08:57:57.640Z",
+      "order": 1,
+      "isEnabled": true,
+      "editorColor": "#A5D6A7",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "key": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "name": "閲覧数(つむぎ)",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<ViewCountDisplayTsumugiA>>",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "814e41d7-da5d-416a-b93e-e28d7bed405b",
+          "key": "814e41d7-da5d-416a-b93e-e28d7bed405b",
+          "name": "閲覧数(ひまり)",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<ViewCountDisplayHimariA>>",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "1756365824013",
+          "key": "1756365824013",
+          "name": "高評価数(つむぎ)",
+          "createdAt": "2025-08-28T07:23:44.013Z",
+          "updatedAt": "2025-08-28T07:23:44.013Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<ViewCountDisplayTsumugiB>>",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "id": "621c5c99-6730-41c9-96ac-a3ef653a59a9",
+          "key": "621c5c99-6730-41c9-96ac-a3ef653a59a9",
+          "name": "高評価数(ひまり)",
+          "createdAt": "2025-08-28T07:23:44.013Z",
+          "updatedAt": "2025-08-28T07:23:44.013Z",
+          "order": 0,
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "default",
+              "messageContent": "",
+              "messageToast": "<<ViewCountDisplayHimariB>>",
+              "actionType": "toast",
+              "sound": "cute"
+            }
+          ],
+          "weight": 2
+        }
+      ],
+      "ruleType": "timers",
+      "intervalSeconds": 60,
+      "isBaseZero": true
+    },
+    "PromotionToastTsumugi": {
+      "id": "PromotionToastTsumugi",
+      "key": "PromotionToastTsumugi",
+      "name": "告知トースト",
+      "description": "チャンネル登録や高評価をトースト表示でお知らせ",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2025-12-06T08:59:28.564Z",
+      "order": 2,
+      "isEnabled": true,
+      "editorColor": "#EF9A9A",
+      "tags": [],
+      "accessLevel": "basic",
+      "scriptId": null,
+      "scriptParams": null,
+      "omikuji": [
+        {
+          "id": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "key": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "name": "チャンネル登録告知",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "wordParty": "",
+              "characterKey": "tsumugi",
+              "iconKey": "blushing",
+              "messageContent": "<<PromotionUpVoteTsugumi>>",
+              "actionType": "message",
+              "sound": "collect"
+            },
+            {
+              "delaySeconds": 4,
+              "wordParty": "",
+              "characterKey": "himari",
+              "iconKey": "thinking",
+              "messageContent": "<<PromotionUpVoteHimari>>",
+              "actionType": "message",
+              "sound": "congrats"
+            }
+          ],
+          "weight": 99
+        },
+        {
+          "id": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "key": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "name": "おみくじBOT告知(つむぎ)",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "characterKey": "tsumugi",
+              "iconKey": "singing",
+              "messageContent": "",
+              "messageToast": "この「おみくじBOT」、配信者っちにガチ使ってほしみ〜💘絶対盛り上がるし〜‼",
+              "actionType": "toast",
+              "sound": "bounce"
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "ruleType": "timers",
+      "intervalSeconds": 300,
+      "isBaseZero": false
+    }
+  },
+  "actionSets": {},
+  "placeholders": {
+    "GiftTsumugi": {
+      "id": "GiftTsumugi",
+      "key": "GiftTsumugi",
+      "name": "ギフト(つむぎ)",
+      "createdAt": "2025-08-27T09:48:36.227Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 1,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>っち、<<price>>ポイントのギフトまじありがと〜‼あーし達のこと、バチバチ応援よろ〜ん✨",
+        "<<user>>っち、<<price>>ポイントのギフト、ガチ感謝〜🥺💖一緒にエンジョイしよ〜ねん🎶",
+        "<<user>>っち、<<price>>ポイントありがとん💘あんたの応援、あーし達の元気の源って感じ〜☆",
+        "<<user>>っち、<<price>>ポイントもくれてマジ泣ける〜😭いつも応援してくれて神すぎ‼",
+        "<<user>>っち、<<price>>ポイントとかマジ嬉しすぎてテンアゲ〜🔥あーし達ももっと頑張っちゃうし〜‼",
+        "<<user>>っち、<<price>>ポイントもらっちゃって超アゲ〜💓これからもずっと一緒に楽しも〜ねん🌈",
+        "<<user>>っち、<<price>>ポイントありがと〜‼これからの配信もギャルパワー全開で盛り上げてくから〜💥"
+      ]
+    },
+    "GiftLowHimari": {
+      "id": "GiftLowHimari",
+      "key": "GiftLowHimari",
+      "name": "ギフトLow(ひまり)",
+      "createdAt": "2025-09-30T06:14:18.567Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 2,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "感謝感激雨あられ～!",
+        "世の中ゼニですね。",
+        "ヘブン状態!",
+        "ランランルー",
+        "おっぱいぷるんぷるん",
+        "フタエノキワミ、アッー!",
+        "ふーん、やるじゃん",
+        "びゃあ゛ぁ゛゛ぁうまひぃ゛ぃぃ゛ぃ゛",
+        "みwなwぎwっwてwきwたwww",
+        "この手に限る"
+      ]
+    },
+    "GiftHighHimari": {
+      "id": "GiftHighHimari",
+      "key": "GiftHighHimari",
+      "name": "ギフトMiddle(ひまり)",
+      "createdAt": "2025-09-30T06:14:42.327Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 3,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 3, "content": "<<user>>さんありがと!みんなも、<<price>>ポイント払えば無料でギフトできるからね!" },
+        "さらば諭吉ぃぃぃ",
+        "おそろしく速いギフト オレでなきゃ見逃しちゃうね",
+        "気持ち良かったですねえ。ほぼイキかけました。",
+        "まったく、<<price>>ポイントは最高だぜ!",
+        "親方、空から<<price>>ポイントが!",
+        "この<<price>>ギフト、頂き物なんです!",
+        "どう見ても<<price>>ポイントです。本当にありがとうございました",
+        "<<user>>から<<price>>ポイントを貰った時も、僕は、ビックマックを食べた。"
+      ]
+    },
+    "PromotionUpVoteTsugumi": {
+      "id": "PromotionUpVoteTsugumi",
+      "key": "PromotionUpVoteTsugumi",
+      "name": "告知トースト:高評価(つむぎ)",
+      "createdAt": "2025-10-01T03:40:43.197Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 4,
+      "isEnabled": true,
+      "editorColor": "#EF9A9A",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "チャンネル登録＆高評価、まだの子は今すぐポチって〜💘お願いねん♪",
+        "チャンネル登録と高評価、押してくれたらマジ感謝〜💅",
+        "まだの子〜‼チャンネル登録＆高評価、ぜひお願いしちゃって〜🎀",
+        "登録＆高評価、してくれたら超うれしみ〜🌈ギャルパワーで盛り上げよ〜✨",
+        "チャンネル登録と高評価、まだなら今がチャンスだし〜🔥お願いねん💖"
+      ]
+    },
+    "PromotionUpVoteHimari": {
+      "id": "PromotionUpVoteHimari",
+      "key": "PromotionUpVoteHimari",
+      "name": "告知トースト:高評価(ひまり)",
+      "createdAt": "2025-10-01T03:43:36.479Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 5,
+      "isEnabled": true,
+      "editorColor": "#EF9A9A",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 2, "content": "コメント・マイリス・いいねしてくださると嬉しいです" },
+        { "weight": 2, "content": "チャンネル登録と高評価、お願いします" },
+        "せっかくだから、俺はこのチャンネルを選ぶぜ！",
+        "も！もり！もりあ！盛り上がりが足りない！",
+        "まだチャンネル登録してない？さてはアンチだなオメー",
+        "いい？あなた達がこの配信で楽しんでる間にも、アフリカでは1分間に60秒が過ぎているのよ！"
+      ]
+    },
+    "FirstCounterSyokenTsumugiA": {
+      "id": "FirstCounterSyokenTsumugiA",
+      "key": "FirstCounterSyokenTsumugiA",
+      "name": "初見A(つむぎ)",
+      "createdAt": "2025-08-27T14:29:25.367Z",
+      "updatedAt": "2025-10-01T23:08:11.590Z",
+      "order": 6,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "はじめまして〜☆あーしは春日部つむぎっち💘一緒にバチバチ楽しい時間すごそ〜ねん♪",
+        "ようこそ〜☆あーしは春日部つむぎっち🌈今日はいっぱい楽しんでってくれたらマジ感謝〜‼",
+        "来てくれてありがとん♪あーしは春日部つむぎっち💅今日からあんたもあーし達の仲間だかんね〜✨",
+        "会えてうれしみ〜☆あーしは春日部つむぎっち🎀いっぱい遊んでくれたら超アゲ〜‼"
+      ]
+    },
+    "FirstCounterSyokenHimariA": {
+      "id": "FirstCounterSyokenHimariA",
+      "key": "FirstCounterSyokenHimariA",
+      "name": "初見A(ひまり)",
+      "createdAt": "2025-09-30T00:25:59.510Z",
+      "updatedAt": "2025-10-01T23:08:11.590Z",
+      "order": 7,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "私は冥鳴ひまり。18歳、死神です",
+        "私は冥鳴ひまり。<<user>>は初見、はっきりわかんだね",
+        "私は冥鳴ひまり。これだけははっきりと真実を伝えたかった",
+        "うぃーーす！どうもーひまりでーす",
+        "可愛い女の子かと思った？ 残念！ 冥鳴ひまりでした！",
+        "私は冥鳴ひまり。すいません。三色チーズ牛丼の特盛りに温玉付きをお願いします",
+        "私は冥鳴ひまり。初見さん、私の好きな言葉です。",
+        "私は冥鳴ひまり。当配信は誰でもウェルカム"
+      ]
+    },
+    "FirstCounterAgainTsumugiA": {
+      "id": "FirstCounterAgainTsumugiA",
+      "key": "FirstCounterAgainTsumugiA",
+      "name": "久しぶりA(つむぎ)",
+      "createdAt": "2025-08-27T14:30:15.661Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 8,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>っち！おっかえり〜☆ずっと待ってたんだから〜💘安心して楽しも〜ねん♪",
+        "<<user>>っち、久しぶりじゃ〜ん‼今日もバチバチ盛り上がってこ〜🔥",
+        "<<user>>っちが戻ってきてくれて、あーし超ハッピー🎀今日は何して遊ぶ〜？",
+        "<<user>>っち、久しぶりに会えてマジうれしみ〜💅最高の時間すごそ〜ねん✨",
+        "<<user>>っち、また会えてテンアゲ〜‼今日も楽しんじゃお〜🌈",
+        "<<user>>っち、帰ってきてくれて感激〜💖あーし達のこと忘れてなかったんだね〜♪",
+        "<<user>>っち、久々すぎて泣ける〜😭今日も一緒にエンジョイしよ〜ねん‼",
+        "<<user>>っち、また来てくれてマジ感謝〜💘あーし達の仲間に戻ってきてくれて嬉しすぎ‼",
+        "<<user>>っち、久しぶりの登場でテンション爆上げ〜🔥今日もいっぱい絡んでこ〜♪",
+        "<<user>>っち、また会えてうれしみMAX〜💅今日もギャルパワー全開でいくよ〜‼"
+      ]
+    },
+    "FirstCounterAgainHimariA": {
+      "id": "FirstCounterAgainHimariA",
+      "key": "FirstCounterAgainHimariA",
+      "name": "久しぶりA(ひまり)",
+      "createdAt": "2025-09-30T00:30:43.111Z",
+      "updatedAt": "2025-10-01T23:08:11.590Z",
+      "order": 9,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さんが戻ってきたので再走します",
+        "とんでもねぇ、待ってたんだ",
+        "マジックカード「死者蘇生」を発動！<<user>>を特殊召喚する！",
+        "<<user>>。いま、ふたたびの配信へ。",
+        "<<user>>!?破壊したはずでは...",
+        "<<user>>、来日"
+      ]
+    },
+    "FirstCounterFirstVisitTsumugiA": {
+      "id": "FirstCounterFirstVisitTsumugiA",
+      "key": "FirstCounterFirstVisitTsumugiA",
+      "name": "こんにちはA(つむぎ)",
+      "createdAt": "2025-08-27T14:30:51.900Z",
+      "updatedAt": "2025-10-01T23:08:11.589Z",
+      "order": 10,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>っち！おっかえり〜☆今日もあーしとバチバチ楽しも〜ねん💘",
+        "<<user>>っち！また来てくれてありがとん🎀今日も全力でエンジョイしちゃお〜‼",
+        "<<user>>っちが来るの待ってたし〜💅今日は何して遊ぶ〜？テンアゲでいこ〜🔥",
+        "<<user>>っち！また会えてマジうれしみ〜🌈今日も楽しいこといっぱい見つけよ〜ねん♪",
+        "<<user>>っち、おかえり〜✨今日も一緒にギャルパで盛り上がっちゃお〜‼",
+        "<<user>>っち、いつもありがとねん💖君が来るの楽しみにしてたんだよ〜♪",
+        "<<user>>っち、また来てくれて感激〜💘今日もギャルズタイム満喫しよ〜ねん‼",
+        "<<user>>っち、おかえりん🎀今日もテンションMAXで遊んじゃお〜🔥",
+        "<<user>>っち、また会えて超ハッピー💅今日も一緒に盛り盛りで楽しも〜ねん✨",
+        "<<user>>っち、来てくれてありがとん💖今日もギャルパワー全開でいくよ〜‼"
+      ]
+    },
+    "FirstCounterFirstVisitHimariA": {
+      "id": "FirstCounterFirstVisitHimariA",
+      "key": "FirstCounterFirstVisitHimariA",
+      "name": "こんにちはA(ひまり)",
+      "createdAt": "2025-09-30T00:43:14.499Z",
+      "updatedAt": "2025-10-11T06:48:50.492Z",
+      "order": 11,
+      "isEnabled": true,
+      "editorColor": "#E65100",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "リスナー諸君、乙であります！",
+        "<<user>>さん、にゃんぱすー",
+        "あじゃどう!",
+        "わはー",
+        "殺伐とした配信に<<user>>が!",
+        "あいさつができる人間は建設もできる！",
+        "今日も一日がんばるぞい！",
+        "ｷﾀ━━━━(ﾟ∀ﾟ)━━━━!!",
+        "あ、<<user>>たんインしたお！",
+        "テーマパークに来たみたいだぜ、テンション上がるなぁ～"
+      ]
+    },
+    "SyokenSagiTsumugiA": {
+      "id": "SyokenSagiTsumugiA",
+      "key": "SyokenSagiTsumugiA",
+      "name": "初見詐欺A(つむぎ)",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2025-10-01T23:08:11.596Z",
+      "order": 12,
+      "isEnabled": true,
+      "editorColor": "#3F51B5",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "また「初めて」って言ってる〜？まあまあ、何回でもウェルカムしちゃうし〜💘",
+        "初めて…だったっけ？まあいっか〜🎀今日も一緒に楽しも〜ねん♪",
+        "初見詐欺でもぜんぜんオッケーだよ〜💅だってコメントくれるの、マジうれしみ〜‼",
+        "また「初めて」なの〜？まあいいや🌈楽しい時間すごそ〜ねん✨",
+        "初見詐欺はバレバレだけど〜😏まあ許しちゃうし‼今日もテンアゲで楽しも〜🔥",
+        "初見詐欺でもコメントくれたの、ガチ感謝〜💖だからぜんぜんオッケーだよん♪"
+      ]
+    },
+    "SyokenSagiHimariA": {
+      "id": "SyokenSagiHimariA",
+      "key": "SyokenSagiHimariA",
+      "name": "初見詐欺A(ひまり)",
+      "createdAt": "2025-09-29T07:31:58.506Z",
+      "updatedAt": "2025-10-03T06:20:47.264Z",
+      "order": 13,
+      "isEnabled": true,
+      "editorColor": "#3F51B5",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 3, "content": "またですか？<<user>>。死んでくれません？" },
+        "ここまでご視聴ありがとうございました。<<user>>をBANします。",
+        "それはちょっとねぇ、世間は許してくrえゃすぇんよ",
+        "初見詐欺が...舐めてると潰すぞ",
+        "初見詐欺は偉くないので、予選敗退でーす",
+        "<<user>>、お前もう船降りろ",
+        "なんだろう、ウソつくのやめてもらっていいですか？",
+        "初見詐欺は配信来んなよ",
+        "<<user>>が初見である可能性が微粒子レベルで存在している・・・？",
+        "この<<user>>！違うだろー！違うだろ！",
+        "ハンドル回せば車が曲がる！恥を知れ！",
+        "おい、やめろ<<user>> この初見詐欺は早くも終了ですね",
+        "さあ、初見詐欺する子は、どんどんしまっちゃおうねぇ",
+        "<<user>>･･･少し･･･頭冷やそうか･･･？",
+        "お前それサバンナでも同じ事言えんの？",
+        "初見詐欺とかマジ勘弁ｗｗｗ",
+        "うるせぇ、エビフライぶつけんぞ",
+        "駄目だこいつ…早くなんとかしないと…",
+        "おまえのような初見がいるか！！",
+        "すっごーい！<<user>>さんは初見詐欺のフレンズなんだね！",
+        "再訪なのに初見と偽っても大丈夫。そう、iPhoneならね。",
+        "止めてくれ<<user>> その初見詐欺はオレに効く",
+        "とにかく拷問だ 拷問にかけろ！",
+        "人は愚かなものです。特にお前",
+        "初見を騙ろうだなんて!お前ら人間じゃねぇ!",
+        "お前は最後に殺すと約束したな。あれは嘘だ",
+        "お前がそう思うんなら初見なんだろう、お前ん中ではな",
+        "知るかバカ！そんなことより初見だ！",
+        "帰ってくれ<<user>>マン",
+        "<<user>>なんか産むんじゃなかった……",
+        "もうめんどうみきれよう。",
+        "あなたを詐欺罪と器物損壊罪で訴えます！理由はもちろんお分かりですね？あなたが皆をこんな初見詐欺で騙し、セーブデータを破壊したからです！",
+        "あれー？初見詐欺ごときが私にそんな口きいていいのかなー？死神ぞ？我、死神ぞ？"
+      ]
+    },
+    "ViewCountDisplayTsumugiA": {
+      "id": "ViewCountDisplayTsumugiA",
+      "key": "ViewCountDisplayTsumugiA",
+      "name": "閲覧数表示(つむぎ)",
+      "createdAt": "2025-10-01T02:21:52.905Z",
+      "updatedAt": "2025-10-01T23:08:11.591Z",
+      "order": 14,
+      "isEnabled": true,
+      "editorColor": "#A5D6A7",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "今<<viewer>>人が見てくれてる〜💘ありがとん♪みんな最高〜‼",
+        "<<viewer>>人も視聴中とかテンアゲすぎ〜🔥マジ感謝〜‼",
+        "<<viewer>>人が見てくれてて超うれしみ〜🎀ありがと〜‼",
+        "いま<<viewer>>人も見てくれてるよん💅ありがとんねん♪",
+        "<<viewer>>人が集まってくれて感激〜🌈ありがと〜‼"
+      ]
+    },
+    "ViewCountDisplayHimariA": {
+      "id": "ViewCountDisplayHimariA",
+      "key": "ViewCountDisplayHimariA",
+      "name": "閲覧数表示(ひまり)",
+      "createdAt": "2025-10-01T02:25:48.827Z",
+      "updatedAt": "2025-10-01T23:08:11.591Z",
+      "order": 15,
+      "isEnabled": true,
+      "editorColor": "#A5D6A7",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 3, "content": "<<viewer>>人が視聴中。チャンネル登録と高評価、お願いします。" },
+        "<<viewer>>人が視聴中。ご視聴ありがとうございます。",
+        "<<viewer>>人が視聴中。きさま!見ているなッ!",
+        "そんな視聴数(<<viewer>>人)で大丈夫か？一番いい視聴数を頼む。",
+        "<<viewer>>人が視聴中。ﾅｽﾞｪﾐﾃﾙﾝﾃﾞｨｽ!!",
+        "うわっ！前からリスナー(<<viewer>>人)が！！"
+      ]
+    },
+    "ViewCountDisplayTsumugiB": {
+      "id": "ViewCountDisplayTsumugiB",
+      "key": "ViewCountDisplayTsumugiB",
+      "name": "高評価数表示(つむぎ)",
+      "createdAt": "2025-10-01T02:35:26.387Z",
+      "updatedAt": "2025-10-01T23:08:11.591Z",
+      "order": 16,
+      "isEnabled": true,
+      "editorColor": "#A5D6A7",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "高評価<<upVote>>だよ〜💘まだの子は今すぐポチって〜‼",
+        "いま<<upVote>>高評価もらってる〜🎀ありがとん♪押すなら今しかないっしょ〜‼",
+        "高評価<<upVote>>とかマジ感謝〜💅まだの子はポチってこ〜🔥",
+        "高評価<<upVote>>いってるよん🌈押してくれたら超うれしみ〜‼",
+        "高評価<<upVote>>ありがと〜✨今すぐポチってくれたらマジ感激〜💖"
+      ]
+    },
+    "ViewCountDisplayHimariB": {
+      "id": "ViewCountDisplayHimariB",
+      "key": "ViewCountDisplayHimariB",
+      "name": "高評価数表示(ひまり)",
+      "createdAt": "2025-10-01T02:41:21.701Z",
+      "updatedAt": "2025-10-01T23:08:11.591Z",
+      "order": 17,
+      "isEnabled": true,
+      "editorColor": "#A5D6A7",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "ガバったので高評価<<upVote>>です。",
+        "高評価<<upVote>>、さすがにこれはドヤ顔です",
+        "高評価<<upVote>>、押してみよう…ポチッとな",
+        "高評価<<upVote>>、迷わず押せよ 押せばわかるさ",
+        "いいや!「限界」だッ!押すねッ!高評価<<upVote>>!",
+        "高評価<<upVote>>、押すなよ!押すなよ!絶対に押すなよ!",
+        { "weight": 3, "content": "高評価<<upVote>>、推しと高評価は押せる時に押せ" }
+      ]
+    },
+    "CheckNumberHimari": {
+      "id": "CheckNumberHimari",
+      "key": "CheckNumberHimari",
+      "name": "コメント数表示(ひまり)",
+      "createdAt": "2025-09-30T05:14:26.896Z",
+      "updatedAt": "2025-10-01T23:08:11.596Z",
+      "order": 18,
+      "isEnabled": true,
+      "editorColor": "#4CAF50",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "ひまりちゃんかわいい？",
+        "知らんけど。",
+        "チャンネル登録と高評価、お願いします。",
+        "パワー",
+        "(ニチャァ…)"
+      ]
+    },
+    "sketchTsumugiVOCALOID": {
+      "id": "sketchTsumugiVOCALOID",
+      "key": "sketchTsumugiVOCALOID",
+      "name": "コント:つむぎ、ボカロ曲",
+      "createdAt": "2025-10-01T05:01:30.313Z",
+      "updatedAt": "2025-10-02T01:21:22.328Z",
+      "order": 19,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 3, "content": "しねばいいのに" },
+        "みっくみくにしてあげる",
+        "酔いどれ知らず",
+        "ロミオとシンデレラ",
+        "強風オールバック",
+        "いーあるふぁんくらぶ",
+        { "weight": 3, "content": "命に嫌われている" },
+        "アスノヨゾラ哨戒班",
+        "からくりピエロ",
+        "歌に形はないけれど",
+        "好きな惣菜発表ドラゴン",
+        "宇宙刑事ギャバソ",
+        "Hot knows...",
+        "ココロジョジョル"
+      ]
+    },
+    "StreamCountTriggerTsumugi": {
+      "id": "StreamCountTriggerTsumugi",
+      "key": "StreamCountTriggerTsumugi",
+      "name": "配信内コメント数チェック(つむぎ)",
+      "createdAt": "2025-10-01T00:30:57.768Z",
+      "updatedAt": "2025-10-01T23:08:11.592Z",
+      "order": 20,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "この配信の<<lc>>コメ目は、<<user>>っちだよ〜ん💘ナイス絡みありがとん♪",
+        "<<lc>>回目のコメント、キメてくれたのは<<user>>っち〜‼マジ感謝〜💅",
+        "<<user>>っちが<<lc>>コメ目とか、テンアゲすぎ〜🔥あーし達の神サポって感じ〜✨",
+        "この配信の<<lc>>コメ目、バッチリ決めたのは<<user>>っち🎀いつもありがと〜‼",
+        "<<lc>>回目のコメントは<<user>>っち💖今日もギャルパワー全開で盛り上げてくれて感激〜🌈"
+      ]
+    },
+    "UserCountTriggerTsumugi": {
+      "id": "UserCountTriggerTsumugi",
+      "key": "UserCountTriggerTsumugi",
+      "name": "個別コメント数チェック(つむぎ)",
+      "createdAt": "2025-10-01T00:25:28.480Z",
+      "updatedAt": "2025-10-01T23:08:11.592Z",
+      "order": 21,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>っちのコメント、ついに<<tc>>回いっちゃったし〜‼マジありがとん💘",
+        "<<user>>っち、コメント<<tc>>回とかヤバすぎ〜🔥いつも絡んでくれて感謝しかない〜‼",
+        "<<user>>っちのコメント、もう<<tc>>回だよん🎀あーし達の神サポって感じ〜💅",
+        "<<user>>っち、<<tc>>回もコメントしてくれて超うれしみ〜🌈これからもいっぱい絡も〜ねん♪",
+        "<<user>>っち、コメント<<tc>>回とかテンアゲすぎ〜✨いつもありがと〜‼"
+      ]
+    },
+    "CountTriggerHimari": {
+      "id": "CountTriggerHimari",
+      "key": "CountTriggerHimari",
+      "name": "チェックの合いの手(ひまり)",
+      "createdAt": "2025-10-01T00:29:17.991Z",
+      "updatedAt": "2025-10-01T23:08:11.592Z",
+      "order": 22,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 5, "content": "すっごーい！" },
+        { "weight": 3, "content": "やりますねぇ!" },
+        { "weight": 3, "content": "やったぜ。" },
+        "あじゃどう！",
+        "税理士一発合格、早稲田卒、コメ<<tc>>、都内<<lc>>階タワマン住みですか？",
+        "実に面白い",
+        { "weight": 2, "content": "ふーん、やるじゃん" },
+        "ふーん、えっちじゃん",
+        "<<user>>ゥゥ!!何やってんだお前ェ!!",
+        "ブラボー！",
+        "話は聞かせてもらった 人類は滅亡する!!",
+        "なんだこれはたまげたなぁ"
+      ]
+    },
+    "UserCountTriggerHimari": {
+      "id": "UserCountTriggerHimari",
+      "key": "UserCountTriggerHimari",
+      "name": "個別コメント数チェック(ひまり)",
+      "createdAt": "2025-10-01T06:41:22.616Z",
+      "updatedAt": "2025-10-01T23:08:11.592Z",
+      "order": 23,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "こりゃあ『<<tc>>コメント』でよいですね！",
+        "<<tc>>コメ！？うせやろ",
+        "素晴らしい！！最高の<<tc>>回だとは思わんかね！？",
+        "祝福しろ <<user>>にはそれが必要だ",
+        "Congratulation! Congratulation! おめでとう……！",
+        "祝　っ　て　や　る"
+      ]
+    },
+    "StreamCountTriggerHimari": {
+      "id": "StreamCountTriggerHimari",
+      "key": "StreamCountTriggerHimari",
+      "name": "配信内コメント数チェック(ひまり)",
+      "createdAt": "2025-10-01T06:37:02.657Z",
+      "updatedAt": "2025-10-01T23:08:11.592Z",
+      "order": 24,
+      "isEnabled": true,
+      "editorColor": "#9E9E9E",
+      "tags": [],
+      "accessLevel": "basic",
+      "values": [
+        "<<lc>>回踏んだのか、俺以外のヤツが…",
+        "<<lc>>回だ？貴様この野郎",
+        "<<lc>>回――　なんと聞こえのいい言葉か――！！",
+        "白って<<lc>>色あんねん",
+        "<<user>>の<<lc>>回気持ちよすぎだろ！"
+      ]
+    }
+  },
+  "characters": {
+    "tsumugi": {
+      "id": "tsumugi",
+      "key": "tsumugi",
+      "name": "春日部つむぎ",
+      "description": "今日もあーしと一緒に楽しもうね！",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2025-09-29T07:23:10.263Z",
+      "order": 1,
+      "isEnabled": true,
+      "editorColor": "#FF9800",
+      "tags": ["touhokuZunko", "voicevox", "Tsumugi"],
+      "accessLevel": "basic",
+      "version": "0.0.2",
+      "author": "Pintocuru",
+      "url": "https://seiga.nicovideo.jp/seiga/im11470559",
+      "displayName": "春日部つむぎ",
+      "frameId": "voicevoxTsumugi",
+      "displayOption": { "isIconDisplay": true, "isOneCommePost": true, "isVoice": true },
+      "color": { "nameColor": "#FFB74D", "textColor": "#FFF3E0", "backgroundColor": "#F57C00" },
+      "image": {
+        "default": "tsumugi/default.webp",
+        "happy": "tsumugi/happy.webp",
+        "excited": "tsumugi/excited.webp",
+        "laughing": "tsumugi/laughing.webp",
+        "blushing": "tsumugi/blushing.webp",
+        "surprised": "tsumugi/surprised.webp",
+        "sad": "tsumugi/sad.webp",
+        "angry": "tsumugi/angry.webp",
+        "thinking": "tsumugi/thinking.webp",
+        "wink": "tsumugi/wink.webp",
+        "singing": "tsumugi/singing.webp",
+        "sleepy": "tsumugi/sleepy.webp"
+      }
+    },
+    "himari": {
+      "id": "himari",
+      "key": "himari",
+      "name": "冥鳴ひまり",
+      "description": "私は冥鳴ひまり。これだけははっきりと真実を伝えたかった",
+      "createdAt": "2025-08-28T01:37:05.867Z",
+      "updatedAt": "2025-09-29T07:24:21.136Z",
+      "order": 2,
+      "isEnabled": true,
+      "editorColor": "#4A148C",
+      "tags": ["touhokuZunko", "voicevox", "Tsumugi"],
+      "accessLevel": "basic",
+      "version": "0.0.2",
+      "author": "Pintocuru",
+      "url": "https://seiga.nicovideo.jp/watch/im11601628",
+      "displayName": "冥鳴ひまり",
+      "frameId": "voicevoxHimari",
+      "displayOption": { "isIconDisplay": true, "isOneCommePost": true, "isVoice": true },
+      "color": { "nameColor": "#AB47BC", "textColor": "#F3E5F5", "backgroundColor": "#6A1B9A" },
+      "image": {
+        "default": "himari/default.webp",
+        "happy": "himari/happy.webp",
+        "excited": "himari/excited.webp",
+        "laughing": "himari/laughing.webp",
+        "blushing": "himari/blushing.webp",
+        "surprised": "himari/surprised.webp",
+        "sad": "himari/sad.webp",
+        "angry": "himari/angry.webp",
+        "thinking": "himari/thinking.webp",
+        "wink": "himari/wink.webp",
+        "singing": "himari/singing.webp",
+        "sleepy": "himari/sleepy.webp"
+      }
+    }
+  },
+  "scriptSettings": {
+    "BomberSpin": { "isParty": true, "rankingLimit": 10, "enableCount": 5 },
+    "GouseiSuika": { "isParty": true, "rankingLimit": 10, "enableCount": 5 },
+    "DwarfBomb": { "isParty": true, "rankingLimit": 10, "enableCount": 5 },
+    "MultiplyBonanza": { "enableCount": 5, "rankingLimit": 10, "isParty": true }
+  },
+  "displaySettings": {
+    "licenseKeyHash": "5d41402abc4b2a76b9719d911017c592",
+    "base": {
+      "displaySize": "md",
+      "fontFamily": "default",
+      "bubbleMotionEnter": "rubberBand",
+      "bubbleMotionLeave": "none",
+      "bubbleTextAnimate": true,
+      "bubbleTextSpeed": 50,
+      "showToasts": true,
+      "showToastsOnRight": true,
+      "showToastsCharacter": true,
+      "showCharacterThumbnail": true,
+      "showCharacterFrame": false,
+      "showCharacterPersistent": true,
+      "bundleCharacters": false,
+      "daisyUiTheme": "lemonade"
+    },
+    "developer": {
+      "startup": { "component": "omikujiBot", "scriptKey": null },
+      "visibility": {
+        "comments": "basic",
+        "timers": "basic",
+        "actionSets": "basic",
+        "placeholders": "basic",
+        "characters": "basic",
+        "characterVisible": "basic",
+        "wordPartyLoading": "experimental",
+        "licenseVisible": "basic",
+        "gameScriptSettings": "pro",
+        "gameScripts": ["BomberSpin", "GouseiSuika", "DwarfBomb", "MultiplyBonanza"],
+        "wordPartySettings": "experimental",
+        "jsonMergeSettings": "basic"
+      }
+    }
+  },
+  "wordPartySettings": []
+}

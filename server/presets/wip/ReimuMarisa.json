@@ -1,0 +1,1984 @@
+{
+  "meta": {
+    "id": "ReimuMarisa-ver2026.03.19-2.9.0-beta5",
+    "name": "ゆっくり霊夢&魔理沙  ReimuMarisa",
+    "description": "ゆっくり霊夢と魔理沙がリスナーを歓迎してくれるジェネレーター",
+    "version": "ver2026.03.19-2.9.0-beta5",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "2.9.0-beta5",
+    "dataVersion": 2.20090002005,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": [
+      "ゆっくり",
+      "ゆっくり霊夢",
+      "ゆっくり魔理沙",
+      "初見判定",
+      "初見詐欺",
+      "ギフト",
+      "コメント数表示",
+      "コメントチェック",
+      "閲覧数チェック",
+      "巫女さんのおみくじ",
+      "フラワー占い",
+      "じゃんけん",
+      "閲覧数チェック",
+      "告知"
+    ],
+    "license": "利用規約に従う",
+    "url": "https://pintocuru.booth.pm/items/5471598",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main/2025-Q4/ReimuMarisa/ReimuMarisa.gif"
+  },
+  "jsonMerge": [
+    {
+      "id": "1760583218383",
+      "key": "1760583218383",
+      "name": "おみくじ",
+      "description": "",
+      "createdAt": "2025-10-16T02:53:38.383Z",
+      "updatedAt": "2025-10-16T02:53:38.383Z",
+      "order": 0,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+      "accessLevel": "basic",
+      "sourceFile": "2025-Q4/MaidenOmikuji.json",
+      "keySuffix": "",
+      "remaps": [
+        { "fromCharacterKey": "omiken", "toCharacterKey": "reimu", "fromIconKey": "", "toIconKey": "" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "marisa", "fromIconKey": "", "toIconKey": "" }
+      ]
+    },
+    {
+      "id": "1760593081006",
+      "key": "1760593081006",
+      "name": "フラワー占い",
+      "description": "",
+      "createdAt": "2025-10-16T05:38:01.006Z",
+      "updatedAt": "2025-10-16T05:38:01.006Z",
+      "order": 0,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+      "accessLevel": "basic",
+      "sourceFile": "2025-Q4/FlowerFortune.json",
+      "keySuffix": "",
+      "remaps": [{ "fromCharacterKey": "omiken", "toCharacterKey": "marisa", "fromIconKey": "", "toIconKey": "" }]
+    },
+    {
+      "id": "1760544069848",
+      "key": "1760544069848",
+      "name": "じゃんけん",
+      "description": "",
+      "createdAt": "2025-10-15T16:01:09.848Z",
+      "updatedAt": "2025-10-15T16:01:09.848Z",
+      "order": 0,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+      "accessLevel": "basic",
+      "sourceFile": "2025-Q4/HondaJanken.json",
+      "keySuffix": "",
+      "remaps": [
+        { "fromCharacterKey": "omiken", "toCharacterKey": "reimu", "fromIconKey": "default", "toIconKey": "singing" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "marisa", "fromIconKey": "default", "toIconKey": "angry" },
+        { "fromCharacterKey": "omiken", "toCharacterKey": "reimu", "fromIconKey": "happy", "toIconKey": "wink" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "marisa", "fromIconKey": "happy", "toIconKey": "happy" },
+        { "fromCharacterKey": "omiken", "toCharacterKey": "reimu", "fromIconKey": "sad", "toIconKey": "happy" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "marisa", "fromIconKey": "sad", "toIconKey": "sad" }
+      ]
+    }
+  ],
+  "comments": {
+    "FirstSagiReimu": {
+      "id": "FirstSagiReimu",
+      "key": "FirstSagiReimu",
+      "name": "初見詐欺:Reimu",
+      "description": "初めてでもないのに「初見」という奴らへの正義の鉄槌(「初見さん」なら大丈夫)",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-17T13:11:12.900Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "初見詐欺"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "key": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "name": "初見詐欺:霊夢",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "FirstSyoken" },
+            {
+              "delaySeconds": 1.5,
+              "actionType": "actionSet",
+              "actionSetKeys": [
+                { "weight": 4, "content": "FirstSagiReimuAngry" },
+                { "weight": 8, "content": "FirstSagiReimuSleepy" },
+                "FirstSagiReimuFake"
+              ]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 13,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "2f464ccd-1a37-46ac-816d-c80284fd3f92",
+          "key": "6db1d5d2-00c5-4808-83af-a662c1131df1",
+          "name": "初見詐欺:魔理沙",
+          "description": "",
+          "createdAt": "2026-01-17T10:35:20.895Z",
+          "updatedAt": "2026-01-17T10:35:20.895Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "FirstSyoken" },
+            { "delaySeconds": 1.5, "actionType": "actionSet", "actionSetKeys": ["FirstSagiMarisaSurprised"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 7,
+          "isPriority": false,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 100 },
+            "comment": []
+          }
+        },
+        {
+          "id": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+          "key": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+          "name": "ホントの初見(1回)",
+          "description": "",
+          "createdAt": "2026-01-04T00:27:35.920Z",
+          "updatedAt": "2026-01-04T00:27:35.920Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "special",
+          "postActions": [],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "continue",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["syoken"],
+            "count": { "comparison": "equal", "unit": "tc", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767486455920",
+          "key": "1767486455920",
+          "name": "ホントの初見(2-5回)",
+          "description": "",
+          "createdAt": "2026-01-04T00:27:35.920Z",
+          "updatedAt": "2026-01-04T00:27:35.920Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "FirstSyoken" },
+            {
+              "delaySeconds": 1.5,
+              "actionType": "actionSet",
+              "actionSetKeys": ["FirstSyokenReimuHappy", { "weight": 2, "content": "FirstSyokenMarisaExcited" }]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "upperBound", "unit": "tc", "value": 5 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": {
+        "conditions": ["comment"],
+        "userName": [],
+        "access": [],
+        "gift": [],
+        "comment": ["初見(?!さん)", "所見", "はじめまして"]
+      },
+      "limits": {
+        "cooldownSeconds": 5,
+        "cooldownMessage": "コメントが被って「初見詐欺」ができなかったよ。またコメントしてね…って詐欺はダメに決まってるでしょ!!",
+        "isRepeatAllowed": 1,
+        "repeatMessage": "初見詐欺は連投するものではないわ。"
+      }
+    },
+    "CheckNumberReimu": {
+      "id": "CheckNumberReimu",
+      "key": "CheckNumberReimu",
+      "name": "コメント数表示:Reimu",
+      "description": "コメント数は数えているわ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-17T13:17:07.881Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "コメント数表示"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "72f0b6a8-e5ab-4295-ae25-0eb60e844ff3",
+          "key": "72f0b6a8-e5ab-4295-ae25-0eb60e844ff3",
+          "name": "コメント数表示:Reimu",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "default",
+              "sound": "transition",
+              "message": { "bubble": "<<user>>さんのコメント数は [<<tc>>] だよ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 6,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "9ea2e940-1e08-4848-bd02-38d13e3e067d",
+          "key": "9ea2e940-1e08-4848-bd02-38d13e3e067d",
+          "name": "コメント数表示:魔理沙",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "default",
+              "sound": "transition",
+              "message": { "bubble": "<<user>>さんのコメント数は [<<tc>>] だよ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 3,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "key": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "name": "コメント数表示:魔理沙 (おふざけ)",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "marisa",
+              "iconKey": "wink",
+              "sound": "reveal_full",
+              "message": { "bubble": "<<user>>さんのコメント数は…教えてあげないよん!(ジャン!)", "isToast": true }
+            },
+            {
+              "delaySeconds": 4,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "angry",
+              "sound": "explosion",
+              "message": { "bubble": "ふざけないで魔理沙!<<user>>さんは [<<tc>>] よ。", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "lowerBound", "unit": "tc", "value": 100 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": ["comment"], "userName": [], "access": [], "gift": [], "comment": ["^コメント$"] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "GiftReimu": {
+      "id": "GiftReimu",
+      "key": "GiftReimu",
+      "name": "ギフト:Reimu",
+      "description": "ギフトを貰ったときの感謝コメント",
+      "createdAt": "2025-08-11T15:34:29.297Z",
+      "updatedAt": "2026-01-17T13:21:44.766Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "ギフト"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "key": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "name": "ギフト(happy):霊夢",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "sound", "sound": "cash" },
+            { "delaySeconds": 0.5, "actionType": "actionSet", "actionSetKeys": ["GiftReimuHappy"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": ["gift"], "userName": [], "access": [], "gift": ["all"], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "FirstSyokenReimu": {
+      "id": "FirstSyokenReimu",
+      "key": "FirstSyokenReimu",
+      "name": "初見判定ちゃん:Reimu",
+      "description": "初めてコメントをした方への挨拶",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-17T13:06:20.907Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "初見判定"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "key": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "name": "初見",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "actionSet",
+              "actionSetKeys": [{ "weight": 2, "content": "FirstSyokenReimuHappy" }, "FirstSyokenMarisaExcited"]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["syoken"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767509750837",
+          "key": "1767509750837",
+          "name": "久しぶり",
+          "description": "",
+          "createdAt": "2026-01-04T06:55:50.837Z",
+          "updatedAt": "2026-01-04T06:55:50.837Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "actionSet",
+              "actionSetKeys": [{ "weight": 2, "content": "FirstComebackReimuSinging" }, "FirstComebackMarisaHappy"]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["again"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767509789237",
+          "key": "1767509789237",
+          "name": "こんにちは",
+          "description": "",
+          "createdAt": "2026-01-04T06:56:29.237Z",
+          "updatedAt": "2026-01-04T06:56:29.237Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "actionSet",
+              "actionSetKeys": [{ "weight": 2, "content": "FirstVisitReimuLaughing" }, "FirstComebackMarisaHappy"]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["firstVisit"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": [], "userName": [], "access": [], "gift": [], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "CountStreamReimu": {
+      "id": "CountStreamReimu",
+      "key": "CountStreamReimu",
+      "name": "コメントチェック:Reimu",
+      "description": "配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-17T13:19:32.018Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "コメントチェック"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "key": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "name": "配信枠コメント50回",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "actionSet",
+              "actionSetKeys": [{ "weight": 2, "content": "CountStreamReimu" }, "CountStreamMarisa"]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "loop", "unit": "lc", "value": 50 },
+            "comment": []
+          }
+        },
+        {
+          "id": "e4cecb10-ee69-4693-95c0-39c7635e45c2",
+          "key": "e4cecb10-ee69-4693-95c0-39c7635e45c2",
+          "name": "個人コメント200回",
+          "description": "",
+          "createdAt": "2026-01-04T07:32:37.448Z",
+          "updatedAt": "2026-01-04T07:32:37.448Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["CountUserMarisa"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "loop", "unit": "tc", "value": 200 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767511957448",
+          "key": "1767511957448",
+          "name": "個人コメント100回",
+          "description": "",
+          "createdAt": "2026-01-04T07:32:37.448Z",
+          "updatedAt": "2026-01-04T07:32:37.448Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["CountUserReimu"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "loop", "unit": "tc", "value": 100 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": [], "userName": [], "access": [], "gift": [], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    }
+  },
+  "timers": {
+    "ViewCountDisplayReimu": {
+      "id": "ViewCountDisplayReimu",
+      "key": "ViewCountDisplayReimu",
+      "name": "閲覧数表示(1min)",
+      "description": "1分ごとにさりげなく視聴数を教えてくれます",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-19T16:43:00.045Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "閲覧数チェック"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "key": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "name": "閲覧数:Reimu",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "default",
+              "sound": "cute",
+              "message": { "bubble": "<<viewer>>人が視聴中だよ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 3,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "2043aa1c-22bf-4127-bfd2-0f6b7baab97f",
+          "key": "2043aa1c-22bf-4127-bfd2-0f6b7baab97f",
+          "name": "閲覧数:魔理沙",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "marisa",
+              "iconKey": "default",
+              "sound": "cute",
+              "message": { "bubble": "<<viewer>>人が視聴中だぜ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 2,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "09344253-0890-47c8-9df1-18426f32481f",
+          "key": "09344253-0890-47c8-9df1-18426f32481f",
+          "name": "高評価数:Reimu",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "default",
+              "sound": "cute",
+              "message": { "bubble": "高評価は<<upVote>>だよ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 3,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "a8dd6c06-d05b-44ba-a67b-728937b79eb0",
+          "key": "a8dd6c06-d05b-44ba-a67b-728937b79eb0",
+          "name": "高評価数:魔理沙",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "marisa",
+              "iconKey": "default",
+              "sound": "cute",
+              "message": { "bubble": "高評価は<<upVote>>だぜ。チャンネル登録と高評価を忘れずにな！", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 2,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "timers",
+      "mode": "interval",
+      "intervalSeconds": 60,
+      "isBaseZero": true
+    },
+    "PromotionToastReimu": {
+      "id": "PromotionToastReimu",
+      "key": "PromotionToastReimu",
+      "name": "告知トースト",
+      "description": "チャンネル登録や高評価をトースト表示でお知らせ",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-17T13:30:03.435Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "告知"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "key": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "name": "チャンネル登録告知:Reimu",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "reimu",
+              "iconKey": "happy",
+              "sound": "news",
+              "message": { "bubble": "<<PromotionToastsReimu>>", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 69,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "37ef45c1-fd83-40e1-8596-57a4f08b210c",
+          "key": "37ef45c1-fd83-40e1-8596-57a4f08b210c",
+          "name": "チャンネル登録告知:Marisa",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "marisa",
+              "iconKey": "wink",
+              "sound": "news",
+              "message": { "bubble": "<<PromotionToastsMarisa>>", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 30,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "key": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "name": "おみくじBOT告知",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "marisa",
+              "iconKey": "singing",
+              "sound": "nya",
+              "message": { "bubble": "このおみくじBOT、配信者さんに使って欲しいんだぜ…", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "timers",
+      "mode": "interval",
+      "intervalSeconds": 300,
+      "isBaseZero": false
+    }
+  },
+  "metas": {},
+  "actionSets": {
+    "FirstSagiReimuAngry": {
+      "id": "1767539439046-od3bas",
+      "key": "FirstSagiReimuAngry",
+      "name": "初見詐欺(Angry):Reimu",
+      "description": "初見って書いていても、私達がカウントしてるから騙せないわよ。",
+      "createdAt": "2026-01-04T15:10:39.046Z",
+      "updatedAt": "2026-01-17T13:34:30.817Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見詐欺", "Angry"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "angry",
+          "sound": "fail",
+          "message": { "bubble": "<<FirstSagiReimuAngry>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiReimuSleepy": {
+      "id": "1767539481151-kvg5to",
+      "key": "FirstSagiReimuSleepy",
+      "name": "初見詐欺(sleepy):Reimu",
+      "description": "はじめましてね。ようこそようこそ。お帰りはあちらよ。",
+      "createdAt": "2026-01-04T15:11:21.152Z",
+      "updatedAt": "2026-01-17T13:34:34.493Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "sleepy",
+          "sound": "negative",
+          "message": { "bubble": "<<FirstSagiReimuSleepy>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiMarisaSurprised": {
+      "id": "1767539536508-gcvcfg",
+      "key": "FirstSagiMarisaSurprised",
+      "name": "初見詐欺(surprised):Marisa",
+      "description": "これじゃあ「初見詐欺コンテスト」も開けるぜ。",
+      "createdAt": "2026-01-04T15:12:16.508Z",
+      "updatedAt": "2026-01-17T13:34:37.641Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "surprised",
+          "sound": "bounce",
+          "message": { "bubble": "<<FirstSagiReimuSurprise>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiReimuFake": {
+      "id": "1767539560050-xw7xfz",
+      "key": "FirstSagiReimuFake",
+      "name": "ああ初見だと思ったら騙された高校校歌:Reimu",
+      "description": "可愛い巫女をひどい目に合わせたのね!",
+      "createdAt": "2026-01-04T15:12:40.050Z",
+      "updatedAt": "2026-01-17T13:34:41.239Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        { "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["FirstSyokenReimuHappy"] },
+        {
+          "delaySeconds": 3.5,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "angry",
+          "sound": "fail",
+          "message": { "bubble": "だましたわね<<user>>さん。可愛い巫女をひどい目に合わせたのね!", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "GiftReimuHappy": {
+      "id": "1767540348473-d4fev8",
+      "key": "GiftReimuHappy",
+      "name": "ギフト(happy):Reimu",
+      "description": "お賽銭、確かに受け取ったわ。神様もきっと微笑んでるわ。",
+      "createdAt": "2026-01-04T15:25:48.473Z",
+      "updatedAt": "2026-01-17T13:34:43.794Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ギフト"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "happy",
+          "sound": "carnival",
+          "message": { "bubble": "<<GiftReimuHappy>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSyokenReimuHappy": {
+      "id": "1767539629815-molbgp",
+      "key": "FirstSyokenReimuHappy",
+      "name": "初見(happy):霊夢",
+      "description": "ようこそ！一緒に楽しんでくれると嬉しいわ。",
+      "createdAt": "2026-01-04T15:13:49.815Z",
+      "updatedAt": "2026-01-17T13:34:47.124Z",
+      "order": 6,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "happy",
+          "sound": "baseball",
+          "message": { "bubble": "<<FirstSyokenReimu>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSyokenMarisaExcited": {
+      "id": "mkicmbvzkcgj3",
+      "key": "FirstSyokenMarisaExcited",
+      "name": "初見(excited):魔理沙",
+      "description": "コメントナイスだぜ！歓迎するぜ！",
+      "createdAt": "2026-01-17T12:56:34.339Z",
+      "updatedAt": "2026-01-17T13:34:51.951Z",
+      "order": 7,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "excited",
+          "sound": "baseball",
+          "message": { "bubble": "<<FirstSyokenReimu>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstComebackReimuSinging": {
+      "id": "1767540169384-b2waaw",
+      "key": "FirstComebackReimuSinging",
+      "name": "久しぶり(singing):霊夢",
+      "description": "ご縁が続いていることに感謝するわ。",
+      "createdAt": "2026-01-04T15:22:49.384Z",
+      "updatedAt": "2026-01-17T13:34:54.846Z",
+      "order": 8,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "singing",
+          "sound": "congrats",
+          "message": { "bubble": "<<FirstComebackReimuSinging>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstComebackMarisaHappy": {
+      "id": "mkicmbvz89ajs",
+      "key": "FirstComebackMarisaHappy",
+      "name": "久しぶり(happy):魔理沙",
+      "description": "久しぶりすぎて忘れかけてたぜ…",
+      "createdAt": "2026-01-17T12:43:03.254Z",
+      "updatedAt": "2026-01-17T13:34:57.008Z",
+      "order": 9,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "happy",
+          "sound": "congrats",
+          "message": { "bubble": "<<FirstComebackMarisaHappy>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstVisitReimuLaughing": {
+      "id": "1767540201946-kvrx6s",
+      "key": "FirstVisitReimuLaughing",
+      "name": "挨拶(laughing):霊夢",
+      "description": "毎日の訪れに心からお礼をするわ。",
+      "createdAt": "2026-01-04T15:23:21.946Z",
+      "updatedAt": "2026-01-17T13:34:59.496Z",
+      "order": 10,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "laughing",
+          "sound": "collect",
+          "message": { "bubble": "<<FirstVisitReimuLaughing>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstVisitMarisaSinging": {
+      "id": "mkicmbvzees9d",
+      "key": "FirstVisitMarisaSinging",
+      "name": "挨拶(singing):魔理沙",
+      "description": "いつもコメントしてくれてるから、もう配信仲間だぜ！",
+      "createdAt": "2026-01-17T12:45:47.633Z",
+      "updatedAt": "2026-01-17T13:35:01.926Z",
+      "order": 11,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "singing",
+          "sound": "collect",
+          "message": { "bubble": "<<FirstVisitMarisaSinging>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountStreamReimu": {
+      "id": "1767540543495-x0of51",
+      "key": "CountStreamReimu",
+      "name": "配信枠コメント50回:Reimu",
+      "description": "この配信のコメントは…",
+      "createdAt": "2026-01-04T15:29:03.495Z",
+      "updatedAt": "2026-01-17T13:35:06.248Z",
+      "order": 12,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "happy",
+          "sound": "baseball",
+          "message": { "bubble": "この配信の<<lc>>回目のコメントは、<<user>>さんだよ。", "isToast": true }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountStreamMarisa": {
+      "id": "mkicmbvz2m2s5",
+      "key": "CountStreamMarisa",
+      "name": "配信枠コメント50回:Marisa",
+      "description": "この配信のコメントは…",
+      "createdAt": "2026-01-17T12:49:44.887Z",
+      "updatedAt": "2026-01-17T13:35:09.037Z",
+      "order": 13,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "excited",
+          "sound": "baseball",
+          "message": { "bubble": "この配信の<<lc>>回目のコメントは、<<user>>さんだぜ。", "isToast": true }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountUserReimu": {
+      "id": "1767540577897-8ne654",
+      "key": "CountUserReimu",
+      "name": "個人コメント100回:Reimu",
+      "description": "たくさんのコメント、ありがとう！",
+      "createdAt": "2026-01-04T15:29:37.897Z",
+      "updatedAt": "2026-01-17T13:35:13.064Z",
+      "order": 14,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "reimu",
+          "iconKey": "blushing",
+          "sound": "baseball",
+          "message": {
+            "bubble": "<<user>>さんのコメントが、<<tc>>回になったわ。たくさんのコメント、ありがとう！",
+            "isToast": true
+          }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountUserMarisa": {
+      "id": "mkicmbvzqpaxx",
+      "key": "CountUserMarisa",
+      "name": "個人コメント200回:Marisa",
+      "description": "たくさんのコメント、嬉しいぜ！",
+      "createdAt": "2026-01-17T12:50:05.818Z",
+      "updatedAt": "2026-01-17T13:35:15.473Z",
+      "order": 15,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "marisa",
+          "iconKey": "wink",
+          "sound": "baseball",
+          "message": {
+            "bubble": "<<user>>さんのコメントが、<<tc>>回になったぜ。たくさんのコメント、嬉しいぜ！",
+            "isToast": true
+          }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    }
+  },
+  "placeholders": {
+    "FirstSagiReimuAngry": {
+      "id": "FirstSagiReimuAngry",
+      "key": "FirstSagiReimuAngry",
+      "name": "初見詐欺(Angry):霊夢",
+      "description": "初見じゃないのに初見って言うのやめてもらえる？",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-17T13:35:44.315Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見詐欺", "Angry"],
+      "accessLevel": "basic",
+      "values": [
+        { "weight": 9, "content": "<<user>>さん…あなた初見じゃないでしょ。" },
+        "<<user>>さん、初見って書いていても、私達がカウントしてるから騙せないわよ。",
+        "<<user>>さん。初見じゃないのに初見って言うのやめてもらえる？",
+        "<<user>>さん、あなた本当に初見なのかしら？胸に手を当てて考え直すことね。",
+        "<<user>>さんは、初見じゃない。それだけの話よ。認めなさい。",
+        "<<user>>さん、こちらは記録してるの。嘘はすぐバレるって分からないのかしら？",
+        "<<user>>さん、初見詐欺はやめなさい。見苦しいわ。",
+        "<<user>>さん、初見と言い張るなら、それ相応の理由を説明してくれる？",
+        "<<user>>さん…嘘を重ねるより、正直に謝るほうが賢いわ。",
+        "<<user>>さん、あなた自身のために、ここでやめておきなさい。"
+      ]
+    },
+    "FirstSagiReimuSleepy": {
+      "id": "FirstSagiReimuSleepy",
+      "key": "FirstSagiReimuSleepy",
+      "name": "初見詐欺(sleepy):霊夢",
+      "description": "それ、何度目の「初見」かしらね？",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-17T13:36:06.580Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見詐欺", "sleepy"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さん、初めまし…あなた初見ではないわね?",
+        "<<user>>さん、あなた<<tc>>回もコメントしてるのよ。かまってちゃんなのね。",
+        "はいはい、<<user>>さん。はじめましてね。ようこそようこそ。お帰りはあちらよ。",
+        "はいはい、<<user>>さん。初見ごっこはもういいでしょ？でも来てくれるのは嬉しいわ。",
+        "<<user>>さん、あなたの「初見です」ってネタ、もう定番になってるわ。",
+        "<<user>>さん、初見じゃないのに初見って言うの、もうお約束ね。",
+        "<<user>>さん、それ、何度目の「初見」かしらね？",
+        "初見の<<user>>さん、ようこそ。あなたのコメント、もう<<tc>>回よ。",
+        "はいはい、<<user>>さん。「初見」って言いたいだけでしょ？"
+      ]
+    },
+    "FirstSagiReimuSurprise": {
+      "id": "FirstSagiReimuSurprise",
+      "key": "FirstSagiReimuSurprise",
+      "name": "初見詐欺(surprised):魔理沙",
+      "description": "はじめまして！実は私も初見なんだぜ！",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-17T13:36:17.465Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見詐欺", "surprised"],
+      "accessLevel": "basic",
+      "values": [
+        "おい!<<user>>さん初見ちゃうやろ!<<tc>>回もコメントくれてるぜ!?",
+        "<<user>>さん、はじめまして！実は私も初見なんだぜ！",
+        "<<user>>さん初見だったのか！てっきり常連だと思ってたぜ…",
+        "初見さんいらっしゃい！…って、もう<<tc>>回目の初見だぜ。ギネス狙ってんだぜ？",
+        "おーっと！初見って言ったな! でも私のカウントではもう<<tc>>回目だぜ。どっちが正しいんだぜ？",
+        "いや〜、<<user>>さん。初見って言うのがクセになってるな？次回も待ってるぜ。",
+        "おいおい、<<user>>さん。これじゃあ「初見詐欺コンテスト」も開けるぜ。",
+        "おっと!? <<user>>さん、初見アピールしてるけど、もうあなたはこの配信のオリジナルメンバーだぜ。",
+        "<<user>>さん、私が出るってことはもう100回以上コメントしてるんだぜ。えーと、<<tc>>回のコメントだぜ。"
+      ]
+    },
+    "GiftReimuHappy": {
+      "id": "GiftReimu",
+      "key": "GiftReimuHappy",
+      "name": "ギフト(Happy):霊夢",
+      "description": "お賽銭ありがとう。あなたの願いが叶いますように。",
+      "createdAt": "2025-08-27T09:48:36.227Z",
+      "updatedAt": "2026-01-17T13:36:43.760Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ギフト", "Happy"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さん、お賽銭ありがとう。あなたの願いが叶いますように。",
+        "ありがたく頂戴したわ、<<user>>さん。ご加護がありますように。",
+        "<<user>>さんからのお賽銭、確かに受け取ったわ。神様もきっと微笑んでるわ。",
+        "お賽銭をくださったのね！<<user>>さんの心遣いに感謝するわ。",
+        "<<user>>さん、尊いお志をありがとう。あなたの道が清らかでありますように。",
+        "お賽銭を賜り、心よりお礼申し上げるわ。あなたの願い事、神様に届けるわ。",
+        "<<user>>さんからのお賽銭、ありがたく受け取ったわ。日々が安らぎに満ちますように。",
+        "尊いお賽銭をありがとう、<<user>>さん。神社も私も、あなたを応援しているわ。",
+        "<<user>>さんのお賽銭、確かにお預かりしたわ。ご縁に感謝ね。",
+        "お賽銭ありがとう、<<user>>さん。これからも神様と共に見守るわ。"
+      ]
+    },
+    "FirstSyokenReimu": {
+      "id": "FirstSyokenReimu",
+      "key": "FirstSyokenReimu",
+      "name": "初見(happy):霊夢",
+      "description": "初めまして!ゆっくりしていってね。",
+      "createdAt": "2025-08-27T14:29:25.367Z",
+      "updatedAt": "2026-01-17T13:37:19.962Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定", "happy"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さん、初めまして!ゆっくりしていってね。",
+        "初見の<<user>>さん、コメントありがとう！とっても嬉しいわ。",
+        "<<user>>さん、初めまして！何か気になることがあれば遠慮なく聞いてね。",
+        "初見の<<user>>さん、ようこそ！一緒に楽しんでくれると嬉しいわ。",
+        "初見の<<user>>さん、来てくれて感謝するわ。仲良くしてね。",
+        "初見さん大歓迎！<<user>>さん、来てくれてありがとう。",
+        "<<user>>さん、初めて来てくれて嬉しいわ。これからもよろしくね。",
+        "初めて来てくれたのね、<<user>>さん。歓迎するわ。"
+      ]
+    },
+    "FirstSyokenMarisaeExcited": {
+      "id": "FirstSyokenMarisa",
+      "key": "FirstSyokenMarisaeExcited",
+      "name": "初見(excited):魔理沙",
+      "description": "初見ありがとだぜ！一緒に盛り上げていこうぜ。",
+      "createdAt": "2025-11-27T01:37:09.289Z",
+      "updatedAt": "2026-01-17T13:37:32.994Z",
+      "order": 6,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定", "excited"],
+      "accessLevel": "basic",
+      "values": [
+        "ようこそだぜ、<<user>>さん!コメントに感謝だぜ!",
+        "おっ、<<user>>さんが初めてのコメントだぜ!ようこそだぜ。",
+        "<<user>>さん、初見ありがとだぜ！一緒に盛り上げていこうぜ。",
+        "おー！初見の<<user>>さん、コメントナイスだぜ！歓迎するぜ！",
+        "おっと！初見の<<user>>さん登場だぜ！拍手〜！👏"
+      ]
+    },
+    "FirstComebackReimuSinging": {
+      "id": "FirstComebackReimu",
+      "key": "FirstComebackReimuSinging",
+      "name": "久しぶり(singing):霊夢",
+      "description": "再び会えるのもご縁の力だと思うわ。",
+      "createdAt": "2025-08-27T14:30:15.661Z",
+      "updatedAt": "2026-01-17T13:39:17.596Z",
+      "order": 7,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定", "singing"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さん、久しぶり!また会えたね。",
+        "<<user>>さんが久々に来たよ。挨拶しなきゃ!",
+        "<<user>>さん、来てくれてありがとう。ご縁が続いていることに感謝するわ。",
+        "<<user>>さん、また来てくれたのね。久しぶりにお話できて嬉しいわ。",
+        "<<user>>さん、久々に来てくれて心から感謝するわ。神様もきっと喜んでいるはずよ。",
+        "久しぶりね、<<user>>さん。再び会えたことを嬉しく思うわ。",
+        "お久しぶりね、<<user>>さん。再び会えるのもご縁の力だと思うわ。",
+        "あら、<<user>>さん。久しぶりね。元気そうで安心したわ。"
+      ]
+    },
+    "FirstComebackMarisaHappy": {
+      "id": "FirstComebackMarisa",
+      "key": "FirstComebackMarisaHappy",
+      "name": "久しぶり(happy):魔理沙",
+      "description": "会いたかったと配信者は嬉し涙だぜ。",
+      "createdAt": "2025-11-27T01:37:33.626Z",
+      "updatedAt": "2026-01-17T13:39:04.698Z",
+      "order": 8,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定", "happy"],
+      "accessLevel": "basic",
+      "values": [
+        "おっ、<<user>>さんだぜ。久しぶり!ゆっくりしていってね!",
+        "<<user>>さん! また来てくれたんだぜ、会いたかったと配信者は嬉し涙だぜ。",
+        "<<user>>さん！久しぶりすぎて忘れかけてたぜ…ウソだぜ、ちゃんと覚えてるぜ！",
+        "久しぶりにコメントくれたな、<<user>>さん！待ってたぜ、ほんとに！",
+        "<<user>>さん、また来てくれたんだな！久しぶりに会えて嬉しいぜ～"
+      ]
+    },
+    "FirstVisitReimuLaughing": {
+      "id": "FirstVisitReimu",
+      "key": "FirstVisitReimuLaughing",
+      "name": "挨拶(laughing):霊夢",
+      "description": "毎日来てくれるから、もう家族のように思えるわ。",
+      "createdAt": "2025-08-27T14:30:51.900Z",
+      "updatedAt": "2026-01-17T13:39:25.294Z",
+      "order": 9,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "初見判定", "laughing"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>さん、こんにちは!ゆっくりしていってね。",
+        "また来てくださったのね、<<user>>さん。常にご縁を感じているわ。",
+        "<<user>>さん、毎日来てくれるから、もう家族のように思えるわ。ようこそ。",
+        "今日も来てくれて感謝するわ、<<user>>さん。あなたの日々が穏やかでありますように。",
+        "<<user>>さん、また来てくれたのね。毎日の訪れに心からお礼をするわ。",
+        "毎日顔を見せてくれる<<user>>さん、本当にありがたいわ。神様も喜んでいるはずよ。",
+        "<<user>>さん、こんにちは。今日も来てくれて安心するわ。ゆっくりしていってね。",
+        "また来てくれたのね、<<user>>さん。毎日のご縁に感謝するわ。",
+        "<<user>>さん、毎日来てくれるから、ここがあなたの居場所になっているわね。",
+        "今日も来てくれてありがとう、<<user>>さん。心を込めて歓迎するわ。"
+      ]
+    },
+    "FirstVisitMarisaSinging": {
+      "id": "FirstVisitMarisa",
+      "key": "FirstVisitMarisaSinging",
+      "name": "挨拶(singing):魔理沙",
+      "description": "userさんがいると安心するぜ。",
+      "createdAt": "2025-11-27T01:38:33.789Z",
+      "updatedAt": "2026-01-17T13:38:47.047Z",
+      "order": 10,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "初見判定", "singing"],
+      "accessLevel": "basic",
+      "values": [
+        "おっ、<<user>>さんだ。これで<<tc>>回目のコメントだぜ",
+        "いつもコメントありがとう！<<user>>さんがいると安心するぜ。これで<<tc>>回目だぜ。",
+        "ヤッホー、<<user>>さん。これで<<tc>>回目って…もう皆勤賞だぜ！",
+        "よっ！<<user>>さん！いつもコメントしてくれてるから、もう配信仲間だぜ！",
+        "<<user>>さん、また来てくれたな。これで<<tc>>回目、愛を感じるぜ。"
+      ]
+    },
+    "PromotionToastsReimu": {
+      "id": "PromotionToastsReimu",
+      "key": "PromotionToastsReimu",
+      "name": "告知用トースト:霊夢",
+      "description": "チャンネル登録は、0円でできるお賽銭よ。",
+      "createdAt": "2025-08-26T07:00:06.947Z",
+      "updatedAt": "2026-01-17T13:39:51.678Z",
+      "order": 11,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "告知"],
+      "accessLevel": "basic",
+      "values": [
+        "チャンネル登録と高評価をすると、配信主がとても喜ぶわ。",
+        "忘れていないかしら？チャンネル登録と高評価は、できるときにすると良きご縁になるわ。",
+        "チャンネル登録は、0円でできるお賽銭よ。神様のご加護がきっとあるわ。",
+        "高評価を押していただけると、他の方のおすすめにも出てくるらしいの。ご縁が広がるわね。",
+        "配信主の次の配信予定が気になる方は、概要欄をご覧になってね。きっと役立つわ。",
+        "コメントは配信主の力になるわ。遠慮なくコメントしてね。初見詐欺以外で…",
+        "チャット欄が静かだと、少し寂しくなるわね。何か話しかけてほしいわ。",
+        "配信主はTwitterで積極的に活動中!フォローして頂けると主の感激の涙で川ができるそうよ。"
+      ]
+    },
+    "PromotionToastsMarisa": {
+      "id": "PromotionToastsMarisa",
+      "key": "PromotionToastsMarisa",
+      "name": "告知用トースト:魔理沙",
+      "description": "チャンネル登録と高評価、ついでに通知ONしてくれよな！",
+      "createdAt": "2025-11-27T04:05:32.863Z",
+      "updatedAt": "2026-01-17T13:41:10.952Z",
+      "order": 12,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "告知"],
+      "accessLevel": "basic",
+      "values": [
+        "チャンネル登録と高評価、ついでに通知ONしてくれよな！私からのお願いだぜ。",
+        "推しは推せるときに推せ、だぜ。チャンネル登録と高評価は今すぐな！",
+        "配信主の過去配信は、アーカイブで見られるぜ。",
+        "配信主はショート動画を積極的に作成してるぜ。見に来てくれよな！",
+        "discordで活動中!主は配信中はいつも入っているぜ。友達になって欲しいんだぜ"
+      ]
+    },
+    "HondaJankenName": {
+      "id": "HondaJankenName",
+      "key": "HondaJankenName",
+      "name": "じゃんけん:名前",
+      "description": "マリサ キリサメ",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-17T13:40:17.669Z",
+      "order": 13,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#2196F3",
+      "tags": ["ゆっくり", "ゆっくり魔理沙", "じゃんけん"],
+      "accessLevel": "basic",
+      "values": ["マリサ キリサメ"]
+    },
+    "HondaJankenOre": {
+      "id": "HondaJankenOre",
+      "key": "HondaJankenOre",
+      "name": "じゃんけん:名前(一人称)",
+      "description": "私(霊夢と魔理沙で共用です)",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-17T13:44:10.961Z",
+      "order": 14,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#2196F3",
+      "tags": ["ゆっくり", "ゆっくり霊夢", "ゆっくり魔理沙", "じゃんけん"],
+      "accessLevel": "basic",
+      "values": ["私"]
+    }
+  },
+  "characters": {
+    "reimu": {
+      "id": "reimu",
+      "key": "reimu",
+      "name": "ゆっくり霊夢",
+      "description": "優しい振る舞いで人気者のゆっくり霊夢。じゃんけんはとても強い。",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2025-10-29T06:30:28.827Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["ゆっくり", "ゆっくり霊夢"],
+      "accessLevel": "basic",
+      "version": "0.0.1",
+      "author": "Pintocuru",
+      "url": "https://nagipon-sozai.studio.site/",
+      "displayName": "ゆっくり霊夢",
+      "image": {
+        "default": ["reimu/default.webp", "reimu/body_1.webp"],
+        "happy": ["reimu/happy.webp", "reimu/body_1.webp"],
+        "excited": ["reimu/excited.webp", "reimu/body_1.webp"],
+        "laughing": ["reimu/laughing.webp", "reimu/body_1.webp"],
+        "blushing": ["reimu/blushing.webp", "reimu/body_1.webp"],
+        "surprised": ["reimu/surprised.webp", "reimu/body_1.webp"],
+        "sad": ["reimu/sad.webp", "reimu/body_1.webp"],
+        "angry": ["reimu/angry.webp", "reimu/body_1.webp"],
+        "thinking": ["reimu/thinking.webp", "reimu/body_2.webp"],
+        "wink": ["reimu/wink.webp", "reimu/body_1.webp"],
+        "singing": ["reimu/singing.webp", "reimu/body_1.webp"],
+        "sleepy": ["reimu/sleepy.webp", "reimu/body_1.webp"]
+      },
+      "color": {
+        "isTheme": false,
+        "daisyUiTheme": "dark",
+        "backFrom": "primary",
+        "backTo": "secondary",
+        "nameColor": "#FFC107",
+        "textColor": "#ECEFF1",
+        "backgroundColor": "#FF4081",
+        "customClasses": "px-4 py-4 rounded-xl"
+      },
+      "displayOption": {
+        "mode": "comment",
+        "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAGtElEQVR4AXyVa1BU5xnHf+ecXfYGLLvAoiKwXHRBJKgIeImYBM2o0ZnENrWZaZzepv3WTj62n0rSfmmnmU6+dPol+qVN04w17WiMqYlVMRXHMAooghdgYVkuy2Xvu2fPpe+CpDqdyTvnOee9PO/zf57/87zvkc0Xesw1yb3wK9Psfsc0ut829Rd7TC0/fmp9Te+bvobQN8S+vJgH3jFlnrQ5Pc1x6Sr6748T+uUuTu9N0ZPqY1FPoZkaGUlHVSCrmGRkgwzayrwp+qaYMxUD0wL3s/N8kZygLzdL+i8/4WuAUo+HU799D6QIzo/Pczya4q2OBpIbQ1zSbvBu0TAftOn8MRDlN1Uhfl3QzxW9l3DlOIvNiyzUh0jvzOHZmqXzQBWdvzvJ1d1HVgFMCaJFCuEHI5jzBtmFCKE7w9xZinKpbSvZbx3FXd9A2jSxOWxsLPayzl/HUGOAj6wO/iZ0p4dGiX32Kc7BUazjj8h8cpHOEvsqgFFgYfqVAAWn/kEmHOS2APqwyMZCSwsFCY2FyDyuUi9z8RRLSZWUqqFms5gCMO9ctqGB85tquZoTTi7HyN4bIf3JZ2j2oicAao7Q++fQhKHR5WVuVVez88AhlkQEWk7HqljJzM1QamYpzKWQcglkRULL5jB0g3xzWJxEdm7jusuJJltxSDksLtsqACIC6YcvsoTKeHiZfUePEQxO4nK6hAGd2FIMNaOSE8ZMJCRJpE5ITESkCpA8QF5UWWaqqxXNYSHiqyAcnV0FsFqt7OvupuDlbg69fhzFkHA7nSSiMdIiZC2TEUDaCiWYeVOr4vV6cTqcrM6tLhTHTO5k4xRubyXi9a0CiJ0oNgsbD3WQikXZXO+nRHjvLS5GEl5LRn6z8DyvLkkrBiVhVRZdBYkykZ9NDXWYuoZhGFzAjllRBh3t+R2r3siiW+ouIxZdwlvspmvPbnZ3ttHYHKC6upIN631s3RJgS9Nmmrc00hQI4LLbycaTOO021pWXf+1M7XPb0UJxEJQJMkHXdO713iQ4MYm/slooymQSaUFRlAZRIYVOO0X2AjxFLior1rOxciMedzEKsLSwyMjwKFeu9oqYLFgkC4aeY8nuZn37DuG2UNJFFfW/f5a+69fpv3WLgf473L8/wujDRyykEkw8niASnhPrN0QRhBkYEQYvXyGTTKEoBUKsKAUFKx7rIulx2cIXp07j3713FUAWHFdPZZiPzHFTAHx5rZfLFy4yMTXFw4HbeN1uihwuSks8qPNRJm4PMjF8n9BkEMUiYRP5k0QuZmbCpBMJBu4NEEzOw597kU0RWF9iiqYtPoqzGoIvNCPHrjdeo1TwfvPvZ8hqWVq6u/B6S1eSuHP/PtwiT3cHB8lEZrELrhWRcZfdsVIASRHhS24Xykd9AkAUyM3EJNbaopUrYuHeKLW11QTatxLsv4khOE7E49Tv7aD5yEt0nnyNvXV+AsKJXGYRm6GLQ6Xgmlvk2OHDlPrKsQtGthQ6UQMysiRJHHTXkx0NU15XQ5caJRAMId/oZ7MR57u/eJ09b3wbzSbha6mncrMfY2iEPa0yb719kpZyH1W3BtgxFqSpqRGXSH5l+3bUA/v4w+A1AQBsdVbgmLWTtBbg3lSPu7mG+Mws3SfepO3wCQI7WpAnp5GFEbIq1ufb8B88wf5tB1lX5qOk1IHsdPOvD88Sj8WoqqnFO+9jf7YGWdgXj4TVcBCaWuBuRR36jue5PDLGuc8HOPPeP+n763m0nITs8kJa4mFkWaw94Ozpy9yNp/ncWcglReH23WEyahZVlrBN59hVXL0GAPlDIZV5iKRVLp25wOJ0nLHHM4wPjdN//hpf/fs/zA1f59HFszz68i5jw1PcfzRFylmAVZzaZYcVVTdJi2ulK2gTDkvCKP8DcOkyP5j08OqYgyMPLPyUTfxIquekkFZrOXHHY0qqR9AiX1HoVTja1MmPlQDHZj0cnSzhZK6O+fAsR2bdtKseFFG2eQQ5/8qLqFfWZRSqNDs+Qxx9yUGFuFN8e56j9tUOaiYXYTlJRegBG8IhFjurUDZvoEZ34s+58FNIz7oumiUPdklhrclrnbWv/AR5Zdxej/6zQyw6TEbjUSZvZ4mWNaD6N1DT2sL0mx1Eat0okiSokKiwusRVIfN0e3b09Mo2P/R8h1QygbN/mLarYzj/dAX5gxvYPj6HdG+Ixh2tFL37ffSWqqd3PtP/P4C4+DcPfq8RtecVEnMLLHx6BffMJHI8hlXkyWmx4kmm4XwvxmgQq9WG9POXGWr3krSIU/uMefgvAAAA//9A073QAAAABklEQVQDAMvTDSr29D6bAAAAAElFTkSuQmCC",
+        "frameId": "OmikenReimu",
+        "rpgVoice": "rpg_voice_a5"
+      }
+    },
+    "marisa": {
+      "id": "marisa",
+      "key": "marisa",
+      "name": "ゆっくり魔理沙",
+      "description": "花とキノコが好きな、ゆっくり魔理沙。じゃんけんはちょっと弱い。",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2025-08-29T06:49:19.720Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["ゆっくり", "ゆっくり魔理沙"],
+      "accessLevel": "basic",
+      "version": "0.0.1",
+      "author": "Pintocuru",
+      "url": "https://nagipon-sozai.studio.site/",
+      "displayName": "ゆっくり魔理沙",
+      "image": {
+        "default": ["marisa/default.webp"],
+        "happy": ["marisa/happy.webp"],
+        "excited": ["marisa/excited.webp"],
+        "laughing": ["marisa/laughing.webp"],
+        "blushing": ["marisa/blushing.webp"],
+        "surprised": ["marisa/surprised.webp"],
+        "sad": ["marisa/sad.webp"],
+        "angry": ["marisa/angry.webp"],
+        "thinking": ["marisa/thinking.webp"],
+        "wink": ["marisa/wink.webp"],
+        "singing": ["marisa/singing.webp"],
+        "sleepy": ["marisa/sleepy.webp"]
+      },
+      "color": {
+        "isTheme": false,
+        "daisyUiTheme": "dark",
+        "backFrom": "primary",
+        "backTo": "secondary",
+        "nameColor": "#FFE082",
+        "textColor": "#333333",
+        "backgroundColor": "#FF8F00",
+        "customClasses": "px-4 py-4 rounded-xl"
+      },
+      "displayOption": {
+        "mode": "comment",
+        "imageBase64": "data:image/png;base64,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",
+        "frameId": "OmikenMarisa",
+        "rpgVoice": "rpg_voice_a5"
+      }
+    }
+  },
+  "components": {
+    "conditions": [
+      { "slot": "primary", "kind": "bubble" },
+      { "slot": "secondary", "kind": "toast" }
+    ],
+    "enableSecondary": true,
+    "specialSet": null,
+    "commonStyle": {
+      "fontFamily": "default",
+      "defaultColor": {
+        "isTheme": true,
+        "daisyUiTheme": "dark",
+        "backFrom": "primary",
+        "backTo": "secondary",
+        "nameColor": "#212121",
+        "textColor": "#212121",
+        "backgroundColor": "#FAFAFA"
+      },
+      "defaultVoice": { "mode": "voice", "imageBase64": "", "frameId": "", "rpgVoice": "rpg_voice_a5" }
+    },
+    "settings": {
+      "bubble": {
+        "showCharacters": { "center": [], "slot1": ["reimu"], "slot2": ["marisa"], "slot3": [], "slot4": [] },
+        "characterSize": 48,
+        "bubbleMotionEnter": "slideUp",
+        "bubbleTextAnimate": false,
+        "bubbleTextSpeed": 50
+      },
+      "toast": { "showToastsOnRight": true, "showToastsCharacter": false, "showThumbnail": [] }
+    }
+  },
+  "featureUsage": {
+    "usage": {
+      "comments": "basic",
+      "timers": "basic",
+      "metas": "basic",
+      "actionSets": "basic",
+      "placeholders": "basic",
+      "characters": "basic"
+    },
+    "components": ["bubble", "toast"],
+    "gameScripts": [],
+    "developer": { "licenseVisible": "basic", "jsonMergeSettings": "basic", "itemSlotEnabled": "basic" }
+  },
+  "settings": {
+    "locale": "ja",
+    "commentType": "OneComme",
+    "licenseKeyHash": "5d41402abc4b2a76b9719d911017c592",
+    "daisyUiTheme": "cmyk",
+    "initialCategory": "comments",
+    "soundEnabled": true,
+    "ignoreUserPattern": "__INFO__|__ERROR__"
+  }
+}

@@ -1,0 +1,2062 @@
+{
+  "meta": {
+    "id": "EveryoneZunda-ver2026.03.19-2.9.0-beta5",
+    "name": "みんなのずんだもん  EveryoneZunda",
+    "description": "ずんだもんがリスナーを歓迎してくれるジェネレーター",
+    "version": "ver2026.03.19-2.9.0-beta5",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "2.9.0-beta5",
+    "dataVersion": 2.20090002005,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": [
+      "ずんだもん",
+      "VOICEVOX",
+      "（ず・ω・きょ）",
+      "初見判定",
+      "初見詐欺",
+      "ギフト",
+      "コメント数表示",
+      "コメントチェック",
+      "閲覧数チェック",
+      "漆黒のおみくじ",
+      "じゃんけん",
+      "閲覧数チェック",
+      "告知"
+    ],
+    "license": "利用規約に従う",
+    "url": "https://pintocuru.booth.pm/items/6053855",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main/2025-Q4/EveryoneZunda/EveryoneZunda.gif"
+  },
+  "jsonMerge": [
+    {
+      "id": "1760544069848",
+      "key": "1760544069848",
+      "name": "じゃんけん",
+      "description": "",
+      "createdAt": "2025-10-15T16:01:09.848Z",
+      "updatedAt": "2025-10-15T16:01:09.848Z",
+      "order": 0,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "tags": [],
+      "accessLevel": "basic",
+      "sourceFile": "2025-Q4/HondaJanken.json",
+      "keySuffix": "",
+      "remaps": [
+        { "fromCharacterKey": "omiken", "toCharacterKey": "zunda", "fromIconKey": "default", "toIconKey": "excited" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "zunda", "fromIconKey": "default", "toIconKey": "excited" },
+        { "fromCharacterKey": "omiken", "toCharacterKey": "zunda", "fromIconKey": "happy", "toIconKey": "singing" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "zunda", "fromIconKey": "happy", "toIconKey": "singing" },
+        { "fromCharacterKey": "omiken", "toCharacterKey": "zunda", "fromIconKey": "sad", "toIconKey": "sad" },
+        { "fromCharacterKey": "omiken2", "toCharacterKey": "zunda", "fromIconKey": "sad", "toIconKey": "sad" }
+      ]
+    }
+  ],
+  "comments": {
+    "OmikujiZunda": {
+      "id": "OmikujiZunda",
+      "key": "OmikujiZunda",
+      "name": "ずんだもんのおみくじ",
+      "description": "みんなの運勢はすごくいいのだ！ずん子もそう言ってるのだ！",
+      "createdAt": "2025-08-16T09:51:49.473Z",
+      "updatedAt": "2026-01-18T11:34:00.824Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#10B981",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "0f1a8e3a-142d-48f7-811e-2f8cb6e40132",
+          "key": "a1",
+          "name": "ずんだもんのおみくじ:大吉",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji01" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "happy",
+              "sound": "baseball",
+              "message": { "bubble": "<<user>>の運勢は【大吉】<<zundaOmikuji01>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 15,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "686552ba-a6ac-401a-ab33-699b6d9d5746",
+          "key": "a2",
+          "name": "ずんだもんのおみくじ:吉",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji02" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "excited",
+              "sound": "twinkle",
+              "message": { "bubble": "<<user>>の運勢は【吉】<<zundaOmikuji02>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 20,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "e676cb92-af5e-4b1c-9a33-51bc02fb36db",
+          "key": "a3",
+          "name": "ずんだもんのおみくじ:中吉",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji03" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "wink",
+              "sound": "congrats",
+              "message": { "bubble": "<<user>>の運勢は【中吉】<<zundaOmikuji03>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 20,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "4c1306d2-0e49-4935-bf08-291762c32e78",
+          "key": "a4",
+          "name": "ずんだもんのおみくじ:小吉",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji04" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "wink",
+              "sound": "jingle",
+              "message": { "bubble": "<<user>>の運勢は【小吉】<<zundaOmikuji04>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 15,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "58110d4a-dd98-423b-9666-34a536a2784d",
+          "key": "a5",
+          "name": "ずんだもんのおみくじ:末吉",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji05" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "laughing",
+              "sound": "bounce",
+              "message": { "bubble": "<<user>>の運勢は【末吉】<<zundaOmikuji05>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 15,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "5a087835-31d6-4485-a179-2f1d1b5aa367",
+          "key": "a6",
+          "name": "ずんだもんのおみくじ:凶",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji06" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "sad",
+              "sound": "fail",
+              "message": { "bubble": "<<user>>の運勢は【凶】<<zundaOmikuji06>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 10,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "ce0ca2e5-5b3a-46a7-a238-e507b61da9da",
+          "key": "a7",
+          "name": "ずんだもんのおみくじ:残念賞",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "MaidenOmikujiLottery" },
+            { "delaySeconds": 1, "actionType": "wordParty", "wordParty": "MaidenOmikuji07" },
+            {
+              "delaySeconds": 2,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "sleepy",
+              "sound": "negative",
+              "message": { "bubble": "<<user>>の運勢は【残念賞】<<zundaOmikuji07>>", "isToast": false }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 5,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": {
+        "conditions": ["comment"],
+        "userName": [],
+        "access": [],
+        "gift": [],
+        "comment": ["^おみくじ", "^omikuji", "^omikuzi", "^fortune", "🥠"]
+      },
+      "limits": { "cooldownSeconds": 3, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "FirstSagiZunda": {
+      "id": "FirstSagiZunda",
+      "key": "FirstSagiZunda",
+      "name": "初見詐欺:Zunda",
+      "description": "初めてでもないのに「初めまして」?僕にはさっぱりわからないのだ…",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T00:27:37.566Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "key": "b3c8e1aa-aaaf-4330-b1e-6f4d3cfa73cb",
+          "name": "初見詐欺",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "wordParty", "wordParty": "FirstSyoken" },
+            {
+              "delaySeconds": 1.5,
+              "actionType": "actionSet",
+              "actionSetKeys": [
+                { "weight": 4, "content": "FirstSagiZundaThinking" },
+                { "weight": 4, "content": "FirstSagiZundaSurprised" },
+                { "weight": 4, "content": "FirstSagiZundaSinging" },
+                "FirstSagiZundaFake"
+              ]
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+          "key": "bbd7a17a-b8b1-4284-a0ae-a572a52e0bd6",
+          "name": "ホントの初見(1回)",
+          "description": "",
+          "createdAt": "2026-01-04T00:27:35.920Z",
+          "updatedAt": "2026-01-04T00:27:35.920Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "special",
+          "postActions": [],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "continue",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["syoken"],
+            "count": { "comparison": "equal", "unit": "tc", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767486455920",
+          "key": "1767486455920",
+          "name": "ホントの初見(2-5回)",
+          "description": "",
+          "createdAt": "2026-01-04T00:27:35.920Z",
+          "updatedAt": "2026-01-04T00:27:35.920Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["FirstSyokenZundaHappy"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "upperBound", "unit": "tc", "value": 5 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": {
+        "conditions": ["comment"],
+        "userName": [],
+        "access": [],
+        "gift": [],
+        "comment": ["初見(?!さん)", "所見", "はじめまして"]
+      },
+      "limits": { "cooldownSeconds": 3, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "CheckNumberZunda": {
+      "id": "CheckNumberZunda",
+      "key": "CheckNumberZunda",
+      "name": "コメント数表示:Zunda",
+      "description": "ちゃんとあなたのコメント、数えてるのよ♪",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T09:31:23.379Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "コメント数表示"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "key": "4d17c161-f7ce-48a1-a819-863431a8b73c",
+          "name": "コメント数表示:Zunda",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "excited",
+              "sound": "transition",
+              "message": { "bubble": "<<user>>は [<<tc>>] 回コメントしてるのだ!", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": ["comment"], "userName": [], "access": [], "gift": [], "comment": ["^コメント$"] },
+      "limits": {
+        "cooldownSeconds": 0,
+        "cooldownMessage": null,
+        "isRepeatAllowed": 1,
+        "repeatMessage": "オマエ、そんなに何度もコメント数を確認してどうするのだ!"
+      }
+    },
+    "GiftZunda": {
+      "id": "GiftZunda",
+      "key": "GiftZunda",
+      "name": "ギフト:Zunda",
+      "description": "ギフトを貰ったときの感謝コメント",
+      "createdAt": "2025-08-11T15:34:29.297Z",
+      "updatedAt": "2026-01-18T09:36:51.974Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "key": "7688204f-b7de-4516-bc4d-a7cfb379dfc3",
+          "name": "ギフト(1-999円):Zunda",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "sound", "sound": "cash" },
+            { "delaySeconds": 0.5, "actionType": "actionSet", "actionSetKeys": ["GiftZunda"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["gift"],
+            "userName": [],
+            "access": [],
+            "gift": ["green", "lightBlue", "blue", "special"],
+            "syoken": [],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "f8999132-93b3-4d57-b838-34ed006f12e4",
+          "key": "f8999132-93b3-4d57-b838-34ed006f12e4",
+          "name": "ギフト(1000-1999円):Zunda",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "sound", "sound": "cash" },
+            { "delaySeconds": 0.5, "actionType": "actionSet", "actionSetKeys": ["GiftMiddleZunda"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["gift"],
+            "userName": [],
+            "access": [],
+            "gift": ["yellow"],
+            "syoken": [],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "9079e567-ec51-4e86-80e8-6cc28a2992e0",
+          "key": "9079e567-ec51-4e86-80e8-6cc28a2992e0",
+          "name": "ギフト(2000円-):Zunda",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.297Z",
+          "updatedAt": "2025-08-11T15:34:29.297Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "sound", "sound": "cash" },
+            { "delaySeconds": 0.5, "actionType": "actionSet", "actionSetKeys": ["GiftHighZunda"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["gift"],
+            "userName": [],
+            "access": [],
+            "gift": ["orange", "pink", "purple", "red"],
+            "syoken": [],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": ["gift"], "userName": [], "access": [], "gift": ["all"], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "FirstSyokenZunda": {
+      "id": "FirstSyokenZunda",
+      "key": "FirstSyokenZunda",
+      "name": "初見判定ちゃん:Zunda",
+      "description": "初めてコメントをした方への挨拶",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T00:27:37.566Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "key": "315c1260-131e-44d0-8020-1ab5cd420621",
+          "name": "初見",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["FirstSyokenZundaHappy"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["syoken"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767509750837",
+          "key": "1767509750837",
+          "name": "久しぶり",
+          "description": "",
+          "createdAt": "2026-01-04T06:55:50.837Z",
+          "updatedAt": "2026-01-04T06:55:50.837Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["FirstComebackZundaWink"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["again"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767509789237",
+          "key": "1767509789237",
+          "name": "こんにちは",
+          "description": "",
+          "createdAt": "2026-01-04T06:56:29.237Z",
+          "updatedAt": "2026-01-04T06:56:29.237Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            { "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["FirstVisitZundaBlushing"] }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["syoken"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": ["firstVisit"],
+            "count": { "comparison": "lowerBound", "unit": "draws", "value": 1 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": [], "userName": [], "access": [], "gift": [], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    },
+    "CountStreamZunda": {
+      "id": "CountStreamZunda",
+      "key": "CountStreamZunda",
+      "name": "コメントチェック:Zunda",
+      "description": "配信でのコメントを数えて、キリのいい数字だったらトースト表示でお知らせ",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T09:40:37.260Z",
+      "order": 6,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "コメントチェック"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "key": "b5aac496-d7d5-4748-913b-cbcba4e34454",
+          "name": "配信枠コメント50回",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["CountStreamZunda"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "loop", "unit": "lc", "value": 50 },
+            "comment": []
+          }
+        },
+        {
+          "id": "1767511957448",
+          "key": "1767511957448",
+          "name": "個人コメント100回",
+          "description": "",
+          "createdAt": "2026-01-04T07:32:37.448Z",
+          "updatedAt": "2026-01-04T07:32:37.448Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [{ "delaySeconds": 0, "actionType": "actionSet", "actionSetKeys": ["CountUserZunda"] }],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": true,
+          "criteria": {
+            "conditions": ["count"],
+            "userName": [],
+            "access": [],
+            "gift": [],
+            "syoken": [],
+            "count": { "comparison": "loop", "unit": "tc", "value": 100 },
+            "comment": []
+          }
+        }
+      ],
+      "ruleType": "comments",
+      "trigger": { "conditions": [], "userName": [], "access": [], "gift": [], "comment": [] },
+      "limits": { "cooldownSeconds": 0, "cooldownMessage": null, "isRepeatAllowed": 0, "repeatMessage": null }
+    }
+  },
+  "timers": {
+    "ViewCountDisplayZunda": {
+      "id": "ViewCountDisplayZunda",
+      "key": "ViewCountDisplayZunda",
+      "name": "閲覧数表示(1min)",
+      "description": "1分ごとにさりげなく視聴数を教えてくれます",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T09:41:30.366Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "閲覧数チェック"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "key": "70762039-889c-47fd-8195-fe2fb87da00f",
+          "name": "閲覧数:Zunda",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "thinking",
+              "sound": "cute",
+              "message": { "bubble": "<<viewer>>人が見てくれているのだ", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "09344253-0890-47c8-9df1-18426f32481f",
+          "key": "09344253-0890-47c8-9df1-18426f32481f",
+          "name": "高評価数:Zunda",
+          "description": "",
+          "createdAt": "2025-08-16T09:51:49.474Z",
+          "updatedAt": "2025-08-16T09:51:49.474Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "thinking",
+              "sound": "cute",
+              "message": { "bubble": "高評価は<<upVote>>なのだ。みんなも押すのだ！", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "timers",
+      "mode": "interval",
+      "intervalSeconds": 60,
+      "isBaseZero": true
+    },
+    "PromotionToastZunda": {
+      "id": "PromotionToastZunda",
+      "key": "PromotionToastZunda",
+      "name": "告知トースト",
+      "description": "チャンネル登録や高評価をトースト表示でお知らせ",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-18T09:42:08.939Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["VOICEVOX", "ずんだもん", "告知"],
+      "accessLevel": "basic",
+      "omikuji": [
+        {
+          "id": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "key": "33d7982c-d477-4975-989e-0f010a5fc0a6",
+          "name": "チャンネル登録告知",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "happy",
+              "sound": "news",
+              "message": { "bubble": "<<PromotionToastsZunda>>", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 99,
+          "isPriority": false,
+          "criteria": null
+        },
+        {
+          "id": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "key": "69becfbb-56b3-4484-b9f4-d15786b5ad47",
+          "name": "おみくじBOT告知",
+          "description": "",
+          "createdAt": "2025-08-11T15:34:29.298Z",
+          "updatedAt": "2025-08-11T15:34:29.298Z",
+          "order": 0,
+          "isEnabled": true,
+          "daisyColor": "primary",
+          "editorColor": "#3B82F6",
+          "tags": [],
+          "accessLevel": "basic",
+          "type": "postActions",
+          "postActions": [
+            {
+              "delaySeconds": 0,
+              "actionType": "message",
+              "characterKey": "zunda",
+              "iconKey": "thinking",
+              "sound": "nya",
+              "message": { "bubble": "このおみくじBOT、オマエら配信者に使って欲しいのだ…", "isToast": true }
+            }
+          ],
+          "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+          "special": "return",
+          "behavior": {
+            "type": "return",
+            "isCountEvent": true,
+            "countEvent": 1,
+            "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+          },
+          "weight": 1,
+          "isPriority": false,
+          "criteria": null
+        }
+      ],
+      "ruleType": "timers",
+      "mode": "interval",
+      "intervalSeconds": 300,
+      "isBaseZero": false
+    }
+  },
+  "metas": {},
+  "actionSets": {
+    "FirstSagiZundaThinking": {
+      "id": "1767539439046-od3bas",
+      "key": "FirstSagiZundaThinking",
+      "name": "初見詐欺(thinking):Zunda",
+      "description": "また初見なのだ？僕はちゃんと数えてるのだ",
+      "createdAt": "2026-01-04T15:10:39.046Z",
+      "updatedAt": "2026-01-18T00:27:37.567Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺", "thinking"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "thinking",
+          "sound": "bounce",
+          "message": { "bubble": "<<FirstSagiZundaThinking>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiZundaSurprised": {
+      "id": "1767539481151-kvg5to",
+      "key": "FirstSagiZundaSurprised",
+      "name": "初見詐欺(surprised):Zunda",
+      "description": "初見…？そんなはずないのだ！",
+      "createdAt": "2026-01-04T15:11:21.152Z",
+      "updatedAt": "2026-01-18T00:27:37.567Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "surprised",
+          "sound": "explosion",
+          "message": { "bubble": "<<FirstSagiZundaSurprise>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiZundaSinging": {
+      "id": "1767539536508-gcvcfg",
+      "key": "FirstSagiZundaSinging",
+      "name": "初見詐欺(singing):Zunda",
+      "description": "僕をだますゲームなら、僕がラスボスなのだ。",
+      "createdAt": "2026-01-04T15:12:16.508Z",
+      "updatedAt": "2026-01-18T00:27:37.568Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "singing",
+          "sound": "carnival",
+          "message": { "bubble": "<<FirstSagiZundaSinging>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiZundaSad": {
+      "id": "mkjjbrwk9tvv5",
+      "key": "FirstSagiZundaSad",
+      "name": "初見詐欺(sad):Zunda",
+      "description": "もしかして記憶喪失になったのだ？僕が看病するのだ！",
+      "createdAt": "2026-01-18T00:21:56.921Z",
+      "updatedAt": "2026-01-18T00:27:37.568Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "singing",
+          "sound": "carnival",
+          "message": { "bubble": "<<FirstSagiZundaSinging>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSagiZundaFake": {
+      "id": "1767539560050-xw7xfz",
+      "key": "FirstSagiZundaFake",
+      "name": "ああ初見だと思ったら騙された高校校歌:Zunda",
+      "description": "ひどいのだ！ずん姉に言いつけるのだ！",
+      "createdAt": "2026-01-04T15:12:40.050Z",
+      "updatedAt": "2026-01-18T00:27:37.567Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "happy",
+          "sound": "baseball",
+          "message": { "bubble": "<<FirstSyokenZunda>>", "isToast": false }
+        },
+        {
+          "delaySeconds": 3.5,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "angry",
+          "sound": "fail",
+          "message": {
+            "bubble": "<<user>>、オマエ、僕をだましたのだ？ひどいのだ！ずん姉に言いつけるのだ！",
+            "isToast": false
+          }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "GiftZunda": {
+      "id": "1767540348473-d4fev8",
+      "key": "GiftZunda",
+      "name": "ギフト(1-999円):ずんだもん",
+      "description": "ぽかぽかギフト、心があったかいのだ〜！",
+      "createdAt": "2026-01-04T15:25:48.473Z",
+      "updatedAt": "2026-01-18T09:43:16.442Z",
+      "order": 6,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "wink",
+          "sound": "carnival",
+          "message": { "bubble": "<<GiftZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "GiftMiddleZunda": {
+      "id": "mkjjbrwkb4mu9",
+      "key": "GiftMiddleZunda",
+      "name": "ギフト(1000-1999円):ずんだもん",
+      "description": "素敵な贈り物なのだ!僕は遠慮なく受け取るのだ!",
+      "createdAt": "2026-01-18T00:27:15.572Z",
+      "updatedAt": "2026-01-18T09:43:31.960Z",
+      "order": 7,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "excited",
+          "sound": "carnival",
+          "message": { "bubble": "<<GiftMiddleZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "GiftHighZunda": {
+      "id": "mkjjbrwk9pcmb",
+      "key": "GiftHighZunda",
+      "name": "ギフト(2000円-):ずんだもん",
+      "description": "オマエ、最高なのだ!控えめに言って尊いのだ！",
+      "createdAt": "2026-01-18T00:27:29.268Z",
+      "updatedAt": "2026-01-18T09:43:42.157Z",
+      "order": 8,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "happy",
+          "sound": "carnival",
+          "message": { "bubble": "<<GiftHighZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstSyokenZundaHappy": {
+      "id": "1767539629815-molbgp",
+      "key": "FirstSyokenZundaHappy",
+      "name": "初見:Zunda",
+      "description": "コメントありがとうなのだ！とってもうれしいのだ！",
+      "createdAt": "2026-01-04T15:13:49.815Z",
+      "updatedAt": "2026-01-18T09:43:54.913Z",
+      "order": 9,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "happy",
+          "sound": "baseball",
+          "message": { "bubble": "<<FirstSyokenZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstComebackZundaWink": {
+      "id": "1767540169384-b2waaw",
+      "key": "FirstComebackZundaWink",
+      "name": "久しぶり:Zunda",
+      "description": "久しぶりなのだ。寂しかったのだ～",
+      "createdAt": "2026-01-04T15:22:49.384Z",
+      "updatedAt": "2026-01-18T09:44:06.211Z",
+      "order": 10,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "wink",
+          "sound": "congrats",
+          "message": { "bubble": "<<FirstComebackZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "FirstVisitZundaBlushing": {
+      "id": "1767540201946-kvrx6s",
+      "key": "FirstVisitZundaBlushing",
+      "name": "こんにちは:Zunda",
+      "description": "いらっしゃいなのだ！ずんだもん、待ってたのだ～",
+      "createdAt": "2026-01-04T15:23:21.946Z",
+      "updatedAt": "2026-01-18T09:44:20.085Z",
+      "order": 11,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "thinking",
+          "sound": "collect",
+          "message": { "bubble": "<<FirstVisitZunda>>", "isToast": false }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountStreamZunda": {
+      "id": "1767540543495-x0of51",
+      "key": "CountStreamZunda",
+      "name": "配信枠コメント50回:Zunda",
+      "description": "この配信のn回目のコメント",
+      "createdAt": "2026-01-04T15:29:03.495Z",
+      "updatedAt": "2026-01-18T09:44:50.419Z",
+      "order": 12,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "thinking",
+          "sound": "baseball",
+          "message": { "bubble": "この配信の<<lc>>回目のコメントは、<<user>>なのだ。", "isToast": true }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    },
+    "CountUserZunda": {
+      "id": "1767540577897-8ne654",
+      "key": "CountUserZunda",
+      "name": "個人コメント100回:Zunda",
+      "description": "userのコメントがn回になったのだ!",
+      "createdAt": "2026-01-04T15:29:37.897Z",
+      "updatedAt": "2026-01-18T09:45:15.236Z",
+      "order": 13,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "コメントチェック"],
+      "accessLevel": "basic",
+      "type": "postActions",
+      "postActions": [
+        {
+          "delaySeconds": 0,
+          "actionType": "message",
+          "characterKey": "zunda",
+          "iconKey": "wink",
+          "sound": "baseball",
+          "message": {
+            "bubble": "<<'すごいのだ!<<user>>のコメントが<<tc>>回になったのだ!','<<user>>は<<tc>>回目のコメントなのだ。オマエは配信の常連なのだ!'>>",
+            "isToast": true
+          }
+        }
+      ],
+      "gameScripts": { "delaySeconds": 0, "scriptId": null, "queryString": "", "characterKey": "" },
+      "behavior": {
+        "type": "return",
+        "isCountEvent": true,
+        "countEvent": 1,
+        "log": { "targetKey": "", "logFormat": "<<user>> <<score>> <<createdAt>>", "logLimit": 5 }
+      }
+    }
+  },
+  "placeholders": {
+    "FirstSagiZundaThinking": {
+      "id": "FirstSagiZundaThinking",
+      "key": "FirstSagiZundaThinking",
+      "name": "初見詐欺(Thinking):Zunda",
+      "description": "オマエは本当は初めてじゃないのだ。",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T00:14:02.746Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺", "Thinking"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>…オマエは本当は初めてじゃないのだ。僕にはわかるのだ。",
+        "<<user>>、僕をだませると思ったのだ？僕の記憶力は抜群なのだ！",
+        "あれ？<<user>>、初めてじゃないのだ！<<tc>>回もコメントしてくれてるのだ！僕は覚えてるのだ～",
+        "ふふん、<<user>>のことは忘れないのだ！何度も来てくれてるの、僕は知ってるのだ～！",
+        "<<user>>、また来たのだ？やっぱり常連なのだ～僕は見逃さないのだ！",
+        "<<user>>、オマエが来る気配はわかるのだ。初見じゃないのだ、僕は知ってるのだ",
+        "<<user>>、そんな顔してもダメなのだ。オマエが来るのはもう<<tc>>回目なのだ。",
+        "<<user>>、また初見なのだ？僕はちゃんと数えてるのだ、<<tc>>回目なのだ！",
+        "<<user>>！オマエの声は聞き覚えがあるのだ。初見じゃないのだ。"
+      ]
+    },
+    "FirstSagiZundaSurprise": {
+      "id": "FirstSagiZundaSurprise",
+      "key": "FirstSagiZundaSurprise",
+      "name": "初見詐欺(Surprise):Zunda",
+      "description": "オマエ、前にもこの配信に来たのだ！",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T00:14:20.684Z",
+      "order": 2,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺", "Surprise"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>、初めま…あれ？初めてじゃないのだ？混乱してきたのだ。",
+        "<<user>>、オマエは初めてのふりをして僕をびっくりさせようとしたのだ？",
+        "えっ？<<user>>が初めて？夢でも見てるのだ？パチパチ…目が覚めないのだ！",
+        "えっ…<<user>>、初見って言ったのだ？オマエが初見…？記憶違いなのだ？",
+        "ちょっと待つのだ！<<user>>が初見…？そんなはずないのだ！",
+        "うそなのだ！<<user>>、オマエが初めて？僕の世界線だけ違うのだ？",
+        "そんなハズはないのだ！<<user>>、オマエ、前にもこの配信に来たのだ！",
+        "<<user>>、初見…？いやいや、オマエの声は覚えてるのだ！僕の耳がおかしくなったのだ？",
+        "ちょっと待つのだ！<<user>>、オマエ初めてじゃないのだ。名探偵ずんだもんがこの謎を解くのだ。",
+        "なんと！？<<user>>が初見？僕の記憶が消えたのだ？誰が消したのだ！"
+      ]
+    },
+    "FirstSagiZundaSinging": {
+      "id": "FirstSagiZundaSad",
+      "key": "FirstSagiZundaSinging",
+      "name": "初見詐欺(singing):Zunda",
+      "description": "オマエ、僕をだませると思ったのだ？",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T00:14:36.679Z",
+      "order": 3,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺", "singing"],
+      "accessLevel": "basic",
+      "values": [
+        "オマエ、僕をだませると思ったのだ？僕の記憶力は抜群なのだ！",
+        "<<user>>、僕とのお友達期間をリセットしたいのだ？でも、僕の気持ちはリセットできないのだ！",
+        "僕の記憶力に挑むなんて、<<user>>もなかなか大胆なのだ。でも、僕に勝てる日は…来ないのだ！",
+        "オマエ、僕に嘘つくなんて100年早いのだ。記憶力勝負なら、最初から勝負にならないのだ！",
+        "<<user>>、初見で僕に挑むのだ？残念なのだ、僕の脳内ログは永久保存なのだ。",
+        "ふふん、オマエが初見って言うたびに、僕の勝利数が増えるだけなのだ。勝負にならないのだ。",
+        "<<user>>、僕をだますゲームなら、僕がラスボスなのだ。オマエはまだチュートリアルなのだ！",
+        "オマエ、僕の記憶力にケンカ売ったのだ？買うまでもなく僕の圧勝なのだ。"
+      ]
+    },
+    "FirstSagiZundaSad": {
+      "id": "mkjjbrwlmqiy7",
+      "key": "FirstSagiZundaSad",
+      "name": "初見詐欺(sad):Zunda",
+      "description": "思い出すまでずんだ餅を食べさせ続けるのだ！",
+      "createdAt": "2026-01-17T23:43:42.948Z",
+      "updatedAt": "2026-01-18T00:15:17.495Z",
+      "order": 4,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#3F51B5",
+      "tags": ["VOICEVOX", "ずんだもん", "初見詐欺", "sad"],
+      "accessLevel": "basic",
+      "values": [
+        "あれ？<<user>>、もしかして記憶喪失になったのだ？僕が看病するのだ！",
+        "<<user>>、ずんだもんの名前を聞いてもピンとこないのだ…これは重症なのだ…",
+        "<<user>>、ずんだもんを忘れちゃったのだ？悲しくなってきたのだ…",
+        "ある日、<<user>>はずんだもんの記憶を失ってしまったのだ…。僕はその記憶を取り戻すため、旅に出るのだ！",
+        "<<user>>が僕を忘れても、僕はずっと<<user>>のことを覚えているのだ…！",
+        "<<user>>の記憶から僕が消えたのだ…でも僕は諦めないのだ！オマエの鼻に枝豆を押し込むのだ！",
+        "<<user>>、オマエ…僕のこと忘れたのだ？大丈夫なのだ！病院より先に僕が説教するのだ！",
+        "<<user>>、僕のこと思い出せないのだ？仕方ないのだ…毎日耳元で名乗り続けるのだ！",
+        "なんてことなのだ…<<user>>が僕を忘れたのだ？これは国家レベルの事件なのだ！",
+        "オマエ、僕の存在を忘れたのだ？なら思い出すまでずんだ餅を食べさせ続けるのだ！"
+      ]
+    },
+    "zundaOmikuji01": {
+      "id": "zundaOmikuji01",
+      "key": "zundaOmikuji01",
+      "name": "ずんだもんのおみくじ:大吉",
+      "description": "感謝の気持ちを忘れずにいるといいのだ。",
+      "createdAt": "2025-08-16T09:51:49.474Z",
+      "updatedAt": "2026-01-18T11:38:32.831Z",
+      "order": 5,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "人との縁がすごく良さそうなのだ!感謝の気持ちを忘れずにいるといいのだ。",
+        "健康運がバッチリなのだ!元気いっぱいで過ごせそうなのだ。",
+        "頑張ってきたことが報われそうなのだ!積極的に行動するといいことがあるのだ。",
+        "新しいことに挑戦すると、うまくいきそうなのだ!勇気を出して頑張るのだ。",
+        "良いお知らせが来そうなのだ!前向きな気持ちでいるといいのだ。",
+        "難しいことも乗り越えられそうなのだ!自信を持って進むといいのだ。"
+      ]
+    },
+    "zundaOmikuji02": {
+      "id": "zundaOmikuji02",
+      "key": "zundaOmikuji02",
+      "name": "ずんだもんのおみくじ:吉",
+      "description": "みんなで協力すると成功しやすそうなのだ!",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:38:43.438Z",
+      "order": 6,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "積極的に行動すると運気が上がりそうなのだ!新しいことにチャレンジするといいのだ。",
+        "周りの人に感謝する気持ちを忘れないでいるのだ。",
+        "これからの未来は明るそうなのだ!夢に向かって頑張るといいことがあるのだ。",
+        "みんなで協力すると成功しやすそうなのだ!仲間を大切にするのだ。",
+        "小さな努力が大きな成果になりそうなのだ!コツコツ続けることが大事なのだ。",
+        "前向きに考えると良い結果になりそうなのだ!ポジティブでいるのだ。"
+      ]
+    },
+    "zundaOmikuji03": {
+      "id": "zundaOmikuji03",
+      "key": "zundaOmikuji03",
+      "name": "ずんだもんのおみくじ:中吉",
+      "description": "自分の気持ちを信じるといいのだ!",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:38:53.268Z",
+      "order": 7,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "思わぬ幸運があるかもしれないのだ!チャンスを見逃さないようにするのだ。",
+        "周りの人と協力すると良いことがありそうなのだ!助けを求めるのも大事なのだ。",
+        "自分の気持ちを信じるといいのだ!大きく成長できそうなのだ。",
+        "新しいことを学ぶと良さそうなのだ!自分を磨くチャンスなのだ。",
+        "楽しいことが増えそうなのだ!笑顔を忘れずにいるのだ。",
+        "しっかり計画を立てると、うまくいきそうなのだ!"
+      ]
+    },
+    "zundaOmikuji04": {
+      "id": "zundaOmikuji04",
+      "key": "zundaOmikuji04",
+      "name": "ずんだもんのおみくじ:小吉",
+      "description": "健康に気をつけるといいのだ!",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:39:04.593Z",
+      "order": 8,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "焦らずに一歩ずつ進むといいのだ!頑張れば願いは叶いそうなのだ。",
+        "慎重に行動すると良さそうなのだ!きっと良いことがあるのだ。慌てないのが大切なのだ。",
+        "健康に気をつけるといいのだ!規則正しい生活をすると運気が上がりそうなのだ。",
+        "周りの人の助けを受け入れると、運気が上がりそうなのだ!",
+        "小さな喜びを大切にするのだ!それが大きな幸せになるかもしれないのだ。",
+        "ゆっくりと良くなっていきそうなのだ!焦らずに自分のペースで進むといいのだ。"
+      ]
+    },
+    "zundaOmikuji05": {
+      "id": "zundaOmikuji05",
+      "key": "zundaOmikuji05",
+      "name": "ずんだもんのおみくじ:末吉",
+      "description": "乗り越えると大きく成長できそうなのだ。",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:39:13.663Z",
+      "order": 9,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "油断しないように気をつけるのだ!慎重に行動するといいのだ。",
+        "今は少し大変かもしれないのだ。でも、乗り越えると大きく成長できそうなのだ。",
+        "新しいことより、今やっていることを見直すと良いことがありそうなのだ。",
+        "計画を立て直すと、もっと良くなりそうなのだ!",
+        "周りの人の意見を聞くと、うまくいきそうなのだ!",
+        "自分を良くしようと努力すると、運が開けそうなのだ!自分のことをよく考えてみるのだ。"
+      ]
+    },
+    "zundaOmikuji06": {
+      "id": "zundaOmikuji06",
+      "key": "zundaOmikuji06",
+      "name": "ずんだもんのおみくじ:凶",
+      "description": "無理をしないで、休むことも大切なのだ!",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:39:26.633Z",
+      "order": 10,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "運気が少し下がっているかもしれないのだ。でも、慎重に行動すれば大丈夫なのだ!",
+        "周りの人とケンカしないように気をつけるのだ!もし喧嘩になっても、落ち着いて考えるのだ。",
+        "健康に気をつけるといいのだ!体調管理をしっかりするのだ。ずんだもち1個贈呈なのだ。",
+        "計画通りにいかないかもしれないのだ。でも、焦らずに柔軟に対応するといいのだ!",
+        "信頼できる人に相談すると、助けてくれるかもしれないのだ!",
+        "無理をしないで、休むことも大切なのだ!リラックスする時間を作るといいのだ。"
+      ]
+    },
+    "zundaOmikuji07": {
+      "id": "zundaOmikuji07",
+      "key": "zundaOmikuji07",
+      "name": "ずんだもんのおみくじ:残念賞",
+      "description": "安心してくださいなのだ、穿いているのだ…",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T11:39:34.685Z",
+      "order": 11,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#4CAF50",
+      "tags": ["VOICEVOX", "ずんだもん", "おみくじ", "ずんだもんのおみくじ"],
+      "accessLevel": "basic",
+      "values": [
+        "やらかしたのだ、こんな格好で来ちゃったのだ…でもそんなの関係ねぇ!おっぱっぴーなのだ!",
+        "安心してくださいなのだ、穿いているのだ…いやいや、ぱんつは穿いてない、水着の下にぱんつは穿かないのだ!",
+        "なーにー!やっちまったのだ。男は…女は黙って、鳥羽一郎、GO!ペンギンゲットなのだ!",
+        "ドキッ!僕だけ水着…VOICEVOX大会。ポロリ!？ポロリなんて絶対ないのだ、にこにこぷん!",
+        "僕にお盆を持たせないで欲しいのだ、何が100%なのだ、100%は評価値だけでいいのだ!",
+        "何がドーン!なのだ、水着はそんなに伸びない…チャンネル登録100万人!？それは伸び過ぎなのだ!アタオカ!"
+      ]
+    },
+    "FirstSyokenZunda": {
+      "id": "FirstSyokenZunda",
+      "key": "FirstSyokenZunda",
+      "name": "初見:Zunda",
+      "description": "オマエ、僕と友達になるのだ!",
+      "createdAt": "2025-08-27T14:29:25.367Z",
+      "updatedAt": "2026-01-18T00:16:36.556Z",
+      "order": 12,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>、初めましてなのだ！オマエ、僕と友達になるのだ!",
+        "<<user>>、コメントありがとうなのだ！とってもうれしいのだ！",
+        "わぁい、<<user>>の初めてのコメントなのだ！ようこそなのだ～",
+        "<<user>>、初めて来てくれたのだ？大歓迎なのだ！オマエ、今日から仲間なのだ！",
+        "<<user>>、ようこそなのだ！初めてのコメント、大事に受け取ったのだ！",
+        "おおっ、初見の<<user>>なのだ！オマエ、ここに来た時点で友達確定なのだ！",
+        "<<user>>、初めましてなのだ！来てくれた勇気に拍手なのだ〜！",
+        "おぉー！初見の<<user>>が来てくれたのだ！ここは楽しい場所なのだ！",
+        "<<user>>、初めましてなのだ！オマエが来てくれたおかげで配信が明るくなったのだ！",
+        "初見の<<user>>、ようこそなのだ！これからいっぱい仲良くするのだ！"
+      ]
+    },
+    "FirstComebackZunda": {
+      "id": "FirstComebackZunda",
+      "key": "FirstComebackZunda",
+      "name": "久しぶり:Zunda",
+      "description": "オマエの帰還を祝うのだ〜！",
+      "createdAt": "2025-08-27T14:30:15.661Z",
+      "updatedAt": "2026-01-18T00:16:51.624Z",
+      "order": 13,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>、久しぶりなのだ！また会えて嬉しいのだ～",
+        "<<user>>、また来てくれて嬉しいのだ。ずんだもち1個贈呈なのだ。",
+        "<<user>>が久々に来たのだ。主は<<user>>に挨拶するのだ！",
+        "おっ、<<user>>なのだ！久しぶりなのだ。寂しかったのだ～",
+        "<<user>>、久しぶりに姿を見せたのだ！オマエのこと待ってたのだ〜！",
+        "<<user>>、しばらく見なかったのだ…心配してたのだ。でも来てくれて嬉しいのだ！",
+        "おおっ、<<user>>！久しぶりなのだ！オマエの帰還を祝うのだ〜！",
+        "<<user>>、オマエの顔を見るの、ずっと待ってたのだ！嬉しすぎるのだ〜！",
+        "<<user>>、久々に来てくれてありがとうなのだ！僕はずっとここにいたのだ！",
+        "おかえりなのだ、<<user>>！オマエが来ると配信が一気に明るくなるのだ！"
+      ]
+    },
+    "FirstVisitZunda": {
+      "id": "FirstVisitZunda",
+      "key": "FirstVisitZunda",
+      "name": "こんにちは:Zunda",
+      "description": "来てくれてありがとうなのだ！席はもう用意してあるのだ〜！",
+      "createdAt": "2025-08-27T14:30:51.900Z",
+      "updatedAt": "2026-01-18T00:17:11.424Z",
+      "order": 14,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#E65100",
+      "tags": ["VOICEVOX", "ずんだもん", "初見判定"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>、また来てくれたのだ。ようこそなのだ！",
+        "わぁい、<<user>>なのだ。オマエは<<tc>>回目のコメントなのだ！",
+        "<<user>>、いらっしゃいなのだ！ずんだもん、待ってたのだ～",
+        "やったー！<<user>>が来てくれたのだ。一緒に楽しもうなのだ！",
+        "<<user>>、こんにちわなのだ。今日もよろしくなのだ～",
+        "あっ、<<user>>だ！来てくれてうれしいのだ。ずんだもち1個贈呈なのだ。",
+        "<<user>>、いらっしゃいなのだ。今日も楽しい時間を過ごそうなのだ！",
+        "おっ、<<user>>なのだ！今日も一緒に楽しむ準備はできてるのだ？",
+        "<<user>>、来てくれてありがとうなのだ！席はもう用意してあるのだ〜！",
+        "わーい！<<user>>が来たのだ！今日もにぎやかになるのだ！",
+        "<<user>>、おかえりなのだ！いつでも歓迎なのだ〜！",
+        "あっ、<<user>>！今日も遊びに来てくれて嬉しいのだ！",
+        "<<user>>、今日も来てくれたのだ！僕はずっとオマエを待ってたのだ！",
+        "やぁ、<<user>>なのだ！今日も楽しくやっていくのだ〜！",
+        "<<user>>、また会えたのだ！オマエが来ると配信が明るくなるのだ！"
+      ]
+    },
+    "PromotionToastsZunda": {
+      "id": "PromotionToastsZunda",
+      "key": "PromotionToastsZunda",
+      "name": "告知用トースト:Zunda",
+      "description": "高評価を押すと、主のテンションが+10されるのだ！",
+      "createdAt": "2025-08-26T07:00:06.947Z",
+      "updatedAt": "2026-01-18T00:17:44.279Z",
+      "order": 15,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#F44336",
+      "tags": ["VOICEVOX", "ずんだもん", "告知"],
+      "accessLevel": "basic",
+      "values": [
+        "チャンネル登録＆高評価すると、主がめちゃくちゃ喜ぶのだ！僕も嬉しいのだ！",
+        "忘れてないのだ？チャンネル登録と高評価は、主への愛の証なのだ！",
+        "そろそろいい頃合いなのだ…チャンネル登録、ぽちっとするのだ！",
+        "高評価を押すと、主のテンションが+10されるのだ！ずんだもち1個贈呈なのだ。",
+        "主の次の配信予定、気になるのだ？概要欄をチェックするのだ！",
+        "予告なのだ！次回は、主が禁断の設定ファイルに手を出すのだ…！",
+        "プレゼント企画、発動準備中なのだ！詳細は主のX（旧Twitter）をチェックするのだ！",
+        "コメントは主の栄養なのだ！どんどん投げてほしいのだ！",
+        "チャット欄が静かだと、僕のセンサーが寂しがるのだ…何か話しかけてほしいのだ！",
+        "主の過去配信、アーカイブで見られるのだ！知識と笑いの宝庫なのだ！"
+      ]
+    },
+    "GiftZunda": {
+      "id": "mkjjbrwl459je",
+      "key": "GiftZunda",
+      "name": "ギフト(1-999円):ずんだもん",
+      "description": "ギフトが届いたのだ！感激なのだ！",
+      "createdAt": "2025-08-27T09:48:36.227Z",
+      "updatedAt": "2026-01-18T00:15:45.444Z",
+      "order": 16,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "values": [
+        "<<user>>からギフトを受け取ったのだ!ありがとうなのだ!",
+        "なんと！<<user>>からギフトが届いたのだ！感激なのだ！",
+        "<<user>>からの贈り物なのだ！うれしすぎるのだ〜！",
+        "わーい！<<user>>からのプレゼントなのだ〜！うれしいのだ〜！",
+        "ぽかぽかギフト、心があったかいのだ〜！<<user>>、ないスパなのだ!"
+      ]
+    },
+    "GiftMiddleZunda": {
+      "id": "GiftZunda",
+      "key": "GiftMiddleZunda",
+      "name": "ギフト(1000-1999円):ずんだもん",
+      "description": "オマエ…今日は特別に輝いてるのだ！",
+      "createdAt": "2026-01-17T23:59:38.258Z",
+      "updatedAt": "2026-01-18T00:16:04.972Z",
+      "order": 17,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "values": [
+        "わわわっ！これは…高級ギフトなのだ！？<<user>>、オマエ、太っ腹なのだ〜！",
+        "なんと！<<price>>ptの輝きがここにあるのだ！キラキラなのだ〜！",
+        "素敵な贈り物なのだ!僕は遠慮なく受け取るのだ!ありがとうなのだ!",
+        "<<user>>、オマエ…今日は特別に輝いてるのだ！ギフトもキラキラなのだ〜！",
+        "<<price>>pt！？僕の想像を超えてきたのだ！ずん子も喜ぶのだ～！"
+      ]
+    },
+    "GiftHighZunda": {
+      "id": "mkjjbrwlnszmq",
+      "key": "GiftHighZunda",
+      "name": "ギフト(2000円-):ずんだもん",
+      "description": "これは…まさかのプレミアムギフトなのだ！？",
+      "createdAt": "2026-01-18T00:00:14.092Z",
+      "updatedAt": "2026-01-18T00:16:20.951Z",
+      "order": 18,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#FF9800",
+      "tags": ["VOICEVOX", "ずんだもん", "ギフト"],
+      "accessLevel": "basic",
+      "values": [
+        "<<price>>pt!<<user>>、オマエ、最高なのだ!控えめに言って尊いのだ！",
+        "うおおおっ！豪華すぎて目が回るのだ！<<user>>、ありがとうなのだ〜！",
+        "これは…まさかのプレミアムギフトなのだ！？感謝の舞を捧げるのだ〜！",
+        "こんなに素敵なギフトを…僕は一生忘れないのだ！ありがとうなのだ〜！",
+        "これは…豪華すぎて目が覚めたのだ！ありがとうなのだ、オマエ！"
+      ]
+    },
+    "HondaJankenName": {
+      "id": "HondaJankenName",
+      "key": "HondaJankenName",
+      "name": "じゃんけん:名前",
+      "description": "ずんだもんなのだ。",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-18T00:17:56.529Z",
+      "order": 19,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#2196F3",
+      "tags": ["VOICEVOX", "ずんだもん", "じゃんけん"],
+      "accessLevel": "basic",
+      "values": ["ずんだもん"]
+    },
+    "HondaJankenOre": {
+      "id": "HondaJankenOre",
+      "key": "HondaJankenOre",
+      "name": "じゃんけん:名前(一人称)",
+      "description": "僕は僕なのだ。",
+      "createdAt": "2025-08-11T15:34:29.298Z",
+      "updatedAt": "2026-01-18T00:18:08.282Z",
+      "order": 20,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#2196F3",
+      "tags": ["VOICEVOX", "ずんだもん", "じゃんけん"],
+      "accessLevel": "basic",
+      "values": ["僕"]
+    }
+  },
+  "characters": {
+    "zunda": {
+      "id": "zunda",
+      "key": "zunda",
+      "name": "ずんだもん",
+      "description": "ずんだもんなのだ!みんなの笑顔が僕の元気!頑張るのだ!",
+      "createdAt": "2025-08-16T09:51:49.475Z",
+      "updatedAt": "2026-01-18T00:34:29.944Z",
+      "order": 1,
+      "isEnabled": true,
+      "daisyColor": "primary",
+      "editorColor": "#10B981",
+      "tags": ["VOICEVOX", "ずんだもん", "touhokuZunko"],
+      "accessLevel": "basic",
+      "version": "0.0.2",
+      "author": "Pintocuru",
+      "url": "https://www.pixiv.net/artworks/92641351",
+      "displayName": "ずんだもん",
+      "image": {
+        "default": ["zunda/default.webp"],
+        "happy": ["zunda/happy.webp"],
+        "excited": ["zunda/excited.webp"],
+        "laughing": ["zunda/laughing.webp"],
+        "blushing": ["zunda/blushing.webp"],
+        "surprised": ["zunda/surprised.webp"],
+        "sad": ["zunda/sad.webp"],
+        "angry": ["zunda/angry.webp"],
+        "thinking": ["zunda/thinking.webp"],
+        "wink": ["zunda/wink.webp"],
+        "singing": ["zunda/singing.webp"],
+        "sleepy": ["zunda/sleepy.webp"]
+      },
+      "color": {
+        "isTheme": true,
+        "daisyUiTheme": "garden",
+        "backFrom": "accent",
+        "backTo": "success",
+        "nameColor": "#AED581",
+        "textColor": "#F9FBE7",
+        "backgroundColor": "#689F38"
+      },
+      "displayOption": { "mode": "comment", "imageBase64": "", "frameId": "voicevoxZunda", "rpgVoice": "rpg_voice_a5" }
+    }
+  },
+  "components": {
+    "conditions": [
+      { "slot": "primary", "kind": "bubble" },
+      { "slot": "secondary", "kind": "toast" }
+    ],
+    "enableSecondary": true,
+    "specialSet": null,
+    "commonStyle": {
+      "fontFamily": "default",
+      "defaultColor": {
+        "isTheme": true,
+        "daisyUiTheme": "dark",
+        "backFrom": "primary",
+        "backTo": "secondary",
+        "nameColor": "#212121",
+        "textColor": "#212121",
+        "backgroundColor": "#FAFAFA"
+      },
+      "defaultVoice": { "mode": "voice", "imageBase64": "", "frameId": "", "rpgVoice": "rpg_voice_a5" }
+    },
+    "settings": {
+      "bubble": {
+        "showCharacters": { "center": [], "slot1": ["zunda"], "slot2": [], "slot3": [], "slot4": [] },
+        "characterSize": 48,
+        "bubbleMotionEnter": "slideUp",
+        "bubbleTextAnimate": false,
+        "bubbleTextSpeed": 50
+      },
+      "toast": { "showToastsOnRight": true, "showToastsCharacter": false, "showThumbnail": [] }
+    }
+  },
+  "featureUsage": {
+    "usage": {
+      "comments": "basic",
+      "timers": "basic",
+      "metas": "basic",
+      "actionSets": "basic",
+      "placeholders": "basic",
+      "characters": "basic"
+    },
+    "components": ["bubble", "toast"],
+    "gameScripts": [],
+    "developer": { "licenseVisible": "basic", "jsonMergeSettings": "basic", "itemSlotEnabled": "basic" }
+  },
+  "settings": {
+    "locale": "ja",
+    "commentType": "OneComme",
+    "licenseKeyHash": "",
+    "daisyUiTheme": "corporate",
+    "initialCategory": "comments",
+    "soundEnabled": true,
+    "ignoreUserPattern": "__INFO__|__ERROR__"
+  }
+}
