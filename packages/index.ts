@@ -21,7 +21,7 @@ export default [
    */
   // LifeHourglass,
   // MaidenOmikuji
-  ShokenEncounter,
+  //  ShokenEncounter,
   Omikuji261216,
   // EternalDoor,
 
