@@ -23,10 +23,6 @@ export const uiMapMessages = {
         description: 'A bingo generator for live streams',
       },
 
-      cookieCounterPetit: {
-        label: 'CookieCounter Petit',
-        description: 'A simple package for checking counter behavior, using the CookieCounter mini component',
-      },
     },
     uiKind: {
       eternalDoor: {

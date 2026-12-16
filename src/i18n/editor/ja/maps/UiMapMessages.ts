@@ -23,10 +23,6 @@ export const uiMapMessages = {
         description: 'ライブ配信向けビンゴジェネレーター',
       },
 
-      cookieCounterPetit: {
-        label: 'CookieCounter Petit',
-        description: 'CookieCounter の mini コンポーネントを使用する、カウンター動作確認用のシンプルなパッケージ',
-      },
     },
     uiKind: {
       eternalDoor: {
