@@ -1,4 +1,4 @@
-// products/src/games/scripts/game/DwarfBomb/game/game.ts
+// products/src/games/scripts/game/DwarfBomb/logic/game.ts
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData/'
 import type { DwarfMode } from '../params'
 import { GAME_CONFIG } from './config'

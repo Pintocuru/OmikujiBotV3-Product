@@ -1,4 +1,4 @@
-// products/src/games/scripts/game/DwarfBomb/game/specialEffects.ts
+// products/src/games/scripts/game/DwarfBomb/logic/specialEffects.ts
 import type { Dwarf } from './types'
 
 /** 桁数に応じた絵文字文字列を返す（1桁は空白） */

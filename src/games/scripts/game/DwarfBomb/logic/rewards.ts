@@ -1,4 +1,4 @@
-// products/src/games/scripts/game/DwarfBomb/game/rewards.ts
+// products/src/games/scripts/game/DwarfBomb/logic/rewards.ts
 import { GAME_CONFIG } from './config'
 import { RewardType, type Dwarf } from './types'
 
