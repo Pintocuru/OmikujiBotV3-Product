@@ -1,5 +1,5 @@
 // products/src/games/scripts/game/BomberSpin/execute.ts
-import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
+import { ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
 import { resolveLocale } from '@/games/shared/gameLocale'
@@ -11,13 +11,13 @@ import { msg } from './messages'
 import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
-import { OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
+import { OUTPUT_MESSAGE, OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
 
 export class ExecuteScript implements ScriptClass {
   /**
    * ゲームを実行する
    */
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = resolveLocale(ctx)
     const { symbol, spin } = this.parseParams(queryString)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
@@ -29,10 +29,11 @@ export class ExecuteScript implements ScriptClass {
           [
             { variable: OUTPUT_PAYOUT, value: gameResult.total },
             { variable: OUTPUT_SYMBOL, value: gameResult.symbol.icon }, // 言語によらない絵柄
+            { variable: OUTPUT_MESSAGE, value: buildMessage(locale, user.userName, gameResult) },
           ],
           omiken?.userId
         ),
-        ...this.buildSteps(gameResult, buildMessage(locale, user.userName, gameResult), characterKey),
+        ...this.buildSteps(gameResult),
       ],
     }
   }
@@ -60,20 +61,12 @@ export class ExecuteScript implements ScriptClass {
   /**
    * ステップ の構築
    */
-  private buildSteps(gameResult: GameResult, message: string, characterKey: string): ScenarioStepType[] {
-    const messageAction = ScenarioStepMessageSchema.parse({
-      delaySeconds: 3.5,
-      characterKey,
-      message,
-      sound: 'decision',
-    })
-
+  private buildSteps(gameResult: GameResult): ScenarioStepType[] {
     return [
       // TODO:WordPartyに頼らない演出にする
       { kind: 'wordParty', delaySeconds: 1, repeat: 1, wordPartyId: 'BomberSpinBack' },
       { kind: 'wordParty', delaySeconds: 1.1, repeat: 1, wordPartyId: gameResult.symbol.party },
       { kind: 'wordParty', delaySeconds: 2.8, repeat: 1, wordPartyId: 'CommonBombFire' },
-      messageAction,
     ]
   }
 }

@@ -44,8 +44,7 @@ describe('BomberSpin', () => {
 
   it('uses localized botName when omiken is omitted in run', () => {
     const enResult = executeScript.run('symbol=cherry&spin=3', 'char1', undefined, { locale: 'en' })
-    const messageStep = enResult.steps.find((s) => s.kind === 'message')
-    expect(messageStep?.kind === 'message' && messageStep.message).toContain("OmikujiBOT's Cherry spin!")
+    expect(evaluateGameVariables(enResult.steps).bomberspin_message_test).toContain("OmikujiBOT's Cherry spin!")
   })
 
 })
@@ -59,5 +58,23 @@ describe('BomberSpin の出力変数(シナリオの gameRanking へ渡す値)',
       expect(typeof vars.bomberspin_payout_u1).toBe('number')
       expect(vars.bomberspin_symbol_u1).toBe('🍒')
     }
+  })
+})
+
+describe('bomberspin の本文(message step は返さず、出力変数で渡す)', () => {
+  it('message step を返さない', () => {
+    const steps = executeScript.run('symbol=cherry&spin=3', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps
+    expect(steps.some((s) => s.kind === 'message')).toBe(false)
+  })
+
+  it('本文が bomberspin_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
+    const name = `a'b\\c;d\ne😀<<user>>[[x]]`
+    const vars = evaluateGameVariables(executeScript.run('symbol=cherry&spin=3', 'char1', { userId: 'u7', userName: name } as never).steps)
+    expect(vars.bomberspin_message_u7).toContain(name)
+  })
+
+  it('コメントなしは userId = test の変数名で、ボット名の本文になる', () => {
+    const vars = evaluateGameVariables(executeScript.run('symbol=cherry&spin=3', 'char1', undefined, { locale: 'en' }).steps)
+    expect(String(vars.bomberspin_message_test)).toContain('OmikujiBOT')
   })
 })

@@ -1,29 +1,19 @@
 // products/src/games/scripts/game/GoogolClover/steps.ts
-import { ScenarioStepType, ScenarioStepMessageSchema } from '@/types/OmikujiData'
+import { ScenarioStepType } from '@/types/OmikujiData'
 
 /**
  * ステップの構築ロジック
  */
 
 interface StepBuildParams {
-  bubble: string
   isSuccess: boolean
-  characterKey: string
 }
 
 /**
  * ゲーム結果に基づいてステップを構築
  */
 export function buildSteps(params: StepBuildParams): ScenarioStepType[] {
-  const { bubble, isSuccess, characterKey } = params
-
-  // メッセージ
-  const messageAction = ScenarioStepMessageSchema.parse({
-    delaySeconds: 3.5,
-    characterKey,
-    message: bubble,
-    sound: 'decision',
-  })
+  const { isSuccess } = params
 
   // 共通シナリオ
   const commonActions: ScenarioStepType[] = [
@@ -45,5 +35,5 @@ export function buildSteps(params: StepBuildParams): ScenarioStepType[] {
 
   const resultActions = isSuccess ? successActions : failureActions
 
-  return [...commonActions, ...resultActions, messageAction]
+  return [...commonActions, ...resultActions]
 }

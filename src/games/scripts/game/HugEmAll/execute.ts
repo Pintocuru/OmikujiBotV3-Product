@@ -1,5 +1,4 @@
 // products/src/games/scripts/game/HugEmAll/execute.ts
-import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScriptClass, ScriptResult, GameRunContext } from '@/games/types'
 import { resolveLocale } from '@/games/shared/gameLocale'
@@ -11,10 +10,10 @@ import { msg } from './messages'
 import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
-import { OUTPUT_PAYOUT } from './meta'
+import { OUTPUT_MESSAGE, OUTPUT_PAYOUT } from './meta'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = resolveLocale(ctx)
     const params = this.parseParams(queryString)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
@@ -24,8 +23,14 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_PAYOUT, value: result.payout }], omiken?.userId),
-        ...this.buildSteps(characterKey, buildMessage(locale, user.userName, result)),
+        buildVariableStep(
+          [
+            { variable: OUTPUT_PAYOUT, value: result.payout },
+            { variable: OUTPUT_MESSAGE, value: buildMessage(locale, user.userName, result) },
+          ],
+          omiken?.userId
+        ),
+        // TODO:演出の作成
       ],
     }
   }
@@ -38,23 +43,6 @@ export class ExecuteScript implements ScriptClass {
 
   private parseParams(queryString: string): GameParams {
     return GameParamsSchema.parse(parseQueryString(queryString))
-  }
-
-  /**
-   * ステップ の構築
-   */
-  private buildSteps(characterKey: string, bubbleText: string): ScenarioStepType[] {
-    const messageAction = ScenarioStepMessageSchema.parse({
-      delaySeconds: 3.5,
-      characterKey,
-      message: bubbleText,
-      sound: 'decision',
-    })
-
-    return [
-      // TODO:演出の作成
-      messageAction,
-    ]
   }
 }
 

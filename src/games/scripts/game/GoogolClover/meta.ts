@@ -14,7 +14,9 @@ export const OUTPUT_RANKING_SCORE: GameOutputVariable = {
 }
 
 // パラメータはなし (手入力欄と、使える変数だけが表示される)
+export const OUTPUT_MESSAGE: GameOutputVariable = { name: 'googolclover_message', perUser: true, valueType: 'string' }
+
 export const googolCloverMeta: GameScriptMeta = {
   inputs: [],
-  outputs: [OUTPUT_SCORE, OUTPUT_SYMBOL, OUTPUT_SCORE_TEXT, OUTPUT_RANKING_SCORE],
+  outputs: [OUTPUT_SCORE, OUTPUT_SYMBOL, OUTPUT_SCORE_TEXT, OUTPUT_RANKING_SCORE, OUTPUT_MESSAGE],
 }

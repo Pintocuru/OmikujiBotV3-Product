@@ -5,7 +5,7 @@ import { resolveLocale } from '@/games/shared/gameLocale'
 import { prepareUserInfo } from '@/games/shared/userInfo'
 import { buildVariableStep } from '@/games/shared/variableStep'
 
-import { OUTPUT_RANKING_SCORE, OUTPUT_SCORE, OUTPUT_SCORE_TEXT, OUTPUT_SYMBOL } from './meta'
+import { OUTPUT_MESSAGE, OUTPUT_RANKING_SCORE, OUTPUT_SCORE, OUTPUT_SCORE_TEXT, OUTPUT_SYMBOL } from './meta'
 import { calculateScoreValue, formatScoreText } from './logic/format'
 import { playTurn } from './logic/game'
 import { INITIAL_STATE, type TurnResult, type UserState } from './logic/types'
@@ -20,7 +20,7 @@ export class ExecuteScript implements ScriptClass {
   /**
    * ゲームを実行する
    */
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = resolveLocale(ctx)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
 
@@ -40,14 +40,11 @@ export class ExecuteScript implements ScriptClass {
             { variable: OUTPUT_SYMBOL, value: result.symbol },
             { variable: OUTPUT_SCORE_TEXT, value: result.scoreText },
             { variable: OUTPUT_RANKING_SCORE, value: String(result.score) },
+            { variable: OUTPUT_MESSAGE, value: buildMessage(locale, user.userName, turn) },
           ],
           omiken?.userId
         ),
-        ...buildSteps({
-          bubble: buildMessage(locale, user.userName, turn),
-          isSuccess: turn.kind === 'success',
-          characterKey,
-        }),
+        ...buildSteps({ isSuccess: turn.kind === 'success' }),
       ],
     }
   }
