@@ -4,7 +4,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 
 // v3での新しい動作確認用パッケージ(前バージョン: BOOTH 8281244)
 const PROJECT: PackageProject = {
-  title: '配信向けｽﾋﾟｷ TweetSpiki',
+  title: '配信向けｽﾋﾟｷ',
   description: 'ｽﾋﾟｷ がﾁｮﾜﾖ- するジェネレーター',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['トリッカル', 'スピキ', '스피키'],
