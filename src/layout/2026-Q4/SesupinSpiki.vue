@@ -5,7 +5,7 @@
   <!-- フキダシ -->
   <CommentBubble />
   <!-- カウンター -->
-  <CookieCounter class="fixed bottom-6 left-8 scale-70 origin-bottom-left" />
+  <CookieCounter class="fixed bottom-8 left-32 scale-70 origin-bottom-left" />
 </template>
 
 <script setup lang="ts">

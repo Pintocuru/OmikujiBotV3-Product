@@ -25,7 +25,7 @@ export default [
   // MaidenOmikuji
   //  ShokenEncounter,
   // Omikuji261216,
-  TweetSpiki,
+  // TweetSpiki,
   SesupinSpiki,
   // EternalDoor,
 
