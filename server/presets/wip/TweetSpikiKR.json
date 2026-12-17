@@ -18,7 +18,7 @@
     "FirstSagiSpiki": {
       "id": "FirstSagiSpiki",
       "key": "FirstSagiSpiki",
-      "name": "첫방 사기:Spiki",
+      "name": "첫방 사기",
       "description": "初見詐欺なんてひどいです！",
       "createdAt": "2025-08-16T09:51:49.474Z",
       "updatedAt": "2026-04-29T02:45:43.914Z",
@@ -119,7 +119,7 @@
     "CheckNumberSpiki": {
       "id": "CheckNumberSpiki",
       "key": "CheckNumberSpiki",
-      "name": "댓글 수 표시:Spiki",
+      "name": "댓글 수 표시",
       "description": "コメント数の表示",
       "createdAt": "2025-08-16T09:51:49.474Z",
       "updatedAt": "2026-04-29T02:48:37.458Z",
@@ -133,7 +133,7 @@
         {
           "id": "4d17c161-f7ce-48a1-a819-863431a8b73c",
           "key": "4d17c161-f7ce-48a1-a819-863431a8b73c",
-          "name": "コメント数表示:Spiki",
+          "name": "コメント数表示",
           "description": "",
           "createdAt": "2025-08-16T09:51:49.474Z",
           "updatedAt": "2025-08-16T09:51:49.474Z",
@@ -182,7 +182,7 @@
     "GiftSpiki": {
       "id": "GiftSpiki",
       "key": "GiftSpiki",
-      "name": "선물:Spiki",
+      "name": "선물",
       "description": "配信でのギフト",
       "createdAt": "2025-08-11T15:34:29.297Z",
       "updatedAt": "2026-04-29T02:48:57.003Z",
@@ -240,7 +240,7 @@
     "FirstSyokenSpiki": {
       "id": "FirstSyokenSpiki",
       "key": "FirstSyokenSpiki",
-      "name": "첫방 판정:Spiki",
+      "name": "첫방 판정",
       "description": "初見かどうかを見抜きます",
       "createdAt": "2025-08-16T09:51:49.474Z",
       "updatedAt": "2026-04-29T02:50:25.701Z",
@@ -390,7 +390,7 @@
     "CountStreamSpiki": {
       "id": "CountStreamSpiki",
       "key": "CountStreamSpiki",
-      "name": "코멘트 체크:Spiki",
+      "name": "코멘트 체크",
       "description": "コメントチェック",
       "createdAt": "2025-08-16T09:51:49.474Z",
       "updatedAt": "2026-04-29T02:51:37.265Z",
@@ -565,7 +565,7 @@
     "UpVotePeekSpiki": {
       "id": "1294df69-4454-4878-8535-dabdb9baf495",
       "key": "UpVotePeekSpiki",
-      "name": "좋아요 증가:Spiki",
+      "name": "좋아요 증가",
       "description": "高評価ありがとう！",
       "createdAt": "2026-02-05T01:34:04.746Z",
       "updatedAt": "2026-04-29T02:52:22.131Z",
@@ -689,7 +689,7 @@
     "FirstSyokenSpiki": {
       "id": "1767539629815-molbgp",
       "key": "FirstSyokenSpiki",
-      "name": "첫방분:Spiki",
+      "name": "첫방분",
       "description": "初見さんいらっしゃい！",
       "createdAt": "2026-01-04T15:13:49.815Z",
       "updatedAt": "2026-04-29T03:24:01.756Z",
