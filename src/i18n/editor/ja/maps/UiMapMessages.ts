@@ -6,6 +6,10 @@ export const uiMapMessages = {
         label: 'エターナルドアダッシュ',
         description: 'リアクションでレーンを移動しながら、ドアを突破していくゲーム',
       },
+      sesupinSpiki: {
+        label: 'せすぴんスピキ',
+        description: 'CommentBubbleとCookieCounterを同時に出す個人用レイアウト',
+      },
       sesupinTest: {
         label: 'せすぴん(管理者)用',
         description: 'すべてのUIを表示するレイアウト',

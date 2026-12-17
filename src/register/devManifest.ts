@@ -15,6 +15,7 @@ import { greedyChocolateLayout } from '@product/layout/common/greedyChocolate.la
 import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layout'
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
 import { eternalDoorLayout } from '@product/layout/2026-Q4/eternalDoor.layout'
+import { sesupinSpikiLayout } from '@product/layout/2026-Q4/sesupinSpiki.layout'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { eternalDoorRuntime } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
@@ -96,6 +97,7 @@ export const devManifest = defineManifest({
     withLayoutCategory(lifeHourglassLayout, '2026-Q4'),
     withLayoutCategory(liverBingoLayout, '2026-Q4'),
     withLayoutCategory(eternalDoorLayout, '2026-Q4'),
+    withLayoutCategory(sesupinSpikiLayout, '2026-Q4'),
     withLayoutCategory(greedyChocolateLayout, 'common'),
     withLayoutCategory(cookieCounterProductLayout, 'common'),
     withLayoutCategory(userBoardProductLayout, 'common'),

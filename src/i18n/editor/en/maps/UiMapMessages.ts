@@ -6,6 +6,10 @@ export const uiMapMessages = {
         label: 'Eternal Door',
         description: 'A door-dash game: move between lanes with reactions and break through the doors',
       },
+      sesupinSpiki: {
+        label: 'SesupinSpiki',
+        description: 'Personal layout showing CommentBubble and CookieCounter together',
+      },
       sesupinTest: {
         label: 'For Sesupin (admin)',
         description: 'A layout that shows every UI',
