@@ -19,14 +19,14 @@
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
   import { FlashBannerSchema } from '@product/types/ui'
-  import { FlashBannerSlotMap, type BotMessageSlotsType } from '@product/types/generator'
+  import { type BotMessageSlotsType } from '@product/types/generator'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import FlashBannerSelector from '../FlashBannerSelector.vue'
 
-  // UI プレビュー共通の props。flashBanner は slot0(コメントがないときの文言)を使う
+  // UI プレビュー共通の props。flashBanner は slots.defaultMessage(コメントがないときの文言)を使う
   const props = defineProps<{
     message?: string
     characterKey?: string
@@ -40,9 +40,9 @@
   const fontFamily = computed(() => useFontFamily(data.value.ui.fontFamily ?? 'default'))
   const settings = computed(() => FlashBannerSchema.parse(data.value.ui.settings.flashBanner ?? {}))
 
-  // 本文があればコメント表示、なければ slot0 の文言(プレースホルダーは解決しないまま見せる)
+  // 本文があればコメント表示、なければ slots.defaultMessage の文言(プレースホルダーは解決しないまま見せる)
   const slotMessage = computed(() => {
-    const value = props.slots?.[FlashBannerSlotMap.defaultMessage.slot]
+    const value = props.slots?.defaultMessage
     return typeof value === 'string' ? value : ''
   })
   const isSlotOnly = computed(() => !props.message?.trim() && !!slotMessage.value.trim())

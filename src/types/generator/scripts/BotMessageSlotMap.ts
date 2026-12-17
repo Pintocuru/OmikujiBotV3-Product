@@ -1,17 +1,11 @@
 // products/src/types/generator/scripts/BotMessageSlotMap.ts
-import type { SlotMeta } from '@/types/generator/scripts/BotMessageSlotMap'
+// Product の UI が受け取る slots のキー名(本体の BotMessageSlotMap.ts と同じ形。表示名は i18n の uiSettings.slots.<UI名>.<キー>)
 
-export const LiveClockSlotMap = {
-  message: { slot: 'slot0' },
-} as const satisfies Record<string, SlotMeta>
-export type LiveClockSlotKey = keyof typeof LiveClockSlotMap
+export const LiveClockSlotKeys = ['message'] as const
+export type LiveClockSlotKey = (typeof LiveClockSlotKeys)[number]
 
-export const SnipeTimerSlotMap = {
-  targetAt: { slot: 'slot0' },
-} as const satisfies Record<string, SlotMeta>
-export type SnipeTimerSlotKey = keyof typeof SnipeTimerSlotMap
+export const SnipeTimerSlotKeys = ['targetAt'] as const
+export type SnipeTimerSlotKey = (typeof SnipeTimerSlotKeys)[number]
 
-export const FlashBannerSlotMap = {
-  defaultMessage: { slot: 'slot0' },
-} as const satisfies Record<string, SlotMeta>
-export type FlashBannerSlotKey = keyof typeof FlashBannerSlotMap
+export const FlashBannerSlotKeys = ['defaultMessage'] as const
+export type FlashBannerSlotKey = (typeof FlashBannerSlotKeys)[number]

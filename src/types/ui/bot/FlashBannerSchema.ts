@@ -5,7 +5,7 @@ import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema
 
 /**
  * ニュースフラッシュ FlashBanner(実験枠。V2 の FlashBanner から移植)
- * - 本文(bubble)は 1 件ずつ表示する。コメントがないときは、slot0(FlashBannerSlotMap.defaultMessage)の文言を表示する
+ * - 本文(bubble)は 1 件ずつ表示する。コメントがないときは、slots.defaultMessageの文言を表示する
  */
 // FlashBanner のコンポーネントセット
 export const flashBannerComponentSets = {
@@ -29,7 +29,7 @@ export const FLASH_BANNER_SCROLL_SPEED = { min: 10, max: 100, default: 50 } as c
 
 /**
  * - component: 表示タイプ(保存データは文字列。未同梱の ID も保持する)
- * - color: 配色 (name / text / background / accent)。コメントのキャラがいないとき(slot0 の文言など)に使う。キャラがいるときはそのキャラの色
+ * - color: 配色 (name / text / background / accent)。コメントのキャラがいないとき(slots.defaultMessage の文言など)に使う。キャラがいるときはそのキャラの色
  * - label: 左(右)端のラベル。空なら表示しない
  * - iconSize: キャラアイコンの大きさ(0 で非表示)
  * - showItemOnRight: ラベル・アイコンを右側に置く

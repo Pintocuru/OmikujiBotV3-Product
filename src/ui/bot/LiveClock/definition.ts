@@ -1,6 +1,6 @@
 // products/src/ui/bot/LiveClock/definition.ts
 import { defineUi } from '@/register/define/defineUi'
-import { LiveClockSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
+import { LiveClockSlotKeys } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardClockComponents } from '@product/ui/bot/LiveClock/components/standard/register'
 
 export const liveClockUi = defineUi({
@@ -11,6 +11,6 @@ export const liveClockUi = defineUi({
     editor: () => import('@product/ui/bot/LiveClock/editor/LiveClockEditor.vue'),
     preview: () => import('@product/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue'),
   },
-  messageSpec: { bubble: 'comment', slots: LiveClockSlotMap },
+  messageSpec: { bubble: 'comment', slots: LiveClockSlotKeys },
   registerComponents: (select) => registerStandardClockComponents(select),
 })

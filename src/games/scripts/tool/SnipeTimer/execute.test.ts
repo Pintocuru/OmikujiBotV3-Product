@@ -1,7 +1,6 @@
 // products/src/games/scripts/tool/SnipeTimer/execute.test.ts
 import { describe, expect, it } from 'vitest'
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import { SnipeTimerSlotMap } from '@product/types/generator'
 import { ExecuteScript } from './execute'
 
 const omiken = (comment: string) => ({ comment }) as OmikenCommentType
@@ -14,7 +13,7 @@ describe('SnipeTimer', () => {
     expect(step.kind).toBe('message')
     if (step.kind !== 'message') return
     expect(step.uiKey).toBe('snipeTimer')
-    const target = Number(step.slots[SnipeTimerSlotMap.targetAt.slot])
+    const target = Number(step.slots.targetAt)
     expect(target).toBeGreaterThan(Date.now())
   })
 
@@ -28,7 +27,7 @@ describe('SnipeTimer', () => {
     const { steps } = new ExecuteScript().run('max=60', '', omiken('50分後'))
     const step = steps[0]
     if (step?.kind !== 'message') throw new Error('step missing')
-    const diff = Number(step.slots[SnipeTimerSlotMap.targetAt.slot]) - Date.now()
+    const diff = Number(step.slots.targetAt) - Date.now()
     expect(diff).toBeLessThanOrEqual(61_000)
   })
 })

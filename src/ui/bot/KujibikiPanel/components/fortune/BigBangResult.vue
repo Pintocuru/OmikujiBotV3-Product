@@ -1,5 +1,5 @@
 <!-- products/src/ui/bot/KujibikiPanel/components/fortune/BigBangResult.vue -->
-<!-- おみくじ結果(slot0) -->
+<!-- おみくじ結果(result) -->
 <template>
   <div class="result-plaque relative z-10 flex min-h-24 w-full items-center justify-center rounded-lg px-3 py-3">
     <span class="result-text relative block w-full text-center font-black tracking-wide" :style="{ fontSize }">

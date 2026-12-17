@@ -41,7 +41,7 @@
   const visibleComment = computed(() => displayedComments.value.find((m) => m.display.visible) ?? null)
   const isShowingDefault = () => visibleComment.value === null
 
-  // コメントがないときの文言(slot0。プレースホルダーを一定間隔で解決し直す)
+  // コメントがないときの文言(slots.defaultMessage。プレースホルダーを一定間隔で解決し直す)
   const { template } = useFlashBannerDefaultTemplate()
   const {
     message: defaultText,
@@ -52,7 +52,7 @@
 
   // インターバルのタイミングで、デフォルト表示中なら用意済みの文言を反映する
   registerIntervalHook(() => commitIfPending(isShowingDefault()))
-  // slot0 が届いたら、次のインターバルを待たずに反映する
+  // slots.defaultMessage が届いたら、次のインターバルを待たずに反映する
   watch(template, () => {
     refreshPending()
     commitIfPending(isShowingDefault())
@@ -65,7 +65,7 @@
   // 表示する内容(何もなければ message は空 = 何も表示しない)
   const message = computed(() => visibleComment.value?.bubble.message ?? defaultText.value)
 
-  // キャラクター(コメントのキャラ。slot0 の文言のときはなし)
+  // キャラクター(コメントのキャラ。slots.defaultMessage の文言のときはなし)
   const characterLayers = computed(() => (visibleComment.value ? getCharacterLayers(visibleComment.value) : []))
   const characterAnimation = computed(() =>
     visibleComment.value ? getCharacterAnimation(visibleComment.value) : undefined

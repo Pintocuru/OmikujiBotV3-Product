@@ -1,7 +1,6 @@
 // products/src/games/scripts/tool/SnipeTimer/execute.ts
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepMessageSchema } from '@/types/OmikujiData'
-import { SnipeTimerSlotMap } from '@product/types/generator'
 import { ScriptClass, ScriptResult } from '@/games/types'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { parseSnipeTime } from '@/common/SnipeTimer/parseSnipeTime'
@@ -24,7 +23,7 @@ export class ExecuteScript implements ScriptClass {
       kind: 'message',
       delaySeconds: 0,
       uiKey: 'snipeTimer',
-      slots: { [SnipeTimerSlotMap.targetAt.slot]: String(target.getTime()) },
+      slots: { targetAt: String(target.getTime()) },
       message: '',
     })
     return { steps: [step] }

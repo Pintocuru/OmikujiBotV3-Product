@@ -7,6 +7,6 @@ export const deadAirUi = defineUi({
   icon: 'Bomb',
   loader: () => import('@product/ui/game/DeadAir/DeadAir.vue'),
   editor: () => import('@product/ui/game/DeadAir/editor/DeadAirEditor.vue'),
-  messageSpec: { bubble: false, slots: {} },
+  messageSpec: { bubble: false, slots: [] },
   registerComponents: (select) => registerStandardDeadAirComponents(select),
 })

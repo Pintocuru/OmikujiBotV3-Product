@@ -1,6 +1,6 @@
 // products/src/ui/bot/FlashBanner/definition.ts
 import { defineUi } from '@/register/define/defineUi'
-import { FlashBannerSlotMap } from '@product/types/generator/scripts/BotMessageSlotMap'
+import { FlashBannerSlotKeys } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardFlashBannerComponents } from '@product/ui/bot/FlashBanner/components/standard/register'
 
 export const flashBannerUi = defineUi({
@@ -11,6 +11,6 @@ export const flashBannerUi = defineUi({
     editor: () => import('@product/ui/bot/FlashBanner/editor/FlashBannerEditor.vue'),
     preview: () => import('@product/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue'),
   },
-  messageSpec: { bubble: 'comment', slots: FlashBannerSlotMap },
+  messageSpec: { bubble: 'comment', slots: FlashBannerSlotKeys },
   registerComponents: (select) => registerStandardFlashBannerComponents(select),
 })

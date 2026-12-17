@@ -7,6 +7,6 @@ export const flightSeatUi = defineUi({
   icon: 'Armchair',
   loader: () => import('@product/ui/user/FlightSeat/FlightSeat.vue'),
   editor: () => import('@product/ui/user/FlightSeat/editor/FlightSeatEditor.vue'),
-  messageSpec: { bubble: 'comment', slots: {} },
+  messageSpec: { bubble: 'comment', slots: [] },
   registerComponents: (select) => registerStandardFlightSeatComponents(select),
 })

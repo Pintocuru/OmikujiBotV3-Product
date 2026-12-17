@@ -2,7 +2,6 @@
 import { onUnmounted, watch, type Ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppStore } from '@/generator/stores/useAppStore'
-import { SnipeTimerSlotMap } from '@product/types/generator'
 import type { SnipeTimerType } from '@product/types/ui'
 import { useSnipeTimerCore } from './useSnipeTimerCore'
 
@@ -21,7 +20,7 @@ export const useSnipeTimer = (settings: Ref<SnipeTimerType>) => {
       for (const msg of list) {
         if (msg.uiKey !== 'snipeTimer' || processed.has(msg.id)) continue
         processed.add(msg.id)
-        const target = Number(msg.slots?.[SnipeTimerSlotMap.targetAt.slot])
+        const target = Number(msg.slots?.targetAt)
         if (Number.isFinite(target)) core.receive(target)
       }
     },

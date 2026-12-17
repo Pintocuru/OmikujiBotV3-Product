@@ -10,30 +10,30 @@
           <Flower2 class="text-[#8b6b55]" :size="22" />
         </div>
 
-        <!-- 運勢タイトル（slot0） -->
-        <div v-if="currentSlot0" class="text-center py-1">
+        <!-- 運勢タイトル（result） -->
+        <div v-if="currentResult" class="text-center py-1">
           <span class="font-serif text-4xl font-bold text-[#5d3a28]">
-            {{ currentSlot0 }}
+            {{ currentResult }}
           </span>
         </div>
 
         <!-- メインメッセージ -->
         <div class="flex items-center justify-center">
           <p class="text-lg leading-relaxed text-[#4a3525] text-center wrap-break-word">
-            {{ currentSlot1 || '--' }}
+            {{ currentDetail || '--' }}
           </p>
         </div>
 
-        <!-- サブ(slot2: 見出し / slot3: 本文) -->
+        <!-- サブ(subResult: 見出し / subDetail: 本文) -->
         <div
-          v-if="currentSlot2 || currentSlot3"
+          v-if="currentSubResult || currentSubDetail"
           class="flex flex-col items-center gap-1 border-t border-dashed border-[#e8d5c4] pt-3"
         >
-          <span v-if="currentSlot2" class="font-serif text-xl font-medium tracking-wide text-[#8b6b55]">
-            {{ currentSlot2 }}
+          <span v-if="currentSubResult" class="font-serif text-xl font-medium tracking-wide text-[#8b6b55]">
+            {{ currentSubResult }}
           </span>
-          <p v-if="currentSlot3" class="text-base leading-relaxed text-[#4a3525] text-center wrap-break-word">
-            {{ currentSlot3 }}
+          <p v-if="currentSubDetail" class="text-base leading-relaxed text-[#4a3525] text-center wrap-break-word">
+            {{ currentSubDetail }}
           </p>
         </div>
 
@@ -57,8 +57,8 @@
 
   const current = computed(() => props.messages[0])
   const currentName = computed(() => current.value?.user?.userName ?? null)
-  const currentSlot0 = computed(() => current.value?.slots?.slot0 ?? null)
-  const currentSlot1 = computed(() => current.value?.slots?.slot1 ?? null)
-  const currentSlot2 = computed(() => current.value?.slots?.slot2 ?? null)
-  const currentSlot3 = computed(() => current.value?.slots?.slot3 ?? null)
+  const currentResult = computed(() => current.value?.slots?.result ?? null)
+  const currentDetail = computed(() => current.value?.slots?.detail ?? null)
+  const currentSubResult = computed(() => current.value?.slots?.subResult ?? null)
+  const currentSubDetail = computed(() => current.value?.slots?.subDetail ?? null)
 </script>

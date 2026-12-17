@@ -6,7 +6,7 @@
     "version": "2026.11.20-3.0.0-beta1",
     "generatorName": "omikuji-bot",
     "generatorVersion": "3.0.0-beta4",
-    "dataVersion": 3.000001,
+    "dataVersion": 3.000003,
     "author": "Pintocuru(せすじピンとしてます)",
     "tags": ["スイカジェネレーター", "カボチャジェネレーター", "クジラジェネレーター"],
     "license": "利用規約に準拠",
@@ -272,11 +272,11 @@
             "kind": "message",
             "uiKey": "gameRanking",
             "slots": {
-              "slot0": "GouseiSuika",
-              "slot1": "",
-              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
-              "slot3": "[[gouseisuika_points_<<userId>>]]",
-              "slot4": "[[gouseisuika_points_<<userId>>]]"
+              "gameKey": "GouseiSuika",
+              "listName": "",
+              "symbol": "[[gouseisuika_symbol_<<userId>>]]",
+              "scoreText": "[[gouseisuika_points_<<userId>>]]",
+              "score": "[[gouseisuika_points_<<userId>>]]"
             },
             "characterKey": "",
             "iconKey": "default",
@@ -344,11 +344,11 @@
             "kind": "message",
             "uiKey": "gameRanking",
             "slots": {
-              "slot0": "GouseiSuika",
-              "slot1": "",
-              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
-              "slot3": "[[gouseisuika_points_<<userId>>]]",
-              "slot4": "[[gouseisuika_points_<<userId>>]]"
+              "gameKey": "GouseiSuika",
+              "listName": "",
+              "symbol": "[[gouseisuika_symbol_<<userId>>]]",
+              "scoreText": "[[gouseisuika_points_<<userId>>]]",
+              "score": "[[gouseisuika_points_<<userId>>]]"
             },
             "characterKey": "",
             "iconKey": "default",
@@ -384,11 +384,11 @@
             "kind": "message",
             "uiKey": "gameRanking",
             "slots": {
-              "slot0": "GouseiSuika",
-              "slot1": "",
-              "slot2": "[[gouseisuika_symbol_<<userId>>]]",
-              "slot3": "[[gouseisuika_points_<<userId>>]]",
-              "slot4": "[[gouseisuika_points_<<userId>>]]"
+              "gameKey": "GouseiSuika",
+              "listName": "",
+              "symbol": "[[gouseisuika_symbol_<<userId>>]]",
+              "scoreText": "[[gouseisuika_points_<<userId>>]]",
+              "score": "[[gouseisuika_points_<<userId>>]]"
             },
             "characterKey": "",
             "iconKey": "default",

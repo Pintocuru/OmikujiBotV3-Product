@@ -2,11 +2,10 @@
 import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppStore } from '@/generator/stores/useAppStore'
-import { FlashBannerSlotMap } from '@product/types/generator'
 
 /**
  * コメントがないときに流す文言(テンプレート)
- * flashBanner 宛ての BotMessage の slot0(FlashBannerSlotMap.defaultMessage)を受け取る。
+ * flashBanner 宛ての BotMessage の slots.defaultMessage を受け取る。
  * 最後に届いたものを使い、何も届いていなければ空(= 何も表示しない)。
  * 本文は使わないため、useFilteredBotMessages ではなく botMessages を直接見る
  */
@@ -17,7 +16,7 @@ export function useFlashBannerDefaultTemplate() {
     for (let i = botMessages.value.length - 1; i >= 0; i--) {
       const msg = botMessages.value[i]
       if (msg.uiKey !== 'flashBanner') continue
-      const value = msg.slots?.[FlashBannerSlotMap.defaultMessage.slot]
+      const value = msg.slots?.defaultMessage
       if (typeof value === 'string' && value.trim()) return value
     }
     return null

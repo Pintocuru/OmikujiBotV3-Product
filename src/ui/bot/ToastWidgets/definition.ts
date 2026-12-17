@@ -10,6 +10,6 @@ export const toastWidgetsUi = defineUi({
     editor: () => import('@product/ui/bot/ToastWidgets/editor/ToastWidgetsEditor.vue'),
     preview: () => import('@product/ui/bot/ToastWidgets/editor/ToastWidgetsMessagePreview.vue'),
   },
-  messageSpec: { bubble: 'comment', slots: {} },
+  messageSpec: { bubble: 'comment', slots: [] },
   registerComponents: (select) => registerStandardToastComponents(select),
 })

@@ -12,19 +12,19 @@
         <div class="h-px flex-1 bg-linear-to-l from-transparent to-cyan-200/80" />
       </div>
 
-      <BigBangResult v-if="currentSlot0" :text="currentSlot0 as string" />
+      <BigBangResult v-if="currentResult" :text="currentResult as string" />
       <BigBangUserName v-if="currentName" :name="currentName" />
 
-      <!-- サブ(slot2: 見出し / slot3: 本文) -->
+      <!-- サブ(subResult: 見出し / subDetail: 本文) -->
       <div
-        v-if="currentSlot2 || currentSlot3"
+        v-if="currentSubResult || currentSubDetail"
         class="relative z-10 flex w-full flex-col items-center gap-1 border-t border-cyan-100/25 pt-3"
       >
-        <span v-if="currentSlot2" class="whitespace-nowrap font-serif text-lg tracking-[0.2em] text-cyan-100">
-          {{ currentSlot2 }}
+        <span v-if="currentSubResult" class="whitespace-nowrap font-serif text-lg tracking-[0.2em] text-cyan-100">
+          {{ currentSubResult }}
         </span>
-        <p v-if="currentSlot3" class="wrap-break-word text-lg text-center leading-relaxed text-white/90">
-          {{ currentSlot3 }}
+        <p v-if="currentSubDetail" class="wrap-break-word text-lg text-center leading-relaxed text-white/90">
+          {{ currentSubDetail }}
         </p>
       </div>
 
@@ -33,7 +33,7 @@
         class="relative z-10 mt-auto w-full rounded-lg border border-cyan-100/20 bg-slate-950/65 p-3 backdrop-blur-sm"
       >
         <p class="wrap-break-word text-2xl text-center font-medium leading-relaxed tracking-wide text-white">
-          {{ currentSlot1 }}
+          {{ currentDetail }}
         </p>
       </div>
     </div>
@@ -55,10 +55,10 @@
 
   const current = computed(() => props.messages[0])
   const currentName = computed(() => current.value?.user?.userName ?? null)
-  const currentSlot0 = computed(() => current.value?.slots?.slot0 ?? null)
-  const currentSlot1 = computed(() => current.value?.slots?.slot1 ?? null)
-  const currentSlot2 = computed(() => current.value?.slots?.slot2 ?? null)
-  const currentSlot3 = computed(() => current.value?.slots?.slot3 ?? null)
+  const currentResult = computed(() => current.value?.slots?.result ?? null)
+  const currentDetail = computed(() => current.value?.slots?.detail ?? null)
+  const currentSubResult = computed(() => current.value?.slots?.subResult ?? null)
+  const currentSubDetail = computed(() => current.value?.slots?.subDetail ?? null)
 </script>
 
 <style scoped>

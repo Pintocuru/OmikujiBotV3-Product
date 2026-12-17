@@ -6,7 +6,7 @@ export const lifeHourglassRuntime = defineUiRuntime({
   kind: 'lifeHourglass',
   icon: 'Hourglass',
   loader: () => import('@product/ui/counter/LifeHourglass/LifeHourglass.vue'),
-  messageSpec: { bubble: false, slots: {} },
+  messageSpec: { bubble: false, slots: [] },
   registerComponents: (select) => registerStandardLifeHourglassComponents(select),
 })
 

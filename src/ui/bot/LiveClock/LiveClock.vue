@@ -27,13 +27,13 @@
   })
   const { displayedComments, start, stop } = useBotDisplay(messages)
 
-  // 時計の下のメッセージ: 最新の slot0 を保持する(届くまでは空=非表示)
+  // 時計の下のメッセージ: 最新の slots.message を保持する(届くまでは空=非表示)
   const slotMessage = ref('')
   watch(
     messages,
     (list) => {
       for (let i = list.length - 1; i >= 0; i--) {
-        const text = String(list[i].slots?.slot0 ?? '').trim()
+        const text = String(list[i].slots?.message ?? '').trim()
         if (text) {
           slotMessage.value = text
           return

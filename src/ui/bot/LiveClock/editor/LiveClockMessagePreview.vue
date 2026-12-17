@@ -5,7 +5,7 @@
       <LiveClockSelector
         editorPreview
         :settings="settings"
-        :slot-message="String(slots?.slot0 ?? '')"
+        :slot-message="String(slots?.message ?? '')"
         :is-mounted="isMounted"
         :is-flipped="true"
         :current-msg="message ?? ''"
@@ -24,7 +24,7 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import LiveClockSelector from '@product/ui/bot/LiveClock/LiveClockSelector.vue'
 
-  // UI プレビュー共通の props。liveClock は message と slot0 を使う
+  // UI プレビュー共通の props。liveClock は message と slots.message を使う
   defineProps<{
     message?: string
     characterKey?: string
