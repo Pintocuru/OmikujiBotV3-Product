@@ -114,7 +114,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'ফলাফল রেকর্ড করা হচ্ছে…',
-    saved: 'ফলাফল GameLog-এ রেকর্ড হয়েছে ({streamId})',
+    saved: 'ফলাফল GameLog-এ রেকর্ড হয়েছে',
     error: 'ফলাফল রেকর্ড করা যায়নি: {message}',
     retry: 'আবার চেষ্টা করুন',
     playerName: 'স্ট্রিমার',

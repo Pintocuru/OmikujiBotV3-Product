@@ -1,6 +1,6 @@
 // products/src/console/game/OshikuraChain/scripts/oshikuraChainRecord.ts
 // 結果の表示用の整形と、ゲームログ (GameLog) に残す記録の組み立て (純粋関数)
-import type { GameLogType } from '@/types/api'
+import type { GameDisplayType, GameLogType } from '@/types/api'
 import {
   DIFFICULTY_NAMES,
   formatDifficultyLabel,
@@ -22,6 +22,13 @@ export const formatGain = (seconds: number): string => {
   const value = Math.max(0, seconds)
   return value >= 10 ? String(Math.round(value)) : String(Math.round(value * 10) / 10)
 }
+
+/** console の GameLog での表示名と見出し (eventKey ごと。記録のたびに渡すと、最新のもので上書きされる) */
+export const OSHIKURA_CHAIN_GAME_LOG_DISPLAY = {
+  contribution: { label: 'おしくらチェイン 貢献度', scoreLabel: '貢献秒数', itemLabel: '内訳' },
+  survival: { label: 'おしくらチェイン 生存時間', scoreLabel: '生存秒数', itemLabel: '時間 / スタイル' },
+  timeAttack: { label: 'おしくらチェイン タイムアタック', scoreLabel: 'クリア秒数', itemLabel: '時間 / スタイル' },
+} as const satisfies Record<string, GameDisplayType>
 
 /**
  * 記録 (GameLog の userName・item) に入れる文言。言語ごとに差し替えられるよう、呼び出し側 (i18n) から渡す

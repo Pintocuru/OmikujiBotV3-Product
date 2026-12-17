@@ -115,7 +115,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'Sonuç kaydediliyor…',
-    saved: 'Sonuç GameLog kaydına işlendi ({streamId})',
+    saved: 'Sonuç GameLog kaydına işlendi',
     error: 'Sonuç kaydedilemedi: {message}',
     retry: 'Tekrar dene',
     playerName: 'Yayıncı',

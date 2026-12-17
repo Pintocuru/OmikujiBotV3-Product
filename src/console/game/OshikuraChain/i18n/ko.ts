@@ -113,7 +113,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: '결과 기록 중…',
-    saved: '결과를 GameLog에 기록했어요 ({streamId})',
+    saved: '결과를 GameLog에 기록했어요',
     error: '결과를 기록하지 못했어요: {message}',
     retry: '다시 시도',
     playerName: '방송인',

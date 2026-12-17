@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { createMockUserPool, type MockUserPool } from '@/common/MockUser'
@@ -46,6 +45,7 @@ import {
   buildContributionLogs,
   buildSurvivalLog,
   buildTimeAttackLog,
+  OSHIKURA_CHAIN_GAME_LOG_DISPLAY,
   type RecordTexts,
 } from '../scripts/oshikuraChainRecord'
 import { createRng, type Rng } from '../../common/rng'
@@ -103,8 +103,6 @@ export function useOshikuraChain() {
   /** スタートのカウントダウン (3・2・1・0 = GO!。カウントダウン中でなければ null) */
   const countdown = ref<number | null>(null)
   const recordError = ref('')
-  /** ゲームログの保存先 (1配信 = 1ファイル)。このウィンドウを開いている間は、同じファイルに残す */
-  const streamId = createStreamId()
 
   let rng: Rng = createRng(1)
   let runId = ''
@@ -370,24 +368,28 @@ export function useOshikuraChain() {
     recordError.value = ''
     try {
       if (finished.gameMode === 'timeAttack') {
-        await gameStateApi.appendGameLogs(streamId, TIME_ATTACK_EVENT_KEY, [
-          buildTimeAttackLog(finished, id, config, recordedAt, texts),
-        ])
+        await gameStateApi.appendGameLogs(
+          TIME_ATTACK_EVENT_KEY,
+          [buildTimeAttackLog(finished, id, config, recordedAt, texts)],
+          OSHIKURA_CHAIN_GAME_LOG_DISPLAY.timeAttack
+        )
       } else {
         if (config.commentSource === 'live') {
           // ユーザーごとの貢献度 (1 回に送れる件数の上限があるので、分けて送る) と、全体の生存時間は、別の eventKey に記録する
           const contributionLogs = buildContributionLogs(finished, id, recordedAt, texts)
           for (let i = 0; i < contributionLogs.length; i += MAX_GAME_LOGS_PER_APPEND) {
             await gameStateApi.appendGameLogs(
-              streamId,
               CONTRIBUTION_EVENT_KEY,
-              contributionLogs.slice(i, i + MAX_GAME_LOGS_PER_APPEND)
+              contributionLogs.slice(i, i + MAX_GAME_LOGS_PER_APPEND),
+              OSHIKURA_CHAIN_GAME_LOG_DISPLAY.contribution
             )
           }
         }
-        await gameStateApi.appendGameLogs(streamId, SURVIVAL_EVENT_KEY, [
-          buildSurvivalLog(finished, id, config, recordedAt, texts),
-        ])
+        await gameStateApi.appendGameLogs(
+          SURVIVAL_EVENT_KEY,
+          [buildSurvivalLog(finished, id, config, recordedAt, texts)],
+          OSHIKURA_CHAIN_GAME_LOG_DISPLAY.survival
+        )
       }
       if (id === runId) recordStatus.value = 'saved'
     } catch (error) {
@@ -488,7 +490,6 @@ export function useOshikuraChain() {
     commentStatus,
     recordStatus,
     recordError,
-    streamId,
     configStore,
     getClock,
     drainEvents,

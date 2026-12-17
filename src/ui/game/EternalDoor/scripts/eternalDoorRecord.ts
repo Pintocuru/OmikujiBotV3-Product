@@ -1,8 +1,14 @@
 // products/src/ui/game/EternalDoor/scripts/eternalDoorRecord.ts
 // 1 ゲームオーバーにつき 1 件を GameLog に保存する。
-import { GameLogSchema, type GameLogType, type StreamGameFileType } from '@/types/api'
+import { GameLogSchema, type GameDisplayType, type GameLogType, type StreamGameFileType } from '@/types/api'
 import { generateId } from '@/types/core'
 import { GAME_KEY } from './eternalDoorConstants'
+
+/** console の GameLog での表示名と見出し */
+export const ETERNAL_DOOR_GAME_LOG_DISPLAY: GameDisplayType = {
+  label: '答えの見えるドアダッシュ',
+  scoreLabel: '突破数',
+}
 
 export type EternalDoorRunRecord = { cleared: number; createdAt: number }
 

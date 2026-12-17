@@ -36,7 +36,7 @@
         {{ t('oshikuraChain.record.saving') }}
       </p>
       <p v-else-if="recordStatus === 'saved'" class="mt-3 text-center text-xs opacity-60">
-        {{ t('oshikuraChain.record.saved', { streamId }) }}
+        {{ t('oshikuraChain.record.saved') }}
       </p>
       <p v-else-if="recordStatus === 'error'" class="text-error mt-3 flex items-center justify-center gap-2 text-xs">
         <span class="break-all">{{ t('oshikuraChain.record.error', { message: recordError }) }}</span>
@@ -70,7 +70,6 @@
     ranking: Contribution[]
     recordStatus: RecordStatus
     recordError: string
-    streamId: string
   }>()
   const emit = defineEmits<{ again: []; toMenu: []; retryRecord: [] }>()
   const { t } = useGameI18n()

@@ -114,7 +114,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'परिणाम दर्ज हो रहा है…',
-    saved: 'परिणाम GameLog में दर्ज हुआ ({streamId})',
+    saved: 'परिणाम GameLog में दर्ज हुआ',
     error: 'परिणाम दर्ज नहीं हो सका: {message}',
     retry: 'फिर कोशिश करें',
     playerName: 'स्ट्रीमर',

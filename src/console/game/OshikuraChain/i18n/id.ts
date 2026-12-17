@@ -115,7 +115,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'Mencatat hasil…',
-    saved: 'Hasil dicatat ke GameLog ({streamId})',
+    saved: 'Hasil dicatat ke GameLog',
     error: 'Gagal mencatat hasil: {message}',
     retry: 'Coba lagi',
     playerName: 'Streamer',

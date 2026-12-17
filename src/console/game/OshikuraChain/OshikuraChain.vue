@@ -61,7 +61,6 @@
         :ranking="ranking"
         :recordStatus="recordStatus"
         :recordError="recordError"
-        :streamId="streamId"
         @again="start"
         @toMenu="toMenu"
         @retryRecord="record"
@@ -94,7 +93,6 @@
     commentStatus,
     recordStatus,
     recordError,
-    streamId,
     configStore,
     getClock,
     drainEvents,

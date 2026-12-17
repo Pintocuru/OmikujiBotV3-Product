@@ -4,7 +4,6 @@ import { onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vu
 import { nanoid } from 'nanoid'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { createStreamId } from '@/common/StreamId'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { createMockUserPool, pickTestComment, type MockUserPool } from '@/common/MockUser'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
@@ -66,8 +65,6 @@ export function useWordAlchemy() {
    * AI の接続先が設定されていれば、サーバーの中継ハンドラ経由で聞く (メイン → サブの切り替えはサーバーが行う)。未設定なら Mock だけ
    */
   const codex = useCodex()
-  /** ゲームログの保存先 (1配信 = 1ファイル)。このウィンドウを開いている間は、同じファイルに残す */
-  const streamId = createStreamId()
   /** ゲームログへの記録に失敗したときの理由 (成功したら空) */
   const recordError = ref('')
 
@@ -86,7 +83,7 @@ export function useWordAlchemy() {
     })
     if (!logs.length) return
     try {
-      await gameStateApi.appendGameLogs(streamId, WORD_ALCHEMY_EVENT_KEY, logs)
+      await gameStateApi.appendGameLogs(WORD_ALCHEMY_EVENT_KEY, logs)
       recordError.value = ''
     } catch (error) {
       recordError.value =

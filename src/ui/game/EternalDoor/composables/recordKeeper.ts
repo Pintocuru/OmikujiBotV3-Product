@@ -1,11 +1,16 @@
 // products/src/ui/game/EternalDoor/composables/recordKeeper.ts
 // 最高記録と直近 10 ゲームの記録を GameLog から読み書きする。
 // サーバーに繋がらなくても、ゲームは止めない。
-import { createStreamId } from '@/common/StreamId'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import { GAME_KEY } from '../scripts/eternalDoorConstants'
-import { bestScoreOf, buildRunLog, recentRunsOf, type EternalDoorRunRecord } from '../scripts/eternalDoorRecord'
+import {
+  bestScoreOf,
+  buildRunLog,
+  ETERNAL_DOOR_GAME_LOG_DISPLAY,
+  recentRunsOf,
+  type EternalDoorRunRecord,
+} from '../scripts/eternalDoorRecord'
 
 const HISTORY_LIMIT = 10
 /** 過去の配信ファイルを同時に読む数(配信が増えても、1 件ずつ待たない) */
@@ -17,7 +22,6 @@ export const createRecordKeeper = (options: {
   /** 画面が片付けられたあとは、読み込みを打ち切る */
   isDisposed: () => boolean
 }) => {
-  const streamId = createStreamId()
   let best = 0
   let history: EternalDoorRunRecord[] = []
   let warnedConnection = false
@@ -34,7 +38,12 @@ export const createRecordKeeper = (options: {
     if (!options.enabled) return
     try {
       // 0 枚で終了したゲームも、1 ゲームとして記録する
-      await gameStateApi.appendGameLog(streamId, GAME_KEY, buildRunLog(cleared, createdAt))
+      await gameStateApi.appendGameLog(
+        GAME_KEY,
+        buildRunLog(cleared, createdAt),
+        undefined,
+        ETERNAL_DOOR_GAME_LOG_DISPLAY
+      )
     } catch (error) {
       if (error instanceof ConnectionError) {
         if (!warnedConnection) console.warn('[EternalDoor] サーバーに接続できないため、記録を保存できません')

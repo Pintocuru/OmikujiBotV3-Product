@@ -115,7 +115,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'Đang ghi kết quả…',
-    saved: 'Đã ghi kết quả vào GameLog ({streamId})',
+    saved: 'Đã ghi kết quả vào GameLog',
     error: 'Không thể ghi kết quả: {message}',
     retry: 'Thử lại',
     playerName: 'Streamer',

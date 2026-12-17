@@ -5,7 +5,6 @@ import { onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import { createStreamId } from '@/common/StreamId'
 import { GetReactions, unsubscribeReactions } from '@/sdk/subscribe/GetReactions'
 import { autoReactionCounts } from '../scripts/autoReaction'
 import { JUDGE_SECONDS, MAX_HP } from '../scripts/reactionRescueConstants'
@@ -48,7 +47,6 @@ export function useReactionRescue() {
   const reactionStatus = ref<ConnectionStatus>('connecting')
   const recordStatus = ref<RecordStatus>('idle')
   const recordError = ref('')
-  const streamId = createStreamId()
 
   let runId = ''
   let autoRng: Rng = createRng(1)
@@ -137,7 +135,7 @@ export function useReactionRescue() {
     recordStatus.value = 'saving'
     recordError.value = ''
     try {
-      await gameStateApi.appendGameLogs(streamId, SCORE_EVENT_KEY, [
+      await gameStateApi.appendGameLogs(SCORE_EVENT_KEY, [
         buildScoreLog(finished, id, t('reactionRescue.playerName')),
       ])
       if (id === runId) recordStatus.value = 'saved'

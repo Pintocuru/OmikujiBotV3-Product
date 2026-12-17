@@ -120,7 +120,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'Записування результату…',
-    saved: 'Результат записано в GameLog ({streamId})',
+    saved: 'Результат записано в GameLog',
     error: 'Не вдалося записати результат: {message}',
     retry: 'Спробувати знову',
     playerName: 'Стрімер',

@@ -120,7 +120,7 @@ export const oshikuraChain = {
   },
   record: {
     saving: 'Merekodkan hasil…',
-    saved: 'Hasil direkodkan ke GameLog ({streamId})',
+    saved: 'Hasil direkodkan ke GameLog',
     error: 'Gagal merekodkan hasil: {message}',
     retry: 'Cuba lagi',
     playerName: 'Penstrim',
