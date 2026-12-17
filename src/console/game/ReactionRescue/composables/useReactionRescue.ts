@@ -135,9 +135,7 @@ export function useReactionRescue() {
     recordStatus.value = 'saving'
     recordError.value = ''
     try {
-      await gameStateApi.appendGameLogs(SCORE_EVENT_KEY, [
-        buildScoreLog(finished, id, t('reactionRescue.playerName')),
-      ])
+      await gameStateApi.appendGameLogs(SCORE_EVENT_KEY, [buildScoreLog(finished, id, t('reactionRescue.playerName'))])
       if (id === runId) recordStatus.value = 'saved'
     } catch (error) {
       if (id !== runId) return // 保存中に、次のゲームが始まっていた

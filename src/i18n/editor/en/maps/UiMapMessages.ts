@@ -26,7 +26,6 @@ export const uiMapMessages = {
         label: 'Liver Bingo',
         description: 'A bingo generator for live streams',
       },
-
     },
     uiKind: {
       eternalDoor: {

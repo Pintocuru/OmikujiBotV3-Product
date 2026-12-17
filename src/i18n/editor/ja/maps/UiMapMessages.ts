@@ -26,7 +26,6 @@ export const uiMapMessages = {
         label: 'ライバービンゴ',
         description: 'ライブ配信向けビンゴジェネレーター',
       },
-
     },
     uiKind: {
       eternalDoor: {
