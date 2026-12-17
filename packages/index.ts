@@ -23,7 +23,7 @@ export default [
   // LifeHourglass,
   // MaidenOmikuji
   //  ShokenEncounter,
-  Omikuji261216,
+  // Omikuji261216,
   TweetSpiki,
   // EternalDoor,
 
