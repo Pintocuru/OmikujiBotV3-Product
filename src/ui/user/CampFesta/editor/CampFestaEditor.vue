@@ -1,7 +1,14 @@
 <!-- products/src/ui/user/CampFesta/editor/CampFestaEditor.vue -->
 <template>
   <HudPreview>
-    <CampFestaSelector :lists="previewLists" :userLists="previewUserLists" :commentLists="previewCommentLists" :settings="campFesta" :fontFamily="fontFamily" editorPreview />
+    <CampFestaSelector
+      :lists="previewLists"
+      :userLists="previewUserLists"
+      :commentLists="previewCommentLists"
+      :settings="campFesta"
+      :fontFamily="fontFamily"
+      editorPreview
+    />
 
     <!-- 右下HUD: プレビューへユーザー/コメントを追加する -->
     <template #hud>
@@ -26,23 +33,57 @@
   />
 
   <SettingItem labelKey="uiSettings.campFesta.tagKey.label" descriptionKey="uiSettings.campFesta.tagKey.description">
-    <input type="text" class="input w-40" :value="campFesta.tagKey" @input="(e) => update('tagKey', (e.target as HTMLInputElement).value)" />
+    <input
+      type="text"
+      class="input w-40"
+      :value="campFesta.tagKey"
+      @input="(e) => update('tagKey', (e.target as HTMLInputElement).value)"
+    />
   </SettingItem>
 
-  <SettingItem v-if="isFesComments" labelKey="uiSettings.campFesta.groupCount.label" descriptionKey="uiSettings.campFesta.groupCount.description">
+  <SettingItem
+    v-if="isFesComments"
+    labelKey="uiSettings.campFesta.groupCount.label"
+    descriptionKey="uiSettings.campFesta.groupCount.description"
+  >
     <div class="join">
-      <button v-for="n in [2, 3, 4]" :key="n" type="button" class="btn join-item" :class="campFesta.values.length === n ? 'btn-accent' : ''" @click="updateGroupCount(n)">{{ n }}</button>
+      <button
+        v-for="n in [2, 3, 4]"
+        :key="n"
+        type="button"
+        class="btn join-item"
+        :class="campFesta.values.length === n ? 'btn-accent' : ''"
+        @click="updateGroupCount(n)"
+      >
+        {{ n }}
+      </button>
     </div>
   </SettingItem>
 
   <SettingItem labelKey="uiSettings.campFesta.values.label" descriptionKey="uiSettings.campFesta.values.description">
     <div class="flex gap-2">
-      <input v-for="(value, i) in campFesta.values" :key="i" type="text" class="input w-32" :value="value" @input="(e) => updateValue(i, (e.target as HTMLInputElement).value)" />
+      <input
+        v-for="(value, i) in campFesta.values"
+        :key="i"
+        type="text"
+        class="input w-32"
+        :value="value"
+        @input="(e) => updateValue(i, (e.target as HTMLInputElement).value)"
+      />
     </div>
   </SettingItem>
 
-  <SettingItem v-if="!isFesComments" labelKey="uiSettings.campFesta.isCommentList.label" descriptionKey="uiSettings.campFesta.isCommentList.description">
-    <input type="checkbox" class="toggle toggle-primary" :checked="campFesta.isCommentList" @change="(e) => update('isCommentList', (e.target as HTMLInputElement).checked)" />
+  <SettingItem
+    v-if="!isFesComments"
+    labelKey="uiSettings.campFesta.isCommentList.label"
+    descriptionKey="uiSettings.campFesta.isCommentList.description"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="campFesta.isCommentList"
+      @change="(e) => update('isCommentList', (e.target as HTMLInputElement).checked)"
+    />
   </SettingItem>
 </template>
 
@@ -57,7 +98,11 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CampFestaSelector from '@product/ui/user/CampFesta/CampFestaSelector.vue'
-  import { buildCampCommentLists, buildCampLists, buildCampUserLists } from '@product/ui/user/CampFesta/scripts/campLists'
+  import {
+    buildCampCommentLists,
+    buildCampLists,
+    buildCampUserLists,
+  } from '@product/ui/user/CampFesta/scripts/campLists'
   import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
   import { generateDummyUserStats, pickTestComment } from '@/common/MockUser'
   import type { UserStatsRecord } from '@/types/api'
@@ -135,9 +180,7 @@
   const previewCommentLists = computed(() =>
     buildCampCommentLists(previewComments.value, previewUserRecords.value, campFesta.value)
   )
-  const previewLists = computed(() =>
-    buildCampLists(previewUserRecords.value, previewComments.value, campFesta.value)
-  )
+  const previewLists = computed(() => buildCampLists(previewUserRecords.value, previewComments.value, campFesta.value))
 
   const currentDefinition = computed(() => getCampFestaComponent(campFesta.value.component))
   const componentOptions = computed(() => {

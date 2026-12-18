@@ -1,7 +1,14 @@
 <!-- products/src/ui/user/CampFesta/CampFestaSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
-    <component :is="currentComponent" v-if="currentComponent" :lists="lists" :userLists="userLists" :commentLists="commentLists" :settings="settings" />
+    <component
+      :is="currentComponent"
+      v-if="currentComponent"
+      :lists="lists"
+      :userLists="userLists"
+      :commentLists="commentLists"
+      :settings="settings"
+    />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>

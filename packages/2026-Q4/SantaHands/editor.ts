@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/SesupinSpiki/editor.ts
+// products/packages/2026-Q4/SantaHands/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { startEditor } from '@/register/start/startEditor'
 import { manifest } from './manifest'

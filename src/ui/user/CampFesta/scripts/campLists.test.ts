@@ -24,9 +24,21 @@ describe('buildCampCommentLists', () => {
   it('コメントした人のタグで振り分け、50件上限', () => {
     const users = [user('a', 'good', 1), user('b', 'bad', 1)]
     const comments = Array.from({ length: 60 }, (_, i) => ({
-      id: `c${i}`, userId: 'a', userName: 'a', profileImage: '', timestamp: i, comment: `m${i}`,
+      id: `c${i}`,
+      userId: 'a',
+      userName: 'a',
+      profileImage: '',
+      timestamp: i,
+      comment: `m${i}`,
     })) as OmikenCommentType[]
-    comments.push({ id: 'x', userId: 'b', userName: 'b', profileImage: '', timestamp: 100, comment: 'bad!' } as OmikenCommentType)
+    comments.push({
+      id: 'x',
+      userId: 'b',
+      userName: 'b',
+      profileImage: '',
+      timestamp: 100,
+      comment: 'bad!',
+    } as OmikenCommentType)
     const lists = buildCampCommentLists(comments, users, settings)
     expect(lists[0]).toHaveLength(CAMP_COMMENT_LIMIT)
     expect(lists[0][0].comment).toBe('m59')

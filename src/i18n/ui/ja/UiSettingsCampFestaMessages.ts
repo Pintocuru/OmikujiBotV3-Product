@@ -7,7 +7,10 @@ export const uiSettingsCampFesta = {
       values: { label: 'リストごとのタグ値', description: '左から順に、各リストに載るタグの値' },
       groupCount: { label: 'グループ数', description: '2〜4グループ(FesCommentsのみ)' },
       preview: { addUser: 'ユーザー追加', addComment: 'コメント追加', reset: 'リセット' },
-      isCommentList: { label: 'コメントリスト', description: 'ONでコメント、OFFでユーザーのリスト(コメントは50件まで)' },
+      isCommentList: {
+        label: 'コメントリスト',
+        description: 'ONでコメント、OFFでユーザーのリスト(コメントは50件まで)',
+      },
     },
   },
 } as const

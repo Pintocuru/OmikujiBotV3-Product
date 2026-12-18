@@ -1,7 +1,13 @@
 <!-- products/src/ui/user/CampFesta/CampFesta.vue -->
 <!-- 今の配信の名簿(UserStats)を、タグ値でリストへ振り分けて表示する(プラグイン必須) -->
 <template>
-  <CampFestaSelector :lists="lists" :userLists="userLists" :commentLists="commentLists" :settings="settings" :fontFamily="appStore.data.ui.fontFamily" />
+  <CampFestaSelector
+    :lists="lists"
+    :userLists="userLists"
+    :commentLists="commentLists"
+    :settings="settings"
+    :fontFamily="appStore.data.ui.fontFamily"
+  />
 </template>
 
 <script setup lang="ts">

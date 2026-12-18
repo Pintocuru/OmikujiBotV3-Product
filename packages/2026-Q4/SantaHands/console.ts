@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/SesupinSpiki/console.ts
+// products/packages/2026-Q4/SantaHands/console.ts
 // LiveConsole 用のアクセスポイント。build.ts の getProjects で withConsole を true にしたときだけ同梱される
 import LiveConsole from '@/console/App.vue'
 import { startConsole } from '@/register/start/startConsole'

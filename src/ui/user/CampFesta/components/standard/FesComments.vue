@@ -27,7 +27,7 @@
           />
           <span class="truncate text-sm font-bold">{{ visible[i]!.userName }}</span>
         </div>
-        <p class="mt-1 break-words">{{ visible[i]!.comment }}</p>
+        <p class="mt-1 wrap-break-word">{{ visible[i]!.comment }}</p>
       </div>
     </div>
   </div>

@@ -58,7 +58,5 @@ export function buildCampLists(
   comments: OmikenCommentType[],
   settings: CampFestaType
 ): CampEntry[][] {
-  return settings.isCommentList
-    ? buildCampCommentLists(comments, users, settings)
-    : buildCampUserLists(users, settings)
+  return settings.isCommentList ? buildCampCommentLists(comments, users, settings) : buildCampUserLists(users, settings)
 }
