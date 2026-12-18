@@ -1,12 +1,12 @@
 <!-- products/src/ui/user/CampFesta/components/standard/SantaHands.vue -->
 <!-- サンタの両手: 右にいい子(values[0])・左に悪い子(values[1])。見出しはOBS側で付け足す -->
 <template>
-  <div class="flex items-end justify-between gap-6 p-4">
+  <div class="flex items-start justify-between gap-6 p-4">
     <div
       v-for="side in sides"
       :key="side.id"
       class="flex w-64 flex-col gap-2"
-      :class="side.right ? 'items-end' : 'items-start'"
+      :class="side.right ? 'items-start' : 'items-start'"
     >
       <section class="santa-panel w-full" :class="`santa-${side.id}`">
         <div class="flex items-center justify-between" :class="{ 'flex-row-reverse': side.right }">
