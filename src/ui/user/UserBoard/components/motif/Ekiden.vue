@@ -46,9 +46,9 @@
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
   import { buildLanes, LANE_LIMIT } from '../../scripts/laneData'
-  import { boardRootStyle, mix, rankBadgeStyle, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
-  import LaneCaption from '../../parts/LaneCaption.vue'
-  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import { boardRootStyle, mix, rankBadgeStyle, winnerRingStyle } from '@/ui/user/UserBoard/boardStyle'
+  import LaneCaption from '../../components/LaneCaption.vue'
+  import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
 
   const props = withDefaults(
     defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),

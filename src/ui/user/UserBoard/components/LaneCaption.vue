@@ -22,8 +22,8 @@
 <script setup lang="ts">
   import type { UserStatsRecord } from '@/types/api'
   import { formatScore } from '@/ui/user/UserBoard/scripts/boardData'
-  import { scoreBadgeStyle, teamColor } from '@/ui/user/UserBoard/parts/boardStyle'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  import { scoreBadgeStyle, teamColor } from '@/ui/user/UserBoard/boardStyle'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   defineProps<{ user: UserStatsRecord; winner: boolean }>()
 </script>

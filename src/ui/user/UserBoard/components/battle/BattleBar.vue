@@ -61,9 +61,9 @@
   import type { UserBoardType } from '@/types/ui/user'
   import { BATTLE_TEAMS, buildBattle } from '@/ui/user/UserBoard/scripts/battleData'
   import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
-  import { boardRootStyle, teamColor } from '@/ui/user/UserBoard/parts/boardStyle'
-  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  import { boardRootStyle, teamColor } from '@/ui/user/UserBoard/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/components/TeamCharacter.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

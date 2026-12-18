@@ -18,8 +18,8 @@
 
 <script setup lang="ts">
   import type { LabelMakerType } from '@product/types/ui'
-  import { labelRootStyle, mix } from '../../parts/labelStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
+  import { labelRootStyle, mix } from '../../labelStyle'
+  import UserAvatar from '../../components/UserAvatar.vue'
   import type { LabelEntry } from '../../scripts/labelUsers'
 
   defineProps<{ users: LabelEntry[]; settings: LabelMakerType }>()

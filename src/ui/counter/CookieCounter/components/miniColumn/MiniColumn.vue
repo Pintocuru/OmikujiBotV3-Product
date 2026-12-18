@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
   import type { CharacterColorType } from '@/types/OmikujiData/'
-  import MiniCounterList from '../../parts/MiniCounterList.vue'
+  import MiniCounterList from '../MiniCounterList.vue'
 
   const props = defineProps<{
     keys: string[]

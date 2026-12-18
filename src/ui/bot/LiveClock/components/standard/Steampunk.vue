@@ -214,7 +214,7 @@
   import { Cog } from '@lucide/vue'
   import { LiveClockType } from '@product/types/ui'
   import { useLiveClockTime } from '../../composables/useLiveClockTime'
-  import RotatingMessage from '../../parts/RotatingMessage.vue'
+  import RotatingMessage from '../RotatingMessage.vue'
 
   const props = defineProps<{
     settings: LiveClockType

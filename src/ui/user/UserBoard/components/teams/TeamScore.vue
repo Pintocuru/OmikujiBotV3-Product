@@ -62,9 +62,9 @@
   import type { UserBoardType } from '@/types/ui/user'
   import type { DaisyUIColorType } from '@/types/core'
   import { buildTeamBars, pickAvatarMembers, scoreFontClass, type TeamBar } from '@/ui/user/UserBoard/scripts/boardData'
-  import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/parts/boardStyle'
-  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  import { boardRootStyle, teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

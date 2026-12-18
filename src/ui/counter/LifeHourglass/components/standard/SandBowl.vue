@@ -40,10 +40,10 @@
   import { useBowlEntries } from '../../composables/useBowlEntries'
   import { usePop } from '../../composables/usePop'
   import { useViewerIntensity } from '../../composables/useViewerIntensity'
-  import SandBowlDeco from './parts/SandBowlDeco.vue'
-  import SandBowlIcons from './parts/SandBowlIcons.vue'
-  import SandBowlStats from './parts/SandBowlStats.vue'
-  import SandParticles from './parts/SandParticles.vue'
+  import SandBowlDeco from './SandBowlDeco.vue'
+  import SandBowlIcons from './SandBowlIcons.vue'
+  import SandBowlStats from './SandBowlStats.vue'
+  import SandParticles from './SandParticles.vue'
 
   const props = withDefaults(
     defineProps<{

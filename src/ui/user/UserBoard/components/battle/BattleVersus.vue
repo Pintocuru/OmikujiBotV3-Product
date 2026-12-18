@@ -70,9 +70,9 @@
   import { BATTLE_TEAMS } from '@/ui/user/UserBoard/scripts/battleData'
   import { buildVersus } from '../../scripts/versusData'
   import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
-  import { boardRootStyle, mix, teamColor, teamContentColor } from '@/ui/user/UserBoard/parts/boardStyle'
-  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  import { boardRootStyle, mix, teamColor, teamContentColor } from '@/ui/user/UserBoard/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/components/TeamCharacter.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

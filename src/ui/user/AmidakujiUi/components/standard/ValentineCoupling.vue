@@ -72,7 +72,7 @@
   import { Heart, HeartCrack } from '@lucide/vue'
   import type { UserNameType } from '@/types/OmikenComment'
   import type { CharacterColorType } from '@/types/OmikujiData'
-  import UserCard from './parts/CouplingUserCard.vue'
+  import UserCard from './CouplingUserCard.vue'
 
   defineProps<{
     users: UserNameType[]

@@ -23,8 +23,8 @@
 </template>
 
 <script setup lang="ts">
-  import type { LifeHourglassBowlId } from '../../../composables/bowls'
-  import type { BowlEntry } from '../../../composables/useBowlEntries'
+  import type { LifeHourglassBowlId } from '../../composables/bowls'
+  import type { BowlEntry } from '../../composables/useBowlEntries'
 
   defineProps<{
     bowls: BowlEntry[]

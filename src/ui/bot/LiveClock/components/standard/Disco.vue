@@ -70,7 +70,7 @@
 <script setup lang="ts">
   import { LiveClockType } from '@product/types/ui'
   import { useLiveClockTime } from '../../composables/useLiveClockTime'
-  import RotatingMessage from '../../parts/RotatingMessage.vue'
+  import RotatingMessage from '../RotatingMessage.vue'
 
   defineProps<{
     settings: LiveClockType

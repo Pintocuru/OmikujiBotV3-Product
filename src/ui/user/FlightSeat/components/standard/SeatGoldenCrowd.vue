@@ -58,7 +58,7 @@
   import { useRafFn, useElementSize } from '@vueuse/core'
   import type { UserStatsRecord } from '@/types/api'
   import type { FlightSeatStatKey } from '@product/types/ui'
-  import SeatCell from './parts/SeatCell.vue'
+  import SeatCell from './SeatCell.vue'
   import type { CharacterColorType } from '@/types/OmikujiData/'
   import { createSeatPalette } from '../../composables/seatColors'
 

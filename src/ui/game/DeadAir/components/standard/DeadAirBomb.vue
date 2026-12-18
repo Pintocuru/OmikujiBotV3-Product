@@ -39,7 +39,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import type { DeadAirDisplayPhase } from '@product/types/ui'
-  import DeadAirBombWidget from './parts/DeadAirBombWidget.vue'
+  import DeadAirBombWidget from './DeadAirBombWidget.vue'
 
   const props = withDefaults(
     defineProps<{

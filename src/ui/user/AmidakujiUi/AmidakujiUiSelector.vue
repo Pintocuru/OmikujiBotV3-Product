@@ -34,7 +34,7 @@
   import type { FontFamilyType } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
-  import RecruitingBoard from './parts/RecruitingBoard.vue'
+  import RecruitingBoard from './components/RecruitingBoard.vue'
   import { getAmidakujiUiComponent } from './AmidakujiUiRegistry'
   import { notifyAmidakujiUiComponentIssue } from './notifyAmidakujiUiComponentIssue'
   import type { AmidakujiRevealView } from './composables/useAmidakujiReveal'

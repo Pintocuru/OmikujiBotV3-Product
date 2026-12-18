@@ -89,10 +89,10 @@
     teamColor,
     teamContentColor,
     winnerRingStyle,
-  } from '@/ui/user/UserBoard/parts/boardStyle'
-  import TeamCharacter from '@/ui/user/UserBoard/parts/TeamCharacter.vue'
-  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/boardStyle'
+  import TeamCharacter from '@/ui/user/UserBoard/components/TeamCharacter.vue'
+  import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{
