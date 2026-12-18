@@ -17,7 +17,7 @@ const VARIANTS: PackageVariant[] = [
     withEditor: true,
     withConsole: true,
     jsonFileName: 'SantaHands.json',
-    extraFiles: [],
+    extraFiles: [{ from: 'products/packages/2026-Q4/SantaHands/images', to: 'images/SantaHands' }],
   },
 ]
 

@@ -12,15 +12,33 @@
 
     <!-- 右下HUD: プレビューへユーザー/コメントを追加する -->
     <template #hud>
-      <div class="space-x-2">
-        <button class="btn btn-xs btn-primary" @click="addPreviewUser">
-          {{ t('uiSettings.campFesta.preview.addUser') }}
+      <div class="flex gap-2">
+        <button
+          type="button"
+          class="btn btn-square btn-xs btn-primary"
+          :title="t('uiSettings.campFesta.preview.addUser')"
+          :aria-label="t('uiSettings.campFesta.preview.addUser')"
+          @click="addPreviewUser"
+        >
+          <UserPlus class="h-4 w-4" />
         </button>
-        <button class="btn btn-xs btn-secondary" @click="addPreviewComment">
-          {{ t('uiSettings.campFesta.preview.addComment') }}
+        <button
+          type="button"
+          class="btn btn-square btn-xs btn-secondary"
+          :title="t('uiSettings.campFesta.preview.addComment')"
+          :aria-label="t('uiSettings.campFesta.preview.addComment')"
+          @click="addPreviewComment"
+        >
+          <MessageSquarePlus class="h-4 w-4" />
         </button>
-        <button class="btn btn-xs btn-warning" @click="resetPreview">
-          {{ t('uiSettings.campFesta.preview.reset') }}
+        <button
+          type="button"
+          class="btn btn-square btn-xs btn-warning"
+          :title="t('uiSettings.campFesta.preview.reset')"
+          :aria-label="t('uiSettings.campFesta.preview.reset')"
+          @click="resetPreview"
+        >
+          <RotateCcw class="h-4 w-4" />
         </button>
       </div>
     </template>
@@ -91,6 +109,7 @@
   import { useI18n } from 'vue-i18n'
   import { computed, ref } from 'vue'
   import { storeToRefs } from 'pinia'
+  import { MessageSquarePlus, RotateCcw, UserPlus } from '@lucide/vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { CampFestaSchema, type CampFestaType } from '@product/types/ui'
   import { getCampFestaComponent, getCampFestaComponentSets } from '../CampFestaRegistry'
