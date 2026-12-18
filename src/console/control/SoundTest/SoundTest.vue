@@ -17,24 +17,12 @@
         <span class="opacity-70">連打テスト</span>
         <label class="flex items-center gap-1">
           間隔
-          <input
-            v-model.number="burstIntervalMs"
-            type="number"
-            min="10"
-            step="10"
-            class="input input-bordered input-xs w-20"
-          />
+          <input v-model.number="burstIntervalMs" type="number" min="10" step="10" class="input input-xs w-20" />
           ms
         </label>
         <label class="flex items-center gap-1">
           回数
-          <input
-            v-model.number="burstCount"
-            type="number"
-            min="1"
-            max="50"
-            class="input input-bordered input-xs w-16"
-          />
+          <input v-model.number="burstCount" type="number" min="1" max="50" class="input input-xs w-16" />
         </label>
         <label class="flex items-center gap-1">
           <input v-model="useThrottle" type="checkbox" class="checkbox checkbox-xs" />

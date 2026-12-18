@@ -6,7 +6,7 @@
 
     <div class="flex items-center justify-between gap-2 text-xs">
       <span>{{ t('consoleViews.amidakuji.display.component') }}</span>
-      <select v-model="componentId" class="select select-bordered select-xs max-w-56">
+      <select v-model="componentId" class="select select-xs max-w-56">
         <option v-for="id in amidakujiComponentIds" :key="id" :value="id">
           {{ t(`uiComponents.amidakujiUi.${id}.label`) }}
         </option>

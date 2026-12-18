@@ -33,7 +33,7 @@
   <!-- アニメーション -->
   <SettingItem labelKey="uiSettings.snipeTimer.animation.label">
     <select
-      class="select select-bordered select-sm w-full max-w-xs"
+      class="select select-sm w-full max-w-xs"
       :value="snipeTimer.animation"
       @change="(e) => update('animation', (e.target as HTMLSelectElement).value as SnipeTimerType['animation'])"
     >
@@ -51,7 +51,7 @@
     <div class="flex items-center gap-2">
       <input
         type="number"
-        class="input input-bordered input-sm w-24"
+        class="input input-sm w-24"
         :min="SNIPE_TIMER_INITIAL_SECONDS.min"
         :max="SNIPE_TIMER_INITIAL_SECONDS.max"
         :value="snipeTimer.initialSeconds"
@@ -97,7 +97,7 @@
   <SettingItem v-if="!snipeTimer.alwaysVisible" labelKey="uiSettings.snipeTimer.afterShowSeconds.label">
     <input
       type="number"
-      class="input input-bordered input-sm w-24"
+      class="input input-sm w-24"
       min="0"
       max="60"
       :value="snipeTimer.afterShowSeconds"

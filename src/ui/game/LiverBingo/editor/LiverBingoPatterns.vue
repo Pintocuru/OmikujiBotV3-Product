@@ -14,7 +14,7 @@
         v-model="newName"
         type="text"
         maxlength="100"
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         :placeholder="t('uiSettings.liverBingo.patterns.namePlaceholder')"
         @keydown.enter="saveNew"
       />

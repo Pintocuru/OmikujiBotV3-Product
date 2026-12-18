@@ -15,7 +15,7 @@
         v-model="keyword"
         type="text"
         :placeholder="t('consoleViews.amidakuji.setup.keywordPlaceholder')"
-        class="input input-xs input-bordered w-full"
+        class="input input-xs w-full"
         :disabled="isRecruiting"
       />
       <button

@@ -39,7 +39,7 @@
   <!-- 背景色 -->
   <SettingItem labelKey="uiSettings.deadAir.obstacle.label">
     <select
-      class="select select-bordered select-sm"
+      class="select select-sm"
       :value="deadAir.obstacle"
       @change="(e) => update('obstacle', (e.target as HTMLSelectElement).value as DeadAirType['obstacle'])"
     >

@@ -4,7 +4,7 @@
     <!-- 同時接続数 -->
     <label class="flex items-center gap-2 text-xs">
       {{ $t('uiSettings.lifeHourglass.preview.viewer') }}
-      <input v-model.number="state.viewer" type="number" min="0" class="input input-bordered input-xs w-16" />
+      <input v-model.number="state.viewer" type="number" min="0" class="input input-xs w-16" />
     </label>
 
     <!-- 時間操作 -->

@@ -31,7 +31,7 @@
         </button>
         <label class="flex items-center gap-1 text-xs">
           <span class="opacity-70">{{ t('deadAir.controls.reviveLives') }}</span>
-          <select v-model.number="reviveLives" class="select select-bordered select-xs w-16">
+          <select v-model.number="reviveLives" class="select select-xs w-16">
             <option v-for="n in active.initialLives" :key="n" :value="n">{{ n }}</option>
           </select>
         </label>

@@ -6,7 +6,7 @@
     <p class="text-sm opacity-80">{{ wordAlchemyMessages.hint }}</p>
     <label class="flex items-center gap-2 text-sm">
       {{ wordAlchemyMessages.pot }}
-      <select v-model="potType" class="select select-bordered select-sm text-base-content">
+      <select v-model="potType" class="select select-sm text-base-content">
         <option v-for="key in POT_KEYS" :key="key" :value="key">{{ potMap[key].label }}</option>
       </select>
     </label>

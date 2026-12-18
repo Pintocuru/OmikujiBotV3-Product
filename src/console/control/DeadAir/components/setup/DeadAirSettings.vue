@@ -14,7 +14,7 @@
           :min="MINUTES_MIN"
           :max="MINUTES_MAX"
           step="1"
-          class="input input-xs input-bordered w-20 text-center font-mono"
+          class="input input-xs w-20 text-center font-mono"
         />
       </label>
 
@@ -26,7 +26,7 @@
           :min="LIVES_MIN"
           :max="LIVES_MAX"
           step="1"
-          class="input input-xs input-bordered w-20 text-center font-mono"
+          class="input input-xs w-20 text-center font-mono"
         />
       </label>
 
@@ -37,11 +37,7 @@
 
       <label class="flex items-center justify-between gap-2 text-xs">
         <span>{{ t('deadAir.settings.optionalCounter') }}</span>
-        <select
-          class="select select-bordered select-xs w-36"
-          :value="draft.optionalCounterKey ?? ''"
-          @change="onOptionalChange"
-        >
+        <select class="select select-xs w-36" :value="draft.optionalCounterKey ?? ''" @change="onOptionalChange">
           <option value="">{{ t('deadAir.settings.optionalNone') }}</option>
           <option v-for="key in DEAD_AIR_COUNTER_KEYS" :key="key" :value="key">
             {{ t(`deadAir.counters.${key}`) }}
@@ -70,7 +66,7 @@
           :key="i"
           class="flex flex-wrap items-center gap-1 rounded bg-base-100 p-1.5 text-xs"
         >
-          <select v-model="rule.counterKey" class="select select-bordered select-xs w-28">
+          <select v-model="rule.counterKey" class="select select-xs w-28">
             <option v-for="key in DEAD_AIR_COUNTER_KEYS" :key="key" :value="key">
               {{ t(`deadAir.counters.${key}`) }}
             </option>
@@ -81,10 +77,10 @@
             type="number"
             min="1"
             step="1"
-            class="input input-xs input-bordered w-16 text-center font-mono"
+            class="input input-xs w-16 text-center font-mono"
           />
           <span>{{ t('deadAir.settings.then') }}</span>
-          <select v-model="rule.effect" class="select select-bordered select-xs">
+          <select v-model="rule.effect" class="select select-xs">
             <option value="timer">{{ t('deadAir.settings.timer') }}</option>
             <option value="life">{{ t('deadAir.settings.life') }}</option>
           </select>
@@ -94,7 +90,7 @@
             :min="RULE_VALUE_MIN"
             :max="RULE_VALUE_MAX"
             step="1"
-            class="input input-xs input-bordered w-14 text-center font-mono"
+            class="input input-xs w-14 text-center font-mono"
           />
           <button
             type="button"

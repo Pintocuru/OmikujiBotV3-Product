@@ -21,7 +21,7 @@
     descriptionKey="uiSettings.eternalDoor.background.description"
   >
     <select
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
       :value="eternalDoor.background"
       @change="(e) => update('background', (e.target as HTMLSelectElement).value as EternalDoorBackgroundType)"
     >
@@ -73,7 +73,7 @@
   >
     <input
       type="text"
-      class="input input-bordered w-full max-w-md"
+      class="input w-full max-w-md"
       :placeholder="t('uiSettings.eternalDoor.soundPlaceholder')"
       :value="eternalDoor.successSoundPath"
       @change="(e) => update('successSoundPath', (e.target as HTMLInputElement).value.trim())"
@@ -85,7 +85,7 @@
   >
     <input
       type="text"
-      class="input input-bordered w-full max-w-md"
+      class="input w-full max-w-md"
       :placeholder="t('uiSettings.eternalDoor.soundPlaceholder')"
       :value="eternalDoor.failureSoundPath"
       @change="(e) => update('failureSoundPath', (e.target as HTMLInputElement).value.trim())"

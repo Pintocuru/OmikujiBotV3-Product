@@ -35,7 +35,7 @@
   >
     <input
       type="text"
-      class="input input-bordered w-full font-mono text-sm"
+      class="input w-full font-mono text-sm"
       :value="flightSeat.customLayout ?? defaultLayout"
       :class="isValidLayout ? '' : 'input-error'"
       @input="(e) => updateField('customLayout', (e.target as HTMLInputElement).value)"

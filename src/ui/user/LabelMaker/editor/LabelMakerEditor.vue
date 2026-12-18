@@ -38,7 +38,7 @@
       type="number"
       min="1"
       max="100"
-      class="input input-bordered w-24"
+      class="input w-24"
       :value="labelMaker.limit"
       @input="(e) => update('limit', Number((e.target as HTMLInputElement).value))"
     />

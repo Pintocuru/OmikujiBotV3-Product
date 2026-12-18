@@ -14,14 +14,14 @@
           v-model="prize.name"
           type="text"
           :placeholder="t('consoleViews.amidakuji.setup.prizePlaceholder')"
-          class="input input-xs input-bordered flex-1"
+          class="input input-xs flex-1"
         />
         <input
           v-model.number="prize.count"
           type="number"
           min="1"
           step="1"
-          class="input input-xs input-bordered w-14 font-mono text-center"
+          class="input input-xs w-14 font-mono text-center"
         />
         <span class="text-xs">{{ t('consoleViews.amidakuji.setup.item') }}</span>
         <button
@@ -37,7 +37,7 @@
 
     <div class="flex items-center justify-between border-t border-base-300 pt-2 text-xs">
       <span class="opacity-80">{{ t('consoleViews.amidakuji.setup.loseLabel') }}</span>
-      <input v-model="loseLabel" type="text" class="input input-xs input-bordered w-24 text-center" />
+      <input v-model="loseLabel" type="text" class="input input-xs w-24 text-center" />
     </div>
 
     <div class="flex items-center justify-between text-xs">

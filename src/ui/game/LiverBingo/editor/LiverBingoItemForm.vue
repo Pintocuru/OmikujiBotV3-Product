@@ -3,7 +3,7 @@
   <div class="flex flex-col gap-2 rounded border border-base-300 bg-base-200 p-3">
     <input
       type="text"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="t('uiSettings.liverBingo.item.titlePlaceholder')"
       :value="item.title"
       @input="emit('update', { title: ($event.target as HTMLInputElement).value })"
@@ -13,7 +13,7 @@
     <div class="flex flex-col gap-1 text-xs">
       <label class="flex flex-col gap-1">
         {{ t('uiSettings.liverBingo.item.source.label') }}
-        <select class="select select-bordered select-sm" :value="sourceValue" @change="changeSource">
+        <select class="select select-sm" :value="sourceValue" @change="changeSource">
           <option value="manual">{{ t('uiSettings.liverBingo.item.source.manual') }}</option>
           <optgroup :label="t('uiSettings.liverBingo.item.source.counterGroup')">
             <option v-for="key in PROGRESS_COUNTER_KEYS" :key="key" :value="`counter:${key}`">
@@ -27,7 +27,7 @@
       <input
         v-if="item.source.type === 'variable'"
         type="text"
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         :placeholder="t('uiSettings.liverBingo.item.source.variablePlaceholder')"
         :value="item.source.name"
         @change="
@@ -47,7 +47,7 @@
         <input
           type="number"
           min="0"
-          class="input input-bordered input-sm"
+          class="input input-sm"
           :value="item.weight"
           @change="emit('update', { weight: toNumber($event, item.weight) })"
         />
@@ -58,7 +58,7 @@
         <input
           type="number"
           min="0"
-          class="input input-bordered input-sm"
+          class="input input-sm"
           :value="item.target"
           @change="emit('update', { target: toNumber($event, item.target) })"
         />
@@ -67,7 +67,7 @@
       <label class="flex flex-col gap-1 text-xs">
         {{ t('uiSettings.liverBingo.item.unit') }}
         <select
-          class="select select-bordered select-sm"
+          class="select select-sm"
           :value="item.unit"
           @change="emit('update', { unit: toUnit($event, item.unit) })"
         >

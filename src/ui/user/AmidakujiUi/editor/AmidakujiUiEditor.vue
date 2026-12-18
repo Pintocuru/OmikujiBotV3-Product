@@ -38,7 +38,7 @@
   <!-- アニメーション -->
   <SettingItem labelKey="uiSettings.amidakujiUi.animation.label">
     <select
-      class="select select-bordered select-sm w-full max-w-xs"
+      class="select select-sm w-full max-w-xs"
       :value="amidakujiUi.animation"
       @change="(e) => update('animation', (e.target as HTMLSelectElement).value as AmidakujiUiType['animation'])"
     >
@@ -52,7 +52,7 @@
   <SettingItem labelKey="uiSettings.amidakujiUi.label.label" descriptionKey="uiSettings.amidakujiUi.label.description">
     <input
       type="text"
-      class="input input-bordered input-sm w-full max-w-xs"
+      class="input input-sm w-full max-w-xs"
       :value="amidakujiUi.label"
       @change="(e) => update('label', (e.target as HTMLInputElement).value)"
     />
@@ -63,7 +63,7 @@
     <div class="flex items-center gap-2">
       <input
         type="number"
-        class="input input-bordered input-sm w-24"
+        class="input input-sm w-24"
         :min="AMIDAKUJI_REVEAL_INTERVAL.min"
         :max="AMIDAKUJI_REVEAL_INTERVAL.max"
         step="0.1"

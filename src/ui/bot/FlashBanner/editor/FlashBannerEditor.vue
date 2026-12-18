@@ -43,7 +43,7 @@
     >
       <input
         type="text"
-        class="input input-bordered w-full"
+        class="input w-full"
         :value="flashBanner.label"
         @input="(e) => update('label', (e.target as HTMLInputElement).value)"
       />

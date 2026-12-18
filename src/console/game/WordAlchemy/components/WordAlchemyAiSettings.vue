@@ -21,23 +21,19 @@
       </label>
       <div v-if="forms[slot].enabled" class="mt-2 grid grid-cols-[6.5rem_1fr] items-center gap-x-2 gap-y-2 text-sm">
         <span>{{ messages.provider }}</span>
-        <select
-          v-model="forms[slot].provider"
-          class="select select-bordered select-sm"
-          @change="onProviderChange(slot)"
-        >
+        <select v-model="forms[slot].provider" class="select select-sm" @change="onProviderChange(slot)">
           <option v-for="key in AI_PROVIDERS" :key="key" :value="key">{{ messages.providers[key] }}</option>
         </select>
         <span>{{ messages.baseUrl }}</span>
-        <input v-model="forms[slot].baseUrl" type="text" class="input input-bordered input-sm" spellcheck="false" />
+        <input v-model="forms[slot].baseUrl" type="text" class="input input-sm" spellcheck="false" />
         <span>{{ messages.model }}</span>
-        <input v-model="forms[slot].model" type="text" class="input input-bordered input-sm" spellcheck="false" />
+        <input v-model="forms[slot].model" type="text" class="input input-sm" spellcheck="false" />
         <span>{{ messages.apiKey }}</span>
         <input
           v-model="forms[slot].apiKey"
           type="password"
           autocomplete="off"
-          class="input input-bordered input-sm"
+          class="input input-sm"
           :placeholder="savedHint(slot)"
         />
       </div>

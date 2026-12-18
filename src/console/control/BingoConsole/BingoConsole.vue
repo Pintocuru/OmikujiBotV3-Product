@@ -37,7 +37,7 @@
         >
           <input
             type="text"
-            class="input input-bordered input-xs w-full"
+            class="input input-xs w-full"
             :value="cell.title"
             :aria-label="t('consoleViews.bingoConsole.cell.title', { index: index + 1 })"
             @change="commitTitle(index, $event)"
@@ -77,13 +77,13 @@
             <input
               type="number"
               min="0"
-              class="input input-bordered input-xs w-full"
+              class="input input-xs w-full"
               :value="cell.target"
               :aria-label="t('consoleViews.bingoConsole.cell.target')"
               @change="commitTarget(index, cell.target, $event)"
             />
             <select
-              class="select select-bordered select-xs"
+              class="select select-xs"
               :value="cell.unit"
               :aria-label="t('consoleViews.bingoConsole.cell.unit')"
               @change="commitUnit(index, cell.unit, $event)"
