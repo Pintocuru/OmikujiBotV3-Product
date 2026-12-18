@@ -179,6 +179,11 @@ export const uiComponentMessages = {
         label: 'RPGウィンドウ(全コメント)',
       },
     },
+    campFesta: {
+      santaHands: {
+        label: 'サンタの両手(いい子・悪い子)',
+      },
+    },
     labelMaker: {
       userList: {
         label: 'ユーザーリスト(バッジ)',

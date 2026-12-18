@@ -6,6 +6,10 @@ export const uiMapMessages = {
         label: 'Eternal Door',
         description: 'A door-dash game: move between lanes with reactions and break through the doors',
       },
+      santaHands: {
+        label: 'Santa Hands',
+        description: 'Christmas layout showing good / bad lists in two hands',
+      },
       sesupinSpiki: {
         label: 'SesupinSpiki',
         description: 'Personal layout showing CommentBubble and CookieCounter together',
@@ -49,6 +53,10 @@ export const uiMapMessages = {
       liverBingo: {
         label: 'Liver Bingo',
         description: 'A bingo card to fill in during a stream. Set prompts and goals, then progress by clicking',
+      },
+      campFesta: {
+        label: 'Camp lists',
+        description: 'Split users into two lists by tag value',
       },
       labelMaker: {
         label: 'User Labels',

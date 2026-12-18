@@ -11,6 +11,7 @@ import EternalDoor from './2026-Q4/EternalDoor/build'
 import Omikuji261216 from './2026-Q4/Omikuji261216/build'
 import TweetSpiki from './2026-Q4/TweetSpiki/build'
 import SesupinSpiki from './2026-Q4/SesupinSpiki/build'
+import SantaHands from './2026-Q4/SantaHands/build'
 import WordAlchemy from './wip/WordAlchemy/build'
 import RollPlay from './wip/RollPlay/build'
 import ReactionRescue from './wip/ReactionRescue/build'
@@ -27,6 +28,7 @@ export default [
   // Omikuji261216,
   // TweetSpiki,
   SesupinSpiki,
+  // SantaHands,
   // EternalDoor,
 
   /**

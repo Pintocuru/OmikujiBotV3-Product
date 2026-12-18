@@ -21,6 +21,8 @@ import { eternalDoorRuntime } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
 import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
+import { campFestaUi } from '@product/ui/user/CampFesta/definition'
+import { santaHandsLayout } from '@product/layout/2026-Q4/santaHands.layout'
 import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
@@ -68,6 +70,7 @@ const sesupinTestLayout = defineLayout({
     gameRankingProductRuntime,
     kujibikiPanelProductRuntime,
     labelMakerUi,
+    campFestaUi,
     lifeHourglassRuntime,
     liveClockUi,
     liverBingoRuntime,
@@ -98,6 +101,7 @@ export const devManifest = defineManifest({
     withLayoutCategory(liverBingoLayout, '2026-Q4'),
     withLayoutCategory(eternalDoorLayout, '2026-Q4'),
     withLayoutCategory(sesupinSpikiLayout, '2026-Q4'),
+    withLayoutCategory(santaHandsLayout, '2026-Q4'),
     withLayoutCategory(greedyChocolateLayout, 'common'),
     withLayoutCategory(cookieCounterProductLayout, 'common'),
     withLayoutCategory(userBoardProductLayout, 'common'),
@@ -115,6 +119,7 @@ export const devManifest = defineManifest({
     flashBanner: ['standard'],
     flightSeat: ['standard'],
     labelMaker: ['standard'],
+    campFesta: ['standard'],
     lifeHourglass: ['standard'],
     liveClock: ['standard'],
     amidakujiUi: ['standard'],

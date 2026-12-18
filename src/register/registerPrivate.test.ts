@@ -29,6 +29,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
         'flightSeat',
         'flashBanner',
         'labelMaker',
+        'campFesta',
         'lifeHourglass',
         'liveClock',
         'liverBingo',

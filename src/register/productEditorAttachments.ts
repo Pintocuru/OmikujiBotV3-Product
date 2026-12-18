@@ -9,6 +9,7 @@ import { eternalDoorUi } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
 import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
+import { campFestaUi } from '@product/ui/user/CampFesta/definition'
 import { lifeHourglassUi } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoUi } from '@product/ui/game/LiverBingo/definition'
@@ -23,6 +24,7 @@ const productUis = [
   flashBannerUi,
   flightSeatUi,
   labelMakerUi,
+  campFestaUi,
   lifeHourglassUi,
   liveClockUi,
   liverBingoUi,
