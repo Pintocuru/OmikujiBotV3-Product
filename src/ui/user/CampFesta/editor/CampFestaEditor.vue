@@ -1,7 +1,22 @@
 <!-- products/src/ui/user/CampFesta/editor/CampFestaEditor.vue -->
 <template>
   <HudPreview>
-    <CampFestaSelector :lists="previewLists" :userLists="previewLists" :commentLists="previewCommentLists" :settings="campFesta" :fontFamily="fontFamily" editorPreview />
+    <CampFestaSelector :lists="previewLists" :userLists="previewUserLists" :commentLists="previewCommentLists" :settings="campFesta" :fontFamily="fontFamily" editorPreview />
+
+    <!-- 右下HUD: プレビューへユーザー/コメントを追加する -->
+    <template #hud>
+      <div class="space-x-2">
+        <button class="btn btn-xs btn-primary" @click="addPreviewUser">
+          {{ t('uiSettings.campFesta.preview.addUser') }}
+        </button>
+        <button class="btn btn-xs btn-secondary" @click="addPreviewComment">
+          {{ t('uiSettings.campFesta.preview.addComment') }}
+        </button>
+        <button class="btn btn-xs btn-warning" @click="resetPreview">
+          {{ t('uiSettings.campFesta.preview.reset') }}
+        </button>
+      </div>
+    </template>
   </HudPreview>
 
   <DisplayStyleSelector
@@ -33,7 +48,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { CampFestaSchema, type CampFestaType } from '@product/types/ui'
@@ -42,17 +57,87 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CampFestaSelector from '@product/ui/user/CampFesta/CampFestaSelector.vue'
-  import { buildPreviewCommentLists, buildPreviewLists } from '@product/ui/user/CampFesta/scripts/campLists'
+  import { buildCampCommentLists, buildCampLists, buildCampUserLists } from '@product/ui/user/CampFesta/scripts/campLists'
+  import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
+  import { generateDummyUserStats, pickTestComment } from '@/common/MockUser'
+  import type { UserStatsRecord } from '@/types/api'
+  import type { OmikenCommentType } from '@/types/OmikenComment'
 
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const omikujiStore = useOmikujiStore()
   const { data } = storeToRefs(omikujiStore)
   const { updateItemSettings } = omikujiStore
   const fontFamily = computed(() => data.value.ui.fontFamily)
   const campFesta = computed(() => CampFestaSchema.parse(data.value.ui.settings.campFesta ?? {}))
   const isFesComments = computed(() => campFesta.value.component === 'fesComments')
-  const previewLists = computed(() => buildPreviewLists(campFesta.value.values.length))
-  const previewCommentLists = computed(() => buildPreviewCommentLists(campFesta.value.values.length))
+  // プレビュー: MockUserのダミーユーザーにDiceBearアバターを付け、valuesへ順番に割り当てる
+  type PreviewUser = { user: UserStatsRecord; groupIndex: number }
+  const previewUsers = ref<PreviewUser[]>([])
+  const previewComments = ref<OmikenCommentType[]>([])
+  let previewSeq = 0
+  const previewLocale = () => (locale.value === 'en' ? 'en' : 'ja')
+
+  const makePreviewUser = (): PreviewUser => {
+    const groupIndex = previewSeq % campFesta.value.values.length
+    const dummy = generateDummyUserStats(1, previewLocale())[0]
+    previewSeq++
+    return {
+      groupIndex,
+      user: {
+        ...dummy,
+        userId: `preview-${previewSeq}`,
+        profileImage: getAvatarUrl(dummy.userName),
+        lastVisit: Date.now() + previewSeq,
+      },
+    }
+  }
+  const makePreviewComment = (entry: PreviewUser): OmikenCommentType => {
+    previewSeq++
+    return {
+      id: `preview-comment-${previewSeq}`,
+      userId: entry.user.userId,
+      userName: entry.user.userName,
+      profileImage: entry.user.profileImage,
+      timestamp: Date.now(),
+      comment: pickTestComment('all', undefined, previewLocale()),
+    } as OmikenCommentType
+  }
+  const seedPreview = () => {
+    previewUsers.value = []
+    previewComments.value = []
+    // 各グループに2人ずつ入り、最新コメントも見える状態から始める
+    const seeded: PreviewUser[] = []
+    for (let i = 0; i < campFesta.value.values.length * 2; i++) seeded.push(makePreviewUser())
+    previewUsers.value = seeded
+    previewComments.value = seeded.filter((_, i) => i % 2 === 0).map(makePreviewComment)
+  }
+  seedPreview()
+
+  const addPreviewUser = () => {
+    previewUsers.value = [...previewUsers.value, makePreviewUser()]
+  }
+  const addPreviewComment = () => {
+    // 既存のプレビューユーザーからランダムに選んでコメントさせる(いなければ1人追加)
+    if (previewUsers.value.length === 0) addPreviewUser()
+    const entry = previewUsers.value[Math.floor(Math.random() * previewUsers.value.length)]
+    previewComments.value = [...previewComments.value, makePreviewComment(entry)]
+  }
+  const resetPreview = () => seedPreview()
+
+  // グループ数が変わっても振り分けが追随するよう、タグは現在のvaluesから組み立てる
+  const previewUserRecords = computed<UserStatsRecord[]>(() =>
+    previewUsers.value.map(({ user, groupIndex }) => ({
+      ...user,
+      tags: { [campFesta.value.tagKey]: campFesta.value.values[groupIndex % campFesta.value.values.length] },
+    }))
+  )
+  const previewUserLists = computed(() => buildCampUserLists(previewUserRecords.value, campFesta.value))
+  const previewCommentLists = computed(() =>
+    buildCampCommentLists(previewComments.value, previewUserRecords.value, campFesta.value)
+  )
+  const previewLists = computed(() =>
+    buildCampLists(previewUserRecords.value, previewComments.value, campFesta.value)
+  )
 
   const currentDefinition = computed(() => getCampFestaComponent(campFesta.value.component))
   const componentOptions = computed(() => {

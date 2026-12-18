@@ -62,19 +62,3 @@ export function buildCampLists(
     ? buildCampCommentLists(comments, users, settings)
     : buildCampUserLists(users, settings)
 }
-
-/** エディタープレビュー用のダミー */
-export function buildPreviewLists(groupCount = 2): CampEntry[][] {
-  const names = [['ひなた', 'さくら', 'あおい'], ['ゆうと', 'みお'], ['れん', 'そら'], ['はる']]
-  return names.slice(0, groupCount).map((list, i) =>
-    list.map((userName, j) => ({ key: `preview-${i}-${j}`, userName, profileImage: '' }))
-  )
-}
-
-/** エディタープレビュー用のダミーコメント(属性ごとの最新1件) */
-export function buildPreviewCommentLists(groupCount = 2): CampEntry[][] {
-  const comments = ['いい子だと思う!', '悪い子かも…', '三つ目!', '四つ目!']
-  return comments.slice(0, groupCount).map((comment, i) => [
-    { key: `preview-comment-${i}`, userName: 'ひなた', profileImage: '', comment, timestamp: Date.now() },
-  ])
-}
