@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/AmidakujiUi/parts/RecruitingBoard.vue -->
+<!-- products/src/ui/user/AmidakujiUi/components/RecruitingBoard.vue -->
 <!-- 募集中の表示: 参加者の顔ぶれ (名前・アイコン) と人数 -->
 <template>
   <div

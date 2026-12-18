@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/parts/LaneCaption.vue -->
+<!-- products/src/ui/user/UserBoard/components/LaneCaption.vue -->
 <!-- motif セットのレーン用の名前と得点 (チーム色・優勝バッジ付き) -->
 <template>
   <div class="flex w-full min-w-0 flex-col items-center gap-1">

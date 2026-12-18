@@ -1,7 +1,7 @@
-<!-- products/src/ui/game/DeadAir/components/standard/parts/DeadAirBombWidget.vue -->
+<!-- products/src/ui/game/DeadAir/components/standard/DeadAirBombWidget.vue -->
 <template>
   <div
-    class="relative flex items-center justify-center w-[400px] h-[400px]"
+    class="relative flex items-center justify-center w-100 h-100"
     :class="{ warning: isWarning, critical: isCritical }"
   >
     <!-- ボーナスリング -->
@@ -18,12 +18,12 @@
         :stroke-dasharray="ringCircumference"
         :stroke-dashoffset="ringOffset"
         transform="rotate(-90 200 200)"
-        class="transition-[stroke-dashoffset] duration-[600ms] ease-in-out"
+        class="transition-[stroke-dashoffset] duration-600 ease-in-out"
       />
     </svg>
 
     <!-- 爆弾本体 -->
-    <div class="bomb-body relative w-[320px] h-[320px] rounded-full flex items-center justify-center">
+    <div class="bomb-body relative w-[320px] h-80 rounded-full flex items-center justify-center">
       <!-- 導火線 -->
       <div class="fuse absolute" style="top: -28px; right: 110px">
         <div class="fuse__spark" :class="{ active: phase === 'running' }" />

@@ -1,4 +1,4 @@
-<!-- products/src/ui/counter/LifeHourglass/components/standard/parts/SandParticles.vue -->
+<!-- products/src/ui/counter/LifeHourglass/components/standard/SandParticles.vue -->
 <template>
   <span
     v-for="p in visible"

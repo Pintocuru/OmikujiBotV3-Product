@@ -83,13 +83,7 @@
   import { buildPlaceholderRanks, buildRanking, buildTeamBars } from '@/ui/user/UserBoard/scripts/boardData'
   import { useAutoScroll } from '../../composables/useAutoScroll'
   import { useTeamNames } from '@/ui/user/UserBoard/composables/useTeamNames'
-  import {
-    boardRootStyle,
-    mix,
-    teamColor,
-    teamContentColor,
-    winnerRingStyle,
-  } from '@/ui/user/UserBoard/boardStyle'
+  import { boardRootStyle, mix, teamColor, teamContentColor, winnerRingStyle } from '@/ui/user/UserBoard/boardStyle'
   import TeamCharacter from '@/ui/user/UserBoard/components/TeamCharacter.vue'
   import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
   import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'

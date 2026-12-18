@@ -17,7 +17,7 @@
       </div>
 
       <!-- 抽選前 -->
-      <div v-if="waiting" class="flex min-h-[200px] items-center justify-center">
+      <div v-if="waiting" class="flex min-h-50 items-center justify-center">
         <div class="text-center opacity-50">
           <Heart class="mx-auto mb-3 h-16 w-16 animate-pulse" :style="{ color: color.accent }" />
           <p class="text-sm">{{ $t('uiSettings.amidakujiUi.waiting') }}</p>

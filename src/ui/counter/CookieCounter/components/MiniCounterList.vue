@@ -1,4 +1,4 @@
-<!-- products/src/ui/counter/CookieCounter/parts/MiniCounterList.vue -->
+<!-- products/src/ui/counter/CookieCounter/components/MiniCounterList.vue -->
 <template>
   <div
     class="flex w-fit gap-0.5"
