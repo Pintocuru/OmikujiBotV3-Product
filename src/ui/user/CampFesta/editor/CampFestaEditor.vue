@@ -60,13 +60,12 @@
   </SettingItem>
 
   <SettingItem
-    v-if="isFesComments"
     labelKey="uiSettings.campFesta.groupCount.label"
     descriptionKey="uiSettings.campFesta.groupCount.description"
   >
     <div class="join">
       <button
-        v-for="n in [2, 3, 4]"
+        v-for="n in [1, 2, 3, 4]"
         :key="n"
         type="button"
         class="btn join-item"
@@ -217,10 +216,8 @@
     updateItemSettings('campFesta', { [field]: value })
   }
   const updateComponent = (component: string) => {
-    // SantaHandsは2固定。FesCommentsで増やした分は戻すときに切り落とす
-    if (component === 'santaHands' && campFesta.value.values.length > 2)
-      updateItemSettings('campFesta', { component, values: campFesta.value.values.slice(0, 2) })
-    else update('component', component)
+    // 両コンポーネントとも1〜4グループ。切り替えてもvaluesはそのまま
+    update('component', component)
   }
   const updateGroupCount = (count: number) => {
     const values = [...campFesta.value.values]

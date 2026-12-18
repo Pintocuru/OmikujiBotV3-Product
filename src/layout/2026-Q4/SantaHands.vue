@@ -1,7 +1,7 @@
 <!-- products/src/layout/2026-Q4/SantaHands.vue -->
 <template>
   <CharacterStage />
-  <CampFesta class="fixed inset-x-0 bottom-0" />
+  <CampFesta class="fixed inset-0" />
 </template>
 
 <script setup lang="ts">

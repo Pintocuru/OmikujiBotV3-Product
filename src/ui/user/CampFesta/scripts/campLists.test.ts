@@ -51,10 +51,11 @@ describe('CampFestaSchema', () => {
     expect(settings).toMatchObject({ tagKey: 'santa', values: ['good', 'bad'], isCommentList: false })
   })
 
-  it('valuesは2〜4個(FesCommentsのグループ数)', () => {
+  it('valuesは1〜4個(グループ数)', () => {
     expect(CampFestaSchema.parse({ values: ['a', 'b', 'c'] }).values).toEqual(['a', 'b', 'c'])
     expect(CampFestaSchema.parse({ values: ['a', 'b', 'c', 'd'] }).values).toHaveLength(4)
-    expect(CampFestaSchema.parse({ values: ['a'] }).values).toEqual(['good', 'bad'])
+    expect(CampFestaSchema.parse({ values: ['a'] }).values).toEqual(['a'])
+    expect(CampFestaSchema.parse({ values: [] }).values).toEqual(['good', 'bad'])
     expect(CampFestaSchema.parse({ values: ['a', 'b', 'c', 'd', 'e'] }).values).toEqual(['good', 'bad'])
   })
 

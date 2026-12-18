@@ -1,6 +1,6 @@
 <!-- products/src/ui/user/CampFesta/CampFestaSelector.vue -->
 <template>
-  <div class="relative" :class="useFontFamily(fontFamily)">
+  <div class="relative h-full" :class="useFontFamily(fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"

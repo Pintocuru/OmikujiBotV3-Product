@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 /**
  * CampFesta
- * タグの特定keyの値で、2つまたは3つのリストへユーザーを振り分けて表示する
+ * タグの特定keyの値で、1〜4つのリストへユーザーを振り分けて表示する
  * (陣営 camp + 祭り festa。最初の用途はクリスマスの SantaHands)
  */
 export const campFestaComponentSets = {
@@ -18,8 +18,8 @@ export type CampFestaComponent = CampFestaComponentOf<CampFestaComponentSet>
 export const CampFestaSchema = z.object({
   component: z.string().min(1).default('fesComments').catch('fesComments'),
   tagKey: z.string().min(1).default('santa').catch('santa'), // 見るタグのkey
-  // リストごとのタグ値。2〜4個(SantaHandsは2固定、FesCommentsはエディターで2〜4)
-  values: z.array(z.string()).min(2).max(4).default(['good', 'bad']).catch(['good', 'bad']),
+  // リストごとのタグ値。1〜4個(グループ数はエディターで設定)
+  values: z.array(z.string()).min(1).max(4).default(['good', 'bad']).catch(['good', 'bad']),
   isCommentList: z.boolean().default(false).catch(false), // false=ユーザーリスト / true=コメントリスト
 })
 export type CampFestaType = z.infer<typeof CampFestaSchema>
