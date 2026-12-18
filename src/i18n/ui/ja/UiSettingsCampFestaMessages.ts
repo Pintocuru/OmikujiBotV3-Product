@@ -5,6 +5,7 @@ export const uiSettingsCampFesta = {
     campFesta: {
       tagKey: { label: 'タグのkey', description: '振り分けに使うタグのkey(プラグイン必須)' },
       values: { label: 'リストごとのタグ値', description: '左から順に、各リストに載るタグの値' },
+      groupCount: { label: 'グループ数', description: '2〜4グループ(FesCommentsのみ)' },
       isCommentList: { label: 'コメントリスト', description: 'ONでコメント、OFFでユーザーのリスト(コメントは50件まで)' },
     },
   },

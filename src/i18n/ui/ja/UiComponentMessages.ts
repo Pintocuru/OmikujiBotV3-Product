@@ -183,6 +183,9 @@ export const uiComponentMessages = {
       santaHands: {
         label: 'サンタの両手(いい子・悪い子)',
       },
+      fesComments: {
+        label: 'フェスコメント(属性ごとの最新コメント)',
+      },
     },
     labelMaker: {
       userList: {

@@ -32,6 +32,6 @@ describe('SantaHands の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['santaHands'])
     expect([...getLayoutUis('santaHands')!].sort()).toEqual(['campFesta', 'characterStage'])
     expect(Object.keys(getUiComponentSets('campFesta'))).toEqual(['standard'])
-    expect(Object.keys(getUiComponentSets('campFesta').standard)).toEqual(['santaHands'])
+    expect(Object.keys(getUiComponentSets('campFesta').standard)).toEqual(['santaHands', 'fesComments'])
   })
 })
