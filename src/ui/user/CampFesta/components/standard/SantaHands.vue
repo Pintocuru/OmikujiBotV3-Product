@@ -39,9 +39,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
   import { Snowflake } from '@lucide/vue'
-  import { getImagePath } from '@/common/AppEnv'
   import type { CampEntry } from '../../scripts/campLists'
   import type { CampFestaType } from '@product/types/ui'
 
@@ -49,14 +47,6 @@
 
   // 右端のパネルだけ行を反転する(1つだけのときは左端なので反転しない)
   const isRightmost = (index: number) => props.settings.values.length > 1 && index === props.settings.values.length - 1
-
-  // 実ファイル: packages/2026-Q4/SantaHands/images/hand-left.webp, hand-right.webp
-  // 実行時 URL: images/SantaHands/ (四半期名は URL に含めない)
-  const sides = [
-    { id: 'bad', index: 1, right: false, emoji: '🫲', image: getImagePath('SantaHands/hand-left.webp') },
-    { id: 'good', index: 0, right: true, emoji: '🫱', image: getImagePath('SantaHands/hand-right.webp') },
-  ]
-  const imageFailed = ref<Record<string, boolean>>({})
 </script>
 
 <style scoped>
