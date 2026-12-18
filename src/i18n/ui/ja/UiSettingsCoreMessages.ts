@@ -23,6 +23,16 @@ export const uiSettingsCore = {
       },
     },
     slots: {
+      promptCard: {
+        line1: {
+          title: '1行目',
+          description: 'カンペ表示の1行目(例: ◯◯さんは)。空ならメッセージ本文を使う',
+        },
+        line2: {
+          title: '2行目',
+          description: 'カンペ表示の2行目(例: いい子です！)。2回目の投稿で加えると時間差発表になる',
+        },
+      },
       liveClock: {
         message: {
           title: '下部メッセージ',

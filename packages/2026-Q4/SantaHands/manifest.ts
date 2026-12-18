@@ -6,5 +6,6 @@ export const manifest = defineManifest({
   layouts: [santaHandsLayout],
   componentSets: {
     campFesta: ['standard'],
+    promptCard: ['standard'],
   },
 })

@@ -22,6 +22,7 @@ import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
 import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
 import { campFestaUi } from '@product/ui/user/CampFesta/definition'
+import { promptCardUi } from '@product/ui/bot/PromptCard/definition'
 import { santaHandsLayout } from '@product/layout/2026-Q4/santaHands.layout'
 import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
@@ -71,6 +72,7 @@ const sesupinTestLayout = defineLayout({
     kujibikiPanelProductRuntime,
     labelMakerUi,
     campFestaUi,
+    promptCardUi,
     lifeHourglassRuntime,
     liveClockUi,
     liverBingoRuntime,
@@ -120,6 +122,7 @@ export const devManifest = defineManifest({
     flightSeat: ['standard'],
     labelMaker: ['standard'],
     campFesta: ['standard'],
+    promptCard: ['standard'],
     lifeHourglass: ['standard'],
     liveClock: ['standard'],
     amidakujiUi: ['standard'],

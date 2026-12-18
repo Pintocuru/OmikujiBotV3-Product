@@ -10,6 +10,7 @@ import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
 import { flightSeatUi } from '@product/ui/user/FlightSeat/definition'
 import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
 import { campFestaUi } from '@product/ui/user/CampFesta/definition'
+import { promptCardUi } from '@product/ui/bot/PromptCard/definition'
 import { lifeHourglassUi } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoUi } from '@product/ui/game/LiverBingo/definition'
@@ -25,6 +26,7 @@ const productUis = [
   flightSeatUi,
   labelMakerUi,
   campFestaUi,
+  promptCardUi,
   lifeHourglassUi,
   liveClockUi,
   liverBingoUi,

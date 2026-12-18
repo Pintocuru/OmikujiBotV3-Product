@@ -56,6 +56,10 @@ export const uiMapMessages = {
         label: '陣営リスト',
         description: 'タグの値でユーザーを2つのリストへ振り分けて表示します',
       },
+      promptCard: {
+        label: 'カンペ',
+        description: 'slots の2行を大きく表示する発表用パネル。2回目の投稿で2行目を加えると時間差発表になります',
+      },
       labelMaker: {
         label: 'ユーザーラベル',
         description: '投稿で届いたユーザーを、名前ラベルのリストで表示します',
