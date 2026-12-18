@@ -6,6 +6,10 @@ export const uiMapMessages = {
         label: 'エターナルドアダッシュ',
         description: 'リアクションでレーンを移動しながら、ドアを突破していくゲーム',
       },
+      santaHands: {
+        label: 'サンタの両手',
+        description: 'いい子・悪い子のリストを両手で表示するクリスマス用レイアウト',
+      },
       sesupinSpiki: {
         label: 'せすぴんスピキ',
         description: 'CommentBubbleとCookieCounterを同時に出す個人用レイアウト',
@@ -47,6 +51,10 @@ export const uiMapMessages = {
       liverBingo: {
         label: 'ライバービンゴ',
         description: '配信中に進めるビンゴカード。お題と達成目標を決めて、クリックで進めます',
+      },
+      campFesta: {
+        label: '陣営リスト',
+        description: 'タグの値でユーザーを2つのリストへ振り分けて表示します',
       },
       labelMaker: {
         label: 'ユーザーラベル',

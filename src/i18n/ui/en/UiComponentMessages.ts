@@ -179,6 +179,11 @@ export const uiComponentMessages = {
         label: 'RPG window (all comments)',
       },
     },
+    campFesta: {
+      santaHands: {
+        label: 'Santa hands (good / bad)',
+      },
+    },
     labelMaker: {
       userList: {
         label: 'User list (badges)',
