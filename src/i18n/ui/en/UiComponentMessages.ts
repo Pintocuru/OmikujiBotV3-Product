@@ -183,6 +183,9 @@ export const uiComponentMessages = {
       santaHands: {
         label: 'Santa hands (good / bad)',
       },
+      fesComments: {
+        label: 'Fes comments (latest comment per group)',
+      },
     },
     labelMaker: {
       userList: {

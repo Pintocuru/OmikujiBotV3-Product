@@ -1,7 +1,7 @@
 <!-- products/src/ui/user/CampFesta/CampFestaSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
-    <component :is="currentComponent" v-if="currentComponent" :lists="lists" :settings="settings" />
+    <component :is="currentComponent" v-if="currentComponent" :lists="lists" :userLists="userLists" :commentLists="commentLists" :settings="settings" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>
@@ -17,8 +17,15 @@
   import type { CampEntry } from './scripts/campLists'
 
   const props = withDefaults(
-    defineProps<{ lists: CampEntry[][]; settings: CampFestaType; fontFamily?: FontFamilyType; editorPreview?: boolean }>(),
-    { editorPreview: false }
+    defineProps<{
+      lists: CampEntry[][]
+      userLists?: CampEntry[][]
+      commentLists?: CampEntry[][]
+      settings: CampFestaType
+      fontFamily?: FontFamilyType
+      editorPreview?: boolean
+    }>(),
+    { editorPreview: false, userLists: undefined, commentLists: undefined }
   )
 
   const currentComponent = shallowRef<Component | null>(null)

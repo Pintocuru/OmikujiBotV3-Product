@@ -7,7 +7,7 @@ import { z } from 'zod'
  * (陣営 camp + 祭り festa。最初の用途はクリスマスの SantaHands)
  */
 export const campFestaComponentSets = {
-  standard: ['santaHands'],
+  standard: ['santaHands', 'fesComments'],
 } as const
 
 export type CampFestaComponentSets = typeof campFestaComponentSets
@@ -18,8 +18,8 @@ export type CampFestaComponent = CampFestaComponentOf<CampFestaComponentSet>
 export const CampFestaSchema = z.object({
   component: z.string().min(1).default('santaHands').catch('santaHands'),
   tagKey: z.string().min(1).default('santa').catch('santa'), // 見るタグのkey
-  // リストごとのタグ値。個数はコンポーネントごとに固定(SantaHandsは2つ)
-  values: z.array(z.string()).length(2).default(['good', 'bad']).catch(['good', 'bad']),
+  // リストごとのタグ値。2〜4個(SantaHandsは2固定、FesCommentsはエディターで2〜4)
+  values: z.array(z.string()).min(2).max(4).default(['good', 'bad']).catch(['good', 'bad']),
   isCommentList: z.boolean().default(false).catch(false), // false=ユーザーリスト / true=コメントリスト
 })
 export type CampFestaType = z.infer<typeof CampFestaSchema>
