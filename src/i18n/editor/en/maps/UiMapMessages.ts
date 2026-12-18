@@ -58,6 +58,10 @@ export const uiMapMessages = {
         label: 'Camp lists',
         description: 'Split users into two lists by tag value',
       },
+      promptCard: {
+        label: 'Prompt card',
+        description: 'Two-line reveal panel from message slots. Add the second line on a second post for a delayed reveal',
+      },
       labelMaker: {
         label: 'User Labels',
         description: 'Shows users who arrive via comments in a list of name labels',

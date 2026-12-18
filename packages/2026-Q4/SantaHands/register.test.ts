@@ -28,9 +28,11 @@ describe('SantaHands の登録(main + editor)', () => {
   })
 
   it('santaHands レイアウトと、その UI だけが登録されている', () => {
-    expect(getRegisteredUiKinds().sort()).toEqual(['campFesta', 'characterStage'])
+    expect(getRegisteredUiKinds().sort()).toEqual(['campFesta', 'characterStage', 'promptCard'])
     expect(getRegisteredLayoutKeys()).toEqual(['santaHands'])
-    expect([...getLayoutUis('santaHands')!].sort()).toEqual(['campFesta', 'characterStage'])
+    expect([...getLayoutUis('santaHands')!].sort()).toEqual(['campFesta', 'characterStage', 'promptCard'])
+    expect(Object.keys(getUiComponentSets('promptCard'))).toEqual(['standard'])
+    expect(Object.keys(getUiComponentSets('promptCard').standard)).toEqual(['standard'])
     expect(Object.keys(getUiComponentSets('campFesta'))).toEqual(['standard'])
     expect(Object.keys(getUiComponentSets('campFesta').standard)).toEqual(['santaHands', 'fesComments'])
   })

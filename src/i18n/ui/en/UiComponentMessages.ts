@@ -179,6 +179,11 @@ export const uiComponentMessages = {
         label: 'RPG window (all comments)',
       },
     },
+    promptCard: {
+      standard: {
+        label: 'Prompt card (two-line reveal)',
+      },
+    },
     campFesta: {
       santaHands: {
         label: 'Santa hands (good / bad)',

@@ -30,6 +30,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
         'flashBanner',
         'labelMaker',
         'campFesta',
+        'promptCard',
         'lifeHourglass',
         'liveClock',
         'liverBingo',
@@ -81,6 +82,10 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(bubbleSets.mini).sort()).toEqual(['miniLeft', 'miniRight'])
     expect(Object.keys(bubbleSets)).toContain('messageBoard')
     expect(Object.keys(bubbleSets.messageBoard).sort()).toEqual(['chalkBoard', 'rpgWindow', 'woodBoard'])
+    expect(Object.keys(bubbleSets)).not.toContain('prompt')
+    const promptCardSets = getUiComponentSets('promptCard')
+    expect(Object.keys(promptCardSets)).toEqual(['standard'])
+    expect(Object.keys(promptCardSets.standard)).toEqual(['standard'])
     const kujibikiSets = getUiComponentSets('kujibikiPanel')
     expect(Object.keys(kujibikiSets)).toContain('fortune')
     expect(Object.keys(kujibikiSets.fortune ?? {}).sort()).toEqual(['bigBang', 'flower'])
