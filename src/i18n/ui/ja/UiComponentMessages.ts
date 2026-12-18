@@ -187,6 +187,11 @@ export const uiComponentMessages = {
         label: 'フェスコメント(属性ごとの最新コメント)',
       },
     },
+    promptCard: {
+      standard: {
+        label: 'カンペ(2行発表)',
+      },
+    },
     labelMaker: {
       userList: {
         label: 'ユーザーリスト(バッジ)',

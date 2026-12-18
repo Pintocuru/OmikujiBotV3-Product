@@ -23,6 +23,16 @@ export const uiSettingsCore = {
       },
     },
     slots: {
+      promptCard: {
+        line1: {
+          title: 'First line',
+          description: 'First line of the prompt card (falls back to the message body when empty)',
+        },
+        line2: {
+          title: 'Second line',
+          description: 'Second line of the prompt card (add it on a second post for a delayed reveal)',
+        },
+      },
       liveClock: {
         message: {
           title: 'Bottom message',

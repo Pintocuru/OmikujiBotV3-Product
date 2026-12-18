@@ -1,0 +1,16 @@
+// products/src/ui/bot/PromptCard/definition.ts
+import { defineUi } from '@/register/define/defineUi'
+import { PromptCardSlotKeys } from '@product/types/generator/scripts/BotMessageSlotMap'
+import { registerStandardPromptCardComponents } from '@product/ui/bot/PromptCard/components/standard/register'
+
+export const promptCardUi = defineUi({
+  kind: 'promptCard',
+  icon: 'ClipboardPaste',
+  loader: () => import('@product/ui/bot/PromptCard/PromptCard.vue'),
+  editor: {
+    editor: () => import('@product/ui/bot/PromptCard/editor/PromptCardEditor.vue'),
+    preview: () => import('@product/ui/bot/PromptCard/editor/PromptCardMessagePreview.vue'),
+  },
+  messageSpec: { bubble: 'comment', slots: PromptCardSlotKeys },
+  registerComponents: (select) => registerStandardPromptCardComponents(select),
+})
