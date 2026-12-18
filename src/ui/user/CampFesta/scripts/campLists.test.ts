@@ -38,4 +38,17 @@ describe('CampFestaSchema', () => {
   it('初期値は santa / good・bad / ユーザーリスト', () => {
     expect(settings).toMatchObject({ tagKey: 'santa', values: ['good', 'bad'], isCommentList: false })
   })
+
+  it('valuesは2〜4個(FesCommentsのグループ数)', () => {
+    expect(CampFestaSchema.parse({ values: ['a', 'b', 'c'] }).values).toEqual(['a', 'b', 'c'])
+    expect(CampFestaSchema.parse({ values: ['a', 'b', 'c', 'd'] }).values).toHaveLength(4)
+    expect(CampFestaSchema.parse({ values: ['a'] }).values).toEqual(['good', 'bad'])
+    expect(CampFestaSchema.parse({ values: ['a', 'b', 'c', 'd', 'e'] }).values).toEqual(['good', 'bad'])
+  })
+
+  it('3グループでも振り分けられる', () => {
+    const fes = CampFestaSchema.parse({ component: 'fesComments', values: ['good', 'bad', 'other'] })
+    const lists = buildCampUserLists([user('a', 'good', 1), user('b', 'other', 2)], fes)
+    expect(lists.map((list) => list.map((e) => e.key))).toEqual([['a'], [], ['b']])
+  })
 })

@@ -7,6 +7,10 @@ const standardComponents = {
     labelKey: 'uiComponents.campFesta.santaHands.label',
     loader: () => import('./SantaHands.vue'),
   },
+  fesComments: {
+    labelKey: 'uiComponents.campFesta.fesComments.label',
+    loader: () => import('./FesComments.vue'),
+  },
 } satisfies Record<CampFestaComponentOf<'standard'>, CampFestaUiComponent>
 
 export const registerStandardCampFestaComponents = (select: ReadonlySet<string>) =>
