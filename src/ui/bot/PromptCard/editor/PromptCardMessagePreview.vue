@@ -46,15 +46,19 @@
   const { data } = storeToRefs(useOmikujiStore())
   const settings = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
-  // ダミー投稿パターン(初期表示は1つ目、ボタンで循環)
-  const dummyPosts = computed<string[][]>(() => [
-    [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')],
-    [t('uiSettings.promptCard.sample2Line1'), t('uiSettings.promptCard.sample2Line2')],
-    [t('uiSettings.promptCard.sample3Line1')],
-    // slotReel用: リールの絵柄が切り替わるダミー
-    ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
-    ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
-  ])
+  // ダミー投稿パターン(初期表示は1つ目、ボタンで循環。slotReel時は絵柄パターン)
+  const dummyPosts = computed<string[][]>(() =>
+    settings.value.component === 'slotReel'
+      ? [
+          ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
+          ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
+        ]
+      : [
+          [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')],
+          [t('uiSettings.promptCard.sample2Line1'), t('uiSettings.promptCard.sample2Line2')],
+          [t('uiSettings.promptCard.sample3Line1')],
+        ]
+  )
   const dummyIndex = ref(0)
   const postCount = ref(0)
   const addDummyPost = () => {
@@ -70,7 +74,7 @@
   const inputLines = computed(() => Array.from({ length: 8 }, (_, i) => slotText(`line${i + 1}`)))
   const hasInput = computed(() => !!(inputLines.value.some((v) => v) || props.message))
   const lines = computed(() => {
-    if (!hasInput.value) return dummyPosts.value[dummyIndex.value]
+    if (!hasInput.value) return dummyPosts.value[dummyIndex.value % dummyPosts.value.length]
     const values = [...inputLines.value]
     if (values.every((v) => !v)) values[0] = props.message || ''
     return values
