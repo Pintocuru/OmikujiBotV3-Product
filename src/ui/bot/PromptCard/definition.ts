@@ -2,6 +2,7 @@
 import { defineUi } from '@/register/define/defineUi'
 import { PromptCardSlotKeys } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardPromptCardComponents } from '@product/ui/bot/PromptCard/components/standard/register'
+import { registerSlotPromptCardComponents } from '@product/ui/bot/PromptCard/components/slot/register'
 
 export const promptCardUi = defineUi({
   kind: 'promptCard',
@@ -12,5 +13,8 @@ export const promptCardUi = defineUi({
     preview: () => import('@product/ui/bot/PromptCard/editor/PromptCardMessagePreview.vue'),
   },
   messageSpec: { bubble: 'comment', slots: PromptCardSlotKeys },
-  registerComponents: (select) => registerStandardPromptCardComponents(select),
+  registerComponents: (select) => {
+    registerStandardPromptCardComponents(select)
+    registerSlotPromptCardComponents(select)
+  },
 })

@@ -5,8 +5,7 @@
       <PromptCardSelector
         editorPreview
         :settings="settings"
-        :line1="line1"
-        :line2="line2"
+        :lines="lines"
         :messageId="messageId"
         :fontFamily="data.ui.fontFamily"
       />
@@ -50,10 +49,13 @@
   const settings = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
   // ダミー投稿パターン(初期表示は1つ目、ボタンで循環)
-  const dummyPosts = computed(() => [
-    { line1: t('uiSettings.promptCard.sampleLine1'), line2: t('uiSettings.promptCard.sampleLine2') },
-    { line1: t('uiSettings.promptCard.sample2Line1'), line2: t('uiSettings.promptCard.sample2Line2') },
-    { line1: t('uiSettings.promptCard.sample3Line1'), line2: '' },
+  const dummyPosts = computed<string[][]>(() => [
+    [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')],
+    [t('uiSettings.promptCard.sample2Line1'), t('uiSettings.promptCard.sample2Line2')],
+    [t('uiSettings.promptCard.sample3Line1')],
+    // slotReel用: リールの絵柄が切り替わるダミー
+    ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
+    ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
   ])
   const dummyIndex = ref(0)
   const postCount = ref(0)
@@ -67,13 +69,14 @@
     return typeof value === 'string' ? value : ''
   }
   // 投稿フォームの入力があればそちらを優先し、なければダミー投稿を表示する
-  const hasInput = computed(() => !!(slotText('line1') || slotText('line2') || props.message))
-  const line2 = computed(() => (hasInput.value ? slotText('line2') : dummyPosts.value[dummyIndex.value].line2))
-  const line1 = computed(() =>
-    hasInput.value
-      ? slotText('line1') || props.message || ''
-      : dummyPosts.value[dummyIndex.value].line1
-  )
+  const inputLines = computed(() => Array.from({ length: 8 }, (_, i) => slotText(`line${i + 1}`)))
+  const hasInput = computed(() => !!(inputLines.value.some((v) => v) || props.message))
+  const lines = computed(() => {
+    if (!hasInput.value) return dummyPosts.value[dummyIndex.value]
+    const values = [...inputLines.value]
+    if (values.every((v) => !v)) values[0] = props.message || ''
+    return values
+  })
   // messageIdを変えてmotionアニメーションを再生する
   const messageId = computed(() => `preview-${postCount.value}`)
 </script>

@@ -198,6 +198,9 @@ export const uiComponentMessages = {
       standard: {
         label: 'カンペ(2行発表)',
       },
+      slotReel: {
+        label: 'スロットリール(縦リスト)',
+      },
     },
     labelMaker: {
       userList: {
