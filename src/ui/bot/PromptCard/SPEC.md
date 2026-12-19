@@ -7,8 +7,8 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8
 
 - kind: `promptCard`
 - 配置: Product `src/ui/bot/PromptCard/`
-- コンポーネントセット: standard（`standard` のみ。クリスマス調）
-- メッセージ仕様: bubble は comment 型、slots は `line1`〜`line8`（`PromptCardSlotKeys`）。standardが使うのは `line1` / `line2` のみ
+- コンポーネントセット: standard（`standard`。クリスマス調）、slot（`slotReel`。縦リスト）
+- メッセージ仕様: bubble は comment 型、slots は `line1`〜`line8`（`PromptCardSlotKeys`）。standardが使うのは `line1` / `line2` のみ、slotReelは全行を使う
 - 使用中のレイアウト: `santaHands`（CharacterStage + CampFesta + PromptCard）
 - 使用中のパッケージ: `packages/2026-Q4/SantaHands/`（manifest は `promptCard: ['standard']`）
 
@@ -45,6 +45,10 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8
 - 投稿が変わるたびに、パネルの登場アニメーションがやり直される。
 - フォントは generator 共通の `fontFamily` 設定に従う。
 
+## slotReel（slotセット）
+
+リール1個。`line1`〜`line8` を縦に積むシンプルな縦リストで、空のlineは詰める。色は設定の配色、登場アニメーションは `motion` 設定に追随する。シナリオ側で短い間隔の投稿を繰り返すことでスロットの回転演出になる（回転の制御はシナリオ側の責務）。
+
 ## standard
 
 クリスマス調。雪の粒、上端のキャンディケイン柄、白枠のパネル。色は設定の配色（background→name→accentのグラデーション）に追随する。SantaHands と同じ装飾言語で作ってある。文字サイズは1行目 2rem、2行目 2.6rem の固定。
@@ -68,4 +72,4 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8
 ## 未決定
 
 - 空の投稿の扱い。現状は、本文も slots も空の投稿を受けると、`useFilteredBotMessages` の既定文言「(メッセージが入力されていません)」が1行目に出る。掲示板を空にする（消去する）操作を持たせるかは未決定。
-- standard 以外のセット（クリスマス調でない汎用の見た目）。
+- クリスマス調でない汎用の見た目のstandard系セット。

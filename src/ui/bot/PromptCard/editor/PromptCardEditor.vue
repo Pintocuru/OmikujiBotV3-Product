@@ -5,8 +5,7 @@
       <PromptCardSelector
         editorPreview
         :settings="promptCard"
-        :line1="t('uiSettings.promptCard.sampleLine1')"
-        :line2="t('uiSettings.promptCard.sampleLine2')"
+        :lines="previewLines"
         messageId="preview"
         :fontFamily="fontFamily"
       />
@@ -75,6 +74,12 @@
   const { updateItemSettings } = omikujiStore
 
   const fontFamily = computed(() => data.value.ui.fontFamily)
+  // slotReel選択時はリールのサンプル絵柄、それ以外は2行発表のサンプル文言
+  const previewLines = computed(() =>
+    promptCard.value.component === 'slotReel'
+      ? ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒']
+      : [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')]
+  )
   const promptCard = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
   const componentOptions = computed(() => {

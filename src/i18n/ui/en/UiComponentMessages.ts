@@ -190,6 +190,9 @@ export const uiComponentMessages = {
       standard: {
         label: 'Prompt card (two-line reveal)',
       },
+      slotReel: {
+        label: 'Slot reel (vertical list)',
+      },
     },
     campFesta: {
       santaHands: {

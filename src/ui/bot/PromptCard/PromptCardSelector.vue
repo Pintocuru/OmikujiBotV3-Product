@@ -5,8 +5,7 @@
       :is="currentComponent"
       v-if="currentComponent"
       :settings="settings"
-      :line1="line1"
-      :line2="line2"
+      :lines="lines"
       :messageId="messageId"
     />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
@@ -25,8 +24,7 @@
   const props = withDefaults(
     defineProps<{
       settings: PromptCardType
-      line1: string
-      line2: string
+      lines: string[]
       messageId: string
       fontFamily?: FontFamilyType
       editorPreview?: boolean

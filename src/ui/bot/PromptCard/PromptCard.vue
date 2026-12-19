@@ -3,8 +3,7 @@
 <template>
   <PromptCardSelector
     :settings="settings"
-    :line1="line1"
-    :line2="line2"
+    :lines="lines"
     :messageId="latest?.id ?? ''"
     :fontFamily="appStore.data.ui.fontFamily"
   />
@@ -36,9 +35,12 @@
     return value === undefined || value === null ? '' : String(value)
   }
 
-  // slots 未使用の投稿は message 本文を1行目として出す(line2 だけのときは空のまま)
-  const line2 = computed(() => slotText('line2'))
-  const line1 = computed(() => slotText('line1') || (line2.value ? '' : (latest.value?.bubble.message ?? '')))
+  // slots line1〜line8 をそのまま渡す。slots 未使用の投稿は message 本文を1行目として出す
+  const lines = computed(() => {
+    const values = Array.from({ length: 8 }, (_, i) => slotText(`line${i + 1}`))
+    if (values.every((v) => !v)) values[0] = latest.value?.bubble.message ?? ''
+    return values
+  })
 
   onMounted(start)
   onUnmounted(stop)

@@ -22,6 +22,8 @@
   import type { PromptCardComponentProps } from '../../PromptCardRegistry'
 
   const props = defineProps<PromptCardComponentProps>()
+  const line1 = computed(() => props.lines[0] ?? '')
+  const line2 = computed(() => props.lines[1] ?? '')
 
   // 自前の配色をCSS変数で反映(装飾はクリスマス調のまま、色は設定追随)
   const panelStyle = computed(() => ({

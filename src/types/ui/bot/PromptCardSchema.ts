@@ -11,6 +11,7 @@ import { enterMotions } from '@/types/OmikujiData/assets/EnterMotionSchema'
  */
 export const promptCardComponentSets = {
   standard: ['standard'],
+  slot: ['slotReel'],
 } as const
 
 export type PromptCardComponentSets = typeof promptCardComponentSets
