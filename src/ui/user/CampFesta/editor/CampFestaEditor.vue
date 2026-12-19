@@ -75,6 +75,19 @@
     />
   </SettingItem>
 
+  <!-- 追加情報のタグキー -->
+  <SettingItem
+    labelKey="uiSettings.campFesta.itemTagKey.label"
+    descriptionKey="uiSettings.campFesta.itemTagKey.description"
+  >
+    <input
+      type="text"
+      class="input w-40"
+      :value="campFesta.itemTagKey"
+      @input="(e) => update('itemTagKey', (e.target as HTMLInputElement).value)"
+    />
+  </SettingItem>
+
   <!-- グループ数 -->
   <SettingItem
     labelKey="uiSettings.campFesta.groupCount.label"

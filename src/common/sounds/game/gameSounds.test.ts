@@ -72,8 +72,14 @@ describe('ゲーム進行系の合成音', () => {
   })
 
   it('playTick は最小間隔内の連打を間引く', () => {
-    playTick()
-    playTick()
-    expect(oscillators).toHaveLength(1)
+    // 実時間だと負荷で最小間隔(50ms)を超えて不安定になるため時刻を固定する
+    vi.useFakeTimers()
+    try {
+      playTick()
+      playTick()
+      expect(oscillators).toHaveLength(1)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

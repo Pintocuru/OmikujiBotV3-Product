@@ -29,6 +29,7 @@
             />
             <div class="min-w-0 flex-1" :class="{ 'text-right': isRightmost(i) }">
               <div class="truncate font-bold">{{ entry.userName }}</div>
+              <div v-if="entry.item" class="truncate text-sm opacity-85">{{ entry.item }}</div>
               <div v-if="entry.comment" class="truncate text-sm opacity-85">{{ entry.comment }}</div>
             </div>
           </li>
