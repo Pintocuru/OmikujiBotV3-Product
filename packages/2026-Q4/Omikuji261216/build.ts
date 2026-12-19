@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/Omikuji261216/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 // 個人向けにお渡しするパッケージ
 const PROJECT: PackageProject = {

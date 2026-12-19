@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/TweetSpiki/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 // v3での新しい動作確認用パッケージ(前バージョン: BOOTH 8281244)
 const PROJECT: PackageProject = {

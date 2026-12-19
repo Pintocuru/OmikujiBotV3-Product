@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/BigBangFortune/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 const PROJECT: PackageProject = {
   title: '超おみくじ BigBangFortune',

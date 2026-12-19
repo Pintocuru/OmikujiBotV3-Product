@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/EternalDoor/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 // 非売品(自分の配信テスト専用)
 const PROJECT: PackageProject = {

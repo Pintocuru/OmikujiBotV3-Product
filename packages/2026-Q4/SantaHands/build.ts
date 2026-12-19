@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/SantaHands/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 const PROJECT: PackageProject = {
   title: 'サンタの両手 SantaHands',

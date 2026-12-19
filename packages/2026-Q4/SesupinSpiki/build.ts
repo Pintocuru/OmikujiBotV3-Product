@@ -1,6 +1,6 @@
 // products/packages/2026-Q4/SesupinSpiki/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 // 個人用パッケージ(販売しない)。タイトル・説明・boothIdはTweetSpikiと同じ
 const PROJECT: PackageProject = {
