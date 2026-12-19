@@ -9,6 +9,10 @@ export const uiSettingsDisplay = {
       isSecond: {
         label: '秒数表示',
       },
+      dateOn: '日付を表示する',
+      dateOff: '日付を表示しない',
+      secondOn: '秒を表示する',
+      secondOff: '秒を表示しない',
     },
   },
 } as const

@@ -1,6 +1,6 @@
 <!-- products/src/ui/bot/PromptCard/PromptCardSelector.vue -->
 <template>
-  <div class="relative" :class="useFontFamily(fontFamily)">
+  <div class="relative h-full w-full" :class="useFontFamily(fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"
