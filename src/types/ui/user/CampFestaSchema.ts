@@ -19,6 +19,7 @@ export type CampFestaComponent = CampFestaComponentOf<CampFestaComponentSet>
 export const CampFestaSchema = z.object({
   component: z.string().min(1).default('fesComments').catch('fesComments'),
   tagKey: z.string().min(1).default('santa').catch('santa'), // 見るタグのkey
+  itemTagKey: z.string().default('').catch(''), // 追加情報(アイテム等)として表示するタグのkey。空なら表示しない
   // リストごとのタグ値。1〜4個(グループ数はエディターで設定)
   values: z.array(z.string()).min(1).max(4).default(['good', 'bad']).catch(['good', 'bad']),
   isCommentList: z.boolean().default(false).catch(false), // false=ユーザーリスト / true=コメントリスト

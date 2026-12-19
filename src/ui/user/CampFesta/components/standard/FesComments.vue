@@ -30,6 +30,7 @@
                 />
                 <span class="truncate text-sm font-bold">{{ visible[i]!.userName }}</span>
               </div>
+              <p v-if="visible[i]!.item" class="mt-1 text-sm opacity-85">{{ visible[i]!.item }}</p>
               <p class="mt-1 wrap-break-word">{{ visible[i]!.comment }}</p>
             </div>
           </div>
