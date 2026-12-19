@@ -1,16 +1,6 @@
 <!-- products/src/ui/bot/PromptCard/editor/PromptCardEditor.vue -->
 <template>
-  <HudPreview>
-    <div class="relative h-64">
-      <PromptCardSelector
-        editorPreview
-        :settings="promptCard"
-        :lines="previewLines"
-        messageId="preview"
-        :fontFamily="fontFamily"
-      />
-    </div>
-  </HudPreview>
+  <PromptCardMessagePreview />
 
   <DisplayStyleSelector
     :modelValue="promptCard.component"
@@ -61,11 +51,10 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { PromptCardSchema, type PromptCardType } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import HudPreview from '@/editor/parts/HudPreview.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
   import { enterMotions, type EnterMotionType } from '@/types/OmikujiData'
-  import PromptCardSelector from '../PromptCardSelector.vue'
+  import PromptCardMessagePreview from './PromptCardMessagePreview.vue'
   import { getPromptCardComponent, getPromptCardComponentSets } from '../PromptCardRegistry'
 
   const { t } = useI18n()
@@ -73,13 +62,6 @@
   const { data } = storeToRefs(omikujiStore)
   const { updateItemSettings } = omikujiStore
 
-  const fontFamily = computed(() => data.value.ui.fontFamily)
-  // slotReel選択時はリールのサンプル絵柄、それ以外は2行発表のサンプル文言
-  const previewLines = computed(() =>
-    promptCard.value.component === 'slotReel'
-      ? ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒']
-      : [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')]
-  )
   const promptCard = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
   const componentOptions = computed(() => {
