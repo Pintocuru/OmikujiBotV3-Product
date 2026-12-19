@@ -81,10 +81,6 @@ export const uiMapMessages = {
         label: 'ライブクロック',
         description: '時計とメッセージを表示',
       },
-      toastWidgets: {
-        label: 'トーストメッセージ',
-        description: '通知メッセージをトースト形式で表示',
-      },
     },
   },
 } as const

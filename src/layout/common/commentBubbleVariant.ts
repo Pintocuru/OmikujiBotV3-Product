@@ -6,12 +6,14 @@ import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 import { registerMessageBoardBubbleComponents } from '@product/ui/bot/CommentBubble/components/messageBoard/register'
+import { registerToastBubbleComponents } from '@product/ui/bot/CommentBubble/components/toast/register'
 
 export const commentBubbleProductRuntime = {
   ...commentBubbleRuntime,
   registerComponents: (select: ReadonlySet<string>) => {
     commentBubbleRuntime.registerComponents?.(select)
     registerMessageBoardBubbleComponents(select)
+    registerToastBubbleComponents(select)
   },
 }
 

@@ -14,6 +14,24 @@ export const uiComponentMessages = {
       rpgWindow: {
         label: 'Message board (RPG window)',
       },
+      toastStandardLeft: {
+        label: 'Toast: Standard (chat style) / bottom-left',
+      },
+      toastStandardRight: {
+        label: 'Toast: Standard (chat style) / bottom-right',
+      },
+      toastSimpleLeft: {
+        label: 'Toast: Simple (rounded label) / bottom-left',
+      },
+      toastSimpleRight: {
+        label: 'Toast: Simple (rounded label) / bottom-right',
+      },
+      toastCardLeft: {
+        label: 'Toast: Card (accent line) / bottom-left',
+      },
+      toastCardRight: {
+        label: 'Toast: Card (accent line) / bottom-right',
+      },
     },
     flightSeat: {
       plain: {
@@ -138,17 +156,6 @@ export const uiComponentMessages = {
       },
       disco: {
         label: 'Disco',
-      },
-    },
-    toastWidgets: {
-      standard: {
-        label: 'Standard (chat style)',
-      },
-      simple: {
-        label: 'Simple (rounded label)',
-      },
-      card: {
-        label: 'Card (accent line)',
       },
     },
     userBoard: {

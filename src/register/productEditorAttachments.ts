@@ -16,7 +16,6 @@ import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoUi } from '@product/ui/game/LiverBingo/definition'
 import { amidakujiUiUi } from '@product/ui/user/AmidakujiUi/definition'
 import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
-import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
 
 // Product 固有 UI のエディターを、UI 定義から添付表に登録する
 const productUis = [
@@ -32,7 +31,6 @@ const productUis = [
   liverBingoUi,
   amidakujiUiUi,
   snipeTimerUi,
-  toastWidgetsUi,
 ]
 
 for (const ui of productUis) registerUiEditorAttachment(ui.kind, ui.editor)

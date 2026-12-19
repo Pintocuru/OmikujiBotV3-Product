@@ -36,7 +36,6 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
         'liverBingo',
         'amidakujiUi',
         'snipeTimer',
-        'toastWidgets',
         'userBoard',
         'userComment',
       ])
@@ -82,6 +81,15 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(bubbleSets.mini).sort()).toEqual(['miniLeft', 'miniRight'])
     expect(Object.keys(bubbleSets)).toContain('messageBoard')
     expect(Object.keys(bubbleSets.messageBoard).sort()).toEqual(['chalkBoard', 'rpgWindow', 'woodBoard'])
+    expect(Object.keys(bubbleSets)).toContain('toast')
+    expect(Object.keys(bubbleSets.toast).sort()).toEqual([
+      'toastCardLeft',
+      'toastCardRight',
+      'toastSimpleLeft',
+      'toastSimpleRight',
+      'toastStandardLeft',
+      'toastStandardRight',
+    ])
     expect(Object.keys(bubbleSets)).not.toContain('prompt')
     const promptCardSets = getUiComponentSets('promptCard')
     expect(Object.keys(promptCardSets)).toEqual(['standard'])

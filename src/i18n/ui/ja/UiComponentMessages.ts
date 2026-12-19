@@ -14,6 +14,24 @@ export const uiComponentMessages = {
       rpgWindow: {
         label: 'RPGウィンドウ',
       },
+      toastStandardLeft: {
+        label: 'トースト・スタンダード(チャット風/左下)',
+      },
+      toastStandardRight: {
+        label: 'トースト・スタンダード(チャット風/右下)',
+      },
+      toastSimpleLeft: {
+        label: 'トースト・シンプル(角丸ラベル/左下)',
+      },
+      toastSimpleRight: {
+        label: 'トースト・シンプル(角丸ラベル/右下)',
+      },
+      toastCardLeft: {
+        label: 'トースト・カード(アクセントライン付き/左下)',
+      },
+      toastCardRight: {
+        label: 'トースト・カード(アクセントライン付き/右下)',
+      },
     },
     flightSeat: {
       plain: {
@@ -138,17 +156,6 @@ export const uiComponentMessages = {
       },
       disco: {
         label: 'ディスコ',
-      },
-    },
-    toastWidgets: {
-      standard: {
-        label: 'スタンダード(チャット風)',
-      },
-      simple: {
-        label: 'シンプル(角丸ラベル)',
-      },
-      card: {
-        label: 'カード(アクセントライン付き)',
       },
     },
     userBoard: {

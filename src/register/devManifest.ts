@@ -29,7 +29,6 @@ import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
 import { amidakujiUiUi } from '@product/ui/user/AmidakujiUi/definition'
 import { snipeTimerUi } from '@product/ui/counter/SnipeTimer/definition'
-import { toastWidgetsUi } from '@product/ui/bot/ToastWidgets/definition'
 import { userBoardProductRuntime, userBoardProductLayout } from '@product/layout/common/userBoardVariant'
 import { bomberSpinGame } from '@product/games/scripts/game/BomberSpin/definition'
 import { dwarfBombGame } from '@product/games/scripts/game/DwarfBomb/definition'
@@ -78,7 +77,6 @@ const sesupinTestLayout = defineLayout({
     liverBingoRuntime,
     amidakujiUiUi,
     snipeTimerUi,
-    toastWidgetsUi,
     userBoardProductRuntime,
     userCommentProductRuntime,
   ],
@@ -113,7 +111,7 @@ export const devManifest = defineManifest({
   games: [...(coreManifest.games ?? []), ...privateGames],
   componentSets: {
     ...coreManifest.componentSets,
-    commentBubble: ['bubble', 'mini', 'messageBoard'],
+    commentBubble: ['bubble', 'mini', 'messageBoard', 'toast'],
     kujibikiPanel: ['standard', 'fortune', 'special'],
     gameRanking: ['standard', 'grid'],
     cookieCounter: ['standard', 'cookie', 'mini'],
@@ -127,7 +125,6 @@ export const devManifest = defineManifest({
     liveClock: ['standard'],
     amidakujiUi: ['standard'],
     snipeTimer: ['standard'],
-    toastWidgets: ['standard'],
     userBoard: ['standard', 'teams', 'battle', 'motif'],
     userComment: ['standard', 'rpgWindow'],
   },

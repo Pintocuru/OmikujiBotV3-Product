@@ -84,10 +84,6 @@ export const uiMapMessages = {
         label: 'Live Clock',
         description: 'Shows a clock and a message',
       },
-      toastWidgets: {
-        label: 'Toast Messages',
-        description: 'Shows notification messages as toasts',
-      },
     },
   },
 } as const
