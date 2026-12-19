@@ -119,7 +119,7 @@ export const devManifest = defineManifest({
     flashBanner: ['standard'],
     flightSeat: ['standard'],
     labelMaker: ['standard'],
-    campFesta: ['standard', 'rating'],
+    campFesta: ['standard', 'season'],
     promptCard: ['standard', 'season', 'slot'],
     lifeHourglass: ['standard'],
     liveClock: ['standard'],

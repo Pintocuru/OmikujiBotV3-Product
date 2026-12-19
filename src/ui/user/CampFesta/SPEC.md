@@ -7,7 +7,7 @@
 
 - kind: `campFesta`
 - 配置: Product `src/ui/user/CampFesta/`
-- コンポーネントセット: standard（`standard`・`santaHands`・`fesComments`）、rating（`ratingCheck`）
+- コンポーネントセット: standard（`standard`・`fesComments`）、season（`ratingCheck`・`santaHands`。格付けチェック特番・クリスマス等の季節もの）
 - プラグイン必須（UsersConsoleのタグ付与と名簿を使うため）
 - 専用レイアウト: `santaHands`（CharacterStage＋CampFesta）
 - パッケージ: `packages/2026-Q4/SantaHands/`（コメントアウト状態、boothId空）
