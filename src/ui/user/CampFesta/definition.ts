@@ -1,7 +1,7 @@
 // products/src/ui/user/CampFesta/definition.ts
 import { defineUi } from '@/register/define/defineUi'
 import { registerStandardCampFestaComponents } from '@product/ui/user/CampFesta/components/standard/register'
-import { registerRatingCampFestaComponents } from '@product/ui/user/CampFesta/components/rating/register'
+import { registerSeasonCampFestaComponents } from '@product/ui/user/CampFesta/components/season/register'
 
 export const campFestaUi = defineUi({
   kind: 'campFesta',
@@ -11,6 +11,6 @@ export const campFestaUi = defineUi({
   messageSpec: { bubble: false, slots: [] },
   registerComponents: (select) => {
     registerStandardCampFestaComponents(select)
-    registerRatingCampFestaComponents(select)
+    registerSeasonCampFestaComponents(select)
   },
 })
