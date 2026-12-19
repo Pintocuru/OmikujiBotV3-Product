@@ -1,7 +1,10 @@
 <!-- products/src/ui/bot/CommentBubble/components/toast/ToastStack.vue -->
 <!-- トースト: 表示中の全件を縦に積む(新しいものが下)。画面の左下 / 右下に置く -->
 <template>
-  <div class="absolute bottom-0 flex flex-col p-6" :class="side === 'left' ? 'left-0 items-start' : 'right-0 items-end'">
+  <div
+    class="absolute bottom-0 flex flex-col p-6"
+    :class="side === 'left' ? 'left-0 items-start' : 'right-0 items-end'"
+  >
     <MotionWrapper
       v-for="item in lines"
       :key="item.id"

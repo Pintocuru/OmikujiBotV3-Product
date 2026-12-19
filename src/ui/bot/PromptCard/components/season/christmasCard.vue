@@ -1,3 +1,4 @@
+<!-- products/src/ui/bot/PromptCard/components/season/christmasCard.vue -->
 <template>
   <MotionWrapper
     v-if="lines[0] || lines[1] || lines[2]"

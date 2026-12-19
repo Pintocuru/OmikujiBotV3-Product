@@ -1,3 +1,4 @@
+// products/src/ui/user/CampFesta/scripts/ratingTiers.test.ts
 import { describe, expect, it } from 'vitest'
 import { getRatingTier } from './ratingTiers'
 

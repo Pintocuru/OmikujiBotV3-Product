@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/CampFesta/components/rating/RatingCheck.vue -->
+<!-- products/src/ui/user/CampFesta/components/season/RatingCheck.vue -->
 <!-- 格付けチェック: 1つ目は豪華、最後(2つ以上のとき)はボロボロ。グループ数に応じて階級を割り当てる。見出しはOBS側で付け足す -->
 <template>
   <div class="flex h-full items-stretch justify-between gap-6 p-4">

@@ -2,12 +2,7 @@
 <!-- 陣営(タグ値)ごとのグループ表示: アイコン横1列 + 最新コメントのガラス調フリップ(10秒で消える) -->
 <template>
   <div class="flex items-start gap-4 p-4">
-    <div
-      v-for="(value, i) in settings.values"
-      :key="i"
-      class="min-w-0 flex-1"
-      :style="{ '--camp': getCampColor(i) }"
-    >
+    <div v-for="(value, i) in settings.values" :key="i" class="min-w-0 flex-1" :style="{ '--camp': getCampColor(i) }">
       <!-- 陣営のユーザーのアイコン(横1列、はみ出す分は表示しない) -->
       <div class="flex flex-nowrap items-center gap-1 overflow-hidden p-1">
         <img

@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/CampFesta/components/standard/SantaHands.vue -->
+<!-- products/src/ui/user/CampFesta/components/season/SantaHands.vue -->
 <!-- 1〜4グループのパネル。色は左から赤・緑・青・黄。サンタの手はCharacterStageで別に出す。見出しはOBS側で付け足す -->
 <template>
   <!-- 1つ=左端、2つ=左端・右端、3つ=左・中央・右、4つ=等間隔。高さは端までいっぱい -->

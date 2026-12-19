@@ -7,7 +7,10 @@
     </div>
 
     <!-- メッセージ -->
-    <div class="max-w-xs rounded-lg px-3 py-2 shadow-md" :style="{ backgroundColor: color.background, color: color.text }">
+    <div
+      class="max-w-xs rounded-lg px-3 py-2 shadow-md"
+      :style="{ backgroundColor: color.background, color: color.text }"
+    >
       <div class="text-base leading-tight" v-html="message" />
     </div>
   </div>

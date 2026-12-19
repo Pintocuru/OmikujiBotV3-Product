@@ -60,7 +60,8 @@ export const uiMapMessages = {
       },
       promptCard: {
         label: 'Prompt card',
-        description: 'Two-line reveal panel from message slots. Add the second line on a second post for a delayed reveal',
+        description:
+          'Two-line reveal panel from message slots. Add the second line on a second post for a delayed reveal',
       },
       labelMaker: {
         label: 'User Labels',
