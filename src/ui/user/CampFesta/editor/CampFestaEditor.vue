@@ -44,12 +44,28 @@
     </template>
   </HudPreview>
 
+  <!-- コンポーネント -->
   <DisplayStyleSelector
     :modelValue="campFesta.component"
     :options="componentOptions"
     @update:modelValue="updateComponent"
   />
 
+  <!-- コメントリストにするか -->
+  <SettingItem
+    v-if="!isFesComments"
+    labelKey="uiSettings.campFesta.isCommentList.label"
+    descriptionKey="uiSettings.campFesta.isCommentList.description"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="campFesta.isCommentList"
+      @change="(e) => update('isCommentList', (e.target as HTMLInputElement).checked)"
+    />
+  </SettingItem>
+
+  <!-- タグキー -->
   <SettingItem labelKey="uiSettings.campFesta.tagKey.label" descriptionKey="uiSettings.campFesta.tagKey.description">
     <input
       type="text"
@@ -59,6 +75,7 @@
     />
   </SettingItem>
 
+  <!-- グループ数 -->
   <SettingItem
     labelKey="uiSettings.campFesta.groupCount.label"
     descriptionKey="uiSettings.campFesta.groupCount.description"
@@ -77,6 +94,7 @@
     </div>
   </SettingItem>
 
+  <!-- リストごとのタグ -->
   <SettingItem labelKey="uiSettings.campFesta.values.label" descriptionKey="uiSettings.campFesta.values.description">
     <div class="flex gap-2">
       <input
@@ -88,19 +106,6 @@
         @input="(e) => updateValue(i, (e.target as HTMLInputElement).value)"
       />
     </div>
-  </SettingItem>
-
-  <SettingItem
-    v-if="!isFesComments"
-    labelKey="uiSettings.campFesta.isCommentList.label"
-    descriptionKey="uiSettings.campFesta.isCommentList.description"
-  >
-    <input
-      type="checkbox"
-      class="toggle toggle-primary"
-      :checked="campFesta.isCommentList"
-      @change="(e) => update('isCommentList', (e.target as HTMLInputElement).checked)"
-    />
   </SettingItem>
 </template>
 

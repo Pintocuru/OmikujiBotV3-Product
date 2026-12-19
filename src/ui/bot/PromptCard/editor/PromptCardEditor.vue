@@ -10,6 +10,24 @@
     @update:modelValue="(val) => update('component', val)"
   />
 
+  <!-- フキダシの表示色 -->
+  <SettingItem labelKey="uiSettings.common.color.label">
+    <ColorPicker :modelValue="promptCard.color" @update:modelValue="(val) => update('color', val)" />
+  </SettingItem>
+
+  <!-- フキダシアニメーション -->
+  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('motion')">
+    <select
+      :value="promptCard.motion"
+      @change="(e) => update('motion', (e.target as HTMLSelectElement).value as EnterMotionType)"
+      class="select w-full max-w-xs"
+    >
+      <option v-for="key in enterMotions" :key="key" :value="key">
+        {{ t(`mapText.enterMotion.${key}.label`) }}
+      </option>
+    </select>
+  </SettingItem>
+
   <!-- 自動で消すか -->
   <SettingItem
     labelKey="uiSettings.promptCard.autoHide.label"
@@ -28,24 +46,6 @@
         {{ t(promptCard.autoHide ? 'uiSettings.promptCard.autoHide.on' : 'uiSettings.promptCard.autoHide.off') }}
       </span>
     </label>
-  </SettingItem>
-
-  <!-- フキダシアニメーション -->
-  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('motion')">
-    <select
-      :value="promptCard.motion"
-      @change="(e) => update('motion', (e.target as HTMLSelectElement).value as EnterMotionType)"
-      class="select w-full max-w-xs"
-    >
-      <option v-for="key in enterMotions" :key="key" :value="key">
-        {{ t(`mapText.enterMotion.${key}.label`) }}
-      </option>
-    </select>
-  </SettingItem>
-
-  <!-- フキダシの表示色 -->
-  <SettingItem labelKey="uiSettings.common.color.label">
-    <ColorPicker :modelValue="promptCard.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>
 </template>
 
