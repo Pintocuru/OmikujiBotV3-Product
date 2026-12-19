@@ -1,13 +1,12 @@
 <!-- products/src/ui/bot/PromptCard/components/season/christmasCard.vue -->
 <template>
   <MotionWrapper
-    v-if="lines[0] || lines[1] || lines[2]"
-    :key="messageId"
+    :visible="!!(lines[0] || lines[1] || lines[2])"
     :motion="settings.motion"
     :leave-motion="settings.motion"
   >
     <section
-      class="prompt-panel relative rounded-3xl border-3 border-white/85 px-10 pt-6 pb-5 text-center wrap-anywhere shadow-2xl"
+      class="prompt-panel relative rounded-3xl border-3 border-white/85 px-10 pt-6 pb-5 text-center wrap-anywhere shadow-2xl space-y-2"
       :style="panelStyle"
     >
       <Snowflake class="absolute top-4 left-4 size-5 opacity-85" aria-hidden="true" />
@@ -15,11 +14,11 @@
 
       <div class="text-2xl" v-html="lines[0] || '&nbsp;'" />
       <div
-        class="text-4xl transition-opacity duration-400"
+        class="text-6xl transition-opacity duration-400"
         :class="{ 'opacity-0': !lines[1] }"
         v-html="lines[1] || '&nbsp;'"
       />
-      <div class="text-lg" :class="{ 'opacity-0': !lines[2] }" v-html="lines[2] || '&nbsp;'" />
+      <div class="text-xl" :class="{ 'opacity-0': !lines[2] }" v-html="lines[2] || '&nbsp;'" />
     </section>
   </MotionWrapper>
 </template>
