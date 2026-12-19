@@ -7,7 +7,7 @@
 
 - kind: `campFesta`
 - 配置: Product `src/ui/user/CampFesta/`
-- コンポーネントセット: standard（`santaHands`・`fesComments`）
+- コンポーネントセット: standard（`standard`・`santaHands`・`fesComments`）、rating（`ratingCheck`）
 - プラグイン必須（UsersConsoleのタグ付与と名簿を使うため）
 - 専用レイアウト: `santaHands`（CharacterStage＋CampFesta）
 - パッケージ: `packages/2026-Q4/SantaHands/`（コメントアウト状態、boothId空）
@@ -33,6 +33,18 @@
 - ユーザーリストは上限なし。コメントリストはリストごと50件上限
 - コメントリストの中身（本文の有無など）はコンポーネント次第
 - 見出しはUIに持たせず、OBS側で各自付け足す
+
+## Standard
+
+標準の色分けリスト。1〜4グループを横に等幅で並べる。色は左から赤・緑・青・黄（`campColors.ts`）。上端に陣営色の帯、人数バッジ、アイコン＋名前（コメントリスト時は本文も）。新しい人は上からすっと入る。高さはOBS表示の端までいっぱい。
+
+## RatingCheck
+
+「格付けチェック」風。1つ目が豪華、最後がボロボロになる。階級は `scripts/ratingTiers.ts`。
+
+- 1グループ: 豪華 / 2: 豪華・ボロボロ / 3: 豪華・普通・ボロボロ / 4: 豪華・普通・質素・ボロボロ
+- 豪華: 金のグラデーションと流れる光、金縁アイコン。普通: 上品な紺。質素: くすんだ茶の破線枠
+- ボロボロ: 灰色の染み・ひび割れ・破れた下端、行が傾く、アイコンは白黒。`prefers-reduced-motion` で光の動きは止まる
 
 ## SantaHands
 

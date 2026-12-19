@@ -3,6 +3,10 @@ import type { CampFestaComponentOf } from '@product/types/ui'
 import { registerCampFestaComponents, type CampFestaUiComponent } from '../../CampFestaRegistry'
 
 const standardComponents = {
+  standard: {
+    labelKey: 'uiComponents.campFesta.standard.label',
+    loader: () => import('./Standard.vue'),
+  },
   fesComments: {
     labelKey: 'uiComponents.campFesta.fesComments.label',
     loader: () => import('./FesComments.vue'),

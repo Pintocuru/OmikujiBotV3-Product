@@ -198,6 +198,12 @@ export const uiComponentMessages = {
       },
     },
     campFesta: {
+      standard: {
+        label: 'Standard (colored lists)',
+      },
+      ratingCheck: {
+        label: 'Rating check (luxury to ruined)',
+      },
       santaHands: {
         label: 'Santa hands (good / bad)',
       },

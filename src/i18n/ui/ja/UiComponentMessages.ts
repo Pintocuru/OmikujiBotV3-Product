@@ -187,6 +187,12 @@ export const uiComponentMessages = {
       },
     },
     campFesta: {
+      standard: {
+        label: '標準(色分けリスト)',
+      },
+      ratingCheck: {
+        label: '格付けチェック(豪華〜ボロボロ)',
+      },
       santaHands: {
         label: 'サンタの両手(いい子・悪い子)',
       },
