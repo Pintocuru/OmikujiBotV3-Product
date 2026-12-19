@@ -2,7 +2,7 @@
 <template>
   <CharacterStage />
   <CampFesta class="fixed inset-0" />
-  <PromptCard />
+  <PromptCard class="fixed inset-0" />
 </template>
 
 <script setup lang="ts">
