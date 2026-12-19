@@ -47,28 +47,16 @@
   const { data } = storeToRefs(useOmikujiStore())
   const settings = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
-  // slotReel時は固有の絵柄パターンをProduct側に残し、通常時は本体MockBotのgreetingプリセットを使う
-  const SLOT_REEL_PATTERNS: readonly string[][] = [
-    ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
-    ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
-  ]
-
   type PreviewCardMessage = { id: string; lines: string[] }
   const previewLocale = () => (locale.value === 'en' ? 'en' : 'ja')
 
   const { current, next: addDummyPost } = usePreviewBotMessages<PreviewCardMessage>(
-    (preset, seq) => {
-      if (settings.value.component === 'slotReel') {
-        return [{ id: '', lines: SLOT_REEL_PATTERNS[(seq - 1) % SLOT_REEL_PATTERNS.length] }]
-      }
+    (preset) => {
       return [{ id: '', lines: [preset.text] }]
     },
     {
       selectPreset: () => pickPreviewMessage('greeting', previewLocale(), { mode: 'cycle' }),
-      seed: () =>
-        settings.value.component === 'slotReel'
-          ? [{ id: '', lines: SLOT_REEL_PATTERNS[0] }]
-          : [{ id: '', lines: [pickPreviewMessage('greeting', previewLocale(), { mode: 'cycle' }).text] }],
+      seed: () => [{ id: '', lines: [pickPreviewMessage('greeting', previewLocale(), { mode: 'cycle' }).text] }],
     }
   )
 
