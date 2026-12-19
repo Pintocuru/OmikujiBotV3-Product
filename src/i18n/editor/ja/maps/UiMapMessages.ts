@@ -58,7 +58,7 @@ export const uiMapMessages = {
       },
       promptCard: {
         label: 'カンペ',
-        description: 'slots の2行を大きく表示する発表用パネル。2回目の投稿で2行目を加えると時間差発表になります',
+        description: 'slots を使った複数の文章を表示できるパネル',
       },
       labelMaker: {
         label: 'ユーザーラベル',

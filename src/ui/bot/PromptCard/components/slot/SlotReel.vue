@@ -1,14 +1,22 @@
 <!-- products/src/ui/bot/PromptCard/components/slot/SlotReel.vue -->
-<!-- スロットリール: slots line1〜line8 を縦に積むシンプルな縦リスト。
-     空のlineは詰める。シナリオ側で短い間隔の投稿を繰り返すと回転演出になる -->
 <template>
-  <div class="absolute inset-0 flex items-center justify-center p-8">
-    <MotionWrapper v-if="visibleLines.length" :key="messageId" :motion="settings.motion" :leave-motion="settings.motion">
-      <section class="reel-panel" :style="panelStyle">
-        <div v-for="(line, index) in visibleLines" :key="index" class="reel-row" v-html="line" />
-      </section>
-    </MotionWrapper>
-  </div>
+  <MotionWrapper v-if="result" :key="messageId" :motion="settings.motion" :leave-motion="settings.motion">
+    <section
+      class="reel-panel relative px-4 py-2 rounded-2xl border-2 border-white/85 text-center text-(--pc-text)"
+      :style="panelStyle"
+    >
+      <div class="reel-window h-(--reel-row-height) overflow-hidden">
+        <div :key="messageId" class="reel-strip" :style="{ '--steps': strip.length - 1 }">
+          <div
+            v-for="(item, i) in strip"
+            :key="i"
+            class="flex h-(--reel-row-height) items-center justify-center text-3xl"
+            v-html="item"
+          />
+        </div>
+      </div>
+    </section>
+  </MotionWrapper>
 </template>
 
 <script setup lang="ts">
@@ -18,30 +26,56 @@
 
   const props = defineProps<PromptCardComponentProps>()
 
-  // 空のlineは詰める
+  const MIN_STRIP = 24
+
   const visibleLines = computed(() => props.lines.filter((line) => line))
 
-  // 自前の配色をCSS変数で反映(standardと同じ色の持ち方)
-  const panelStyle = computed(() => ({
-    '--pc-name': props.settings.color.name,
-    '--pc-text': props.settings.color.text,
-    '--pc-bg': props.settings.color.background,
-    '--pc-accent': props.settings.color.accent,
-  }))
+  const result = computed(() => props.lines[0] || visibleLines.value[0] || '')
+
+  const pool = computed(() => {
+    const others = visibleLines.value.filter((line) => line !== result.value)
+
+    return others.length ? others : [result.value]
+  })
+
+  const strip = computed(() => {
+    if (!result.value) return []
+
+    const items: string[] = []
+    let prev = ''
+
+    while (items.length < MIN_STRIP) {
+      const shuffled = [...pool.value].sort(() => Math.random() - 0.5)
+
+      if (shuffled.length > 1 && shuffled[0] === prev) {
+        shuffled.push(shuffled.shift()!)
+      }
+
+      items.push(...shuffled)
+      prev = items[items.length - 1] ?? ''
+    }
+
+    items.push(result.value)
+
+    return items
+  })
+
+  const panelStyle = computed(() => {
+    const { name, text, background, accent } = props.settings.color
+
+    return {
+      '--pc-name': name,
+      '--pc-text': text,
+      '--pc-bg': background,
+      '--pc-accent': accent,
+    }
+  })
 </script>
 
 <style scoped>
   .reel-panel {
-    position: relative;
-    overflow: hidden;
-    min-width: 16rem;
-    max-width: 80%;
-    padding: 0.8rem 1.6rem;
-    border-radius: 1.25rem;
-    color: var(--pc-text);
-    text-align: center;
-    text-shadow: 0 2px 3px rgb(0 0 0 / 0.55);
-    border: 3px solid rgb(255 255 255 / 0.85);
+    --reel-row-height: 3.6rem;
+
     background: linear-gradient(
       160deg,
       color-mix(in srgb, var(--pc-bg) 94%, transparent),
@@ -51,15 +85,31 @@
     box-shadow:
       0 12px 28px rgb(0 0 0 / 0.4),
       inset 0 0 32px rgb(255 255 255 / 0.14);
+    text-shadow: 0 2px 3px rgb(0 0 0 / 0.55);
   }
-  .reel-row {
-    padding: 0.35rem 0;
-    font-size: 2.2rem;
-    font-weight: 800;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
+
+  /* 1行分だけ見せ、上下をフェードさせる */
+  .reel-window {
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
   }
-  .reel-row + .reel-row {
-    border-top: 1px solid rgb(255 255 255 / 0.35);
+
+  .reel-strip {
+    animation: reel-spin 2.6s cubic-bezier(0.12, 0.7, 0.15, 1) forwards;
+  }
+
+  @keyframes reel-spin {
+    0% {
+      transform: translateY(0);
+      filter: blur(3px);
+    }
+
+    70% {
+      filter: blur(2px);
+    }
+
+    100% {
+      transform: translateY(calc(var(--steps) * var(--reel-row-height) * -1));
+      filter: blur(0);
+    }
   }
 </style>
