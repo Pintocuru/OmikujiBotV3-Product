@@ -1,6 +1,6 @@
 # PromptCard 仕様
 
-BOT が書き換える、中立な掲示板。投稿の slots（`line1` / `line2`）を2行で大きく表示する。通称「カンペ」。
+BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8`）を受け取り、standardは `line1` / `line2` を2行で大きく表示する。slotsを8個持つのは、スロット演出のダミーなど将来コンポーネントへの備え。通称「カンペ」。
 単体で使うためではなく、CharacterStage・CampFesta など他の UI と1画面に並べるために作った。
 
 ## 基本情報
@@ -8,7 +8,7 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1` / `line2
 - kind: `promptCard`
 - 配置: Product `src/ui/bot/PromptCard/`
 - コンポーネントセット: standard（`standard` のみ。クリスマス調）
-- メッセージ仕様: bubble は comment 型、slots は `line1` / `line2`（`PromptCardSlotKeys`）
+- メッセージ仕様: bubble は comment 型、slots は `line1`〜`line8`（`PromptCardSlotKeys`）。standardが使うのは `line1` / `line2` のみ
 - 使用中のレイアウト: `santaHands`（CharacterStage + CampFesta + PromptCard）
 - 使用中のパッケージ: `packages/2026-Q4/SantaHands/`（manifest は `promptCard: ['standard']`）
 

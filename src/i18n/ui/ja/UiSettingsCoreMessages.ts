@@ -32,6 +32,30 @@ export const uiSettingsCore = {
           title: '2行目',
           description: 'カンペ表示の2行目(例: いい子です！)。2回目の投稿で加えると時間差発表になる',
         },
+        line3: {
+          title: '3行目',
+          description: 'カンペ表示の3行目(対応コンポーネント用)',
+        },
+        line4: {
+          title: '4行目',
+          description: 'カンペ表示の4行目(対応コンポーネント用)',
+        },
+        line5: {
+          title: '5行目',
+          description: 'カンペ表示の5行目(対応コンポーネント用)',
+        },
+        line6: {
+          title: '6行目',
+          description: 'カンペ表示の6行目(対応コンポーネント用)',
+        },
+        line7: {
+          title: '7行目',
+          description: 'カンペ表示の7行目(対応コンポーネント用)',
+        },
+        line8: {
+          title: '8行目',
+          description: 'カンペ表示の8行目(対応コンポーネント用)',
+        },
       },
       liveClock: {
         message: {
