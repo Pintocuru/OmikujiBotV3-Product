@@ -1,3 +1,4 @@
+<!-- products/src/ui/bot/PromptCard/components/standard/Standard.vue -->
 <template>
   <MotionWrapper
     v-if="lines[0] || lines[1] || lines[2]"
@@ -6,26 +7,22 @@
     :leave-motion="settings.motion"
   >
     <section
-      class="prompt-panel relative rounded-3xl border-3 border-white/85 px-10 pt-6 pb-5 text-center wrap-anywhere shadow-2xl"
+      class="prompt-panel rounded-2xl border-4 px-10 pt-5 pb-4 text-center wrap-anywhere shadow-xl"
       :style="panelStyle"
     >
-      <Snowflake class="absolute top-4 left-4 size-5 opacity-85" aria-hidden="true" />
-      <Snowflake class="absolute top-4 right-4 size-5 opacity-85" aria-hidden="true" />
-
-      <div class="text-2xl" v-html="lines[0] || '&nbsp;'" />
+      <div class="prompt-label text-2xl font-bold" v-html="lines[0] || '&nbsp;'" />
       <div
         class="text-4xl transition-opacity duration-400"
         :class="{ 'opacity-0': !lines[1] }"
         v-html="lines[1] || '&nbsp;'"
       />
-      <div class="text-lg" :class="{ 'opacity-0': !lines[2] }" v-html="lines[2] || '&nbsp;'" />
+      <div class="text-lg" :class="lines[2] ? 'opacity-80' : 'opacity-0'" v-html="lines[2] || '&nbsp;'" />
     </section>
   </MotionWrapper>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { Snowflake } from '@lucide/vue'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import type { PromptCardComponentProps } from '../../PromptCardRegistry'
 
@@ -40,15 +37,12 @@
 <style scoped>
   .prompt-panel {
     color: var(--pc-text);
-    text-shadow: 0 2px 3px rgb(0 0 0 / 0.55);
-    background:
-      radial-gradient(rgb(255 255 255 / 0.5) 1.5px, transparent 2px) 0 0 / 28px 28px,
-      radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1.5px) 14px 14px / 28px 28px,
-      linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--pc-bg) 94%, transparent),
-        color-mix(in srgb, var(--pc-name) 90%, transparent) 55%,
-        color-mix(in srgb, var(--pc-accent) 92%, transparent)
-      );
+    background: color-mix(in srgb, var(--pc-bg) 94%, transparent);
+    border-color: var(--pc-accent);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+
+  .prompt-label {
+    color: var(--pc-name);
   }
 </style>

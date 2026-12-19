@@ -196,7 +196,10 @@ export const uiComponentMessages = {
     },
     promptCard: {
       standard: {
-        label: 'カンペ(2行発表)',
+        label: 'カンペ(標準)',
+      },
+      christmasCard: {
+        label: 'カンペ(クリスマス)',
       },
       slotReel: {
         label: 'スロットリール(縦リスト)',

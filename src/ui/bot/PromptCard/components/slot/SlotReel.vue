@@ -2,7 +2,7 @@
 <template>
   <MotionWrapper v-if="result" :key="messageId" :motion="settings.motion" :leave-motion="settings.motion">
     <section
-      class="reel-panel relative px-4 py-2 rounded-2xl border-2 border-white/85 text-center text-(--pc-text)"
+      class="reel-panel relative px-10 py-2 rounded-2xl border-2 border-white/85 text-center text-(--pc-text)"
       :style="panelStyle"
     >
       <div class="reel-window h-(--reel-row-height) overflow-hidden">
@@ -10,7 +10,7 @@
           <div
             v-for="(item, i) in strip"
             :key="i"
-            class="flex h-(--reel-row-height) items-center justify-center text-3xl"
+            class="flex h-(--reel-row-height) items-center justify-center text-3xl leading-tight wrap-anywhere"
             v-html="item"
           />
         </div>
@@ -27,6 +27,16 @@
   const props = defineProps<PromptCardComponentProps>()
 
   const MIN_STRIP = 24
+
+  // Fisher–Yates シャッフル
+  const shuffle = <T,>(items: T[]): T[] => {
+    const result = [...items]
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[result[i], result[j]] = [result[j], result[i]]
+    }
+    return result
+  }
 
   const visibleLines = computed(() => props.lines.filter((line) => line))
 
@@ -45,7 +55,7 @@
     let prev = ''
 
     while (items.length < MIN_STRIP) {
-      const shuffled = [...pool.value].sort(() => Math.random() - 0.5)
+      const shuffled = shuffle(pool.value)
 
       if (shuffled.length > 1 && shuffled[0] === prev) {
         shuffled.push(shuffled.shift()!)
@@ -74,7 +84,7 @@
 
 <style scoped>
   .reel-panel {
-    --reel-row-height: 3.6rem;
+    --reel-row-height: 5rem; /* 長文は2行まで折り返せる高さ */
 
     background: linear-gradient(
       160deg,
@@ -90,7 +100,7 @@
 
   /* 1行分だけ見せ、上下をフェードさせる */
   .reel-window {
-    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
   }
 
   .reel-strip {

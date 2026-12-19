@@ -4,6 +4,9 @@ export const uiSettingsPromptCard = {
   uiSettings: {
     promptCard: {
       preview: { addComment: 'コメント追加' },
+      sampleLine1: 'ようこそ',
+      sampleLine2: 'メリークリスマス！',
+      sampleLine3: 'プレゼントをお楽しみに',
       autoHide: {
         label: '自動で消す',
         description: '10秒後に自動で消えます(オフで無期限。次の投稿で差し替わります)',

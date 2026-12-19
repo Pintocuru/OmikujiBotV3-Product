@@ -6,11 +6,13 @@ import { enterMotions } from '@/types/OmikujiData/assets/EnterMotionSchema'
 
 /**
  * カンペ PromptCard
- * slots の line1 / line2 を2行で大きく表示する発表用UI。
- * 1回目の投稿は line1 だけ、2回目で line2 が加わる時間差発表を想定する
+ * BOT が書き換える掲示板。slots の line1〜line8 を受け取って表示する。
+ * standard / christmasCard は line1〜line3、slotReel は line1 を結果にしてリールを回す。
+ * 時間差の表示はシナリオ側で投稿を分けて行う
  */
 export const promptCardComponentSets = {
   standard: ['standard'],
+  season: ['christmasCard'],
   slot: ['slotReel'],
 } as const
 

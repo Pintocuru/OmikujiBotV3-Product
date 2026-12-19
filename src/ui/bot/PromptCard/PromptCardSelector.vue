@@ -42,6 +42,7 @@
       loadError.value = null
       const definition = getPromptCardComponent(id)
       if (!definition) {
+        console.warn(`[PromptCard] Component not registered: ${id}`)
         loadError.value = { key: 'uiSettings.common.loadError.unregistered', id }
         return
       }

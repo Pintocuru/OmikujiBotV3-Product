@@ -188,7 +188,10 @@ export const uiComponentMessages = {
     },
     promptCard: {
       standard: {
-        label: 'Prompt card (two-line reveal)',
+        label: 'Prompt card (standard)',
+      },
+      christmasCard: {
+        label: 'Prompt card (Christmas)',
       },
       slotReel: {
         label: 'Slot reel (vertical list)',
