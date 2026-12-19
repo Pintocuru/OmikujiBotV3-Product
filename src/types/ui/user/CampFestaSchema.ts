@@ -7,8 +7,8 @@ import { z } from 'zod'
  * (陣営 camp + 祭り festa。最初の用途はクリスマスの SantaHands)
  */
 export const campFestaComponentSets = {
-  standard: ['standard', 'fesComments', 'santaHands'],
-  rating: ['ratingCheck'],
+  standard: ['standard', 'fesComments'],
+  season: ['ratingCheck', 'santaHands'],
 } as const
 
 export type CampFestaComponentSets = typeof campFestaComponentSets
