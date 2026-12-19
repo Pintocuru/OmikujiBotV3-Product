@@ -10,5 +10,5 @@ export type SnipeTimerSlotKey = (typeof SnipeTimerSlotKeys)[number]
 export const FlashBannerSlotKeys = ['defaultMessage'] as const
 export type FlashBannerSlotKey = (typeof FlashBannerSlotKeys)[number]
 
-export const PromptCardSlotKeys = ['line1', 'line2'] as const
+export const PromptCardSlotKeys = ['line1', 'line2', 'line3', 'line4', 'line5', 'line6', 'line7', 'line8'] as const
 export type PromptCardSlotKey = (typeof PromptCardSlotKeys)[number]

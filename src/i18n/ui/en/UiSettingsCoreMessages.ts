@@ -32,6 +32,30 @@ export const uiSettingsCore = {
           title: 'Second line',
           description: 'Second line of the prompt card (add it on a second post for a delayed reveal)',
         },
+        line3: {
+          title: 'Third line',
+          description: 'Third line of the prompt card (for components that use it)',
+        },
+        line4: {
+          title: 'Fourth line',
+          description: 'Fourth line of the prompt card (for components that use it)',
+        },
+        line5: {
+          title: 'Fifth line',
+          description: 'Fifth line of the prompt card (for components that use it)',
+        },
+        line6: {
+          title: 'Sixth line',
+          description: 'Sixth line of the prompt card (for components that use it)',
+        },
+        line7: {
+          title: 'Seventh line',
+          description: 'Seventh line of the prompt card (for components that use it)',
+        },
+        line8: {
+          title: 'Eighth line',
+          description: 'Eighth line of the prompt card (for components that use it)',
+        },
       },
       liveClock: {
         message: {
