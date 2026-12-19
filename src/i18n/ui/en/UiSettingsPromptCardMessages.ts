@@ -5,11 +5,11 @@ export const uiSettingsPromptCard = {
     promptCard: {
       sampleLine1: 'And the result is...',
       sampleLine2: 'A good kid!',
-      displaySeconds: {
-        label: 'Display seconds',
-        description: 'How long the prompt card stays up (0 = until the next post)',
-        unit: '{seconds}s',
-        unlimited: 'Unlimited',
+      autoHide: {
+        label: 'Auto hide',
+        description: 'Hides after 10 seconds (off = until the next post)',
+        on: 'On',
+        off: 'Off',
       },
     },
   },

@@ -23,7 +23,7 @@
 
   // slots だけの投稿(本文が空)も受ける
   const { messages } = useFilteredBotMessages('promptCard', {
-    displaySeconds: settings.value.displaySeconds,
+    displaySeconds: settings.value.autoHide ? 10 : 0,
     allowEmptyMessage: true,
   })
   const { displayedComments, start, stop } = useBotDisplay(messages)

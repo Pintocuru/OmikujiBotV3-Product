@@ -4,43 +4,53 @@
      line2 が空の間も高さを維持し、パネルが跳ねないようにする -->
 <template>
   <div class="absolute inset-0 flex items-end justify-center p-8">
-    <Transition name="prompt-pop">
-      <section v-if="line1 || line2" :key="messageId" class="prompt-panel">
+    <MotionWrapper v-if="line1 || line2" :key="messageId" :motion="settings.motion" :leave-motion="settings.motion">
+      <section class="prompt-panel" :style="panelStyle">
         <Snowflake class="prompt-snow prompt-snow-left" aria-hidden="true" />
         <Snowflake class="prompt-snow prompt-snow-right" aria-hidden="true" />
         <div class="prompt-line prompt-line1" v-html="line1 || '&nbsp;'" />
         <div class="prompt-line prompt-line2" :class="{ 'prompt-line-empty': !line2 }" v-html="line2 || '&nbsp;'" />
       </section>
-    </Transition>
+    </MotionWrapper>
   </div>
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { Snowflake } from '@lucide/vue'
+  import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import type { PromptCardComponentProps } from '../../PromptCardRegistry'
 
-  defineProps<PromptCardComponentProps>()
+  const props = defineProps<PromptCardComponentProps>()
+
+  // 自前の配色をCSS変数で反映(装飾はクリスマス調のまま、色は設定追随)
+  const panelStyle = computed(() => ({
+    '--pc-name': props.settings.color.name,
+    '--pc-text': props.settings.color.text,
+    '--pc-bg': props.settings.color.background,
+    '--pc-accent': props.settings.color.accent,
+  }))
 </script>
 
 <style scoped>
   /* SantaHands と同じ装飾言語: 雪の粒 + 上端のキャンディケイン柄 + 白枠パネル。
      色は汎用寄りの深緑〜赤のグラデーション */
   .prompt-panel {
-    --tone: 185 28 28;
+    --tone: var(--pc-accent);
     position: relative;
     overflow: hidden;
     min-width: 28rem;
     max-width: 80%;
     padding: 1.6rem 2.5rem 1.4rem;
     border-radius: 1.5rem;
-    color: #fff;
+    color: var(--pc-text);
     text-align: center;
     text-shadow: 0 2px 3px rgb(0 0 0 / 0.55);
     border: 3px solid rgb(255 255 255 / 0.85);
     background:
       radial-gradient(rgb(255 255 255 / 0.5) 1.5px, transparent 2px) 0 0 / 28px 28px,
       radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1.5px) 14px 14px / 28px 28px,
-      linear-gradient(160deg, rgb(22 101 52 / 0.94), rgb(21 128 61 / 0.9) 55%, rgb(185 28 28 / 0.92));
+      linear-gradient(160deg, color-mix(in srgb, var(--pc-bg) 94%, transparent), color-mix(in srgb, var(--pc-name) 90%, transparent) 55%, color-mix(in srgb, var(--pc-accent) 92%, transparent));
     box-shadow:
       0 12px 28px rgb(0 0 0 / 0.4),
       inset 0 0 32px rgb(255 255 255 / 0.14);
@@ -81,23 +91,4 @@
     opacity: 0;
   }
 
-  /* ぽんと弾んで登場する(SantaHands の行アニメーションと同じ質感) */
-  .prompt-pop-enter-active {
-    transition:
-      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-      opacity 0.3s ease-out;
-  }
-  .prompt-pop-enter-from {
-    transform: translateY(24px) scale(0.92);
-    opacity: 0;
-  }
-  .prompt-pop-leave-active {
-    transition:
-      transform 0.25s ease-in,
-      opacity 0.25s ease-in;
-  }
-  .prompt-pop-leave-to {
-    transform: translateY(12px);
-    opacity: 0;
-  }
 </style>
