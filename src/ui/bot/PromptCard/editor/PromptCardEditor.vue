@@ -1,13 +1,16 @@
 <!-- products/src/ui/bot/PromptCard/editor/PromptCardEditor.vue -->
 <template>
+  <!-- プレビュー -->
   <PromptCardMessagePreview />
 
+  <!-- コンポーネント選択 -->
   <DisplayStyleSelector
     :modelValue="promptCard.component"
     :options="componentOptions"
     @update:modelValue="(val) => update('component', val)"
   />
 
+  <!-- 自動で消すか -->
   <SettingItem
     labelKey="uiSettings.promptCard.autoHide.label"
     descriptionKey="uiSettings.promptCard.autoHide.description"
@@ -27,6 +30,7 @@
     </label>
   </SettingItem>
 
+  <!-- フキダシアニメーション -->
   <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('motion')">
     <select
       :value="promptCard.motion"
@@ -39,6 +43,7 @@
     </select>
   </SettingItem>
 
+  <!-- フキダシの表示色 -->
   <SettingItem labelKey="uiSettings.common.color.label">
     <ColorPicker :modelValue="promptCard.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>

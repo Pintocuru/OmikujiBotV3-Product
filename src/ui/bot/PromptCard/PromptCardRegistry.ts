@@ -14,7 +14,7 @@ const UI_NAME = 'promptCard'
 /** 各コンポーネントが Selector から受け取る props */
 export type PromptCardComponentProps = {
   settings: PromptCardType
-  /** slots line1〜line8 の値(未指定は空文字)。standardは先頭2行、slotReelは空を詰めて全行使う */
+  /** slots line1〜line8 の値(未指定は空文字) */
   lines: string[]
   messageId: string
 }

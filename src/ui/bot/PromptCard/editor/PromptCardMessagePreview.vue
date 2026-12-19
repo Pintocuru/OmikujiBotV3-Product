@@ -54,7 +54,7 @@
           ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
         ]
       : [
-          [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2')],
+          [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2'), 'test'],
           [t('uiSettings.promptCard.sample2Line1'), t('uiSettings.promptCard.sample2Line2')],
           [t('uiSettings.promptCard.sample3Line1')],
         ]

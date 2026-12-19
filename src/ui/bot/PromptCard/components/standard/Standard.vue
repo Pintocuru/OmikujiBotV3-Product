@@ -10,6 +10,7 @@
         <Snowflake class="prompt-snow prompt-snow-right" aria-hidden="true" />
         <div class="prompt-line prompt-line1" v-html="line1 || '&nbsp;'" />
         <div class="prompt-line prompt-line2" :class="{ 'prompt-line-empty': !line2 }" v-html="line2 || '&nbsp;'" />
+        <div class="text-sm" :class="{ 'prompt-line-empty': !line3 }" v-html="line3 || '&nbsp;'" />
       </section>
     </MotionWrapper>
   </div>
@@ -24,6 +25,7 @@
   const props = defineProps<PromptCardComponentProps>()
   const line1 = computed(() => props.lines[0] ?? '')
   const line2 = computed(() => props.lines[1] ?? '')
+  const line3 = computed(() => props.lines[2] ?? '')
 
   // 自前の配色をCSS変数で反映(装飾はクリスマス調のまま、色は設定追随)
   const panelStyle = computed(() => ({
@@ -52,7 +54,12 @@
     background:
       radial-gradient(rgb(255 255 255 / 0.5) 1.5px, transparent 2px) 0 0 / 28px 28px,
       radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1.5px) 14px 14px / 28px 28px,
-      linear-gradient(160deg, color-mix(in srgb, var(--pc-bg) 94%, transparent), color-mix(in srgb, var(--pc-name) 90%, transparent) 55%, color-mix(in srgb, var(--pc-accent) 92%, transparent));
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--pc-bg) 94%, transparent),
+        color-mix(in srgb, var(--pc-name) 90%, transparent) 55%,
+        color-mix(in srgb, var(--pc-accent) 92%, transparent)
+      );
     box-shadow:
       0 12px 28px rgb(0 0 0 / 0.4),
       inset 0 0 32px rgb(255 255 255 / 0.14);
@@ -92,5 +99,4 @@
   .prompt-line-empty {
     opacity: 0;
   }
-
 </style>
