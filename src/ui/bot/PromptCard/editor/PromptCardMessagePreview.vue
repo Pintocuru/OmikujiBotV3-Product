@@ -25,12 +25,13 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
   import { MessageSquarePlus } from '@lucide/vue'
   import { PromptCardSchema } from '@product/types/ui'
   import type { BotMessageSlotsType } from '@product/types/generator'
+  import { pickPreviewMessage, usePreviewBotMessages } from '@/common/MockBot'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import PromptCardSelector from '../PromptCardSelector.vue'
@@ -42,29 +43,34 @@
     slots?: BotMessageSlotsType
   }>()
 
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { data } = storeToRefs(useOmikujiStore())
   const settings = computed(() => PromptCardSchema.parse(data.value.ui.settings.promptCard ?? {}))
 
-  // ダミー投稿パターン(初期表示は1つ目、ボタンで循環。slotReel時は絵柄パターン)
-  const dummyPosts = computed<string[][]>(() =>
-    settings.value.component === 'slotReel'
-      ? [
-          ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
-          ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
-        ]
-      : [
-          [t('uiSettings.promptCard.sampleLine1'), t('uiSettings.promptCard.sampleLine2'), 'test'],
-          [t('uiSettings.promptCard.sample2Line1'), t('uiSettings.promptCard.sample2Line2')],
-          [t('uiSettings.promptCard.sample3Line1')],
-        ]
+  // slotReel時は固有の絵柄パターンをProduct側に残し、通常時は本体MockBotのgreetingプリセットを使う
+  const SLOT_REEL_PATTERNS: readonly string[][] = [
+    ['7', '🍒', 'BAR', '🔔', '7', '🍋', '💎', '🍒'],
+    ['🍒', '7', '🍋', '💎', 'BAR', '🍒', '🔔', '7'],
+  ]
+
+  type PreviewCardMessage = { id: string; lines: string[] }
+  const previewLocale = () => (locale.value === 'en' ? 'en' : 'ja')
+
+  const { current, next: addDummyPost } = usePreviewBotMessages<PreviewCardMessage>(
+    (preset, seq) => {
+      if (settings.value.component === 'slotReel') {
+        return [{ id: '', lines: SLOT_REEL_PATTERNS[(seq - 1) % SLOT_REEL_PATTERNS.length] }]
+      }
+      return [{ id: '', lines: [preset.text] }]
+    },
+    {
+      selectPreset: () => pickPreviewMessage('greeting', previewLocale(), { mode: 'cycle' }),
+      seed: () =>
+        settings.value.component === 'slotReel'
+          ? [{ id: '', lines: SLOT_REEL_PATTERNS[0] }]
+          : [{ id: '', lines: [pickPreviewMessage('greeting', previewLocale(), { mode: 'cycle' }).text] }],
+    }
   )
-  const dummyIndex = ref(0)
-  const postCount = ref(0)
-  const addDummyPost = () => {
-    dummyIndex.value = (dummyIndex.value + 1) % dummyPosts.value.length
-    postCount.value++
-  }
 
   const slotText = (key: string): string => {
     const value = props.slots?.[key]
@@ -74,11 +80,11 @@
   const inputLines = computed(() => Array.from({ length: 8 }, (_, i) => slotText(`line${i + 1}`)))
   const hasInput = computed(() => !!(inputLines.value.some((v) => v) || props.message))
   const lines = computed(() => {
-    if (!hasInput.value) return dummyPosts.value[dummyIndex.value % dummyPosts.value.length]
+    if (!hasInput.value) return current.value[0]?.lines ?? []
     const values = [...inputLines.value]
     if (values.every((v) => !v)) values[0] = props.message || ''
     return values
   })
   // messageIdを変えてmotionアニメーションを再生する
-  const messageId = computed(() => `preview-${postCount.value}`)
+  const messageId = computed(() => current.value[0]?.id ?? 'preview-0')
 </script>
