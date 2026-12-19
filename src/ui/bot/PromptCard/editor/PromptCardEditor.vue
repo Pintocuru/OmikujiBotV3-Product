@@ -20,29 +20,38 @@
   />
 
   <SettingItem
-    labelKey="uiSettings.promptCard.displaySeconds.label"
-    descriptionKey="uiSettings.promptCard.displaySeconds.description"
+    labelKey="uiSettings.promptCard.autoHide.label"
+    descriptionKey="uiSettings.promptCard.autoHide.description"
     :showReset="true"
-    @reset="resetField('displaySeconds')"
+    @reset="resetField('autoHide')"
   >
-    <div class="flex items-center gap-4">
+    <label class="flex items-center cursor-pointer">
       <input
-        type="range"
-        min="0"
-        max="60"
-        step="1"
-        class="range range-primary flex-1"
-        :value="promptCard.displaySeconds"
-        @input="(e) => update('displaySeconds', Number((e.target as HTMLInputElement).value))"
+        type="checkbox"
+        class="toggle toggle-primary"
+        :checked="promptCard.autoHide"
+        @change="(e) => update('autoHide', (e.target as HTMLInputElement).checked)"
       />
-      <div class="w-24 text-right">
-        {{
-          promptCard.displaySeconds === 0
-            ? t('uiSettings.promptCard.displaySeconds.unlimited')
-            : t('uiSettings.promptCard.displaySeconds.unit', { seconds: promptCard.displaySeconds })
-        }}
-      </div>
-    </div>
+      <span class="ml-2">
+        {{ t(promptCard.autoHide ? 'uiSettings.promptCard.autoHide.on' : 'uiSettings.promptCard.autoHide.off') }}
+      </span>
+    </label>
+  </SettingItem>
+
+  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('motion')">
+    <select
+      :value="promptCard.motion"
+      @change="(e) => update('motion', (e.target as HTMLSelectElement).value as EnterMotionType)"
+      class="select w-full max-w-xs"
+    >
+      <option v-for="key in enterMotions" :key="key" :value="key">
+        {{ t(`mapText.enterMotion.${key}.label`) }}
+      </option>
+    </select>
+  </SettingItem>
+
+  <SettingItem labelKey="uiSettings.common.color.label">
+    <ColorPicker :modelValue="promptCard.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>
 </template>
 
@@ -55,6 +64,8 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
+  import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
+  import { enterMotions, type EnterMotionType } from '@/types/OmikujiData'
   import PromptCardSelector from '../PromptCardSelector.vue'
   import { getPromptCardComponent, getPromptCardComponentSets } from '../PromptCardRegistry'
 
