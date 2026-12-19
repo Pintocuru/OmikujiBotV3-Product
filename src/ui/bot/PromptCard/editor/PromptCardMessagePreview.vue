@@ -1,15 +1,13 @@
 <!-- products/src/ui/bot/PromptCard/editor/PromptCardMessagePreview.vue -->
 <template>
   <HudPreview>
-    <div class="relative h-64">
-      <PromptCardSelector
-        editorPreview
-        :settings="settings"
-        :lines="lines"
-        :messageId="messageId"
-        :fontFamily="data.ui.fontFamily"
-      />
-    </div>
+    <PromptCardSelector
+      editorPreview
+      :settings="settings"
+      :lines="lines"
+      :messageId="messageId"
+      :fontFamily="data.ui.fontFamily"
+    />
 
     <!-- 右下HUD: ダミー投稿を追加(押すたびに次のパターンへ切り替わり、motionも再生) -->
     <template #hud>
