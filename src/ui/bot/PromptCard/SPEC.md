@@ -26,7 +26,9 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1` / `line2
 ## 設定（PromptCardSchema）
 
 - `component`: 表示コンポーネント。初期値 `standard`
-- `displaySeconds`: 表示秒数。0〜60、初期値 10、0 は無期限
+- `color`: 自前の配色（LiveClockと同じCharacterColor。name/text/background/accent）
+- `autoHide`: 自動で消すか。初期値 true（10秒後に消える）、false は無期限
+- `motion`: 登場アニメーションの種類（enterMotions）。初期値 `bounce`
 
 ## 契約（投稿の読み方）
 
@@ -45,11 +47,11 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1` / `line2
 
 ## standard
 
-クリスマス調。雪の粒、上端のキャンディケイン柄、白枠のパネル。色は深緑から赤のグラデーション。SantaHands と同じ装飾言語で作ってある。文字サイズは1行目 2rem、2行目 2.6rem の固定。
+クリスマス調。雪の粒、上端のキャンディケイン柄、白枠のパネル。色は設定の配色（background→name→accentのグラデーション）に追随する。SantaHands と同じ装飾言語で作ってある。文字サイズは1行目 2rem、2行目 2.6rem の固定。
 
 ## エディター
 
-- 表示スタイルの選択と、表示秒数（0 は「無期限」と表示）。
+- 表示スタイルの選択、自動で消すかのトグル、登場アニメーションの種類、カラー設定。
 - プレビューにはサンプル文言（`uiSettings.promptCard.sampleLine1` / `sampleLine2`）を出す。
 
 ## 決定事項

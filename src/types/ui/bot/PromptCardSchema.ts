@@ -1,5 +1,8 @@
 // products/src/types/ui/bot/PromptCardSchema.ts
 import { z } from 'zod'
+import { normalizedObject } from '@/types/core'
+import { CharacterColorSchema } from '@/types/OmikujiData/assets/CharacterSchema'
+import { enterMotions } from '@/types/OmikujiData/assets/EnterMotionSchema'
 
 /**
  * カンペ PromptCard
@@ -17,6 +20,8 @@ export type PromptCardComponent = PromptCardComponentOf<PromptCardComponentSet>
 
 export const PromptCardSchema = z.object({
   component: z.string().min(1).default('standard').catch('standard'),
-  displaySeconds: z.number().min(0).max(60).default(10).catch(10), // 0は無期限
+  color: normalizedObject(CharacterColorSchema, 'ui.PromptCard.color'), // 自前の配色 (name / text / background / accent)
+  autoHide: z.boolean().default(true).catch(true), // trueで10秒後に自動で消える、falseで無期限
+  motion: z.enum(enterMotions).default('bounce').catch('bounce'), // 登場アニメーションの種類
 })
 export type PromptCardType = z.infer<typeof PromptCardSchema>
