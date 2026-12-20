@@ -10,6 +10,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 import '@product/register/productEditorAttachments'
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -32,5 +33,9 @@ describe('EternalDoor の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['eternalDoor'])
     expect([...getLayoutUis('eternalDoor')!].sort()).toEqual(['eternalDoor'])
     expect(getRegisteredUiKinds().sort()).toEqual(['eternalDoor'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('EternalDoor.json', import.meta.url)).toEqual([])
   })
 })

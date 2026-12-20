@@ -13,6 +13,7 @@ import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -35,5 +36,9 @@ describe('SantaHands の登録(main + editor)', () => {
     expect(Object.keys(getUiComponentSets('promptCard').season)).toEqual(['christmasCard'])
     expect(Object.keys(getUiComponentSets('campFesta'))).toEqual(['season'])
     expect(Object.keys(getUiComponentSets('campFesta').season)).toEqual(['ratingCheck', 'santaHands'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('SantaHands.json', import.meta.url)).toEqual([])
   })
 })

@@ -10,6 +10,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 import '@product/register/productEditorAttachments'
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -32,5 +33,9 @@ describe('LiverBingo の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['liverBingo'])
     expect([...getLayoutUis('liverBingo')!].sort()).toEqual(['liverBingo'])
     expect(getRegisteredUiKinds().sort()).toEqual(['liverBingo'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('LiverBingo.json', import.meta.url)).toEqual([])
   })
 })

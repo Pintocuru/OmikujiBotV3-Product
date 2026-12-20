@@ -9,6 +9,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -46,5 +47,9 @@ describe('ShokenEncounter の登録(main + editor)', () => {
       'rpgWindow',
       'woodBoard',
     ])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('ShokenEncounter.json', import.meta.url)).toEqual([])
   })
 })

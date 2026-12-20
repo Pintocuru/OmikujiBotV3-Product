@@ -9,6 +9,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -34,5 +35,9 @@ describe('SesupinSpiki の登録(main + editor)', () => {
     expect([...getLayoutUis('sesupinSpiki')!].sort()).toEqual(['characterStage', 'commentBubble', 'cookieCounter'])
     expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['mini'])
     expect(Object.keys(getUiComponentSets('cookieCounter')).sort()).toEqual(['cookie', 'mini', 'standard'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('SesupinSpiki.json', import.meta.url)).toEqual([])
   })
 })

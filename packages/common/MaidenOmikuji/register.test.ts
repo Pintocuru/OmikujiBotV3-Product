@@ -9,6 +9,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -36,5 +37,9 @@ describe('MaidenOmikuji の登録(main + editor)', () => {
 
   it('manifest で選択した標準セットだけが登録されている', () => {
     expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('MaidenOmikuji.json', import.meta.url)).toEqual([])
   })
 })
