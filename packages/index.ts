@@ -27,8 +27,8 @@ export default [
   //  ShokenEncounter,
   // Omikuji261216,
   // TweetSpiki,
-  SesupinSpiki,
-  // SantaHands,
+  // SesupinSpiki,
+  SantaHands,
   // EternalDoor,
 
   /**
