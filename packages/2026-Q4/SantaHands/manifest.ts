@@ -9,6 +9,5 @@ export const manifest = defineManifest({
   componentSets: {
     campFesta: ['season'],
     promptCard: ['season'],
-    commentBubble: ['bubble'],
   },
 })
