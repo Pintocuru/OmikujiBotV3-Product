@@ -12,7 +12,7 @@ export type SoundFileDef = {
 export const SOUND_FILE_DEFS = {
   cute: { file: 'core/cute.mp3', volume: 0.6 },
   explosion: { file: 'core/explosion.mp3', volume: 0.9 },
-  applause: { file: 'core/applause.mp3', volume: 0.8 },
+  applause: { file: 'core_more/applause.mp3', volume: 0.8 },
   collect: { file: 'core/collect.mp3', volume: 0.7 },
   fail: { file: 'core/fail.mp3', volume: 0.8 },
   cash: { file: 'core/cash.mp3', volume: 0.8 },

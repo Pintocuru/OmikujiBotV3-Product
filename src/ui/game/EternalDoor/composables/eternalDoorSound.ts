@@ -32,6 +32,6 @@ export const createEternalDoorSound = (extraSounds?: ExtraSounds) => {
       playSoundResolved('fail')
       playExtra(extraSounds?.().failure)
     },
-    newRecord: () => playSoundResolved('', 'core/applause.mp3'),
+    newRecord: () => playSoundResolved('', 'core_more/applause.mp3'),
   }
 }

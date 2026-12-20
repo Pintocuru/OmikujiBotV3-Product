@@ -123,7 +123,7 @@ gameOver (5 秒) → 自動で再開 → countdown(突破数 0、レーンは真
 | レーン移動 | ジャンプ音 |
 | 突破 | `explosion` + `successSoundPath` |
 | ハズレ | `fail` + `failureSoundPath` |
-| 新記録 | `core/applause.mp3`(`fail` は鳴らさない) |
+| 新記録 | `core_more/applause.mp3`(`fail` は鳴らさない) |
 
 ## 6. 動作
 

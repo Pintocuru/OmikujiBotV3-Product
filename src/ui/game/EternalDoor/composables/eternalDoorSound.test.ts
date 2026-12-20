@@ -38,6 +38,6 @@ describe('createEternalDoorSound', () => {
   it('新記録では sounds/ を付けずに applause の相対パスを渡す', () => {
     createEternalDoorSound().newRecord()
 
-    expect(playSoundResolved).toHaveBeenCalledWith('', 'core/applause.mp3')
+    expect(playSoundResolved).toHaveBeenCalledWith('', 'core_more/applause.mp3')
   })
 })

@@ -20,7 +20,11 @@ const VARIANTS: PackageVariant[] = [
     withGenerator: false,
     withConsole: true,
     jsonFileName: null,
-    extraFiles: [{ from: 'products/packages/2026-Q4/OshikuraChain/images', to: 'images/OshikuraChain' }],
+    extraFiles: [
+      { from: 'products/packages/2026-Q4/OshikuraChain/images', to: 'images/OshikuraChain' },
+      // 追加mp3(大連鎖・タイムアタッククリアの applause.mp3)
+      { from: 'products/packages/common/sounds/core_more', to: 'sounds/core_more' },
+    ],
   },
 ]
 

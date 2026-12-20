@@ -22,6 +22,8 @@ const VARIANTS: PackageVariant[] = [
       { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
       // キャラクター
       { from: 'products/packages/2026-Q4/EternalDoor/images/cucumber/', to: 'images/cucumber/' },
+      // 追加mp3(新記録の applause.mp3)
+      { from: 'products/packages/common/sounds/core_more', to: 'sounds/core_more' },
     ],
   },
 ]
