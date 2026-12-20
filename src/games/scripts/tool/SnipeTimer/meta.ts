@@ -1,5 +1,5 @@
 // products/src/games/scripts/tool/SnipeTimer/meta.ts
-import { SNIPE_SECOND_ADJUSTS } from '@/common/SnipeTimer/parseSnipeTime'
+import { SNIPE_SECOND_ADJUSTS } from './snipeTime'
 import type { GameScriptMeta } from '@/games/types'
 import { DEFAULT_LIMITS } from './params'
 

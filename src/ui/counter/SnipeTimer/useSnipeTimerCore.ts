@@ -1,7 +1,7 @@
 // products/src/ui/counter/SnipeTimer/useSnipeTimerCore.ts
 import { computed, onUnmounted, reactive, watch, type Ref } from 'vue'
 import { SNIPE_TIMER_INITIAL_SECONDS, type SnipeTimerType } from '@product/types/ui'
-import { alignSnipeTime } from '@/common/SnipeTimer/parseSnipeTime'
+import { alignSnipeTime } from '@product/games/scripts/tool/SnipeTimer/snipeTime'
 import type { SnipeTimerState } from './types'
 
 const TICK_MS = 100

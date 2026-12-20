@@ -3,7 +3,7 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepMessageSchema } from '@/types/OmikujiData'
 import { ScriptClass, ScriptResult } from '@/games/types'
 import { parseQueryString } from '@/games/shared/parseQueryString'
-import { parseSnipeTime } from '@/common/SnipeTimer/parseSnipeTime'
+import { parseSnipeTime } from './snipeTime'
 import { resolveLimits } from './params'
 
 const EMPTY_RESULT: ScriptResult = { steps: [] }

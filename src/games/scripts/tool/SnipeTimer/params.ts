@@ -4,7 +4,7 @@ import {
   SNIPE_SECOND_ADJUSTS,
   type SnipeSecondAdjust,
   type SnipeTimeLimits,
-} from '@/common/SnipeTimer/parseSnipeTime'
+} from './snipeTime'
 
 export const DEFAULT_LIMITS: SnipeTimeLimits = { minSeconds: 10, maxSeconds: 300, secondAdjust: 10 }
 
