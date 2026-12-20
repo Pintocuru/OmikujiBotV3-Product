@@ -1,6 +1,6 @@
 <!-- products/src/ui/user/CampFesta/CampFestaSelector.vue -->
 <template>
-  <div class="relative h-full" :class="useFontFamily(fontFamily)">
+  <div class="relative h-full" :style="resolveFontFamilyStyle(fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"
@@ -18,7 +18,7 @@
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { CampFestaType } from '@product/types/ui'
   import { getCampFestaComponent } from './CampFestaRegistry'
   import type { CampEntry } from './scripts/campLists'

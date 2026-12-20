@@ -3,7 +3,7 @@
   <!-- 左クリック: 開始・一時停止・再開 / 右クリック: リセット(停止中のみ) -->
   <div
     class="inline-block cursor-pointer select-none"
-    :class="useFontFamily(props.fontFamily)"
+    :style="resolveFontFamilyStyle(props.fontFamily)"
     @click="emit('toggle')"
     @contextmenu.prevent="emit('reset')"
   >
@@ -30,7 +30,7 @@
   import { shallowRef, watch, type Component } from 'vue'
   import type { SnipeTimerType } from '@product/types/ui'
   import type { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import { getSnipeTimerComponent } from './SnipeTimerRegistry'
   import { notifySnipeTimerComponentIssue } from './notifySnipeTimerComponentIssue'

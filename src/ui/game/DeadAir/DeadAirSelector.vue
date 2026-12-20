@@ -3,7 +3,8 @@
   <!-- 本番は全画面、エディタのプレビューは 16:9 の枠に収める -->
   <div
     class="overflow-hidden"
-    :class="[editorPreview ? 'relative aspect-video w-full' : 'fixed inset-0', useFontFamily(fontFamily)]"
+    :class="editorPreview ? 'relative aspect-video w-full' : 'fixed inset-0'"
+    :style="resolveFontFamilyStyle(fontFamily)"
   >
     <component
       :is="currentComponent"
@@ -31,7 +32,7 @@
   import { shallowRef, watch, type Component } from 'vue'
   import type { DeadAirDisplayPhase, DeadAirType } from '@product/types/ui'
   import type { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { getDeadAirComponent } from './DeadAirRegistry'
   import { notifyDeadAirComponentIssue } from './notifyDeadAirComponentIssue'
 

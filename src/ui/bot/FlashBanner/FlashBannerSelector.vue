@@ -3,7 +3,7 @@
   <div
     v-if="currentComponent && message"
     class="bg-base-100 transparent-bg w-full overflow-hidden"
-    :class="useFontFamily(fontFamily)"
+    :style="resolveFontFamilyStyle(fontFamily)"
   >
     <component
       :is="currentComponent"
@@ -23,7 +23,7 @@
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
   import type { CharacterAnimationType, CharacterColorType, FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { FlashBannerType } from '@product/types/ui'
   import { getFlashBannerComponent } from './FlashBannerRegistry'
   import { notifyFlashBannerComponentIssue } from './notifyFlashBannerComponentIssue'

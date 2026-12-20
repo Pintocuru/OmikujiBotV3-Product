@@ -1,7 +1,7 @@
 <!-- products/src/ui/user/FlightSeat/editor/FlightSeatPreview.vue -->
 <template>
   <HudPreview>
-    <div class="overflow-hidden" :class="[fontFamily]">
+    <div class="overflow-hidden" :style="fontFamilyStyle">
       <FlightSeatSelector
         editorPreview
         :key="flightSeat.component"
@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
   import type { UserStatsRecord } from '@/types/api'
   import type { FlightSeatType } from '@product/types/ui'
@@ -47,7 +47,7 @@
   }>()
 
   const omikujiStore = useOmikujiStore()
-  const fontFamily = computed(() => useFontFamily(omikujiStore.data.ui.fontFamily ?? 'default'))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(omikujiStore.data.ui.fontFamily ?? 'default'))
 
   const flightSeatRef = computed(() => props.flightSeat)
   const { totalSeats, parsedCustomLayout } = useFlightSeatLayout(flightSeatRef)

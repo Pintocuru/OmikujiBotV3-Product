@@ -1,7 +1,7 @@
 <!-- products/src/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue -->
 <template>
   <HudPreview>
-    <div :class="[fontFamily]">
+    <div :style="fontFamilyStyle">
       <FlashBannerSelector
         :key="`${settings.component}-${isSlotOnly}`"
         editorPreview
@@ -20,7 +20,7 @@
   import { useI18n } from 'vue-i18n'
   import { FlashBannerSchema } from '@product/types/ui'
   import { type BotMessageSlotsType } from '@product/types/generator'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import HudPreview from '@/editor/parts/HudPreview.vue'
@@ -37,7 +37,7 @@
   const { t } = useI18n()
   const { data } = storeToRefs(useOmikujiStore())
   const { iconSrc, getCharacterColor, isValidCharacter } = useAppCharacters()
-  const fontFamily = computed(() => useFontFamily(data.value.ui.fontFamily ?? 'default'))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(data.value.ui.fontFamily ?? 'default'))
   const settings = computed(() => FlashBannerSchema.parse(data.value.ui.settings.flashBanner ?? {}))
 
   // 本文があればコメント表示、なければ slots.defaultMessage の文言(プレースホルダーは解決しないまま見せる)

@@ -1,6 +1,6 @@
 <!-- products/src/ui/bot/PromptCard/PromptCardSelector.vue -->
 <template>
-  <div class="relative h-full w-full" :class="useFontFamily(fontFamily)">
+  <div class="relative h-full w-full" :style="resolveFontFamilyStyle(fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"
@@ -17,7 +17,7 @@
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { PromptCardType } from '@product/types/ui'
   import { getPromptCardComponent } from './PromptCardRegistry'
 

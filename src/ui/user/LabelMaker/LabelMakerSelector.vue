@@ -1,6 +1,6 @@
 <!-- products/src/ui/user/LabelMaker/LabelMakerSelector.vue -->
 <template>
-  <div class="relative" :class="useFontFamily(fontFamily)">
+  <div class="relative" :style="resolveFontFamilyStyle(fontFamily)">
     <component :is="currentComponent" v-if="currentComponent" :users="displayedUsers" :settings="settings" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
@@ -11,7 +11,7 @@
 <script setup lang="ts">
   import { computed, shallowRef, watch, type Component } from 'vue'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { LabelMakerType } from '@product/types/ui'
   import { getLabelMakerComponent } from './LabelMakerRegistry'
   import { notifyLabelMakerComponentIssue } from './notifyLabelMakerComponentIssue'

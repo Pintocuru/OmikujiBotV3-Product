@@ -1,7 +1,7 @@
 <!-- products/src/ui/user/AmidakujiUi/AmidakujiUiSelector.vue -->
 <!-- 表示専用。募集中は参加者の顔ぶれ、確定後は、Console が選んだコンポーネントで当選者を発表する -->
 <template>
-  <div class="relative inline-block min-w-80 select-none" :class="useFontFamily(props.fontFamily)">
+  <div class="relative inline-block min-w-80 select-none" :style="resolveFontFamilyStyle(props.fontFamily)">
     <MotionWrapper :visible="view.kind !== 'none'" :motion="settings.animation" :leave-motion="settings.animation">
       <RecruitingBoard
         v-if="view.kind === 'recruiting'"
@@ -32,7 +32,7 @@
   import type { AmidakujiUiType } from '@product/types/ui'
   import type { UserNameType } from '@/types/OmikenComment'
   import type { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import RecruitingBoard from './components/RecruitingBoard.vue'
   import { getAmidakujiUiComponent } from './AmidakujiUiRegistry'

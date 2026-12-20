@@ -1,6 +1,6 @@
 <!-- products/src/ui/counter/LifeHourglass/LifeHourglassSelector.vue -->
 <template>
-  <div class="relative" :class="useFontFamily(props.fontFamily)">
+  <div class="relative" :style="resolveFontFamilyStyle(props.fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"
@@ -23,7 +23,7 @@
   import type { LifeHourglassType } from '@product/types/ui'
   import { getLifeHourglassComponent } from './LifeHourglassRegistry'
   import { notifyLifeHourglassComponentIssue } from './notifyLifeHourglassComponentIssue'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { FontFamilyType } from '@/types/OmikujiData'
 
   const props = withDefaults(

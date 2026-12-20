@@ -1,7 +1,7 @@
 <!-- products/src/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue -->
 <template>
   <HudPreview maxHeightClass="">
-    <div class="flex justify-center" :class="[fontFamily]">
+    <div class="flex justify-center" :style="fontFamilyStyle">
       <LiveClockSelector
         editorPreview
         :settings="settings"
@@ -17,7 +17,7 @@
 <script setup lang="ts">
   import { ref, computed, onMounted } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { LiveClockSchema } from '@product/types/ui'
   import type { BotMessageSlotsType } from '@product/types/generator'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
@@ -33,7 +33,7 @@
   }>()
 
   const { data } = storeToRefs(useOmikujiStore())
-  const fontFamily = computed(() => useFontFamily(data.value.ui.fontFamily ?? 'default'))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(data.value.ui.fontFamily ?? 'default'))
   const settings = computed(() => LiveClockSchema.parse(data.value.ui.settings.liveClock ?? {}))
 
   // 投稿されたメッセージが出ている状態(コメント表示)で見せる

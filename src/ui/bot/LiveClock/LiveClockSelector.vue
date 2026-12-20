@@ -1,6 +1,10 @@
 <!-- products/src/ui/bot/LiveClock/LiveClockSelector.vue -->
 <template>
-  <div v-if="currentComponent" class="bg-base-100 transparent-bg overflow-hidden" :class="useFontFamily(fontFamily)">
+  <div
+    v-if="currentComponent"
+    class="bg-base-100 transparent-bg overflow-hidden"
+    :style="resolveFontFamilyStyle(fontFamily)"
+  >
     <component
       :is="currentComponent"
       :settings="settings"
@@ -19,7 +23,7 @@
   import { shallowRef, watch, type Component } from 'vue'
   import type { FontFamilyType } from '@/types/OmikujiData'
   import type { LiveClockType } from '@product/types/ui'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { getLiveClockComponent } from './LiveClockRegistry'
   import { notifyLiveClockComponentIssue } from './notifyLiveClockComponentIssue'
 

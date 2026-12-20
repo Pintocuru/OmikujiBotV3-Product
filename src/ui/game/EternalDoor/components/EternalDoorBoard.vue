@@ -5,8 +5,7 @@
   <div ref="areaRef" class="flex h-full w-full items-center justify-center overflow-hidden bg-black/0">
     <div
       class="eternal-door relative overflow-hidden"
-      :class="useFontFamily(fontFamily)"
-      :style="boxStyle"
+      :style="[boxStyle, resolveFontFamilyStyle(fontFamily)]"
       @click="onClick"
     >
       <!-- 画面揺れの層(盤面とキャラクターだけを揺らす。文字・バーは揺らさない) -->
@@ -46,7 +45,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import type { FontFamilyType } from '@/types/OmikujiData'
   import type { RecentCommentsManager } from '@/generator/stores/RecentComments/RecentCommentsManager'
