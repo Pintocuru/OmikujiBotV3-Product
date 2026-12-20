@@ -8,4 +8,4 @@ import { gameLogView } from '@/console/log/GameLog/definition'
 import '@assets/styles/DaisyUi.css'
 
 // このパッケージに同梱する画面。使わない画面は、ここから消すと配布物から外れる
-startConsole([eventPadsView, usersConsoleView, gameLogView], LiveConsole)
+startConsole([usersConsoleView, gameLogView, eventPadsView], LiveConsole)

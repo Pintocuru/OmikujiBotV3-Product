@@ -7,7 +7,7 @@ const PROJECT: PackageProject = {
   description: 'いい子・悪い子を抽選して、サンタの両手にリスト表示する、クリスマス向けテンプレート',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['サンタの審判', 'クリスマス'],
-  boothId: '',
+  boothId: '9448568',
   licenseLabel: '利用規約に従う',
 }
 
