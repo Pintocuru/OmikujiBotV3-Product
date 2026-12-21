@@ -32,6 +32,15 @@
         @resetRanks="confirmResetRanks"
       />
 
+      <!-- 回答 -->
+      <AnswerPanel
+        :settings="settings"
+        :users="users"
+        :answeredCount="answeredCount"
+        :busy="busy"
+        @resetAnswers="confirmResetAnswers"
+      />
+
       <!-- ランク移動 -->
       <RankMigration
         :settings="settings"
@@ -41,15 +50,6 @@
         :busy="busy"
         @migrate="runMigration"
         @undo="undoMigration"
-      />
-
-      <!-- 回答 -->
-      <AnswerPanel
-        :settings="settings"
-        :users="users"
-        :answeredCount="answeredCount"
-        :busy="busy"
-        @resetAnswers="confirmResetAnswers"
       />
 
       <!-- オプション -->
