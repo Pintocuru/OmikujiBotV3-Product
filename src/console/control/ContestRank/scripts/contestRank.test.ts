@@ -18,6 +18,9 @@ import {
   resetAnswerUpdates,
   setRankAnswerable,
   undoUpdates,
+  undoableEntries,
+  isUndoValid,
+  planSignature,
   validateRankName,
   validateTagKey,
   type AnswerCondition,
@@ -177,12 +180,35 @@ describe('送る更新の組み立て', () => {
     ])
   })
 
-  it('戻す更新は、移行前のランクへ戻す(移行したときの Key を使う)', () => {
+  it('戻す更新は、今も移行先のランクにいる人だけを、移行前のランクへ戻す(移行したときの Key を使う)', () => {
     const undo = buildUndo('contestRank', moves)
-    expect(undoUpdates(undo)).toEqual([
+    const users = [user('a', { contestRank: '普通' }), user('b', { contestRank: '一流' })]
+    expect(undoUpdates(undo, users)).toEqual([
       { userId: 'a', setTag: { key: 'contestRank', value: '参加' } },
       { userId: 'b', setTag: { key: 'contestRank', value: '普通' } },
     ])
+  })
+
+  it('移行後に別のランクへ変わった人・ランクが消えた人は、戻さない(後の変更を上書きしない)', () => {
+    const undo = buildUndo('contestRank', moves)
+    const users = [user('a', { contestRank: '脱落' }), user('b')]
+    expect(undoableEntries(undo, users)).toEqual([])
+    expect(undoUpdates(undo, users)).toEqual([])
+  })
+
+  it('戻し先のランクが一覧から消えたら、戻す記録は使えない', () => {
+    const undo = buildUndo('contestRank', moves)
+    const full = { ...settings(), ranks: [{ name: '参加', answerable: true }, { name: '普通', answerable: true }] }
+    expect(isUndoValid(undo, full)).toBe(true)
+    expect(isUndoValid(undo, { ...full, ranks: [{ name: '普通', answerable: true }] })).toBe(false)
+    expect(isUndoValid(undo, { ...full, rankKey: 'other' })).toBe(false)
+  })
+
+  it('計画の署名は、順番に関係なく、同じ移行なら同じになる', () => {
+    const a = { matched: 2, moves }
+    const b = { matched: 2, moves: [...moves].reverse() }
+    expect(planSignature(a)).toBe(planSignature(b))
+    expect(planSignature({ matched: 1, moves: [moves[0]] })).not.toBe(planSignature(a))
   })
 
   it('ランク名の変更は、そのランクのユーザーだけを新しい名前にする', () => {

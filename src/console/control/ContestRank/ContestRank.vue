@@ -14,8 +14,26 @@
       <!-- エラー時 -->
       <ErrorAlert v-if="actionError">操作に失敗しました: {{ actionError }}</ErrorAlert>
 
-      <!-- ランクリスト -->
+      <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く -->
+      <div role="tablist" class="tabs tabs-box w-fit">
+        <button
+          v-for="item in TABS"
+          :key="item.id"
+          type="button"
+          role="tab"
+          class="tab gap-2"
+          :class="{ 'tab-active': tab === item.id }"
+          :aria-selected="tab === item.id"
+          @click="tab = item.id"
+        >
+          <component :is="item.icon" class="h-4 w-4" />
+          {{ item.label }}
+        </button>
+      </div>
+
+      <!-- ランク -->
       <RankList
+        v-if="tab === 'rank'"
         :ranks="settings.ranks"
         :members="members"
         :totalUsers="users.length"
@@ -32,25 +50,25 @@
         @resetRanks="confirmResetRanks"
       />
 
-      <!-- 回答 -->
-      <AnswerPanel
-        :settings="settings"
-        :users="users"
-        :answeredCount="answeredCount"
-        :busy="busy"
-        @resetAnswers="confirmResetAnswers"
-      />
-
-      <!-- ランク移動 -->
-      <RankMigration
-        :settings="settings"
-        :users="users"
-        :counts="counts"
-        :undoCount="undoCount"
-        :busy="busy"
-        @migrate="runMigration"
-        @undo="undoMigration"
-      />
+      <!-- 回答・移動 -->
+      <template v-else>
+        <AnswerPanel
+          :settings="settings"
+          :users="users"
+          :answeredCount="answeredCount"
+          :busy="busy"
+          @resetAnswers="confirmResetAnswers"
+        />
+        <RankMigration
+          :settings="settings"
+          :users="users"
+          :counts="counts"
+          :undoCount="undoCount"
+          :busy="busy"
+          @migrate="runMigration"
+          @undo="undoMigration"
+        />
+      </template>
 
       <!-- オプション -->
       <RankOptionsDialog
@@ -65,6 +83,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
+  import { ArrowLeftRight, Trophy } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -76,6 +95,7 @@
     countAnswered,
     groupByRank,
     planMigration,
+    planSignature,
     removeRank,
     renameRank,
     resetRankUpdates,
@@ -97,6 +117,14 @@
   import RankMigration from './components/RankMigration.vue'
 
   const SEPARATOR = '、'
+
+  // 回答を見ながら移動するため、回答と移動は 1 つのタブにまとめる
+  type TabId = 'rank' | 'answerMove'
+  const TABS: { id: TabId; label: string; icon: typeof Trophy }[] = [
+    { id: 'rank', label: 'ランク', icon: Trophy },
+    { id: 'answerMove', label: '回答・移動', icon: ArrowLeftRight },
+  ]
+  const tab = ref<TabId>('rank')
   const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
 
   const { settings } = useContestRankSettings()
@@ -208,21 +236,42 @@
   // --- ランク移行 ---
   const answerLabel = (condition: AnswerCondition) => (condition === 'none' ? '無回答' : `回答${condition}`)
 
+  /** 回答条件を使うのに、回答不可のランクを対象にしているときの、そのランク名(移行の対象外になる) */
+  const unansweredTargets = (options: MigrationOptions) =>
+    options.answerConditions.size === 0
+      ? []
+      : settings.value.ranks.filter((rank) => options.sourceRanks.has(rank.name) && !rank.answerable).map((rank) => rank.name)
+
   const runMigration = async (options: MigrationOptions) => {
     if (busy.value) return
     // 画面の内容が古いまま移行しないよう、最新のユーザーで計画を作り直す
-    const plan = planMigration(await reload(), settings.value, options)
-    if (plan.moves.length === 0) {
-      await dialog.alert({
-        tone: 'info',
-        title: '移行する人がいません',
-        text: '条件に当てはまる人がいないか、すでに端のランクにいます。',
-      })
-      return
-    }
+    let plan = planMigration(await reload(), settings.value, options)
+    // 確認した内容。確認ダイアログを開いている間に回答が変わっても、確認と違う内容では移行しない
+    let confirmedSignature: string | null = null
 
-    // 複数人を移行するときは、必ず確認する
-    if (plan.moves.length >= CONFIRM_MIN_USERS) {
+    for (;;) {
+      if (plan.moves.length === 0) {
+        const blocked = unansweredTargets(options)
+        await dialog.alert({
+          tone: 'info',
+          title: '移行する人がいません',
+          text:
+            confirmedSignature !== null
+              ? '確認している間に状況が変わり、移行する人がいなくなりました。'
+              : '条件に当てはまる人がいないか、すでに端のランクにいます。',
+          note:
+            blocked.length > 0
+              ? `回答条件を使うと、回答できないランクの人は対象外になります。対象外のランク: ${blocked.join(SEPARATOR)}(ランクのタブで「回答可能」をオンにできます)`
+              : undefined,
+        })
+        return
+      }
+
+      const signature = planSignature(plan)
+      if (signature === confirmedSignature) break
+      // 複数人を移行するときは、必ず確認する。確認したあとに内容が変わったときも、もう一度確認する
+      if (plan.moves.length < CONFIRM_MIN_USERS && confirmedSignature === null) break
+
       const rankNames = settings.value.ranks
         .filter((rank) => options.sourceRanks.has(rank.name))
         .map((rank) => rank.name)
@@ -230,16 +279,24 @@
       const confirmed = await dialog.confirm({
         tone: 'question',
         title: `${plan.moves.length}人のランクを移行します`,
-        text: '移行後は、移行先ランクの回答可能設定がすぐに適用されます。「戻す」で、直前の1回だけ取り消せます。',
+        text: '移行後は、移行先ランクの回答可能設定がすぐに適用されます。「戻す」で、直前の1回だけ取り消せます(移行後にランクが変わった人は戻しません)。',
         items: [
           `対象ランク: ${rankNames.join(SEPARATOR)}`,
           `回答条件: ${answers.length > 0 ? answers.join(SEPARATOR) : 'なし(回答では絞り込まない)'}`,
           `移動: ${options.direction === 'left' ? '左' : '右'}へ ${options.steps} 段階`,
           `対象人数: ${plan.matched} 人(ランクが変わる人 ${plan.moves.length} 人)`,
         ],
+        note:
+          confirmedSignature !== null
+            ? '確認している間に、対象が変わりました。変わった内容で、もう一度確認します'
+            : undefined,
         confirmLabel: '移行する',
       })
       if (!confirmed) return
+
+      // 確認を押した時点の最新で、計画を作り直す(内容が同じなら、そのまま実行する)
+      confirmedSignature = signature
+      plan = planMigration(await reload(), settings.value, options)
     }
     await migrate(plan.moves)
   }

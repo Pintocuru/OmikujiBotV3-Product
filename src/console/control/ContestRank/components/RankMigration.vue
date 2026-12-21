@@ -90,6 +90,14 @@
         <p class="text-xs opacity-60">
           何も選ばなければ、回答では絞り込みません。選ぶと、回答できるランクで、選んだ回答をしている人だけを移行します
         </p>
+        <!-- 追加したランクは「回答不可」で始まるため、回答条件を使うと対象が 0 人になりやすい -->
+        <p v-if="blockedRanks.length > 0" class="flex items-start gap-1 text-xs text-warning">
+          <TriangleAlert class="mt-0.5 h-3 w-3 shrink-0" />
+          <span>
+            回答不可のランクは、回答条件では移行されません: {{ blockedRanks.join('、') }}
+            (ランクのタブで「回答可能」をオンにできます)
+          </span>
+        </p>
       </fieldset>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -108,7 +116,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { ArrowLeftRight, ChevronLeft, ChevronRight, ListChecks, ListX, Undo2 } from '@lucide/vue'
+  import { ArrowLeftRight, ChevronLeft, ChevronRight, ListChecks, ListX, TriangleAlert, Undo2 } from '@lucide/vue'
   import {
     ANSWER_CONDITIONS,
     normalizeSteps,
@@ -144,6 +152,13 @@
   // 削除・名称変更されたランクは、選択から外す
   const selected = computed(
     () => new Set(selectedRanks.value.filter((name) => ranks.value.some((r) => r.name === name)))
+  )
+
+  // 回答条件を使うのに、回答不可のランクを選んでいるとき、そのランク(対象が 0 人になって戸惑わないよう知らせる)
+  const blockedRanks = computed(() =>
+    answerConditions.value.length === 0
+      ? []
+      : ranks.value.filter((rank) => selected.value.has(rank.name) && !rank.answerable).map((rank) => rank.name)
   )
 
   const options = computed<MigrationOptions>(() => ({

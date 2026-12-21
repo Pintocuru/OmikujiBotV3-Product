@@ -241,16 +241,43 @@ const setTagUpdate = (userId: string, key: string, value: string): UserStatsUpda
 export const migrationUpdates = (rankKey: string, moves: readonly PlannedMove[]): UserStatsUpdateType[] =>
   moves.map((move) => setTagUpdate(move.userId, rankKey, move.to))
 
-/** 直前の移行を戻すための記録(移行前のランク状態) */
-export type MigrationUndo = { rankKey: string; entries: { userId: string; from: string }[] }
+/** 直前の移行を戻すための記録(移行前のランクと、移行先のランク) */
+export type MigrationUndo = { rankKey: string; entries: { userId: string; from: string; to: string }[] }
 
 export const buildUndo = (rankKey: string, moves: readonly PlannedMove[]): MigrationUndo => ({
   rankKey,
-  entries: moves.map((move) => ({ userId: move.userId, from: move.from })),
+  entries: moves.map((move) => ({ userId: move.userId, from: move.from, to: move.to })),
 })
 
-export const undoUpdates = (undo: MigrationUndo): UserStatsUpdateType[] =>
-  undo.entries.map((entry) => setTagUpdate(entry.userId, undo.rankKey, entry.from))
+/**
+ * 戻せる記録だけを返す。移行後にシナリオ側などでランクを変えた人は、後の変更を上書きしないよう除く
+ * (今も移行先のランクにいる人だけ戻す)
+ */
+export function undoableEntries(
+  undo: MigrationUndo,
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[]
+): MigrationUndo['entries'] {
+  const current = new Map(users.map((user) => [user.userId, tagValueOf(user, undo.rankKey)]))
+  return undo.entries.filter((entry) => current.get(entry.userId) === entry.to)
+}
+
+/** 戻す記録が、今のランク一覧でも使えるか。戻し先のランクが一覧にないとき(削除・プリセット入れ替え)は使えない */
+export const isUndoValid = (undo: MigrationUndo, settings: Pick<ContestRankSettings, 'rankKey' | 'ranks'>): boolean =>
+  undo.rankKey === settings.rankKey &&
+  undo.entries.every((entry) => settings.ranks.some((rank) => rank.name === entry.from))
+
+export const undoUpdates = (
+  undo: MigrationUndo,
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[]
+): UserStatsUpdateType[] =>
+  undoableEntries(undo, users).map((entry) => setTagUpdate(entry.userId, undo.rankKey, entry.from))
+
+/** 移行の計画の中身を、比較用の文字列にする(確認した内容と、実行直前の内容が同じか見るため) */
+export const planSignature = (plan: MigrationPlan): string =>
+  plan.moves
+    .map((move) => `${move.userId}:${move.from}>${move.to}`)
+    .sort()
+    .join('|')
 
 /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える更新 */
 export function renameUpdates(

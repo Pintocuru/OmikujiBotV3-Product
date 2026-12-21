@@ -3,7 +3,7 @@
 // - 操作は、画面にすぐ反映してからサーバーに送り、終わったら取り直して合わせる
 // - 操作を送っている間は、自動更新で画面を上書きしない
 import { nanoid } from 'nanoid'
-import { computed, ref, type Ref } from 'vue'
+import { computed, ref, watch, type Ref } from 'vue'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { MAX_GAME_LOGS_PER_APPEND, type UserListItemType, type UserStatsUpdateType } from '@/types/api'
@@ -11,10 +11,12 @@ import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/
 import {
   buildUndo,
   chunkUpdates,
+  isUndoValid,
   migrationUpdates,
   renameUpdates,
   resetAnswerUpdates,
   resetRankUpdates,
+  undoableEntries,
   undoUpdates,
   type ContestRankSettings,
   type MigrationUndo,
@@ -96,12 +98,17 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     return apply(migrationUpdates(settings.value.rankKey, moves))
   }
 
-  /** 直前の移行を、移行前のランクへ戻す。戻したあとは、もう一度は戻せない */
-  const undoMigration = () => {
+  /**
+   * 直前の移行を、移行前のランクへ戻す。戻したあとは、もう一度は戻せない
+   * 最新のユーザーを取り直し、今も移行先のランクにいる人だけ戻す(移行後に変えられたランクは上書きしない)
+   */
+  const undoMigration = async () => {
     const undo = lastMigration.value
-    if (!undo) return Promise.resolve(true)
+    if (!undo) return true
+    const latest = await reload()
+    const updates = undoUpdates(undo, latest)
     lastMigration.value = null
-    return apply(undoUpdates(undo))
+    return apply(updates)
   }
 
   /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える(古い名前へは戻さないよう、戻す記録は捨てる) */
@@ -146,7 +153,19 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   /** 全ユーザーの回答 Key を空にする(ランクには影響しない。戻す対象外) */
   const resetAnswers = () => apply(resetAnswerUpdates(users.value, settings.value.answerKey))
 
-  const undoCount = computed(() => lastMigration.value?.entries.length ?? 0)
+  // ランクを消した・プリセットで入れ替えた・Key を変えたときは、戻し先が一覧にないランクになるため、戻す記録を捨てる
+  watch(
+    () => settings.value,
+    (next) => {
+      if (lastMigration.value && !isUndoValid(lastMigration.value, next)) lastMigration.value = null
+    },
+    { deep: true }
+  )
+
+  /** 戻せる人数(今も移行先のランクにいる人だけ。0 は戻せない) */
+  const undoCount = computed(() =>
+    lastMigration.value ? undoableEntries(lastMigration.value, users.value).length : 0
+  )
 
   return {
     users,
