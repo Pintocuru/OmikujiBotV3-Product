@@ -23,7 +23,14 @@ export const contestRank = {
     moveRight: '右へ',
     rename: '名前を変更',
     remove: '削除',
+    preset: 'プリセット',
+    reset: 'ランクをリセット',
     summary: '全ユーザー {total} 人 / ランクあり {ranked} 人',
+  },
+  log: {
+    label: 'コンテストランク',
+    scoreLabel: 'ランクの順番',
+    itemLabel: 'リセット前のランク',
   },
   keys: {
     title: 'タグの Key',
@@ -84,6 +91,21 @@ export const contestRank = {
       move: '移動: {direction}へ {steps} 段階',
       count: '対象人数: {matched} 人(ランクが変わる人 {moved} 人)',
       button: '移行する',
+    },
+    preset: {
+      title: '「{name}」のプリセットを入れますか?',
+      text: '今のランク一覧を、プリセットのランク一覧に置き換えます。ランク Key・回答 Key と、ユーザーのタグは変わりません。',
+      current: '今のランク: {ranks}',
+      none: 'なし',
+      next: 'プリセット: {ranks}',
+      orphaned: '今のランクにいる {count} 人は、プリセットにない名前のため、未登録のランク扱い(移行の対象外)になります',
+      button: '入れる',
+    },
+    resetRanks: {
+      title: 'ランクをリセットしますか?',
+      text: '全ユーザーの「{key}」の値を空にします(ランク未設定になります)。リセット前の状態(誰がどのランクだったか)は、GameLog に記録します。',
+      note: '対象: {count} 人(GameLog に記録: {logged} 人)。「戻す」では取り消せません。移行の「戻す」も使えなくなります',
+      button: 'リセット',
     },
     nothing: {
       title: '移行する人がいません',

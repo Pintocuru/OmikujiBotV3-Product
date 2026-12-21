@@ -23,7 +23,14 @@ export const contestRank = {
     moveRight: 'Move right',
     rename: 'Rename',
     remove: 'Delete',
+    preset: 'Presets',
+    reset: 'Reset ranks',
     summary: '{total} users in total / {ranked} with a rank',
+  },
+  log: {
+    label: 'Contest Rank',
+    scoreLabel: 'Rank position',
+    itemLabel: 'Rank before reset',
   },
   keys: {
     title: 'Tag keys',
@@ -84,6 +91,22 @@ export const contestRank = {
       move: 'Move: {direction} by {steps} step(s)',
       count: 'Matching: {matched} (rank changes: {moved})',
       button: 'Move',
+    },
+    preset: {
+      title: 'Apply the "{name}" preset?',
+      text: 'The current rank list will be replaced with the rank list of the preset. The rank key, the answer key, and the user tags do not change.',
+      current: 'Current ranks: {ranks}',
+      none: 'None',
+      next: 'Preset: {ranks}',
+      orphaned:
+        '{count} user(s) are in ranks whose names are not in the preset, so they will be treated as having an unregistered rank (excluded from moves).',
+      button: 'Apply',
+    },
+    resetRanks: {
+      title: 'Reset all ranks?',
+      text: 'The "{key}" value of every user will be emptied (no rank). The state before the reset (who was in which rank) is recorded in GameLog.',
+      note: 'Users affected: {count} (recorded in GameLog: {logged}). This cannot be undone, and "Undo" for moves is no longer available.',
+      button: 'Reset',
     },
     nothing: {
       title: 'No one to move',

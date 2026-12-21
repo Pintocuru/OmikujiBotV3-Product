@@ -250,6 +250,19 @@ export function resetAnswerUpdates(
     .map((user) => setTagUpdate(user.userId, answerKey, ''))
 }
 
+/**
+ * ランクのリセット: ランク Key に値(空以外)を持つ全ユーザーの、ランク Key を空にする(ランク未設定になる)
+ * 登録されていないランク名の値も、空になる。回答には影響しない
+ */
+export function resetRankUpdates(
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[],
+  rankKey: string
+): UserStatsUpdateType[] {
+  return users
+    .filter((user) => (tagValueOf(user, rankKey) ?? '') !== '')
+    .map((user) => setTagUpdate(user.userId, rankKey, ''))
+}
+
 /** update-user-stats は 1 回で最大 200 ユーザー。それを超える分を分ける */
 export function chunkUpdates<T>(updates: readonly T[], size = 200): T[][] {
   const chunks: T[][] = []

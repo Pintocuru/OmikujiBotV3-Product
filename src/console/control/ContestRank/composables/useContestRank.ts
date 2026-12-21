@@ -2,9 +2,11 @@
 // ユーザーの読み込みと、ランク・回答タグの操作(移行・戻す・名称変更・回答のリセット)
 // - 操作は、画面にすぐ反映してからサーバーに送り、終わったら取り直して合わせる
 // - 操作を送っている間は、自動更新で画面を上書きしない
+import { nanoid } from 'nanoid'
 import { computed, ref, type Ref } from 'vue'
+import { gameStateApi } from '@/manager/services/gameStateApi'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
+import { MAX_GAME_LOGS_PER_APPEND, type UserListItemType, type UserStatsUpdateType } from '@/types/api'
 import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 import {
   buildUndo,
@@ -12,11 +14,13 @@ import {
   migrationUpdates,
   renameUpdates,
   resetAnswerUpdates,
+  resetRankUpdates,
   undoUpdates,
   type ContestRankSettings,
   type MigrationUndo,
   type PlannedMove,
 } from '../scripts/contestRank'
+import { buildRankResetLogs, CONTEST_RANK_EVENT_KEY, type RankResetLogDisplay } from '../scripts/rankResetLog'
 
 const REFRESH_INTERVAL_MS = 3000
 
@@ -100,9 +104,44 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     return apply(undoUpdates(undo))
   }
 
-  /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える */
-  const renameRankTags = (from: string, to: string) =>
-    apply(renameUpdates(users.value, settings.value.rankKey, from, to))
+  /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える(古い名前へは戻さないよう、戻す記録は捨てる) */
+  const renameRankTags = (from: string, to: string) => {
+    lastMigration.value = null
+    return apply(renameUpdates(users.value, settings.value.rankKey, from, to))
+  }
+
+  /**
+   * 全ユーザーのランクをリセットする(ランク Key を空にする。回答には影響しない)
+   * リセット前の状態(誰がどのランクだったか)を、先にゲームログへ残す。記録に失敗したら、リセットしない
+   * リセットしたあとは、移行を戻せない(戻すと、リセット前のランクが一部だけ復活してしまうため)
+   */
+  const resetRanks = async (display: RankResetLogDisplay): Promise<boolean> => {
+    const updates = resetRankUpdates(users.value, settings.value.rankKey)
+    if (updates.length === 0) return true
+
+    const createdAt = Date.now()
+    const logs = buildRankResetLogs({
+      resetId: `rr-${createdAt.toString(36)}-${nanoid(8)}`,
+      users: users.value,
+      settings: settings.value,
+      createdAt,
+    })
+    busy.value = true
+    actionError.value = ''
+    try {
+      for (const chunk of chunkUpdates(logs, MAX_GAME_LOGS_PER_APPEND)) {
+        await gameStateApi.appendGameLogs(CONTEST_RANK_EVENT_KEY, chunk, display)
+      }
+    } catch (error) {
+      actionError.value = errorMessageOf(error)
+      busy.value = false
+      return false
+    }
+    busy.value = false
+
+    lastMigration.value = null
+    return apply(updates)
+  }
 
   /** 全ユーザーの回答 Key を空にする(ランクには影響しない。戻す対象外) */
   const resetAnswers = () => apply(resetAnswerUpdates(users.value, settings.value.answerKey))
@@ -124,5 +163,6 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     undoMigration,
     renameRankTags,
     resetAnswers,
+    resetRanks,
   }
 }

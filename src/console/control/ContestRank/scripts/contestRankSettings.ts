@@ -8,6 +8,7 @@ import {
   type ContestRankSettings,
   type RankDefinition,
 } from './contestRank'
+import { applyPreset, findPreset, DEFAULT_PRESET_ID } from '../presets/contestRankPresets'
 
 /** localStorage のキー (UsersConsole の liveConsole.usersConsoleView と同じ命名) */
 export const CONTEST_RANK_STORAGE_KEY = 'liveConsole.contestRank'
@@ -61,3 +62,14 @@ export function parseContestRankSettings(raw: string | null): ContestRankSetting
 }
 
 export const serializeContestRankSettings = (settings: ContestRankSettings): string => JSON.stringify(settings)
+
+/**
+ * 起動したときの設定。保存された設定がなければ(最初の起動)、既定のプリセットのランクを入れる
+ * 一度保存されたあとは、ランクを全部消しても、プリセットを入れ直さない
+ */
+export function initialContestRankSettings(raw: string | null): ContestRankSettings {
+  if (raw !== null) return parseContestRankSettings(raw)
+  const preset = findPreset(DEFAULT_PRESET_ID)
+  const defaults = defaultContestRankSettings()
+  return preset ? applyPreset(defaults, preset) : defaults
+}

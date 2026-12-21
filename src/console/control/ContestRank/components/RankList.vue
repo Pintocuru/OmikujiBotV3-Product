@@ -2,11 +2,24 @@
 <!-- ランクの一覧: 左から順に並べ、人数・回答可能・並び替え・名称変更・削除・追加を行う -->
 <template>
   <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="font-bold">{{ t('contestRank.ranks.title') }}</h2>
-      <p class="text-sm opacity-70 tabular-nums">
-        {{ t('contestRank.ranks.summary', { total: totalUsers, ranked: rankedUsers }) }}
-      </p>
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="text-sm opacity-70 tabular-nums">
+          {{ t('contestRank.ranks.summary', { total: totalUsers, ranked: rankedUsers }) }}
+        </p>
+        <!-- プリセット(商品ごとのランク一覧)。選ぶと、確認のうえ、今のランク一覧を置き換える -->
+        <select
+          class="select select-sm w-44"
+          :value="''"
+          :disabled="busy"
+          :aria-label="t('contestRank.ranks.preset')"
+          @change="onPresetChange"
+        >
+          <option value="" disabled>{{ t('contestRank.ranks.preset') }}</option>
+          <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
+        </select>
+      </div>
     </div>
     <p class="text-xs opacity-60">{{ t('contestRank.ranks.hint') }}</p>
 
@@ -96,13 +109,25 @@
       </div>
       <p v-if="addError" class="text-xs text-error">{{ addError }}</p>
     </div>
+
+    <!-- ランクのリセット(全ユーザーのランクを空にする。リセット前の状態は GameLog に残る) -->
+    <div class="flex justify-end">
+      <button
+        class="btn btn-sm btn-ghost bg-base-100 text-warning"
+        :disabled="busy || rankedUsers === 0"
+        @click="emit('resetRanks')"
+      >
+        <RotateCcw class="h-4 w-4" />
+        {{ t('contestRank.ranks.reset') }}
+      </button>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from '@lucide/vue'
+  import { ChevronLeft, ChevronRight, Pencil, Plus, RotateCcw, Trash2 } from '@lucide/vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { RANK_NAME_MAX_LENGTH, validateRankName, type RankDefinition } from '../scripts/contestRank'
   import { VALIDATION_MESSAGE_KEY } from '../scripts/validationMessages'
@@ -115,6 +140,8 @@
     counts: ReadonlyMap<string, number>
     totalUsers: number
     rankedUsers: number
+    /** 選べるプリセット */
+    presets: readonly { id: string; name: string }[]
     busy: boolean
   }>()
   const emit = defineEmits<{
@@ -123,6 +150,8 @@
     remove: [name: string]
     move: [name: string, delta: -1 | 1]
     setAnswerable: [name: string, answerable: boolean]
+    applyPreset: [id: string]
+    resetRanks: []
   }>()
 
   const newName = ref('')
@@ -132,6 +161,12 @@
   const addError = computed(() =>
     nameError.value ? t(VALIDATION_MESSAGE_KEY[nameError.value], { max: RANK_NAME_MAX_LENGTH }) : ''
   )
+
+  const onPresetChange = (event: Event) => {
+    const select = event.target as HTMLSelectElement
+    if (select.value) emit('applyPreset', select.value)
+    select.value = '' // 選んだままにしない(同じプリセットを、もう一度選べるように)
+  }
 
   const add = () => {
     if (!canAdd.value) return

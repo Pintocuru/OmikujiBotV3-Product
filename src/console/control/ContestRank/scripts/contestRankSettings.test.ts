@@ -1,7 +1,12 @@
 // products/src/console/control/ContestRank/scripts/contestRankSettings.test.ts
 import { describe, expect, it } from 'vitest'
 import { defaultContestRankSettings } from './contestRank'
-import { parseContestRankSettings, serializeContestRankSettings } from './contestRankSettings'
+import { DEFAULT_PRESET_ID, findPreset } from '../presets/contestRankPresets'
+import {
+  initialContestRankSettings,
+  parseContestRankSettings,
+  serializeContestRankSettings,
+} from './contestRankSettings'
 
 describe('parseContestRankSettings', () => {
   it('保存した設定を、そのまま読み戻せる', () => {
@@ -48,5 +53,20 @@ describe('parseContestRankSettings', () => {
     const parsed = parseContestRankSettings(JSON.stringify({ rankKey: 'answer', answerKey: 'answer', ranks: [] }))
     expect(parsed.rankKey).toBe('contestRank')
     expect(parsed.answerKey).toBe('answer')
+  })
+})
+
+describe('initialContestRankSettings', () => {
+  it('保存がない最初の起動では、既定のプリセットのランクが入っている', () => {
+    const settings = initialContestRankSettings(null)
+    expect(settings.rankKey).toBe('contestRank')
+    expect(settings.ranks.map((rank) => rank.name)).toEqual(
+      findPreset(DEFAULT_PRESET_ID)!.ranks.map((rank) => rank.name)
+    )
+  })
+
+  it('保存があれば、ランクが空でも、プリセットを入れ直さない', () => {
+    const saved = serializeContestRankSettings(defaultContestRankSettings())
+    expect(initialContestRankSettings(saved).ranks).toEqual([])
   })
 })

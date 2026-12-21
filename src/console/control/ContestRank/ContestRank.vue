@@ -18,12 +18,15 @@
         :counts="counts"
         :totalUsers="users.length"
         :rankedUsers="rankedUsers"
+        :presets="CONTEST_RANK_PRESETS"
         :busy="busy"
         @add="addRankByName"
         @rename="renameRankByName"
         @remove="removeRankByName"
         @move="moveRankByName"
         @setAnswerable="setAnswerable"
+        @applyPreset="applyPresetById"
+        @resetRanks="confirmResetRanks"
       />
 
       <RankMigration
@@ -66,15 +69,18 @@
     RANK_NAME_MAX_LENGTH,
     removeRank,
     renameRank,
+    resetRankUpdates,
     setRankAnswerable,
     tagValueOf,
     validateRankName,
     type AnswerCondition,
     type MigrationOptions,
   } from './scripts/contestRank'
+  import { buildRankResetLogs } from './scripts/rankResetLog'
   import { VALIDATION_MESSAGE_KEY } from './scripts/validationMessages'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
+  import { applyPreset, CONTEST_RANK_PRESETS, findPreset } from './presets/contestRankPresets'
   import RankKeysPanel from './components/RankKeysPanel.vue'
   import RankList from './components/RankList.vue'
   import RankMigration from './components/RankMigration.vue'
@@ -97,6 +103,7 @@
     undoMigration,
     renameRankTags,
     resetAnswers,
+    resetRanks,
   } = useContestRank(settings)
 
   const counts = computed(() => countByRank(users.value, settings.value))
@@ -112,6 +119,33 @@
   }
   const setAnswerable = (name: string, answerable: boolean) => {
     settings.value = setRankAnswerable(settings.value, name, answerable)
+  }
+
+  /** プリセットのランク一覧で、今の一覧を置き換える(Key と、ユーザーのタグは変えない) */
+  const applyPresetById = async (id: string) => {
+    const preset = findPreset(id)
+    if (!preset || busy.value) return
+    const separator = t('contestRank.dialog.separator')
+    const presetNames = new Set(preset.ranks.map((rank) => rank.name))
+    // 置き換えると、プリセットにない名前のランクにいる人は、未登録のランク扱いになる
+    const orphaned = settings.value.ranks.reduce(
+      (sum, rank) => (presetNames.has(rank.name) ? sum : sum + (counts.value.get(rank.name) ?? 0)),
+      0
+    )
+    const confirmed = await dialog.confirm({
+      tone: 'warning',
+      title: t('contestRank.dialog.preset.title', { name: preset.name }),
+      text: t('contestRank.dialog.preset.text'),
+      items: [
+        t('contestRank.dialog.preset.current', {
+          ranks: settings.value.ranks.map((rank) => rank.name).join(separator) || t('contestRank.dialog.preset.none'),
+        }),
+        t('contestRank.dialog.preset.next', { ranks: preset.ranks.map((rank) => rank.name).join(separator) }),
+      ],
+      note: orphaned > 0 ? t('contestRank.dialog.preset.orphaned', { count: orphaned }) : undefined,
+      confirmLabel: t('contestRank.dialog.preset.button'),
+    })
+    if (confirmed) settings.value = applyPreset(settings.value, preset)
   }
 
   const renameRankByName = async (name: string) => {
@@ -207,6 +241,29 @@
       if (!confirmed) return
     }
     await migrate(plan.moves)
+  }
+
+  // --- ランクのリセット(全ユーザー。リセット前の状態を GameLog に残す。戻せない) ---
+  const confirmResetRanks = async () => {
+    if (busy.value) return
+    const latest = await reload()
+    const total = resetRankUpdates(latest, settings.value.rankKey).length
+    if (total === 0) return
+    const logged = buildRankResetLogs({ resetId: '', users: latest, settings: settings.value, createdAt: 0 }).length
+    const confirmed = await dialog.confirm({
+      tone: 'warning',
+      title: t('contestRank.dialog.resetRanks.title'),
+      text: t('contestRank.dialog.resetRanks.text', { key: settings.value.rankKey }),
+      note: t('contestRank.dialog.resetRanks.note', { count: total, logged }),
+      confirmLabel: t('contestRank.dialog.resetRanks.button'),
+      danger: true,
+    })
+    if (!confirmed) return
+    await resetRanks({
+      label: t('contestRank.log.label'),
+      scoreLabel: t('contestRank.log.scoreLabel'),
+      itemLabel: t('contestRank.log.itemLabel'),
+    })
   }
 
   // --- 回答タグのリセット(全ユーザー。ランクには影響しない。戻せない) ---
