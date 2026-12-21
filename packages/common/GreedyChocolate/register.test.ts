@@ -31,10 +31,16 @@ describe('GreedyChocolate の登録(main + editor)', () => {
 
   it('このパッケージのレイアウトと UI だけが登録されている', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['greedyChocolate'])
-    expect([...getLayoutUis('greedyChocolate')!].sort()).toEqual(['characterStage', 'commentBubble', 'kujibikiPanel'])
-    expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'commentBubble', 'kujibikiPanel'])
+    expect([...getLayoutUis('greedyChocolate')!].sort()).toEqual([
+      'characterStage',
+      'commentBubble',
+      'gameRanking',
+      'kujibikiPanel',
+    ])
+    expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'commentBubble', 'gameRanking', 'kujibikiPanel'])
     expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
     expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard'])
+    expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
   it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {

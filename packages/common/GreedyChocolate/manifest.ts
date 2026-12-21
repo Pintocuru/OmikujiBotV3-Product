@@ -10,5 +10,6 @@ export const manifest = defineManifest({
   componentSets: {
     commentBubble: ['bubble'],
     kujibikiPanel: ['standard'],
+    gameRanking: ['standard'],
   },
 })
