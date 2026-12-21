@@ -16,7 +16,7 @@ import { OUTPUT_MESSAGE, OUTPUT_PAYOUT, OUTPUT_SYMBOL } from './meta'
 import { WordPartySelector } from './wordPartySelector'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = resolveLocale(ctx)
     const params = this.parseParams(queryString)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))

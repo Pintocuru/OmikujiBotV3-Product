@@ -12,7 +12,7 @@ import { GameParamsSchema, dwarfModes } from './params'
 
 describe('DwarfBomb execute', () => {
   it('結果を variable ステップ(先頭)で返し、変数名は宣言どおりユーザー別になる', () => {
-    const { steps } = new ExecuteScript().run('', 'chara', { userId: 'u7', userName: 'テスト' } as never)
+    const { steps } = new ExecuteScript().run('', { userId: 'u7', userName: 'テスト' } as never)
     const first = steps[0]
     expect(first.kind).toBe('variable')
     if (first.kind !== 'variable') return
@@ -22,12 +22,12 @@ describe('DwarfBomb execute', () => {
   })
 
   it('コメントなしのときは userId = test の変数名になる', () => {
-    const first = new ExecuteScript().run('', 'chara').steps[0]
+    const first = new ExecuteScript().run('').steps[0]
     expect(first.kind === 'variable' && first.message).toContain('dwarfbomb_payout_test = ')
   })
 
   it('返した variable ステップを、実際の評価ブロック処理で評価できる', () => {
-    const { steps } = new ExecuteScript().run('', 'chara', { userId: 'u7', userName: 'テスト' } as never)
+    const { steps } = new ExecuteScript().run('', { userId: 'u7', userName: 'テスト' } as never)
     const first = steps[0]
     if (first.kind !== 'variable') throw new Error('variable ステップではありません')
 
@@ -82,20 +82,18 @@ describe('DwarfBomb execute', () => {
 
 describe('dwarfbomb の本文(message step は返さず、出力変数で渡す)', () => {
   it('message step を返さない', () => {
-    const steps = new ExecuteScript().run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps
+    const steps = new ExecuteScript().run('', { userId: 'u7', userName: 'テスト' } as never).steps
     expect(steps.some((s) => s.kind === 'message')).toBe(false)
   })
 
   it('本文が dwarfbomb_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
     const name = `a'b\\c;d\ne😀<<user>>[[x]]`
-    const vars = evaluateGameVariables(
-      new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps
-    )
+    const vars = evaluateGameVariables(new ExecuteScript().run('', { userId: 'u7', userName: name } as never).steps)
     expect(vars.dwarfbomb_message_u7).toContain(name)
   })
 
   it('コメントなしは userId = test の変数名で、ボット名の本文になる', () => {
-    const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1', undefined, { locale: 'en' }).steps)
+    const vars = evaluateGameVariables(new ExecuteScript().run('', undefined, { locale: 'en' }).steps)
     expect(String(vars.dwarfbomb_message_test)).toContain('OmikujiBOT')
   })
 })

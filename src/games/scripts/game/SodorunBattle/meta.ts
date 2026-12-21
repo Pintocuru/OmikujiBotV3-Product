@@ -3,5 +3,5 @@ import type { GameScriptMeta } from '@/games/types'
 
 export const sodorunBattleMeta: GameScriptMeta = {
   inputs: [],
-  outputs: [],
+  outputs: [{ name: 'sodorun_message', perUser: false, valueType: 'string', label: '戦闘ログ' }],
 }
