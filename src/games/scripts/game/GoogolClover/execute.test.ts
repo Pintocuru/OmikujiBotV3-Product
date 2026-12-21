@@ -48,7 +48,7 @@ describe('GoogolClover', () => {
     const omiken = { userId: 'u1', userName: 'テスト' } as never
     let sawFailure = false
     for (let i = 0; i < 300 && !sawFailure; i++) {
-      const vars = evaluateGameVariables(script.run('', 'char1', omiken, { locale: 'en' }).steps)
+      const vars = evaluateGameVariables(script.run('', omiken, { locale: 'en' }).steps)
       expect(vars.googolclover_symbol_u1).toMatch(/^#\d+$/)
       if (vars.googolclover_score_u1 === 0) sawFailure = true
     }
@@ -56,7 +56,7 @@ describe('GoogolClover', () => {
   })
 
   it('結果を variable ステップ(先頭)で返す', () => {
-    const first = new ExecuteScript().run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps[0]
+    const first = new ExecuteScript().run('', { userId: 'u7', userName: 'テスト' } as never).steps[0]
     expect(first.kind === 'variable' && first.message).toMatch(/^googolclover_score_u7 = /)
   })
 })
@@ -82,7 +82,7 @@ describe('GoogolClover の出力変数(シナリオの gameRanking へ渡す値)
     const omiken = { userId: 'u1', userName: 'テスト' } as never
     let sawFailure = false
     for (let i = 0; i < 300; i++) {
-      const result = script.run('', 'char1', omiken)
+      const result = script.run('', omiken)
       const vars = evaluateGameVariables(result.steps)
       expect(vars.googolclover_symbol_u1).toMatch(/^#\d+$/)
       expect(typeof vars.googolclover_scoreText_u1).toBe('string')
@@ -105,20 +105,18 @@ describe('GoogolClover の出力変数(シナリオの gameRanking へ渡す値)
 
 describe('googolclover の本文(message step は返さず、出力変数で渡す)', () => {
   it('message step を返さない', () => {
-    const steps = new ExecuteScript().run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps
+    const steps = new ExecuteScript().run('', { userId: 'u7', userName: 'テスト' } as never).steps
     expect(steps.some((s) => s.kind === 'message')).toBe(false)
   })
 
   it('本文が googolclover_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
     const name = `a'b\\c;d\ne😀<<user>>[[x]]`
-    const vars = evaluateGameVariables(
-      new ExecuteScript().run('', 'char1', { userId: 'u7', userName: name } as never).steps
-    )
+    const vars = evaluateGameVariables(new ExecuteScript().run('', { userId: 'u7', userName: name } as never).steps)
     expect(vars.googolclover_message_u7).toContain(name)
   })
 
   it('コメントなしは userId = test の変数名で、ボット名の本文になる', () => {
-    const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1', undefined, { locale: 'en' }).steps)
+    const vars = evaluateGameVariables(new ExecuteScript().run('', undefined, { locale: 'en' }).steps)
     expect(String(vars.googolclover_message_test)).toContain('OmikujiBOT')
   })
 })

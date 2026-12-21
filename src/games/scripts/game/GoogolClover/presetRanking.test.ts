@@ -36,8 +36,7 @@ const scripts = { GouseiSuika: gouseiSuika, GoogolClover: googolClover }
 const run = async (scenarioKey: string, withComment: boolean) => {
   const processor = new OmikujiResultProcessor(
     preset,
-    async (step, o) =>
-      scripts[step.scriptKey as keyof typeof scripts].run(step.queryString, step.characterKey, o, { locale: 'ja' }),
+    async (step, o) => scripts[step.scriptKey as keyof typeof scripts].run(step.queryString, o, { locale: 'ja' }),
     new PlaceholderVariable()
   )
   const steps = Object.values(preset.assets.scenarios[scenarioKey].steps)

@@ -17,7 +17,7 @@ export class ExecuteScript implements ScriptClass {
   /**
    * ゲームを実行する
    */
-  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = resolveLocale(ctx)
     const { symbol, spin } = this.parseParams(queryString)
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))

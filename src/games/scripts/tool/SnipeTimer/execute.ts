@@ -13,7 +13,7 @@ export class ExecuteScript implements ScriptClass {
    * コメントから目標時刻を取り出し、snipeTimer UI にカウント開始を伝える
    * 時刻の表記がないコメントは何もしない(どのコメントで呼ぶかは、トリガー側の条件で決める)
    */
-  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType): ScriptResult {
+  run(queryString: string, omiken?: OmikenCommentType): ScriptResult {
     if (!omiken?.comment) return EMPTY_RESULT
 
     const target = parseSnipeTime(omiken.comment, resolveLimits(parseQueryString(queryString)))

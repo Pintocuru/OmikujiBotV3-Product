@@ -41,30 +41,30 @@ describe('HugEmAll', () => {
   })
 
   it('コメントなしの run は、言語ごとの botName を使う', () => {
-    const result = executeScript.run('', 'char1', undefined, { locale: 'en' })
+    const result = executeScript.run('', undefined, { locale: 'en' })
     expect(evaluateGameVariables(result.steps).hugemall_message_test).toContain("OmikujiBOT's dungeon run!")
   })
 
   it('結果を variable ステップ(先頭)で返す', () => {
-    const first = executeScript.run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps[0]
+    const first = executeScript.run('', { userId: 'u7', userName: 'テスト' } as never).steps[0]
     expect(first.kind === 'variable' && first.message).toMatch(/^hugemall_payout_u7 = \d+/)
   })
 })
 
 describe('hugemall の本文(message step は返さず、出力変数で渡す)', () => {
   it('message step を返さない', () => {
-    const steps = executeScript.run('', 'char1', { userId: 'u7', userName: 'テスト' } as never).steps
+    const steps = executeScript.run('', { userId: 'u7', userName: 'テスト' } as never).steps
     expect(steps.some((s) => s.kind === 'message')).toBe(false)
   })
 
   it('本文が hugemall_message_<userId> に出る(特殊文字の名前も、そのまま値になる)', () => {
     const name = `a'b\\c;d\ne😀<<user>>[[x]]`
-    const vars = evaluateGameVariables(executeScript.run('', 'char1', { userId: 'u7', userName: name } as never).steps)
+    const vars = evaluateGameVariables(executeScript.run('', { userId: 'u7', userName: name } as never).steps)
     expect(vars.hugemall_message_u7).toContain(name)
   })
 
   it('コメントなしは userId = test の変数名で、ボット名の本文になる', () => {
-    const vars = evaluateGameVariables(executeScript.run('', 'char1', undefined, { locale: 'en' }).steps)
+    const vars = evaluateGameVariables(executeScript.run('', undefined, { locale: 'en' }).steps)
     expect(String(vars.hugemall_message_test)).toContain('OmikujiBOT')
   })
 })
