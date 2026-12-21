@@ -81,16 +81,6 @@ export function renameRank(settings: ContestRankSettings, from: string, to: stri
   return { ...settings, ranks: settings.ranks.map((rank) => (rank.name === from ? { ...rank, name: to } : rank)) }
 }
 
-/** 並び順を delta だけ動かす(-1 で左、+1 で右。端を越えるときは動かさない)。既存ユーザーのランクには影響しない */
-export function moveRank(settings: ContestRankSettings, name: string, delta: -1 | 1): ContestRankSettings {
-  const index = settings.ranks.findIndex((rank) => rank.name === name)
-  const target = index + delta
-  if (index < 0 || target < 0 || target >= settings.ranks.length) return settings
-  const ranks = [...settings.ranks]
-  ;[ranks[index], ranks[target]] = [ranks[target], ranks[index]]
-  return { ...settings, ranks }
-}
-
 export function setRankAnswerable(
   settings: ContestRankSettings,
   name: string,
@@ -133,6 +123,43 @@ export function countByRank(
     if (rank) counts.set(rank.name, (counts.get(rank.name) ?? 0) + 1)
   }
   return counts
+}
+
+type TaggedUser = Pick<UserListItemType, 'tags'>
+
+/** ランクごとのユーザー(登録済みランクだけ) */
+export function groupByRank<T extends TaggedUser>(
+  users: readonly T[],
+  settings: Pick<ContestRankSettings, 'rankKey' | 'ranks'>
+): Map<string, T[]> {
+  const groups = new Map<string, T[]>(settings.ranks.map((rank) => [rank.name, []]))
+  for (const user of users) {
+    const rank = rankOf(user, settings)
+    if (rank) groups.get(rank.name)?.push(user)
+  }
+  return groups
+}
+
+export type AnswerGroup<T> = { condition: AnswerCondition | 'invalid'; users: T[] }
+
+/**
+ * 回答の値ごとのユーザー。1〜4 と範囲外は、値を持つ全員
+ * 無回答は、回答可能ランクの人だけ(コメントしただけの人を並べないため)
+ */
+export function groupByAnswer<T extends TaggedUser>(
+  users: readonly T[],
+  settings: ContestRankSettings
+): AnswerGroup<T>[] {
+  const groups: AnswerGroup<T>[] = [...ANSWER_CONDITIONS, 'invalid' as const].map((condition) => ({
+    condition,
+    users: [],
+  }))
+  for (const user of users) {
+    const condition = parseAnswer(tagValueOf(user, settings.answerKey)) ?? 'invalid'
+    if (condition === 'none' && !rankOf(user, settings)?.answerable) continue
+    groups.find((group) => group.condition === condition)?.users.push(user)
+  }
+  return groups
 }
 
 /** 回答 Key に値(空以外)を持つユーザーの数 */

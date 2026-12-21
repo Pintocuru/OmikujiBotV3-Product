@@ -75,6 +75,7 @@ export const consoleViews = {
       tooManyPrizes: 'The total number of prizes exceeds the participant count',
     },
   },
+  contestRank: { label: 'Contest Rank' },
   wordAlchemy: { label: 'Word Alchemy' },
   rollPlay: { label: 'Roll Play' },
 } as const

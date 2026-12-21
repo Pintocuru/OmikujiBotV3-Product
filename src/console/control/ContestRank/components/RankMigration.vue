@@ -2,13 +2,13 @@
 <!-- ランク移行: 移動方向・段数・移行対象のランク・回答条件を選び、移行する / 直前の移行を戻す -->
 <template>
   <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
-    <h2 class="font-bold">{{ t('contestRank.migrate.title') }}</h2>
+    <h2 class="flex items-center gap-2 font-bold"><ArrowLeftRight class="h-4 w-4" />ランク移行</h2>
 
-    <p v-if="ranks.length === 0" class="text-sm opacity-60">{{ t('contestRank.migrate.noRanks') }}</p>
+    <p v-if="ranks.length === 0" class="text-sm opacity-60">移行できるランクがありません</p>
     <template v-else>
       <div class="flex flex-wrap items-end gap-4">
         <div class="flex flex-col gap-1">
-          <span class="text-sm opacity-70">{{ t('contestRank.migrate.direction') }}</span>
+          <span class="text-sm opacity-70">移動方向</span>
           <div class="join">
             <button
               type="button"
@@ -18,7 +18,7 @@
               @click="direction = 'left'"
             >
               <ChevronLeft class="h-4 w-4" />
-              {{ t('contestRank.migrate.left') }}
+              左
             </button>
             <button
               type="button"
@@ -27,13 +27,13 @@
               :aria-pressed="direction === 'right'"
               @click="direction = 'right'"
             >
-              {{ t('contestRank.migrate.right') }}
+              右
               <ChevronRight class="h-4 w-4" />
             </button>
           </div>
         </div>
         <label class="flex flex-col gap-1">
-          <span class="text-sm opacity-70">{{ t('contestRank.migrate.steps') }}</span>
+          <span class="text-sm opacity-70">移動段数</span>
           <input v-model.number="steps" type="number" min="1" :max="maxSteps" step="1" class="input input-sm w-24" />
         </label>
       </div>
@@ -41,12 +41,24 @@
       <!-- 移行対象(ランク単位) -->
       <fieldset class="flex flex-col gap-2">
         <legend class="mb-1 flex items-center gap-2 text-sm opacity-70">
-          {{ t('contestRank.migrate.sourceRanks') }}
-          <button type="button" class="btn btn-xs btn-ghost" @click="selectAllRanks">
-            {{ t('contestRank.migrate.selectAll') }}
+          移行対象のランク
+          <button
+            type="button"
+            class="btn btn-xs btn-ghost btn-square"
+            aria-label="すべて選ぶ"
+            title="すべて選ぶ"
+            @click="selectAllRanks"
+          >
+            <ListChecks class="h-4 w-4" />
           </button>
-          <button type="button" class="btn btn-xs btn-ghost" @click="selectedRanks = []">
-            {{ t('contestRank.migrate.clearAll') }}
+          <button
+            type="button"
+            class="btn btn-xs btn-ghost btn-square"
+            aria-label="選択を外す"
+            title="選択を外す"
+            @click="selectedRanks = []"
+          >
+            <ListX class="h-4 w-4" />
           </button>
         </legend>
         <div class="flex flex-wrap gap-2">
@@ -64,7 +76,7 @@
 
       <!-- 回答条件(使わなければ、回答では絞り込まない) -->
       <fieldset class="flex flex-col gap-2">
-        <legend class="mb-1 text-sm opacity-70">{{ t('contestRank.migrate.answerConditions') }}</legend>
+        <legend class="mb-1 text-sm opacity-70">回答条件</legend>
         <div class="flex flex-wrap gap-2">
           <label
             v-for="condition in ANSWER_CONDITIONS"
@@ -75,23 +87,19 @@
             {{ answerLabel(condition) }}
           </label>
         </div>
-        <p class="text-xs opacity-60">{{ t('contestRank.migrate.answerHint') }}</p>
+        <p class="text-xs opacity-60">
+          何も選ばなければ、回答では絞り込みません。選ぶと、回答できるランクで、選んだ回答をしている人だけを移行します
+        </p>
       </fieldset>
 
       <div class="flex flex-wrap items-center gap-3">
-        <p class="text-sm tabular-nums">
-          {{ t('contestRank.migrate.summary', { matched: plan.matched, moved: plan.moves.length }) }}
-        </p>
+        <p class="text-sm tabular-nums">対象 {{ plan.matched }} 人 / ランクが変わる人 {{ plan.moves.length }} 人</p>
         <div class="ml-auto flex items-center gap-2">
           <button class="btn btn-sm btn-ghost bg-base-100" :disabled="busy || undoCount === 0" @click="emit('undo')">
             <Undo2 class="h-4 w-4" />
-            {{
-              undoCount > 0 ? t('contestRank.migrate.undoCount', { count: undoCount }) : t('contestRank.migrate.undo')
-            }}
+            {{ undoCount > 0 ? `戻す(${undoCount}人)` : '戻す' }}
           </button>
-          <button class="btn btn-sm btn-primary" :disabled="busy || selected.size === 0" @click="run">
-            {{ t('contestRank.migrate.run') }}
-          </button>
+          <button class="btn btn-sm btn-primary" :disabled="busy || selected.size === 0" @click="run">移行する</button>
         </div>
       </div>
     </template>
@@ -100,8 +108,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { useI18n } from 'vue-i18n'
-  import { ChevronLeft, ChevronRight, Undo2 } from '@lucide/vue'
+  import { ArrowLeftRight, ChevronLeft, ChevronRight, ListChecks, ListX, Undo2 } from '@lucide/vue'
   import {
     ANSWER_CONDITIONS,
     normalizeSteps,
@@ -112,8 +119,6 @@
     type MigrationOptions,
   } from '../scripts/contestRank'
   import type { UserListItemType } from '@/types/api'
-
-  const { t } = useI18n()
 
   const props = defineProps<{
     settings: ContestRankSettings
@@ -153,8 +158,7 @@
     selectedRanks.value = ranks.value.map((rank) => rank.name)
   }
 
-  const answerLabel = (condition: AnswerCondition) =>
-    condition === 'none' ? t('contestRank.migrate.none') : t('contestRank.migrate.answer', { value: condition })
+  const answerLabel = (condition: AnswerCondition) => (condition === 'none' ? '無回答' : `回答${condition}`)
 
   const run = () => emit('migrate', options.value)
 </script>

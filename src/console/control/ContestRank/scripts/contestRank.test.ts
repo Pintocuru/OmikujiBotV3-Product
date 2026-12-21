@@ -8,7 +8,8 @@ import {
   countByRank,
   defaultContestRankSettings,
   migrationUpdates,
-  moveRank,
+  groupByAnswer,
+  groupByRank,
   parseAnswer,
   planMigration,
   removeRank,
@@ -69,20 +70,6 @@ describe('ランク定義の編集', () => {
     const added = addRank(settings(), '特別')
     expect(added.ranks.at(-1)).toEqual({ name: '特別', answerable: false })
     expect(addRank(added, '特別')).toBe(added)
-  })
-
-  it('削除・名称変更・回答可能の切り替え', () => {
-    expect(removeRank(settings(), '普通').ranks.map((rank) => rank.name)).toEqual(['参加', '一流'])
-    expect(renameRank(settings(), '普通', '標準').ranks[1]).toEqual({ name: '標準', answerable: true })
-    expect(renameRank(settings(), '普通', '一流').ranks[1].name).toBe('普通') // 重複する名前には変えない
-    expect(setRankAnswerable(settings(), '参加', true).ranks[0].answerable).toBe(true)
-  })
-
-  it('並び替えは配列順だけを変える。端は越えない', () => {
-    expect(moveRank(settings(), '一流', -1).ranks.map((rank) => rank.name)).toEqual(['参加', '一流', '普通'])
-    const first = settings()
-    expect(moveRank(first, '参加', -1)).toBe(first)
-    expect(moveRank(first, '一流', 1)).toBe(first)
   })
 })
 
@@ -228,5 +215,36 @@ describe('送る更新の組み立て', () => {
 describe('defaultContestRankSettings', () => {
   it('Key は contestRank と answer、ランクは空', () => {
     expect(defaultContestRankSettings()).toEqual({ rankKey: 'contestRank', answerKey: 'answer', ranks: [] })
+  })
+})
+
+describe('groupByRank / groupByAnswer', () => {
+  const settings = {
+    ...defaultContestRankSettings(),
+    ranks: [
+      { name: '参加', answerable: false },
+      { name: '一流', answerable: true },
+    ],
+  }
+  const users = [
+    user('a', { contestRank: '一流', answer: '2' }),
+    user('b', { contestRank: '一流' }),
+    user('c', { contestRank: '参加' }),
+    user('d', { answer: '9' }),
+  ]
+
+  it('ランクごとにまとめる', () => {
+    expect(
+      groupByRank(users, settings)
+        .get('一流')
+        ?.map((u) => u.userId)
+    ).toEqual(['a', 'b'])
+  })
+
+  it('回答の値ごとにまとめる(無回答は回答可能ランクだけ)', () => {
+    const ids = Object.fromEntries(
+      groupByAnswer(users, settings).map((g) => [g.condition, g.users.map((u) => u.userId)])
+    )
+    expect(ids).toEqual({ 1: [], 2: ['a'], 3: [], 4: [], none: ['b'], invalid: ['d'] })
   })
 })

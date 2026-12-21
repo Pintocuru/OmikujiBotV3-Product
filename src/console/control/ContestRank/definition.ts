@@ -6,7 +6,7 @@ export const contestRankView = defineConsoleView({
   loader: () => import('./ContestRank.vue'),
   meta: {
     label: 'コンテストランク',
-    labelKey: 'contestRank.label',
+    labelKey: 'consoleViews.contestRank.label',
     icon: 'Trophy',
     category: 'control',
     // 直前の移行を「戻す」ための記録が、タブの切り替えで消えないように、別ウィンドウで開く

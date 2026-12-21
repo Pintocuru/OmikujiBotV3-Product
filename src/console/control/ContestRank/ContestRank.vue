@@ -11,11 +11,13 @@
     <StatusNotice :status="status" :errorMessage="errorMessage" />
 
     <main v-if="status === 'loading' || status === 'online'" class="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">
-      <ErrorAlert v-if="actionError">{{ t('contestRank.errors.action', { message: actionError }) }}</ErrorAlert>
+      <!-- エラー時 -->
+      <ErrorAlert v-if="actionError">操作に失敗しました: {{ actionError }}</ErrorAlert>
 
+      <!-- ランクリスト -->
       <RankList
         :ranks="settings.ranks"
-        :counts="counts"
+        :members="members"
         :totalUsers="users.length"
         :rankedUsers="rankedUsers"
         :presets="CONTEST_RANK_PRESETS"
@@ -23,12 +25,14 @@
         @add="addRankByName"
         @rename="renameRankByName"
         @remove="removeRankByName"
-        @move="moveRankByName"
+        @reorder="reorderRanks"
+        @options="optionsDialog?.open()"
         @setAnswerable="setAnswerable"
         @applyPreset="applyPresetById"
         @resetRanks="confirmResetRanks"
       />
 
+      <!-- ランク移動 -->
       <RankMigration
         :settings="settings"
         :users="users"
@@ -39,21 +43,28 @@
         @undo="undoMigration"
       />
 
-      <RankKeysPanel
+      <!-- 回答 -->
+      <AnswerPanel
         :settings="settings"
+        :users="users"
         :answeredCount="answeredCount"
         :busy="busy"
+        @resetAnswers="confirmResetAnswers"
+      />
+
+      <!-- オプション -->
+      <RankOptionsDialog
+        ref="optionsDialog"
+        :settings="settings"
         @update:rankKey="settings = { ...settings, rankKey: $event }"
         @update:answerKey="settings = { ...settings, answerKey: $event }"
-        @resetAnswers="confirmResetAnswers"
       />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
-  import { useI18n } from 'vue-i18n'
+  import { computed, ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -63,10 +74,8 @@
     ANSWER_CONDITIONS,
     CONFIRM_MIN_USERS,
     countAnswered,
-    countByRank,
-    moveRank,
+    groupByRank,
     planMigration,
-    RANK_NAME_MAX_LENGTH,
     removeRank,
     renameRank,
     resetRankUpdates,
@@ -75,17 +84,20 @@
     validateRankName,
     type AnswerCondition,
     type MigrationOptions,
+    type RankDefinition,
   } from './scripts/contestRank'
   import { buildRankResetLogs } from './scripts/rankResetLog'
-  import { VALIDATION_MESSAGE_KEY } from './scripts/validationMessages'
+  import { rankNameErrorText } from './scripts/validationMessages'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
   import { applyPreset, CONTEST_RANK_PRESETS, findPreset } from './presets/contestRankPresets'
-  import RankKeysPanel from './components/RankKeysPanel.vue'
+  import AnswerPanel from './components/AnswerPanel.vue'
+  import RankOptionsDialog from './components/RankOptionsDialog.vue'
   import RankList from './components/RankList.vue'
   import RankMigration from './components/RankMigration.vue'
 
-  const { t } = useI18n()
+  const SEPARATOR = '、'
+  const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
 
   const { settings } = useContestRankSettings()
   const {
@@ -106,7 +118,8 @@
     resetRanks,
   } = useContestRank(settings)
 
-  const counts = computed(() => countByRank(users.value, settings.value))
+  const members = computed(() => groupByRank(users.value, settings.value))
+  const counts = computed(() => new Map([...members.value].map(([name, list]) => [name, list.length])))
   const rankedUsers = computed(() => [...counts.value.values()].reduce((sum, count) => sum + count, 0))
   const answeredCount = computed(() => countAnswered(users.value, settings.value.answerKey))
 
@@ -114,8 +127,8 @@
   const addRankByName = (name: string) => {
     settings.value = addRank(settings.value, name)
   }
-  const moveRankByName = (name: string, delta: -1 | 1) => {
-    settings.value = moveRank(settings.value, name, delta)
+  const reorderRanks = (ranks: RankDefinition[]) => {
+    settings.value = { ...settings.value, ranks }
   }
   const setAnswerable = (name: string, answerable: boolean) => {
     settings.value = setRankAnswerable(settings.value, name, answerable)
@@ -125,7 +138,6 @@
   const applyPresetById = async (id: string) => {
     const preset = findPreset(id)
     if (!preset || busy.value) return
-    const separator = t('contestRank.dialog.separator')
     const presetNames = new Set(preset.ranks.map((rank) => rank.name))
     // 置き換えると、プリセットにない名前のランクにいる人は、未登録のランク扱いになる
     const orphaned = settings.value.ranks.reduce(
@@ -134,16 +146,17 @@
     )
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: t('contestRank.dialog.preset.title', { name: preset.name }),
-      text: t('contestRank.dialog.preset.text'),
+      title: `「${preset.name}」のプリセットを入れますか?`,
+      text: '今のランク一覧を、プリセットのランク一覧に置き換えます。ランク Key・回答 Key と、ユーザーのタグは変わりません。',
       items: [
-        t('contestRank.dialog.preset.current', {
-          ranks: settings.value.ranks.map((rank) => rank.name).join(separator) || t('contestRank.dialog.preset.none'),
-        }),
-        t('contestRank.dialog.preset.next', { ranks: preset.ranks.map((rank) => rank.name).join(separator) }),
+        `今のランク: ${settings.value.ranks.map((rank) => rank.name).join(SEPARATOR) || 'なし'}`,
+        `プリセット: ${preset.ranks.map((rank) => rank.name).join(SEPARATOR)}`,
       ],
-      note: orphaned > 0 ? t('contestRank.dialog.preset.orphaned', { count: orphaned }) : undefined,
-      confirmLabel: t('contestRank.dialog.preset.button'),
+      note:
+        orphaned > 0
+          ? `今のランクにいる ${orphaned} 人は、プリセットにない名前のため、未登録のランク扱い(移行の対象外)になります`
+          : undefined,
+      confirmLabel: '入れる',
     })
     if (confirmed) settings.value = applyPreset(settings.value, preset)
   }
@@ -151,13 +164,13 @@
   const renameRankByName = async (name: string) => {
     if (busy.value) return
     const input = await dialog.prompt({
-      title: t('contestRank.dialog.rename.title', { name }),
+      title: `「${name}」の名前を変更`,
       defaultValue: name,
-      placeholder: t('contestRank.dialog.rename.placeholder'),
-      confirmLabel: t('contestRank.dialog.rename.button'),
+      placeholder: '新しいランク名',
+      confirmLabel: '変更',
       validate: (value) => {
         const error = validateRankName(value.trim(), settings.value.ranks, name)
-        return error ? t(VALIDATION_MESSAGE_KEY[error], { max: RANK_NAME_MAX_LENGTH }) : null
+        return error ? rankNameErrorText(error) : null
       },
     })
     const next = input?.trim()
@@ -167,18 +180,13 @@
     const affected = latest.filter((user) => tagValueOf(user, settings.value.rankKey) === name).length
     const confirmed = await dialog.confirm({
       tone: 'question',
-      title: t('contestRank.dialog.rename.confirmTitle'),
-      items: [t('contestRank.dialog.rename.from', { name }), t('contestRank.dialog.rename.to', { name: next })],
+      title: 'ランク名を変更しますか?',
+      items: [`変更前: ${name}`, `変更後: ${next}`],
       note:
         affected > 0
-          ? t('contestRank.dialog.rename.affected', {
-              key: settings.value.rankKey,
-              from: name,
-              to: next,
-              count: affected,
-            })
-          : t('contestRank.dialog.rename.noAffected'),
-      confirmLabel: t('contestRank.dialog.rename.button'),
+          ? `「${settings.value.rankKey}」の値が「${name}」の ${affected} 人も、「${next}」に変更されます`
+          : '該当するユーザーはいません',
+      confirmLabel: '変更',
     })
     if (!confirmed) return
 
@@ -189,17 +197,16 @@
 
   const removeRankByName = async (name: string) => {
     const confirmed = await dialog.confirmDelete({
-      title: t('contestRank.dialog.remove.title', { name }),
-      text: t('contestRank.dialog.remove.text'),
-      note: t('contestRank.dialog.remove.note', { name, count: counts.value.get(name) ?? 0 }),
-      confirmLabel: t('contestRank.dialog.remove.button'),
+      title: `「${name}」を削除しますか?`,
+      text: 'このランクの定義を削除します。',
+      note: `「${name}」の値を持つ ${counts.value.get(name) ?? 0} 人は、そのまま未登録のランク扱い(移行の対象外)になります。ランクの記録が必要なら、先に GameLog などの記録機能で残してください`,
+      confirmLabel: '削除',
     })
     if (confirmed) settings.value = removeRank(settings.value, name)
   }
 
   // --- ランク移行 ---
-  const answerLabel = (condition: AnswerCondition) =>
-    condition === 'none' ? t('contestRank.migrate.none') : t('contestRank.migrate.answer', { value: condition })
+  const answerLabel = (condition: AnswerCondition) => (condition === 'none' ? '無回答' : `回答${condition}`)
 
   const runMigration = async (options: MigrationOptions) => {
     if (busy.value) return
@@ -208,35 +215,29 @@
     if (plan.moves.length === 0) {
       await dialog.alert({
         tone: 'info',
-        title: t('contestRank.dialog.nothing.title'),
-        text: t('contestRank.dialog.nothing.text'),
+        title: '移行する人がいません',
+        text: '条件に当てはまる人がいないか、すでに端のランクにいます。',
       })
       return
     }
 
     // 複数人を移行するときは、必ず確認する
     if (plan.moves.length >= CONFIRM_MIN_USERS) {
-      const separator = t('contestRank.dialog.separator')
       const rankNames = settings.value.ranks
         .filter((rank) => options.sourceRanks.has(rank.name))
         .map((rank) => rank.name)
       const answers = ANSWER_CONDITIONS.filter((condition) => options.answerConditions.has(condition)).map(answerLabel)
       const confirmed = await dialog.confirm({
         tone: 'question',
-        title: t('contestRank.dialog.migrate.title', { count: plan.moves.length }),
-        text: t('contestRank.dialog.migrate.text'),
+        title: `${plan.moves.length}人のランクを移行します`,
+        text: '移行後は、移行先ランクの回答可能設定がすぐに適用されます。「戻す」で、直前の1回だけ取り消せます。',
         items: [
-          t('contestRank.dialog.migrate.ranks', { ranks: rankNames.join(separator) }),
-          t('contestRank.dialog.migrate.answers', {
-            answers: answers.length > 0 ? answers.join(separator) : t('contestRank.dialog.migrate.answersNone'),
-          }),
-          t('contestRank.dialog.migrate.move', {
-            direction: t(options.direction === 'left' ? 'contestRank.migrate.left' : 'contestRank.migrate.right'),
-            steps: options.steps,
-          }),
-          t('contestRank.dialog.migrate.count', { matched: plan.matched, moved: plan.moves.length }),
+          `対象ランク: ${rankNames.join(SEPARATOR)}`,
+          `回答条件: ${answers.length > 0 ? answers.join(SEPARATOR) : 'なし(回答では絞り込まない)'}`,
+          `移動: ${options.direction === 'left' ? '左' : '右'}へ ${options.steps} 段階`,
+          `対象人数: ${plan.matched} 人(ランクが変わる人 ${plan.moves.length} 人)`,
         ],
-        confirmLabel: t('contestRank.dialog.migrate.button'),
+        confirmLabel: '移行する',
       })
       if (!confirmed) return
     }
@@ -252,17 +253,17 @@
     const logged = buildRankResetLogs({ resetId: '', users: latest, settings: settings.value, createdAt: 0 }).length
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: t('contestRank.dialog.resetRanks.title'),
-      text: t('contestRank.dialog.resetRanks.text', { key: settings.value.rankKey }),
-      note: t('contestRank.dialog.resetRanks.note', { count: total, logged }),
-      confirmLabel: t('contestRank.dialog.resetRanks.button'),
+      title: 'ランクをリセットしますか?',
+      text: `全ユーザーの「${settings.value.rankKey}」の値を空にします(ランク未設定になります)。リセット前の状態(誰がどのランクだったか)は、GameLog に記録します。`,
+      note: `対象: ${total} 人(GameLog に記録: ${logged} 人)。「戻す」では取り消せません。移行の「戻す」も使えなくなります`,
+      confirmLabel: 'リセット',
       danger: true,
     })
     if (!confirmed) return
     await resetRanks({
-      label: t('contestRank.log.label'),
-      scoreLabel: t('contestRank.log.scoreLabel'),
-      itemLabel: t('contestRank.log.itemLabel'),
+      label: 'コンテストランク',
+      scoreLabel: 'ランクの順番',
+      itemLabel: 'リセット前のランク',
     })
   }
 
@@ -273,10 +274,10 @@
     if (count === 0) return
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: t('contestRank.dialog.resetAnswers.title'),
-      text: t('contestRank.dialog.resetAnswers.text', { key: settings.value.answerKey }),
-      note: t('contestRank.dialog.resetAnswers.note', { count }),
-      confirmLabel: t('contestRank.dialog.resetAnswers.button'),
+      title: '回答タグをリセットしますか?',
+      text: `全ユーザーの「${settings.value.answerKey}」の値を空にします(無回答になります)。ランクには影響しません。`,
+      note: `対象: ${count} 人。「戻す」では取り消せません`,
+      confirmLabel: 'リセット',
       danger: true,
     })
     if (confirmed) await resetAnswers()

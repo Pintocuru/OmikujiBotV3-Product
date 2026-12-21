@@ -1,13 +1,11 @@
-<!-- products/src/console/control/ContestRank/components/RankKeysPanel.vue -->
-<!-- タグの Key(ランク Key・回答 Key)の設定と、回答タグのリセット -->
+<!-- products/src/console/control/ContestRank/components/RankOptionsDialog.vue -->
+<!-- オプション: タグの Key(ランク Key・回答 Key)の設定 -->
 <template>
-  <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
-    <h2 class="font-bold">{{ t('contestRank.keys.title') }}</h2>
-    <p class="text-xs opacity-60">{{ t('contestRank.keys.hint') }}</p>
-
+  <ModalDialog ref="modal" title="オプション" size="lg">
+    <p class="my-2 text-xs opacity-60">ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</p>
     <div class="flex flex-wrap items-start gap-4">
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">{{ t('contestRank.keys.rankKey') }}</span>
+        <span class="text-sm opacity-70">ランク Key</span>
         <input
           v-model="rankDraft"
           type="text"
@@ -17,10 +15,10 @@
           @change="commitRankKey"
           @keydown.enter="onEnter($event, commitRankKey)"
         />
-        <span v-if="rankError" class="text-xs text-error">{{ errorText(rankError) }}</span>
+        <span v-if="rankError" class="text-xs text-error">{{ tagKeyErrorText(rankError) }}</span>
       </label>
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">{{ t('contestRank.keys.answerKey') }}</span>
+        <span class="text-sm opacity-70">回答 Key</span>
         <input
           v-model="answerDraft"
           type="text"
@@ -30,48 +28,28 @@
           @change="commitAnswerKey"
           @keydown.enter="onEnter($event, commitAnswerKey)"
         />
-        <span v-if="answerError" class="text-xs text-error">{{ errorText(answerError) }}</span>
+        <span v-if="answerError" class="text-xs text-error">{{ tagKeyErrorText(answerError) }}</span>
       </label>
     </div>
-
-    <div class="divider my-0" />
-
-    <h2 class="font-bold">{{ t('contestRank.answer.title') }}</h2>
-    <p class="text-xs opacity-60">{{ t('contestRank.answer.hint') }}</p>
-    <div class="flex flex-wrap items-center gap-3">
-      <p class="text-sm tabular-nums">{{ t('contestRank.answer.answeredCount', { count: answeredCount }) }}</p>
-      <button
-        class="btn btn-sm btn-ghost bg-base-100 ml-auto text-warning"
-        :disabled="busy || answeredCount === 0"
-        @click="emit('resetAnswers')"
-      >
-        <RotateCcw class="h-4 w-4" />
-        {{ t('contestRank.answer.reset') }}
-      </button>
-    </div>
-  </section>
+    <template #actions>
+      <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
+    </template>
+  </ModalDialog>
 </template>
 
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
-  import { useI18n } from 'vue-i18n'
-  import { RotateCcw } from '@lucide/vue'
+  import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
-  import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings, type KeyError } from '../scripts/contestRank'
-  import { VALIDATION_MESSAGE_KEY } from '../scripts/validationMessages'
-
-  const { t } = useI18n()
+  import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings } from '../scripts/contestRank'
+  import { tagKeyErrorText } from '../scripts/validationMessages'
 
   const props = defineProps<{
     settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey'>
-    /** 回答 Key に値を持つユーザーの数 */
-    answeredCount: number
-    busy: boolean
   }>()
   const emit = defineEmits<{
     'update:rankKey': [key: string]
     'update:answerKey': [key: string]
-    resetAnswers: []
   }>()
 
   // 入力中の値(正しい値になったときだけ、設定に反映する)
@@ -88,7 +66,6 @@
 
   const rankError = computed(() => validateTagKey(rankDraft.value.trim(), props.settings.answerKey))
   const answerError = computed(() => validateTagKey(answerDraft.value.trim(), props.settings.rankKey))
-  const errorText = (code: KeyError) => t(VALIDATION_MESSAGE_KEY[code], { max: TAG_KEY_MAX_LENGTH })
 
   const commitRankKey = () => {
     const key = rankDraft.value.trim()
@@ -100,4 +77,13 @@
     if (validateTagKey(key, props.settings.rankKey) === null) emit('update:answerKey', key)
     else answerDraft.value = props.settings.answerKey
   }
+
+  const modal = ref<InstanceType<typeof ModalDialog> | null>(null)
+  // 開くたびに、入力欄を今の設定に戻す
+  const open = () => {
+    rankDraft.value = props.settings.rankKey
+    answerDraft.value = props.settings.answerKey
+    modal.value?.open()
+  }
+  defineExpose({ open })
 </script>
