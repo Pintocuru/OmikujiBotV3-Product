@@ -8,7 +8,7 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8
 - kind: `promptCard`
 - 配置: Product `src/ui/bot/PromptCard/`
 - コンポーネントセット: standard（`standard`。季節に依存しない標準の見た目）、season（`christmasCard`。クリスマス調）、slot（`slotReel`。1リールのスロット演出）
-- メッセージ仕様: bubble は comment 型、slots は `line1`〜`line8`（`PromptCardSlotKeys`）。standard / christmasCard は `line1`〜`line3` を使い、slotReel は `line1` を結果、ほかの行をダミーの絵柄として使う
+- メッセージ仕様: bubble は使わない（slots のみ）。slots は `line1`〜`line8`（`PromptCardSlotKeys`）。投稿は投稿stepが担う。standard / christmasCard は `line1`〜`line3` を使い、slotReel は `line1` を結果、ほかの行をダミーの絵柄として使う
 - 使用中のレイアウト: `santaHands`（CharacterStage + CampFesta + PromptCard）
 - 使用中のパッケージ: `packages/2026-Q4/SantaHands/`（manifest は `promptCard: ['season']`。レイアウトは christmasCard を想定）
 
@@ -36,8 +36,7 @@ BOT が書き換える、中立な掲示板。投稿の slots（`line1`〜`line8
 
 - 表示するのは、表示中（`display.visible`）の投稿のうち最新の1件だけ。古い投稿は出さない。
 - 投稿ごとに独立して描画する。前の投稿の `line1` は引き継がない。2回目の投稿で `line2` を足したいときは、2回目の投稿にも `line1` を入れる。
-- slots（`line1`〜`line8`）のどれかに値があれば slots をそのまま使い、本文は使わない。すべて空なら、本文を1行目として出す。値は文字列に変換して使う。
-- 本文が空で slots だけの投稿も受け付ける（`allowEmptyMessage`）。
+- slots（`line1`〜`line8`）をそのまま使う。本文は使わない。値は文字列に変換して使う。
 - 本文・slots は HTML としてそのまま描画する（`v-html`）。
 - 行の組み立ては `promptCardLines.ts`（`buildPromptCardLines`）に集約し、本番とエディターのプレビューで共用する。
 

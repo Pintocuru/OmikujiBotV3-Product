@@ -26,7 +26,7 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import FlashBannerSelector from '../FlashBannerSelector.vue'
 
-  // UI プレビュー共通の props。flashBanner は slots.defaultMessage(コメントがないときの文言)を使う
+  // UI プレビュー共通の props。flashBanner は slots.message(表示文言)と slots.defaultMessage(コメントがないときの文言)を使う
   const props = defineProps<{
     message?: string
     characterKey?: string
@@ -40,16 +40,16 @@
   const fontFamilyStyle = computed(() => resolveFontFamilyStyle(data.value.ui.fontFamily ?? 'default'))
   const settings = computed(() => FlashBannerSchema.parse(data.value.ui.settings.flashBanner ?? {}))
 
-  // 本文があればコメント表示、なければ slots.defaultMessage の文言(プレースホルダーは解決しないまま見せる)
-  const slotMessage = computed(() => {
-    const value = props.slots?.defaultMessage
+  // slots.message があれば表示文言、なければ slots.defaultMessage の文言(プレースホルダーは解決しないまま見せる)
+  const slotText = (key: string) => {
+    const value = props.slots?.[key]
     return typeof value === 'string' ? value : ''
-  })
-  const isSlotOnly = computed(() => !props.message?.trim() && !!slotMessage.value.trim())
+  }
+  const isSlotOnly = computed(() => !slotText('message').trim() && !!slotText('defaultMessage').trim())
 
   const displayMessage = computed(() => {
-    if (props.message?.trim()) return props.message
-    if (slotMessage.value.trim()) return slotMessage.value
+    if (slotText('message').trim()) return slotText('message')
+    if (slotText('defaultMessage').trim()) return slotText('defaultMessage')
     return t('uiSettings.common.emptyMessage')
   })
 

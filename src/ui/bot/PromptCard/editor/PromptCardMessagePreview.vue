@@ -60,7 +60,7 @@
   ])
 
   // 投稿フォームの入力があればそちらを優先し、なければサンプル文言を表示する
-  const inputLines = computed(() => buildPromptCardLines(props.slots, props.message))
+  const inputLines = computed(() => buildPromptCardLines(props.slots))
   const lines = computed(() => (inputLines.value.some((v) => v) ? inputLines.value : sampleLines.value))
 
   // messageIdを変えてmotionアニメーションを再生する
