@@ -16,24 +16,22 @@
   import LiveClockSelector from './LiveClockSelector.vue'
   import { useAppStore } from '@/generator/stores/useAppStore'
   import { useBotDisplay } from '@/ui/common/useBotDisplay'
-  import { useFilteredBotMessages } from '@/ui/common/useFilteredBotMessages'
+  import { useFilteredSlotMessages } from '@/ui/common/useFilteredBotMessages'
 
   const appStore = useAppStore()
 
   const settings = computed(() => LiveClockSchema.parse(appStore.data.ui?.settings?.liveClock ?? {}))
 
-  const { messages } = useFilteredBotMessages('liveClock', {
-    userIconSize: 6,
-  })
+  const { messages } = useFilteredSlotMessages('liveClock')
   const { displayedComments, start, stop } = useBotDisplay(messages)
 
-  // 時計の下のメッセージ: 最新の slots.message を保持する(届くまでは空=非表示)
+  // 時計の下のメッセージ: 最新の slots.caption を保持する(届くまでは空=非表示)
   const slotMessage = ref('')
   watch(
     messages,
     (list) => {
       for (let i = list.length - 1; i >= 0; i--) {
-        const text = String(list[i].slots?.message ?? '').trim()
+        const text = String(list[i].slots?.caption ?? '').trim()
         if (text) {
           slotMessage.value = text
           return
@@ -48,12 +46,16 @@
 
   // フリップ制御（表示秒数は useBotDisplay が管理し、最新メッセージの display.visible に追従する）
   const latest = computed(() => displayedComments.value[0])
-  const isFlipped = computed(() => latest.value?.display.visible ?? false)
+  // フリップは slots.message があるときだけ(caption だけの更新では時計を返さない)
+  const isFlipped = computed(
+    () => (latest.value?.display.visible ?? false) && String(latest.value?.slots?.message ?? '') !== ''
+  )
 
   // Leave 中も文言を保持するため、最新メッセージの文言は ref に保持する
   const currentMsg = ref('')
   watch(latest, (msg) => {
-    if (msg?.bubble?.message) currentMsg.value = msg.bubble.message
+    const text = String(msg?.slots?.message ?? '')
+    if (text) currentMsg.value = text
   })
 
   // ライフサイクル

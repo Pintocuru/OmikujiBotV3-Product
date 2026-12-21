@@ -1,7 +1,7 @@
 // products/src/types/generator/scripts/BotMessageSlotMap.ts
 // Product の UI が受け取る slots のキー名(本体の BotMessageSlotMap.ts と同じ形。表示名は i18n の uiSettings.slots.<UI名>.<キー>)
 
-export const LiveClockSlotKeys = ['message'] as const
+export const LiveClockSlotKeys = ['caption', 'message'] as const
 export type LiveClockSlotKey = (typeof LiveClockSlotKeys)[number]
 
 export const SnipeTimerSlotKeys = ['targetAt'] as const

@@ -58,9 +58,13 @@ export const uiSettingsCore = {
         },
       },
       liveClock: {
-        message: {
+        caption: {
           title: '下部メッセージ',
           description: '時計の下に出し続けるメッセージ。次に届くまで保持(空欄なら更新しない)',
+        },
+        message: {
+          title: 'フリップ表示',
+          description: '時計がフリップして一時表示されるメッセージ',
         },
       },
       flashBanner: {
