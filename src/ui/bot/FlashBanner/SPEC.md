@@ -8,7 +8,7 @@ V2 の FlashBanner から移植した実験枠。
 - kind: `flashBanner`
 - 配置: Product `src/ui/bot/FlashBanner/`
 - コンポーネントセット: standard（`standard` / `glass` / `clear` / `arcade` / `scroll` / `ticker`）
-- メッセージ仕様: bubble は comment 型、slots は `defaultMessage`（`FlashBannerSlotKeys`）
+- メッセージ仕様: bubble は使わない（slots のみ）。slots は `message`（表示文言）と `defaultMessage`（コメントがないときの文言）（`FlashBannerSlotKeys`）。キャラクターは step のキャラクター選択を使う。投稿は投稿stepが担う
 - 専用レイアウト・配布パッケージでは未使用。開発用 manifest（`devManifest`）とエディターには登録済み
 
 ## 役割

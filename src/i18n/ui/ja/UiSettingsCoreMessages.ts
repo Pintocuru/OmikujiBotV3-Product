@@ -26,7 +26,7 @@ export const uiSettingsCore = {
       promptCard: {
         line1: {
           title: '1行目',
-          description: 'カンペ表示の1行目(例: ◯◯さんは)。空ならメッセージ本文を使う',
+          description: 'カンペ表示の1行目(例: ◯◯さんは)',
         },
         line2: {
           title: '2行目',
@@ -68,6 +68,10 @@ export const uiSettingsCore = {
         },
       },
       flashBanner: {
+        message: {
+          title: '表示文言',
+          description: 'バナーに表示する文言',
+        },
         defaultMessage: {
           title: 'コメントがないときの文言',
           description: 'コメントが来ていない間に流す文言。プレースホルダーが使えます(最後に届いたものを使います)',

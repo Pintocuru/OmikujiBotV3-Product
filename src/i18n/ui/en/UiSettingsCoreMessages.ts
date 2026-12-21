@@ -26,7 +26,7 @@ export const uiSettingsCore = {
       promptCard: {
         line1: {
           title: 'First line',
-          description: 'First line of the prompt card (falls back to the message body when empty)',
+          description: 'First line of the prompt card',
         },
         line2: {
           title: 'Second line',
@@ -68,6 +68,10 @@ export const uiSettingsCore = {
         },
       },
       flashBanner: {
+        message: {
+          title: 'Display text',
+          description: 'Text shown on the banner',
+        },
         defaultMessage: {
           title: 'Text when there are no comments',
           description:

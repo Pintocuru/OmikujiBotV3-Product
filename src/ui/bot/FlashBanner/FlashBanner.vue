@@ -18,7 +18,7 @@
   import FlashBannerSelector from './FlashBannerSelector.vue'
   import { useFlashBannerDefaultTemplate } from './composables/useFlashBannerDisplay'
   import { useDelayedBlink } from './composables/useDelayedBlink'
-  import { useFilteredBotMessages } from '@/ui/common/useFilteredBotMessages'
+  import { useFilteredSlotMessages } from '@/ui/common/useFilteredBotMessages'
   import { useBotDisplay } from '@/ui/common/useBotDisplay'
   import { usePlaceholderInterval } from '@/ui/common/usePlaceholderInterval'
   import { useAppStore } from '@/generator/stores/useAppStore'
@@ -33,8 +33,8 @@
   // 設定（未設定ならスキーマの既定値）
   const settings = computed(() => FlashBannerSchema.parse(appStore.data.ui?.settings?.flashBanner ?? {}))
 
-  // コメント(1 件ずつ表示。キャラの絞り込みなし)
-  const { messages } = useFilteredBotMessages('flashBanner', { userIconSize: 12 })
+  // 表示文言(slots.message。1 件ずつ表示。キャラの絞り込みなし)
+  const { messages } = useFilteredSlotMessages('flashBanner')
   const { displayedComments, start, stop } = useBotDisplay(messages)
 
   // 表示中のコメント(display.visible が true のもの。退場中のコメントは除く)
@@ -63,7 +63,10 @@
   })
 
   // 表示する内容(何もなければ message は空 = 何も表示しない)
-  const message = computed(() => visibleComment.value?.bubble.message ?? defaultText.value)
+  const message = computed(() => {
+    const text = visibleComment.value?.slots?.message
+    return typeof text === 'string' && text ? text : defaultText.value
+  })
 
   // キャラクター(コメントのキャラ。slots.defaultMessage の文言のときはなし)
   const characterLayers = computed(() => (visibleComment.value ? getCharacterLayers(visibleComment.value) : []))
@@ -73,7 +76,7 @@
 
   // 配色: キャラがいるときはそのキャラの色、いないときは設定の色
   const color = computed(() => {
-    const key = visibleComment.value?.bubble.characterKey
+    const key = visibleComment.value?.characterKey
     return key && isValidCharacter(key) ? getCharacterColor(key) : settings.value.color
   })
 
