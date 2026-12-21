@@ -57,8 +57,9 @@ export function parseContestRankSettings(raw: string | null): ContestRankSetting
       : defaults.answerKey
 
   // 2 つの Key が重なったときは、両方を既定値に戻す
-  if (rankKey === answerKey) return { ...defaults, ranks: ranksOf(parsed.ranks) }
-  return { rankKey, answerKey, ranks: ranksOf(parsed.ranks) }
+  const showUnanswerable = parsed.showUnanswerable === true
+  if (rankKey === answerKey) return { ...defaults, ranks: ranksOf(parsed.ranks), showUnanswerable }
+  return { rankKey, answerKey, ranks: ranksOf(parsed.ranks), showUnanswerable }
 }
 
 export const serializeContestRankSettings = (settings: ContestRankSettings): string => JSON.stringify(settings)

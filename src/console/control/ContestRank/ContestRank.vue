@@ -58,6 +58,7 @@
           :answeredCount="answeredCount"
           :busy="busy"
           @resetAnswers="confirmResetAnswers"
+          @options="answerOptionsDialog?.open()"
         />
         <RankMigration
           :settings="settings"
@@ -70,12 +71,17 @@
         />
       </template>
 
-      <!-- オプション -->
+      <!-- オプション(ランクの Key は「ランク」の編集から、回答の Key は「回答」から) -->
       <RankOptionsDialog
         ref="optionsDialog"
         :settings="settings"
         @update:rankKey="settings = { ...settings, rankKey: $event }"
+      />
+      <AnswerOptionsDialog
+        ref="answerOptionsDialog"
+        :settings="settings"
         @update:answerKey="settings = { ...settings, answerKey: $event }"
+        @update:showUnanswerable="settings = { ...settings, showUnanswerable: $event }"
       />
     </main>
   </div>
@@ -112,6 +118,7 @@
   import { useContestRankSettings } from './composables/useContestRankSettings'
   import { applyPreset, CONTEST_RANK_PRESETS, findPreset } from './presets/contestRankPresets'
   import AnswerPanel from './components/AnswerPanel.vue'
+  import AnswerOptionsDialog from './components/AnswerOptionsDialog.vue'
   import RankOptionsDialog from './components/RankOptionsDialog.vue'
   import RankList from './components/RankList.vue'
   import RankMigration from './components/RankMigration.vue'
@@ -126,6 +133,7 @@
   ]
   const tab = ref<TabId>('rank')
   const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
+  const answerOptionsDialog = ref<InstanceType<typeof AnswerOptionsDialog> | null>(null)
 
   const { settings } = useContestRankSettings()
   const {

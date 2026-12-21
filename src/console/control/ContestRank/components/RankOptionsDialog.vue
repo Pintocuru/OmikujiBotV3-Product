@@ -1,36 +1,21 @@
 <!-- products/src/console/control/ContestRank/components/RankOptionsDialog.vue -->
-<!-- オプション: タグの Key(ランク Key・回答 Key)の設定 -->
+<!-- ランクのオプション: ランクを入れるタグの Key (回答 Key は、回答のオプションで設定する) -->
 <template>
-  <ModalDialog ref="modal" title="オプション" size="lg">
+  <ModalDialog ref="modal" title="ランクのオプション" size="lg">
     <p class="my-2 text-xs opacity-60">ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</p>
-    <div class="flex flex-wrap items-start gap-4">
-      <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">ランク Key</span>
-        <input
-          v-model="rankDraft"
-          type="text"
-          :maxlength="TAG_KEY_MAX_LENGTH"
-          class="input input-sm w-52"
-          :class="{ 'input-error': rankError }"
-          @change="commitRankKey"
-          @keydown.enter="onEnter($event, commitRankKey)"
-        />
-        <span v-if="rankError" class="text-xs text-error">{{ tagKeyErrorText(rankError) }}</span>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">回答 Key</span>
-        <input
-          v-model="answerDraft"
-          type="text"
-          :maxlength="TAG_KEY_MAX_LENGTH"
-          class="input input-sm w-52"
-          :class="{ 'input-error': answerError }"
-          @change="commitAnswerKey"
-          @keydown.enter="onEnter($event, commitAnswerKey)"
-        />
-        <span v-if="answerError" class="text-xs text-error">{{ tagKeyErrorText(answerError) }}</span>
-      </label>
-    </div>
+    <label class="flex flex-col gap-1">
+      <span class="text-sm opacity-70">ランク Key</span>
+      <input
+        v-model="draft"
+        type="text"
+        :maxlength="TAG_KEY_MAX_LENGTH"
+        class="input input-sm w-52"
+        :class="{ 'input-error': error }"
+        @change="commit"
+        @keydown.enter="onEnter($event, commit)"
+      />
+      <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(error) }}</span>
+    </label>
     <template #actions>
       <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
     </template>
@@ -47,42 +32,27 @@
   const props = defineProps<{
     settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey'>
   }>()
-  const emit = defineEmits<{
-    'update:rankKey': [key: string]
-    'update:answerKey': [key: string]
-  }>()
+  const emit = defineEmits<{ 'update:rankKey': [key: string] }>()
 
   // 入力中の値(正しい値になったときだけ、設定に反映する)
-  const rankDraft = ref(props.settings.rankKey)
-  const answerDraft = ref(props.settings.answerKey)
+  const draft = ref(props.settings.rankKey)
   watch(
     () => props.settings.rankKey,
-    (key) => (rankDraft.value = key)
-  )
-  watch(
-    () => props.settings.answerKey,
-    (key) => (answerDraft.value = key)
+    (key) => (draft.value = key)
   )
 
-  const rankError = computed(() => validateTagKey(rankDraft.value.trim(), props.settings.answerKey))
-  const answerError = computed(() => validateTagKey(answerDraft.value.trim(), props.settings.rankKey))
+  const error = computed(() => validateTagKey(draft.value.trim(), props.settings.answerKey))
 
-  const commitRankKey = () => {
-    const key = rankDraft.value.trim()
+  const commit = () => {
+    const key = draft.value.trim()
     if (validateTagKey(key, props.settings.answerKey) === null) emit('update:rankKey', key)
-    else rankDraft.value = props.settings.rankKey
-  }
-  const commitAnswerKey = () => {
-    const key = answerDraft.value.trim()
-    if (validateTagKey(key, props.settings.rankKey) === null) emit('update:answerKey', key)
-    else answerDraft.value = props.settings.answerKey
+    else draft.value = props.settings.rankKey
   }
 
   const modal = ref<InstanceType<typeof ModalDialog> | null>(null)
   // 開くたびに、入力欄を今の設定に戻す
   const open = () => {
-    rankDraft.value = props.settings.rankKey
-    answerDraft.value = props.settings.answerKey
+    draft.value = props.settings.rankKey
     modal.value?.open()
   }
   defineExpose({ open })

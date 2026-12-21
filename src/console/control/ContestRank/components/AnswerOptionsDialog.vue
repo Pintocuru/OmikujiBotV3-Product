@@ -1,0 +1,76 @@
+<!-- products/src/console/control/ContestRank/components/AnswerOptionsDialog.vue -->
+<!-- 回答のオプション: 回答を入れるタグの Key、回答できない人の表示 -->
+<template>
+  <ModalDialog ref="modal" title="回答のオプション" size="lg">
+    <div class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1">
+        <span class="text-sm opacity-70">回答 Key</span>
+        <input
+          v-model="draft"
+          type="text"
+          :maxlength="TAG_KEY_MAX_LENGTH"
+          class="input input-sm w-52"
+          :class="{ 'input-error': error }"
+          @change="commit"
+          @keydown.enter="onEnter($event, commit)"
+        />
+        <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(error) }}</span>
+        <span class="text-xs opacity-60">ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-2">
+        <input
+          type="checkbox"
+          class="toggle toggle-sm toggle-primary mt-0.5"
+          :checked="settings.showUnanswerable"
+          @change="emit('update:showUnanswerable', ($event.target as HTMLInputElement).checked)"
+        />
+        <span class="flex flex-col">
+          <span class="text-sm">回答できないランクの人も表示する</span>
+          <span class="text-xs opacity-60">オフのときは、回答できるランクの人だけを表示します</span>
+        </span>
+      </label>
+    </div>
+    <template #actions>
+      <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
+    </template>
+  </ModalDialog>
+</template>
+
+<script setup lang="ts">
+  import { computed, ref, watch } from 'vue'
+  import ModalDialog from '@/console/common/components/ModalDialog.vue'
+  import { onEnter } from '@/console/common/scripts/imeEnter'
+  import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings } from '../scripts/contestRank'
+  import { tagKeyErrorText } from '../scripts/validationMessages'
+
+  const props = defineProps<{
+    settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey' | 'showUnanswerable'>
+  }>()
+  const emit = defineEmits<{
+    'update:answerKey': [key: string]
+    'update:showUnanswerable': [value: boolean]
+  }>()
+
+  // 入力中の値(正しい値になったときだけ、設定に反映する)
+  const draft = ref(props.settings.answerKey)
+  watch(
+    () => props.settings.answerKey,
+    (key) => (draft.value = key)
+  )
+
+  const error = computed(() => validateTagKey(draft.value.trim(), props.settings.rankKey))
+
+  const commit = () => {
+    const key = draft.value.trim()
+    if (validateTagKey(key, props.settings.rankKey) === null) emit('update:answerKey', key)
+    else draft.value = props.settings.answerKey
+  }
+
+  const modal = ref<InstanceType<typeof ModalDialog> | null>(null)
+  // 開くたびに、入力欄を今の設定に戻す
+  const open = () => {
+    draft.value = props.settings.answerKey
+    modal.value?.open()
+  }
+  defineExpose({ open })
+</script>

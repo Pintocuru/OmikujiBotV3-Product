@@ -33,12 +33,15 @@ export type ContestRankSettings = {
   answerKey: string
   /** 並び順が、左右移行の基準 */
   ranks: RankDefinition[]
+  /** 回答できるランクにいない人も、回答に表示するか(既定は表示しない) */
+  showUnanswerable: boolean
 }
 
 export const defaultContestRankSettings = (): ContestRankSettings => ({
   rankKey: DEFAULT_RANK_KEY,
   answerKey: DEFAULT_ANSWER_KEY,
   ranks: [],
+  showUnanswerable: false,
 })
 
 // ---- 入力の検証 ----

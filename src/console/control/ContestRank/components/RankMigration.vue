@@ -8,7 +8,7 @@
     <template v-else>
       <div class="flex flex-wrap items-end gap-4">
         <div class="flex flex-col gap-1">
-          <span class="text-sm opacity-70">移動方向</span>
+          <span class="text-sm opacity-70">① 移動方向</span>
           <div class="join">
             <button
               type="button"
@@ -33,32 +33,26 @@
           </div>
         </div>
         <label class="flex flex-col gap-1">
-          <span class="text-sm opacity-70">移動段数</span>
+          <span class="text-sm opacity-70">② 移動段数</span>
           <input v-model.number="steps" type="number" min="1" :max="maxSteps" step="1" class="input input-sm w-24" />
         </label>
+        <!-- 左右がどのランクの並びか分かるように、今の並びを見せる -->
+        <p class="min-w-0 flex-1 text-xs opacity-60">
+          ランクの並び(左 ← → 右): {{ ranks.map((rank) => rank.name).join(' → ') }}
+        </p>
       </div>
 
       <!-- 移行対象(ランク単位) -->
       <fieldset class="flex flex-col gap-2">
         <legend class="mb-1 flex items-center gap-2 text-sm opacity-70">
-          移行対象のランク
-          <button
-            type="button"
-            class="btn btn-xs btn-ghost btn-square"
-            aria-label="すべて選ぶ"
-            title="すべて選ぶ"
-            @click="selectAllRanks"
-          >
+          ③ 移行するランク
+          <button type="button" class="btn btn-xs btn-ghost bg-base-100" @click="selectAllRanks">
             <ListChecks class="h-4 w-4" />
+            すべて選ぶ
           </button>
-          <button
-            type="button"
-            class="btn btn-xs btn-ghost btn-square"
-            aria-label="選択を外す"
-            title="選択を外す"
-            @click="selectedRanks = []"
-          >
+          <button type="button" class="btn btn-xs btn-ghost bg-base-100" @click="selectedRanks = []">
             <ListX class="h-4 w-4" />
+            すべて外す
           </button>
         </legend>
         <div class="flex flex-wrap gap-2">
@@ -76,7 +70,7 @@
 
       <!-- 回答条件(使わなければ、回答では絞り込まない) -->
       <fieldset class="flex flex-col gap-2">
-        <legend class="mb-1 text-sm opacity-70">回答条件</legend>
+        <legend class="mb-1 text-sm opacity-70">④ 回答条件(使わなくてもよい)</legend>
         <div class="flex flex-wrap gap-2">
           <label
             v-for="condition in ANSWER_CONDITIONS"
@@ -95,13 +89,19 @@
           <TriangleAlert class="mt-0.5 h-3 w-3 shrink-0" />
           <span>
             回答不可のランクは、回答条件では移行されません: {{ blockedRanks.join('、') }}
-            (ランクのタブで「回答可能」をオンにできます)
+            (「ランク」タブで「回答可能」をオンにできます)
           </span>
         </p>
       </fieldset>
 
       <div class="flex flex-wrap items-center gap-3">
-        <p class="text-sm tabular-nums">対象 {{ plan.matched }} 人 / ランクが変わる人 {{ plan.moves.length }} 人</p>
+        <p class="text-sm">
+          <span v-if="selected.size === 0" class="opacity-60">移行するランクを選んでください</span>
+          <template v-else>
+            選んだ {{ selected.size }} ランクの人を、{{ direction === 'left' ? '左' : '右' }}へ {{ options.steps }} 段階
+            <span class="tabular-nums">(対象 {{ plan.matched }} 人 / ランクが変わる人 {{ plan.moves.length }} 人)</span>
+          </template>
+        </p>
         <div class="ml-auto flex items-center gap-2">
           <button class="btn btn-sm btn-ghost bg-base-100" :disabled="busy || undoCount === 0" @click="emit('undo')">
             <Undo2 class="h-4 w-4" />

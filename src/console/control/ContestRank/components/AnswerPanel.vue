@@ -8,7 +8,16 @@
         <Users class="h-4 w-4" />{{ answeredCount }}
       </span>
       <button
-        class="btn btn-sm btn-ghost bg-base-100 ml-auto text-warning"
+        type="button"
+        class="btn btn-sm btn-ghost bg-base-100 ml-auto"
+        :disabled="busy"
+        @click="emit('options')"
+      >
+        <Settings class="h-4 w-4" />
+        オプション
+      </button>
+      <button
+        class="btn btn-sm btn-ghost bg-base-100 text-warning"
         :disabled="busy || answeredCount === 0"
         @click="emit('resetAnswers')"
       >
@@ -17,7 +26,13 @@
       </button>
     </div>
     <p class="text-xs opacity-60">
-      薄い表示の人は、回答できるランクにいないため、移行の対象外です。無回答は、回答できるランクの人だけを表示します
+      <template v-if="settings.showUnanswerable">
+        薄い表示の人は、回答できるランクにいないため、回答条件で移行するときの対象外です
+      </template>
+      <template v-else>
+        回答できるランクにいる人だけを表示しています
+        <template v-if="hiddenCount > 0">(回答できない人 {{ hiddenCount }} 人は非表示。オプションで表示できます)</template>
+      </template>
     </p>
 
     <div class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
@@ -28,7 +43,7 @@
         </div>
         <MemberList :users="group.users.filter(canAnswer)" />
         <MemberList
-          v-if="group.users.some((user) => !canAnswer(user))"
+          v-if="settings.showUnanswerable && group.users.some((user) => !canAnswer(user))"
           class="opacity-40"
           :users="group.users.filter((user) => !canAnswer(user))"
         />
@@ -39,8 +54,8 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { MessageCircle, RotateCcw, Users } from '@lucide/vue'
-  import { groupByAnswer, rankOf, type AnswerGroup, type ContestRankSettings } from '../scripts/contestRank'
+  import { MessageCircle, RotateCcw, Settings, Users } from '@lucide/vue'
+  import { groupByAnswer, rankOf, tagValueOf, type AnswerGroup, type ContestRankSettings } from '../scripts/contestRank'
   import MemberList from './MemberList.vue'
   import type { UserListItemType } from '@/types/api'
 
@@ -51,13 +66,21 @@
     answeredCount: number
     busy: boolean
   }>()
-  const emit = defineEmits<{ resetAnswers: [] }>()
+  const emit = defineEmits<{ resetAnswers: []; options: [] }>()
 
+  const canAnswer = (user: UserListItemType) => rankOf(user, props.settings)?.answerable === true
+
+  // 回答できないランクの人は、オプションで表示にしたときだけ出す(出さないとき、グループの人数にも数えない)
+  const visibleUsers = computed(() =>
+    props.settings.showUnanswerable ? props.users : props.users.filter(canAnswer)
+  )
+  const hiddenCount = computed(() =>
+    props.users.filter((user) => !canAnswer(user) && !!tagValueOf(user, props.settings.answerKey)).length
+  )
   // 範囲外の値は、あるときだけ表示する
   const shownGroups = computed(() =>
-    groupByAnswer(props.users, props.settings).filter((g) => g.condition !== 'invalid' || g.users.length > 0)
+    groupByAnswer(visibleUsers.value, props.settings).filter((g) => g.condition !== 'invalid' || g.users.length > 0)
   )
-  const canAnswer = (user: UserListItemType) => rankOf(user, props.settings)?.answerable === true
   const groupLabel = (condition: AnswerGroup<UserListItemType>['condition']) =>
     condition === 'none' ? '無回答' : condition === 'invalid' ? '範囲外' : `回答${condition}`
 </script>

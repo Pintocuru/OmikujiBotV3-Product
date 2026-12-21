@@ -13,6 +13,7 @@ describe('parseContestRankSettings', () => {
     const settings = {
       rankKey: 'grade',
       answerKey: 'ans',
+      showUnanswerable: true,
       ranks: [
         { name: '参加', answerable: false },
         { name: '一流', answerable: true },
@@ -43,6 +44,7 @@ describe('parseContestRankSettings', () => {
     )
     expect(parsed.rankKey).toBe('contestRank')
     expect(parsed.answerKey).toBe('answer')
+    expect(parsed.showUnanswerable).toBe(false)
     expect(parsed.ranks).toEqual([
       { name: '参加', answerable: false },
       { name: '普通', answerable: true },

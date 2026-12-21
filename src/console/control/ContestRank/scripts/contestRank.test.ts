@@ -31,6 +31,7 @@ import {
 const settings = (): ContestRankSettings => ({
   rankKey: 'contestRank',
   answerKey: 'answer',
+  showUnanswerable: false,
   ranks: [
     { name: '参加', answerable: false },
     { name: '普通', answerable: true },
@@ -240,7 +241,7 @@ describe('送る更新の組み立て', () => {
 
 describe('defaultContestRankSettings', () => {
   it('Key は contestRank と answer、ランクは空', () => {
-    expect(defaultContestRankSettings()).toEqual({ rankKey: 'contestRank', answerKey: 'answer', ranks: [] })
+    expect(defaultContestRankSettings()).toEqual({ rankKey: 'contestRank', answerKey: 'answer', ranks: [], showUnanswerable: false })
   })
 })
 

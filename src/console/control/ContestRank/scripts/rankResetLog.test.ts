@@ -7,6 +7,7 @@ import { buildRankResetLogs } from './rankResetLog'
 const settings: ContestRankSettings = {
   rankKey: 'contestRank',
   answerKey: 'answer',
+  showUnanswerable: false,
   ranks: [
     { name: '参加', answerable: false },
     { name: '普通', answerable: true },
