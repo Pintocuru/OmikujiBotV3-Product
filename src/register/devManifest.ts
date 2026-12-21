@@ -40,6 +40,7 @@ import { snipeTimerGame } from '@product/games/scripts/tool/SnipeTimer/definitio
 import { bingoConsoleView } from '@product/console/control/BingoConsole/definition'
 import { amidakujiView } from '@product/console/control/Amidakuji/definition'
 import { deadAirView } from '@product/console/control/DeadAir/definition'
+import { contestRankView } from '@product/console/control/ContestRank/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
@@ -136,6 +137,7 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   bingoConsoleView,
   amidakujiView,
   deadAirView,
+  contestRankView,
   oshikuraChainView,
   wordAlchemyView,
   rollPlayView,

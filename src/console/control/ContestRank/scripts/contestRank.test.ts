@@ -1,0 +1,232 @@
+// products/src/console/control/ContestRank/scripts/contestRank.test.ts
+import { describe, expect, it } from 'vitest'
+import {
+  addRank,
+  buildUndo,
+  chunkUpdates,
+  countAnswered,
+  countByRank,
+  defaultContestRankSettings,
+  migrationUpdates,
+  moveRank,
+  parseAnswer,
+  planMigration,
+  removeRank,
+  renameRank,
+  renameUpdates,
+  resetAnswerUpdates,
+  setRankAnswerable,
+  undoUpdates,
+  validateRankName,
+  validateTagKey,
+  type AnswerCondition,
+  type ContestRankSettings,
+  type MigrationOptions,
+} from './contestRank'
+
+const settings = (): ContestRankSettings => ({
+  rankKey: 'contestRank',
+  answerKey: 'answer',
+  ranks: [
+    { name: '参加', answerable: false },
+    { name: '普通', answerable: true },
+    { name: '一流', answerable: true },
+  ],
+})
+
+const user = (userId: string, tags: Record<string, string> = {}) => ({ userId, userName: `name-${userId}`, tags })
+
+const options = (patch: Partial<MigrationOptions> = {}): MigrationOptions => ({
+  direction: 'right',
+  steps: 1,
+  sourceRanks: new Set(['参加', '普通', '一流']),
+  answerConditions: new Set<AnswerCondition>(),
+  ...patch,
+})
+
+describe('validateTagKey / validateRankName', () => {
+  it('Key は、空・長すぎ・予約語・もう一方と同じを弾く', () => {
+    expect(validateTagKey('contestRank', 'answer')).toBeNull()
+    expect(validateTagKey('  ', 'answer')).toBe('empty')
+    expect(validateTagKey('a'.repeat(51), 'answer')).toBe('tooLong')
+    expect(validateTagKey('__proto__', 'answer')).toBe('reserved')
+    expect(validateTagKey('answer', 'answer')).toBe('same')
+  })
+
+  it('ランク名は、空・長すぎ・重複を弾く(名称変更では自分自身との重複は許す)', () => {
+    const { ranks } = settings()
+    expect(validateRankName('特別', ranks)).toBeNull()
+    expect(validateRankName(' ', ranks)).toBe('empty')
+    expect(validateRankName('a'.repeat(201), ranks)).toBe('tooLong')
+    expect(validateRankName('普通', ranks)).toBe('duplicate')
+    expect(validateRankName('普通', ranks, '普通')).toBeNull()
+    expect(validateRankName('一流', ranks, '普通')).toBe('duplicate')
+  })
+})
+
+describe('ランク定義の編集', () => {
+  it('追加したランクは回答不可で、末尾に入る。重複する名前は追加されない', () => {
+    const added = addRank(settings(), '特別')
+    expect(added.ranks.at(-1)).toEqual({ name: '特別', answerable: false })
+    expect(addRank(added, '特別')).toBe(added)
+  })
+
+  it('削除・名称変更・回答可能の切り替え', () => {
+    expect(removeRank(settings(), '普通').ranks.map((rank) => rank.name)).toEqual(['参加', '一流'])
+    expect(renameRank(settings(), '普通', '標準').ranks[1]).toEqual({ name: '標準', answerable: true })
+    expect(renameRank(settings(), '普通', '一流').ranks[1].name).toBe('普通') // 重複する名前には変えない
+    expect(setRankAnswerable(settings(), '参加', true).ranks[0].answerable).toBe(true)
+  })
+
+  it('並び替えは配列順だけを変える。端は越えない', () => {
+    expect(moveRank(settings(), '一流', -1).ranks.map((rank) => rank.name)).toEqual(['参加', '一流', '普通'])
+    const first = settings()
+    expect(moveRank(first, '参加', -1)).toBe(first)
+    expect(moveRank(first, '一流', 1)).toBe(first)
+  })
+})
+
+describe('parseAnswer', () => {
+  it('未設定・空は無回答、1〜4 はその数、それ以外は不正', () => {
+    expect(parseAnswer(undefined)).toBe('none')
+    expect(parseAnswer('')).toBe('none')
+    expect(parseAnswer('3')).toBe(3)
+    for (const invalid of ['0', '5', '1.0', ' 1', 'a', '１']) expect(parseAnswer(invalid), invalid).toBeNull()
+  })
+})
+
+describe('countByRank / countAnswered', () => {
+  it('登録済みランクだけ数える', () => {
+    const users = [
+      user('a', { contestRank: '参加' }),
+      user('b', { contestRank: '参加' }),
+      user('c', { contestRank: '消えたランク' }),
+      user('d'),
+    ]
+    expect([...countByRank(users, settings())]).toEqual([
+      ['参加', 2],
+      ['普通', 0],
+      ['一流', 0],
+    ])
+  })
+
+  it('回答 Key に空以外の値があるユーザーだけ数える', () => {
+    expect(countAnswered([user('a', { answer: '1' }), user('b', { answer: '' }), user('c')], 'answer')).toBe(1)
+  })
+})
+
+describe('planMigration', () => {
+  it('ランク Key 未設定・未登録ランクのユーザーは対象外(観戦者は参加者にならない)', () => {
+    const users = [user('a', { contestRank: '参加' }), user('b'), user('c', { contestRank: '消えたランク' })]
+    const plan = planMigration(users, settings(), options())
+    expect(plan.matched).toBe(1)
+    expect(plan.moves).toEqual([{ userId: 'a', userName: 'name-a', from: '参加', to: '普通' }])
+  })
+
+  it('選んだランクのユーザーだけを動かす', () => {
+    const users = [user('a', { contestRank: '参加' }), user('b', { contestRank: '普通' })]
+    const plan = planMigration(users, settings(), options({ sourceRanks: new Set(['普通']) }))
+    expect(plan.moves.map((move) => move.userId)).toEqual(['b'])
+  })
+
+  it('N 段階動かす。範囲外は端に留まり、動かない人は moves に入らない', () => {
+    const users = [user('a', { contestRank: '参加' }), user('b', { contestRank: '一流' })]
+    const right = planMigration(users, settings(), options({ steps: 5 }))
+    expect(right.matched).toBe(2)
+    expect(right.moves).toEqual([{ userId: 'a', userName: 'name-a', from: '参加', to: '一流' }])
+
+    const left = planMigration(users, settings(), options({ direction: 'left', steps: 5 }))
+    expect(left.moves).toEqual([{ userId: 'b', userName: 'name-b', from: '一流', to: '参加' }])
+  })
+
+  it('段数は 1 以上の整数にそろえる', () => {
+    const users = [user('a', { contestRank: '参加' })]
+    expect(planMigration(users, settings(), options({ steps: 0 })).moves[0].to).toBe('普通')
+    expect(planMigration(users, settings(), options({ steps: 1.9 })).moves[0].to).toBe('普通')
+    expect(planMigration(users, settings(), options({ steps: Number.NaN })).moves[0].to).toBe('普通')
+  })
+
+  it('回答条件があれば、ランク条件と両方に当てはまる人だけを動かす', () => {
+    const users = [
+      user('a', { contestRank: '普通', answer: '1' }),
+      user('b', { contestRank: '普通', answer: '2' }),
+      user('c', { contestRank: '普通' }),
+    ]
+    const only1 = planMigration(users, settings(), options({ answerConditions: new Set<AnswerCondition>([1]) }))
+    expect(only1.moves.map((move) => move.userId)).toEqual(['a'])
+
+    const noAnswer = planMigration(users, settings(), options({ answerConditions: new Set<AnswerCondition>(['none']) }))
+    expect(noAnswer.moves.map((move) => move.userId)).toEqual(['c'])
+
+    const either = planMigration(users, settings(), options({ answerConditions: new Set<AnswerCondition>([1, 2]) }))
+    expect(either.moves.map((move) => move.userId)).toEqual(['a', 'b'])
+  })
+
+  it('回答条件を使うとき、回答不可ランク・不正な回答 Value は対象外。使わなければ対象になる', () => {
+    const users = [
+      user('a', { contestRank: '参加', answer: '1' }), // 回答不可ランク
+      user('b', { contestRank: '普通', answer: '9' }), // 不正な Value
+    ]
+    const withCondition = planMigration(
+      users,
+      settings(),
+      options({ answerConditions: new Set<AnswerCondition>([1, 'none']) })
+    )
+    expect(withCondition.matched).toBe(0)
+    expect(planMigration(users, settings(), options()).matched).toBe(2)
+  })
+})
+
+describe('送る更新の組み立て', () => {
+  const moves = [
+    { userId: 'a', userName: 'name-a', from: '参加', to: '普通' },
+    { userId: 'b', userName: 'name-b', from: '普通', to: '一流' },
+  ]
+
+  it('移行は、ランク Key の Value だけを置き換える(setTag)', () => {
+    expect(migrationUpdates('contestRank', moves)).toEqual([
+      { userId: 'a', setTag: { key: 'contestRank', value: '普通' } },
+      { userId: 'b', setTag: { key: 'contestRank', value: '一流' } },
+    ])
+  })
+
+  it('戻す更新は、移行前のランクへ戻す(移行したときの Key を使う)', () => {
+    const undo = buildUndo('contestRank', moves)
+    expect(undoUpdates(undo)).toEqual([
+      { userId: 'a', setTag: { key: 'contestRank', value: '参加' } },
+      { userId: 'b', setTag: { key: 'contestRank', value: '普通' } },
+    ])
+  })
+
+  it('ランク名の変更は、そのランクのユーザーだけを新しい名前にする', () => {
+    const users = [user('a', { contestRank: '普通' }), user('b', { contestRank: '一流' }), user('c')]
+    expect(renameUpdates(users, 'contestRank', '普通', '標準')).toEqual([
+      { userId: 'a', setTag: { key: 'contestRank', value: '標準' } },
+    ])
+  })
+
+  it('回答のリセットは、値のあるユーザー全員の回答 Key を空にする(ランクには触れない)', () => {
+    const users = [
+      user('a', { contestRank: '参加', answer: '1' }),
+      user('b', { answer: '' }),
+      user('c', { contestRank: '普通' }),
+      user('d', { answer: 'x' }),
+    ]
+    expect(resetAnswerUpdates(users, 'answer')).toEqual([
+      { userId: 'a', setTag: { key: 'answer', value: '' } },
+      { userId: 'd', setTag: { key: 'answer', value: '' } },
+    ])
+  })
+
+  it('200 件ごとに分ける', () => {
+    const updates = Array.from({ length: 450 }, (_, i) => i)
+    expect(chunkUpdates(updates).map((chunk) => chunk.length)).toEqual([200, 200, 50])
+    expect(chunkUpdates([])).toEqual([])
+  })
+})
+
+describe('defaultContestRankSettings', () => {
+  it('Key は contestRank と answer、ランクは空', () => {
+    expect(defaultContestRankSettings()).toEqual({ rankKey: 'contestRank', answerKey: 'answer', ranks: [] })
+  })
+})
