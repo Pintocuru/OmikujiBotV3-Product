@@ -11,6 +11,7 @@ export const liveClockUi = defineUi({
     editor: () => import('@product/ui/bot/LiveClock/editor/LiveClockEditor.vue'),
     preview: () => import('@product/ui/bot/LiveClock/editor/LiveClockMessagePreview.vue'),
   },
-  messageSpec: { bubble: 'comment', slots: LiveClockSlotKeys },
+  // 表示は slots のみ(commentBubble 以外の UI は bubble を使わない)。投稿は投稿stepが担う
+  messageSpec: { bubble: false, slots: LiveClockSlotKeys, postSlots: ['message'] },
   registerComponents: (select) => registerStandardClockComponents(select),
 })

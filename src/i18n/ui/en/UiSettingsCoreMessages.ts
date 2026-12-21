@@ -58,9 +58,13 @@ export const uiSettingsCore = {
         },
       },
       liveClock: {
-        message: {
+        caption: {
           title: 'Bottom message',
           description: 'Message kept below the clock until the next one arrives (blank = no update)',
+        },
+        message: {
+          title: 'Flip display',
+          description: 'Message shown temporarily when the clock flips',
         },
       },
       flashBanner: {
