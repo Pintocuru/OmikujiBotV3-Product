@@ -1,5 +1,5 @@
 <!-- products/src/console/control/ContestRank/ContestRank.vue -->
-<!-- ランクの管理・移行の操作画面。ユーザーのタグ(ランク・回答)を操作する。ランクの表示・投票の UI は別の責務 -->
+<!-- ランクの管理・操作画面 -->
 <template>
   <div class="flex flex-col">
     <ConsoleToolbar

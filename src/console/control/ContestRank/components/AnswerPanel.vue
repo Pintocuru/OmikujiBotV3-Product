@@ -32,7 +32,7 @@
       </template>
     </p>
 
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
+    <div class="grid grid-cols-3 gap-2">
       <div v-for="group in shownGroups" :key="group.condition" class="flex flex-col gap-2 rounded-box bg-base-100 p-3">
         <div class="flex items-center justify-between">
           <span class="font-bold">{{ groupLabel(group.condition) }}</span>
