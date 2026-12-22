@@ -4,9 +4,9 @@
   <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
     <h2 class="flex items-center gap-2 font-bold"><ArrowLeftRight class="h-4 w-4" />ランク移行</h2>
 
+    <RankMigrationOptions v-show="ranks.length > 0" :ranks="ranks" :counts="counts" @change="options = $event" />
     <p v-if="ranks.length === 0" class="text-sm opacity-60">移行できるランクがありません</p>
     <template v-else>
-      <RankMigrationOptions :ranks="ranks" :counts="counts" @change="options = $event" />
 
       <div class="flex flex-wrap items-center gap-3">
         <p class="text-sm">
