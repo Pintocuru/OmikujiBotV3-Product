@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/scripts/quizProblemSet.test.ts
 import { describe, expect, it } from 'vitest'
 import {
   parseProblemSetFile,

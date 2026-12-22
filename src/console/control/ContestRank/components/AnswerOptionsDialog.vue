@@ -15,7 +15,9 @@
           @keydown.enter="onEnter($event, commit)"
         />
         <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(error) }}</span>
-        <span class="text-xs opacity-60">ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</span>
+        <span class="text-xs opacity-60"
+          >ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</span
+        >
       </label>
       <label class="flex cursor-pointer items-start gap-2">
         <input

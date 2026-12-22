@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/composables/useRankDefinitionActions.ts
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { UserListItemType } from '@/types/api'

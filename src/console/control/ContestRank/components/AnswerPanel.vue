@@ -7,12 +7,7 @@
       <span class="flex items-center gap-1 text-sm tabular-nums opacity-70" title="回答あり">
         <Users class="h-4 w-4" />{{ answeredCount }}
       </span>
-      <button
-        type="button"
-        class="btn btn-sm btn-ghost bg-base-100 ml-auto"
-        :disabled="busy"
-        @click="emit('options')"
-      >
+      <button type="button" class="btn btn-sm btn-ghost bg-base-100 ml-auto" :disabled="busy" @click="emit('options')">
         <Settings class="h-4 w-4" />
         オプション
       </button>
@@ -31,7 +26,9 @@
       </template>
       <template v-else>
         回答できるランクにいる人だけを表示しています
-        <template v-if="hiddenCount > 0">(回答できない人 {{ hiddenCount }} 人は非表示。オプションで表示できます)</template>
+        <template v-if="hiddenCount > 0"
+          >(回答できない人 {{ hiddenCount }} 人は非表示。オプションで表示できます)</template
+        >
       </template>
     </p>
 
@@ -71,11 +68,9 @@
   const canAnswer = (user: UserListItemType) => rankOf(user, props.settings)?.answerable === true
 
   // 回答できないランクの人は、オプションで表示にしたときだけ出す(出さないとき、グループの人数にも数えない)
-  const visibleUsers = computed(() =>
-    props.settings.showUnanswerable ? props.users : props.users.filter(canAnswer)
-  )
-  const hiddenCount = computed(() =>
-    props.users.filter((user) => !canAnswer(user) && !!tagValueOf(user, props.settings.answerKey)).length
+  const visibleUsers = computed(() => (props.settings.showUnanswerable ? props.users : props.users.filter(canAnswer)))
+  const hiddenCount = computed(
+    () => props.users.filter((user) => !canAnswer(user) && !!tagValueOf(user, props.settings.answerKey)).length
   )
   // 範囲外の値は、あるときだけ表示する
   const shownGroups = computed(() =>

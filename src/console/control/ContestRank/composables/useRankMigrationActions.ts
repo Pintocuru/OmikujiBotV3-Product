@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/composables/useRankMigrationActions.ts
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import {

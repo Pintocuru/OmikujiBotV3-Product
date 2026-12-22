@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/composables/useRankResetActions.ts
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { ContestRankSettings } from '../scripts/contestRank'

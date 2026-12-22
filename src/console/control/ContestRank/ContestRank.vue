@@ -119,11 +119,7 @@
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
-  import {
-    countAnswered,
-    groupByRank,
-    resetRankUpdates,
-  } from './scripts/contestRank'
+  import { countAnswered, groupByRank, resetRankUpdates } from './scripts/contestRank'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
   import { CONTEST_RANK_PRESETS } from './presets/contestRankPresets'
@@ -208,14 +204,8 @@
   })
   const migrationActions = useRankMigrationActions({ settings, busy, reload, migrate, judge })
   const resetActions = useRankResetActions({ settings, busy, reload, resetAnswers, resetRanks })
-  const {
-    addRankByName,
-    reorderRanks,
-    setAnswerable,
-    applyPresetById,
-    renameRankByName,
-    removeRankByName,
-  } = definitionActions
+  const { addRankByName, reorderRanks, setAnswerable, applyPresetById, renameRankByName, removeRankByName } =
+    definitionActions
   const { runMigration, runJudge } = migrationActions
   const { confirmResetRanks, confirmResetAnswers } = resetActions
 </script>
