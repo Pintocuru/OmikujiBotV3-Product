@@ -1,0 +1,1895 @@
+{
+  "meta": {
+    "id": "HondaJanken-2026.11.12-3.0.0-alpha8",
+    "name": "じゃんけん HondaJanken  HondaJanken",
+    "description": "「じゃんけん」ミニゲームが楽しめるジェネレーター",
+    "version": "2026.11.12-3.0.0-alpha8",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "3.0.0-beta4",
+    "dataVersion": 3.000003,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": ["じゃんけん"],
+    "license": "利用規約に準拠",
+    "url": "https://pintocuru.booth.pm/items/7383088",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main2026-Q4/HondaJanken/HondaJanken.webp"
+  },
+  "events": {
+    "comments": [
+      {
+        "id": "HondaJanken",
+        "key": "HondaJanken",
+        "name": "じゃんけん",
+        "description": "ここは練習ではありません。全身全霊で俺と向き合ってください。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-12-01T04:36:40.029Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "mikujiKey": "HondaJanken",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^じゃんけん", "^ジャンケン", "^janken"],
+          "expression": ""
+        }
+      },
+      {
+        "id": "HondaJankenRock",
+        "key": "HondaJankenRock",
+        "name": "じゃんけん(グー)",
+        "description": "いい勝負でしたね!でも結果が伴わないと、全く意味がありません。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:15:54.262Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "mikujiKey": "HondaJankenRock",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^グー", "^ぐー", "✊️", "👊"],
+          "expression": ""
+        }
+      },
+      {
+        "id": "HondaJankenScissors",
+        "key": "HondaJankenScissors",
+        "name": "じゃんけん(チョキ)",
+        "description": "あなたの考えてる事ぐらい、俺にはお見通しです。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:15:57.632Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "mikujiKey": "HondaJankenScissors",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^チョキ", "^ちょき", "✌️"],
+          "expression": ""
+        }
+      },
+      {
+        "id": "HondaJankenPaper",
+        "key": "HondaJankenPaper",
+        "name": "じゃんけん(パー)",
+        "description": "それで勝てると思ってるんやったら、俺がずっと勝ちますよ!",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:16:00.767Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "mikujiKey": "HondaJankenPaper",
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^パー", "^ぱー", "✋️", "🖐️"],
+          "expression": ""
+        }
+      }
+    ],
+    "timers": [],
+    "services": [],
+    "reactions": [],
+    "pads": []
+  },
+  "assets": {
+    "mikuji": {
+      "HondaJanken": {
+        "id": "Q-qdc5urwGi5K7F2TkN9w",
+        "key": "HondaJanken",
+        "name": "じゃんけん",
+        "description": "ここは練習ではありません。全身全霊で俺と向き合ってください。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-11-05T00:11:47.756Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "omikuji": [
+          {
+            "id": "cdff0850-4464-4dbd-b4b3-3428753fee77",
+            "key": "8d2b99bc-9209-48a0-aefe-af206ffc999b",
+            "name": "グー",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b",
+            "cooldownSeconds": 0
+          },
+          {
+            "id": "242c21ad-4fe7-4d08-8d6c-5e1d9b36cfe0",
+            "key": "d7546009-ad4c-4808-830e-222ecf1d1b64",
+            "name": "チョキ",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64",
+            "cooldownSeconds": 0
+          },
+          {
+            "id": "409808af-54c7-429b-aa1b-fac7f9455b9b",
+            "key": "61a4d743-7b0a-48a3-a3b0-14e94c8ce911",
+            "name": "パー",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911",
+            "cooldownSeconds": 0
+          },
+          {
+            "id": "b688de07-d644-4127-bd3e-b2ed72fd89c3",
+            "key": "acd7e5a8-a7dc-46c0-8912-db577cbc2eae",
+            "name": "勝利",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 6, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_acd7e5a8-a7dc-46c0-8912-db577cbc2eae",
+            "cooldownSeconds": 0
+          }
+        ]
+      },
+      "HondaJankenRock": {
+        "id": "DDn6grOdcY4yeingOczuO",
+        "key": "HondaJankenRock",
+        "name": "じゃんけん(グー)",
+        "description": "いい勝負でしたね!でも結果が伴わないと、全く意味がありません。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:15:54.262Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "omikuji": [
+          {
+            "id": "7af2597e-1573-43c1-9e47-f55595102049",
+            "key": "12857c74-9b42-4191-b548-9028fc82e1e8",
+            "name": "グー",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b"
+          },
+          {
+            "id": "816cb592-b6ef-4699-8f8f-6b5a0bdd9035",
+            "key": "8acc4353-d3bd-4a5d-b96d-56142181eba6",
+            "name": "グー勝利",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJankenRock_8acc4353-d3bd-4a5d-b96d-56142181eba6"
+          }
+        ]
+      },
+      "HondaJankenScissors": {
+        "id": "jtf-CXuVFX3paI5zRpuW-",
+        "key": "HondaJankenScissors",
+        "name": "じゃんけん(チョキ)",
+        "description": "あなたの考えてる事ぐらい、俺にはお見通しです。",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:15:57.632Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "omikuji": [
+          {
+            "id": "064baa39-2dd4-48a2-a044-572103f01e4b",
+            "key": "958e6f84-07c2-4422-8fb0-dc81306a0799",
+            "name": "チョキ",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64"
+          },
+          {
+            "id": "9b6fa18c-274e-4560-97e3-e02cf34f7ef0",
+            "key": "f66eb02e-7dc7-4091-b477-d26332f68a6c",
+            "name": "チョキ勝利",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJankenScissors_f66eb02e-7dc7-4091-b477-d26332f68a6c"
+          }
+        ]
+      },
+      "HondaJankenPaper": {
+        "id": "xUi6y5dh7mmCznx2YCyck",
+        "key": "HondaJankenPaper",
+        "name": "じゃんけん(パー)",
+        "description": "それで勝てると思ってるんやったら、俺がずっと勝ちますよ!",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-01-13T05:16:00.767Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "omikuji": [
+          {
+            "id": "4a5cb593-ebc6-491d-a6fa-0d790e4230dd",
+            "key": "f03e4b08-f297-4e62-a81a-f3b4c7e8d691",
+            "name": "パー",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911"
+          },
+          {
+            "id": "279f8b69-9d05-4b66-91f1-451173af1f63",
+            "key": "45d2613d-1b64-47ef-a9b1-fa0b7f4fddab",
+            "name": "パー勝利",
+            "description": "",
+            "createdAt": "2025-08-11T15:34:29.297Z",
+            "updatedAt": "2025-08-11T15:34:29.297Z",
+            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "kind": "scenario",
+            "scenarioKey": "HondaJankenPaper_45d2613d-1b64-47ef-a9b1-fa0b7f4fddab"
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "HondaJankenReadyA": {
+        "id": "HondaJankenReadyA",
+        "key": "HondaJankenReadyA",
+        "name": "じゃんけん:出す前の動作(キャラA)",
+        "description": "じゃんけんぽん！",
+        "createdAt": "2025-10-08T00:59:17.768Z",
+        "updatedAt": "2026-01-13T05:14:34.747Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "c6e919a6-6c41-47f7-925e-9608037dbe0a": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "じゃんけんぽん!",
+            "id": "c6e919a6-6c41-47f7-925e-9608037dbe0a"
+          }
+        }
+      },
+      "HondaJankenReadyB": {
+        "id": "HondaJankenReadyB",
+        "key": "HondaJankenReadyB",
+        "name": "じゃんけん:出す前の動作(キャラB)",
+        "description": "もっと美味しくなったペプシジャパンコーラ、飲んでみたくないですか。",
+        "createdAt": "2025-10-08T01:19:38.144Z",
+        "updatedAt": "2026-03-19T11:55:27.142Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "05438e06-6a60-4a02-9c9b-be16756b00d8": {
+            "delaySeconds": 0,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "default",
+            "sound": "",
+            "soundPath": "",
+            "message": "じゃんけんぽん!",
+            "id": "05438e06-6a60-4a02-9c9b-be16756b00d8"
+          }
+        }
+      },
+      "HondaJankenRockA": {
+        "id": "HondaJankenRockA",
+        "key": "HondaJankenRockA",
+        "name": "じゃんけん:グーA",
+        "description": "何事も準備がすべて。それを怠っている事がバレてますよ。",
+        "createdAt": "2025-10-08T01:07:31.634Z",
+        "updatedAt": "2026-11-29T03:41:01.703Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "49c40f82-aec2-4568-92c2-040130b12f29": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "49c40f82-aec2-4568-92c2-040130b12f29"
+          },
+          "cae71812-51f7-455a-a15f-d6335889245d": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_3",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "cae71812-51f7-455a-a15f-d6335889245d"
+          },
+          "fa1648ed-0fcd-41dc-ac66-b21be775dd0d": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "fa1648ed-0fcd-41dc-ac66-b21be775dd0d"
+          },
+          "d844f5f3-2c18-44bb-8480-c7d40915762a": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA1>>",
+            "id": "d844f5f3-2c18-44bb-8480-c7d40915762a"
+          },
+          "cdQV-OWBNVnTFKeiLyoeQ": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='グー';",
+            "id": "cdQV-OWBNVnTFKeiLyoeQ"
+          }
+        }
+      },
+      "HondaJankenRockB": {
+        "id": "HondaJankenRockB",
+        "key": "HondaJankenRockB",
+        "name": "じゃんけん:グーB",
+        "description": "ちゃんと分析してます?じっくり結果に向き合ってください。",
+        "createdAt": "2025-10-08T01:20:19.514Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "4kFNhRAnlhLYwfHfYiGXj": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "4kFNhRAnlhLYwfHfYiGXj"
+          },
+          "s6msaTCOUhGD7Mw1h7W9J": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_3",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "s6msaTCOUhGD7Mw1h7W9J"
+          },
+          "ObD5OHl5oWTuvHJtZm9rY": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "ObD5OHl5oWTuvHJtZm9rY"
+          },
+          "8zta5LEhBJ8TNyl_nDbU8": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA2>>",
+            "id": "8zta5LEhBJ8TNyl_nDbU8"
+          },
+          "2CScdBzj5GR4MJPm6Xkm7": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='グー';",
+            "id": "2CScdBzj5GR4MJPm6Xkm7"
+          }
+        }
+      },
+      "HondaJankenScissorsA": {
+        "id": "HondaJankenScissorsA",
+        "key": "HondaJankenScissorsA",
+        "name": "じゃんけん:チョキA",
+        "description": "ウラのウラのウラまで読む訓練をしてくださいね。どこまで読もうとするかで結果が変わってきます。",
+        "createdAt": "2025-10-08T01:28:24.530Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 5,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "9ZB6J2PLtMIm-Fngd7p0b": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "9ZB6J2PLtMIm-Fngd7p0b"
+          },
+          "L8i71-HFAl2gJow4uwQzn": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_1",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "L8i71-HFAl2gJow4uwQzn"
+          },
+          "-eHB88PUQChIW8BV1KNLM": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "-eHB88PUQChIW8BV1KNLM"
+          },
+          "wFtYQ0zI-47nbBRxbm3R2": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB1>>",
+            "id": "wFtYQ0zI-47nbBRxbm3R2"
+          },
+          "sxM-rA-0jQYaUyt5-Wsfb": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='チョキ';",
+            "id": "sxM-rA-0jQYaUyt5-Wsfb"
+          }
+        }
+      },
+      "HondaJankenScissorsB": {
+        "id": "HondaJankenScissorsB",
+        "key": "HondaJankenScissorsB",
+        "name": "じゃんけん:チョキB",
+        "description": "ただの運やと思ってませんか?運も実力のうち!聞いたことありますよね?",
+        "createdAt": "2025-10-08T01:31:02.784Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 6,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "rMEjsYq4PV5OYsilsO1H_": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "rMEjsYq4PV5OYsilsO1H_"
+          },
+          "dKYAiiESr1GNRXsoAmbBs": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_1",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "dKYAiiESr1GNRXsoAmbBs"
+          },
+          "Sefj2nuYiFlHbsGuqpnsI": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "Sefj2nuYiFlHbsGuqpnsI"
+          },
+          "dAYyEbIecz2PWhMkHLjFn": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB2>>",
+            "id": "dAYyEbIecz2PWhMkHLjFn"
+          },
+          "UL61MGcJ9fftzWSdTp_rM": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='チョキ';",
+            "id": "UL61MGcJ9fftzWSdTp_rM"
+          }
+        }
+      },
+      "HondaJankenPaperA": {
+        "id": "HondaJankenPaperA",
+        "key": "HondaJankenPaperA",
+        "name": "じゃんけん:パーA",
+        "description": "どんな事でも絶対に勝つんや!というメンタリティーが大事ですよ。",
+        "createdAt": "2025-10-08T01:34:21.906Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 7,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "f8TlaP_czZ2G7sY5S5cFQ": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "f8TlaP_czZ2G7sY5S5cFQ"
+          },
+          "lXmMfZS6WHjJIgHgTMQmv": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_2",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "lXmMfZS6WHjJIgHgTMQmv"
+          },
+          "wePZa9L3NQEJ5NG9d25nU": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "wePZa9L3NQEJ5NG9d25nU"
+          },
+          "GHNzSbVNq4mW25YmDlTGi": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC1>>",
+            "id": "GHNzSbVNq4mW25YmDlTGi"
+          },
+          "36FBYwaYVKRWNeRiG1uUH": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='パー';",
+            "id": "36FBYwaYVKRWNeRiG1uUH"
+          }
+        }
+      },
+      "HondaJankenPaperB": {
+        "id": "HondaJankenPaperB",
+        "key": "HondaJankenPaperB",
+        "name": "じゃんけん:パーB",
+        "description": "1年間何やってたんですか？この結果はじゃんけんに対する意識の差です。",
+        "createdAt": "2025-10-08T01:35:19.910Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 8,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "dBjGhHrSzoSTE3Uos3mPE": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "dBjGhHrSzoSTE3Uos3mPE"
+          },
+          "56oiQ1lg2hKrG5fHUwr8o": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_2",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "56oiQ1lg2hKrG5fHUwr8o"
+          },
+          "1xRpR4XNE0Eu3nsNlaPs3": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_lose",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "1xRpR4XNE0Eu3nsNlaPs3"
+          },
+          "ZqA8ydLYnk6oyqzGj-0ir": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "happy",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC2>>",
+            "id": "ZqA8ydLYnk6oyqzGj-0ir"
+          },
+          "oSxqSMYAsb5ElAV8KICM4": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='負け';\nsymbol='パー';",
+            "id": "oSxqSMYAsb5ElAV8KICM4"
+          }
+        }
+      },
+      "HondaJankenVictoryRockA": {
+        "id": "HondaJankenVictoryRockA",
+        "key": "HondaJankenVictoryRockA",
+        "name": "じゃんけん:グー勝利A",
+        "description": "でも、今度は絶対、俺が勝つから!また明日やろう!",
+        "createdAt": "2025-10-08T01:42:27.410Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 9,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "jSl2HhVuWSnsaDh2-N6Ee": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "jSl2HhVuWSnsaDh2-N6Ee"
+          },
+          "IBzyA5Tbdf_cJE5XKqkUg": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_2",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "IBzyA5Tbdf_cJE5XKqkUg"
+          },
+          "6oTXMDB91-EDq5VNI7cw5": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "6oTXMDB91-EDq5VNI7cw5"
+          },
+          "MzikOW9BRXt2CQzc1TyxX": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "MzikOW9BRXt2CQzc1TyxX"
+          },
+          "RAdtWY1GjZqy_YNkkC7Ao": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='グー';",
+            "id": "RAdtWY1GjZqy_YNkkC7Ao"
+          }
+        }
+      },
+      "HondaJankenVictoryRockB": {
+        "id": "HondaJankenVictoryRockB",
+        "key": "HondaJankenVictoryRockB",
+        "name": "じゃんけん:グー勝利B",
+        "description": "でも、今度は絶対、俺が勝つから!また明日やろう!",
+        "createdAt": "2025-10-08T01:48:42.302Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 10,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "pxSXb9-QjFPBys4edsr-m": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "pxSXb9-QjFPBys4edsr-m"
+          },
+          "E51lCb1__57d5toS3QauE": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_2",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "E51lCb1__57d5toS3QauE"
+          },
+          "BKGKhs3ELGHdaIgl3CUM3": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "BKGKhs3ELGHdaIgl3CUM3"
+          },
+          "mIJbder2m304KJ_YPPx9N": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "mIJbder2m304KJ_YPPx9N"
+          },
+          "G_mWo-izpLEU-n2AFkY2J": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='グー';",
+            "id": "G_mWo-izpLEU-n2AFkY2J"
+          }
+        }
+      },
+      "HondaJankenVictoryScissorsA": {
+        "id": "HondaJankenVictoryScissorsA",
+        "key": "HondaJankenVictoryScissorsA",
+        "name": "じゃんけん:チョキ勝利A",
+        "description": "明日、俺が勝つからまたやろう!",
+        "createdAt": "2025-10-08T01:49:23.722Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 11,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "m0nQOHqbUrQsQ1gcHLQTg": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "m0nQOHqbUrQsQ1gcHLQTg"
+          },
+          "RyV5NplIQRsW6X3T80Xd4": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_3",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "RyV5NplIQRsW6X3T80Xd4"
+          },
+          "CyyWP_utl3ro0kjmEbKFg": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "CyyWP_utl3ro0kjmEbKFg"
+          },
+          "I6IcujYzZo9RhIBYNxQXR": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "I6IcujYzZo9RhIBYNxQXR"
+          },
+          "916eCEC_qOpbe3eVJ6WYM": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='チョキ';",
+            "id": "916eCEC_qOpbe3eVJ6WYM"
+          }
+        }
+      },
+      "HondaJankenVictoryScissorsB": {
+        "id": "HondaJankenVictoryScissorsB",
+        "key": "HondaJankenVictoryScissorsB",
+        "name": "じゃんけん:チョキ勝利B",
+        "description": "明日、俺が勝つからまたやろう!",
+        "createdAt": "2025-10-08T01:50:18.283Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 12,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "wqMZn5xp_rnIK-Gywrxe-": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "wqMZn5xp_rnIK-Gywrxe-"
+          },
+          "B3j-n0Z9Dq30-UqgF-zDQ": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_3",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "B3j-n0Z9Dq30-UqgF-zDQ"
+          },
+          "pYK4BbE9M0UaK93uU9jWJ": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "pYK4BbE9M0UaK93uU9jWJ"
+          },
+          "G3EcBNTmLXwvLDK0Bjxjn": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "G3EcBNTmLXwvLDK0Bjxjn"
+          },
+          "6dnuqaJyOMlZwm4SR4ORS": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='チョキ';",
+            "id": "6dnuqaJyOMlZwm4SR4ORS"
+          }
+        }
+      },
+      "HondaJankenVictoryPaperA": {
+        "id": "HondaJankenVictoryPaperA",
+        "key": "HondaJankenVictoryPaperA",
+        "name": "じゃんけん:パー勝利A",
+        "description": "やるやん。今日は負けを認めます。ただ、勝ち逃げは許しませんよ。",
+        "createdAt": "2025-10-08T01:51:25.819Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 13,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "qC1K-e1VD2QyVZ3v-Da8k": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "qC1K-e1VD2QyVZ3v-Da8k"
+          },
+          "ktDPHecxCYaCy-3XYhSu3": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_1",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "ktDPHecxCYaCy-3XYhSu3"
+          },
+          "qwEaVTnq4WBU6VuBPAFI1": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "qwEaVTnq4WBU6VuBPAFI1"
+          },
+          "Zl3jV-kv3o9yiccdKtq6H": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "Zl3jV-kv3o9yiccdKtq6H"
+          },
+          "wreUJ8R5iA5sBj7LTRIWt": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='パー';",
+            "id": "wreUJ8R5iA5sBj7LTRIWt"
+          }
+        }
+      },
+      "HondaJankenVictoryPaperB": {
+        "id": "HondaJankenVictoryPaperB",
+        "key": "HondaJankenVictoryPaperB",
+        "name": "じゃんけん:パー勝利B",
+        "description": "やるやん。今日は負けを認めます。ただ、勝ち逃げは許しませんよ。",
+        "createdAt": "2025-10-08T01:52:21.730Z",
+        "updatedAt": "2026-11-29T03:41:01.704Z",
+        "order": 14,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "x7bk78W93we1P__Q9RxHy": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "x7bk78W93we1P__Q9RxHy"
+          },
+          "YBpX1nT3hppardZX-RY7Y": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_3",
+            "sound": "carnival",
+            "soundPath": "",
+            "message": "",
+            "id": "YBpX1nT3hppardZX-RY7Y"
+          },
+          "YbHDgcb0RLR8IHTJP3xi5": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "YbHDgcb0RLR8IHTJP3xi5"
+          },
+          "96K2JBu_x3pHsScGSCJF4": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "96K2JBu_x3pHsScGSCJF4"
+          },
+          "JWNZ1UQbFAFy3eJnfALqC": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='パー';",
+            "id": "JWNZ1UQbFAFy3eJnfALqC"
+          }
+        }
+      },
+      "HondaJankenVictoryA": {
+        "id": "HondaJankenVictoryA",
+        "key": "HondaJankenVictoryA",
+        "name": "じゃんけん:ILoveYou勝利A",
+        "description": "やるやん。明日は俺にリベンジさせて。",
+        "createdAt": "2025-10-08T01:37:27.617Z",
+        "updatedAt": "2026-11-29T03:41:01.705Z",
+        "order": 15,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "8RhP-gdw6OKX_IcC_1He9": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyA"],
+            "id": "8RhP-gdw6OKX_IcC_1He9"
+          },
+          "oiOO6FUcYCxyngO2V_9-O": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_4",
+            "sound": "fanfare",
+            "soundPath": "",
+            "message": "",
+            "id": "oiOO6FUcYCxyngO2V_9-O"
+          },
+          "_Dop5m0SNkVGtqSEEk84k": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "_Dop5m0SNkVGtqSEEk84k"
+          },
+          "U1dUSij59engtUQleDsE2": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "U1dUSij59engtUQleDsE2"
+          },
+          "X5RPOQojSbUbyMKPi4wwr": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='I Love You';",
+            "id": "X5RPOQojSbUbyMKPi4wwr"
+          }
+        }
+      },
+      "HondaJankenVictoryB": {
+        "id": "HondaJankenVictoryB",
+        "key": "HondaJankenVictoryB",
+        "name": "じゃんけん:ILoveYou勝利B",
+        "description": "やるやん。明日は俺にリベンジさせて。",
+        "createdAt": "2025-10-08T01:41:25.959Z",
+        "updatedAt": "2026-11-29T03:41:01.705Z",
+        "order": 16,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "steps": {
+          "_wCzv-Vv5oqLJqsmwSJU5": {
+            "delaySeconds": 0,
+            "kind": "scenarioCall",
+            "callKeys": ["HondaJankenReadyB"],
+            "id": "_wCzv-Vv5oqLJqsmwSJU5"
+          },
+          "2zSwgryfBbX6ptG41A48s": {
+            "delaySeconds": 0.4,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "motion": "slideUp",
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "anchor": "bottomRight",
+              "seconds": "4",
+              "motionDuration": "0.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_4",
+            "sound": "fanfare",
+            "soundPath": "",
+            "message": "",
+            "id": "2zSwgryfBbX6ptG41A48s"
+          },
+          "SP2pqrZDMPDQvp5y8nDtS": {
+            "delaySeconds": 1.9,
+            "kind": "message",
+            "uiKey": "characterStage",
+            "slots": {
+              "xMin": "100",
+              "xMax": "100",
+              "yMax": "100",
+              "yMin": "100",
+              "seconds": "2",
+              "anchor": "bottomRight",
+              "motion": "none",
+              "scale": "1.5"
+            },
+            "characterKey": "honda",
+            "iconKey": "janken_win",
+            "sound": "",
+            "soundPath": "",
+            "message": "",
+            "id": "SP2pqrZDMPDQvp5y8nDtS"
+          },
+          "Eis44Dd1bKEqduBnCK-7N": {
+            "delaySeconds": 4,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken2",
+            "iconKey": "sad",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "id": "Eis44Dd1bKEqduBnCK-7N"
+          },
+          "FPm2zmlt6SDdyvHLB69XN": {
+            "delaySeconds": 0.1,
+            "kind": "variable",
+            "message": "text='勝ち';\nsymbol='I Love You';",
+            "id": "FPm2zmlt6SDdyvHLB69XN"
+          }
+        }
+      },
+      "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b": {
+        "id": "jf7zuiQbso_hV3rO5yLdxQ",
+        "key": "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b",
+        "name": "グー",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 17,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "7806c8bd-1bd0-4d67-9404-1b23682e02da": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 35, "content": "HondaJankenRockA" },
+              { "weight": 3, "content": "HondaJankenRockB" }
+            ],
+            "id": "7806c8bd-1bd0-4d67-9404-1b23682e02da"
+          }
+        }
+      },
+      "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64": {
+        "id": "xvDOtlhkgVA2LR25n20VhQ",
+        "key": "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64",
+        "name": "チョキ",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 18,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "297b8a2f-e854-4825-8eb9-70ea7dee6f93": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 35, "content": "HondaJankenScissorsA" },
+              { "weight": 3, "content": "HondaJankenScissorsB" }
+            ],
+            "id": "297b8a2f-e854-4825-8eb9-70ea7dee6f93"
+          }
+        }
+      },
+      "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911": {
+        "id": "0HjQaBc-vLYthyIquuHNeA",
+        "key": "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911",
+        "name": "パー",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 19,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "42504f29-fcec-49b9-b622-173c9ed9182a": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 35, "content": "HondaJankenPaperA" },
+              { "weight": 3, "content": "HondaJankenPaperB" }
+            ],
+            "id": "42504f29-fcec-49b9-b622-173c9ed9182a"
+          }
+        }
+      },
+      "HondaJanken_acd7e5a8-a7dc-46c0-8912-db577cbc2eae": {
+        "id": "2X-iTnaQpmMHncfFIpgULg",
+        "key": "HondaJanken_acd7e5a8-a7dc-46c0-8912-db577cbc2eae",
+        "name": "勝利",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 20,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "7ee29814-ca79-4bf3-8c87-0d38269d5f0b": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              "HondaJankenVictoryRockA",
+              "HondaJankenVictoryScissorsA",
+              "HondaJankenVictoryPaperA",
+              "HondaJankenVictoryA",
+              "HondaJankenVictoryRockB",
+              "HondaJankenVictoryScissorsB",
+              "HondaJankenVictoryPaperB",
+              "HondaJankenVictoryB"
+            ],
+            "id": "7ee29814-ca79-4bf3-8c87-0d38269d5f0b"
+          }
+        }
+      },
+      "HondaJankenRock_8acc4353-d3bd-4a5d-b96d-56142181eba6": {
+        "id": "tS2usdYbMFMRdH-1YqJPuA",
+        "key": "HondaJankenRock_8acc4353-d3bd-4a5d-b96d-56142181eba6",
+        "name": "グー勝利",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 21,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "e07b3b1d-8ed3-4113-ad55-33456115befc": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 3, "content": "HondaJankenVictoryRockA" },
+              { "weight": 3, "content": "HondaJankenVictoryRockB" },
+              "HondaJankenVictoryA",
+              "HondaJankenVictoryB"
+            ],
+            "id": "e07b3b1d-8ed3-4113-ad55-33456115befc"
+          }
+        }
+      },
+      "HondaJankenScissors_f66eb02e-7dc7-4091-b477-d26332f68a6c": {
+        "id": "n2KDWzelAfPU32SfNYeKHA",
+        "key": "HondaJankenScissors_f66eb02e-7dc7-4091-b477-d26332f68a6c",
+        "name": "チョキ勝利",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 22,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "79ec82a4-1670-4f7a-afaa-2a2912630197": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 3, "content": "HondaJankenVictoryScissorsA" },
+              { "weight": 3, "content": "HondaJankenVictoryScissorsB" },
+              "HondaJankenVictoryA",
+              "HondaJankenVictoryB"
+            ],
+            "id": "79ec82a4-1670-4f7a-afaa-2a2912630197"
+          }
+        }
+      },
+      "HondaJankenPaper_45d2613d-1b64-47ef-a9b1-fa0b7f4fddab": {
+        "id": "MvyNkJc9IbSgzWPeRUOuIQ",
+        "key": "HondaJankenPaper_45d2613d-1b64-47ef-a9b1-fa0b7f4fddab",
+        "name": "パー勝利",
+        "description": "",
+        "createdAt": "2025-08-11T15:34:29.297Z",
+        "updatedAt": "2026-10-30T10:14:58.898Z",
+        "order": 23,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "steps": {
+          "3051cf77-4017-4082-8e95-86c217418795": {
+            "delaySeconds": 1,
+            "kind": "scenarioCall",
+            "callKeys": [
+              { "weight": 3, "content": "HondaJankenVictoryPaperA" },
+              { "weight": 3, "content": "HondaJankenVictoryPaperB" },
+              "HondaJankenVictoryA",
+              "HondaJankenVictoryB"
+            ],
+            "id": "3051cf77-4017-4082-8e95-86c217418795"
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "HondaJankenName": {
+        "id": "HondaJankenName",
+        "key": "HondaJankenName",
+        "name": "じゃんけん:名前",
+        "description": "一日一回勝負。じゃあ、また明日",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:17:53.601Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": ["ケイスケ ホンダ"]
+      },
+      "HondaJankenOre": {
+        "id": "HondaJankenOre",
+        "key": "HondaJankenOre",
+        "name": "じゃんけん:名前(一人称)",
+        "description": "俺の勝ち！",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:18:31.978Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": ["俺"]
+      },
+      "HondaJankenA1": {
+        "id": "HondaJankenA1",
+        "key": "HondaJankenA1",
+        "name": "じゃんけん:グー1",
+        "description": "じゃんけんの向こう側に何があるか、考えてみてください。",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:20:56.599Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "負けは次につながるチャンスです!ネバーギブアップ!",
+          "じゃんけんの向こう側に何があるか、考えてみてください。",
+          "いい勝負でしたね!でも結果が伴わないと、全く意味がありません。",
+          "何事も準備がすべて。それを怠っている事がバレてますよ。"
+        ]
+      },
+      "HondaJankenA2": {
+        "id": "HondaJankenA2",
+        "key": "HondaJankenA2",
+        "name": "じゃんけん:グー2",
+        "description": "あきらめへん人だけに見える景色があるはずです。",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:21:07.045Z",
+        "order": 4,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "<<HondaJankenName>> の心なんて読めるわけがない、そう思ってないですか。あきらめへん人だけに見える景色があるはずです。",
+          "ちゃんと分析してます?じっくり結果に向き合ってください。",
+          "ここは練習ではありません。全身全霊で<<HondaJankenOre>>と向き合ってください。"
+        ]
+      },
+      "HondaJankenB1": {
+        "id": "HondaJankenB1",
+        "key": "HondaJankenB1",
+        "name": "じゃんけん:チョキ1",
+        "description": "たかがじゃんけん、そう思ってないですか？",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:22:28.164Z",
+        "order": 5,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "たかがじゃんけん、そう思ってないですか？それやったら明日も、<<HondaJankenOre>>が勝ちますよ。",
+          "ウラのウラのウラまで読む訓練をしてくださいね。どこまで読もうとするかで結果が変わってきます。",
+          "運を味方につけるのは、地道な努力ですよ。",
+          "あなたの考えてる事ぐらい、<<HondaJankenOre>>にはお見通しです。"
+        ]
+      },
+      "HondaJankenB2": {
+        "id": "HondaJankenB2",
+        "key": "HondaJankenB2",
+        "name": "じゃんけん:チョキ2",
+        "description": "その程度の、気持ちで勝てるとでも思ったんですか?",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:22:54.514Z",
+        "order": 6,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "自信を持って勝負にしっかりと向き合える、そう思えるまで、準備してください。",
+          "ただの運やと思ってませんか?運も実力のうち!聞いたことありますよね?",
+          "その程度の、気持ちで勝てるとでも思ったんですか?ちゃんと練習してきてください。"
+        ]
+      },
+      "HondaJankenC1": {
+        "id": "HondaJankenC1",
+        "key": "HondaJankenC1",
+        "name": "じゃんけん:パー1",
+        "description": "運が大事な時こそ集中力が物を言いますよ!",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:23:58.781Z",
+        "order": 7,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "なんで負けたか、明日まで考えといてください。そしたら何かが見えてくるはずです。",
+          "どんな事でも絶対に勝つんや!というメンタリティーが大事ですよ。",
+          "動揺してませんか?運が大事な時こそ集中力が物を言いますよ!",
+          "それで勝てると思ってるんやったら、<<HondaJankenOre>>がずっと勝ちますよ!"
+        ]
+      },
+      "HondaJankenC2": {
+        "id": "HondaJankenC2",
+        "key": "HondaJankenC2",
+        "name": "じゃんけん:パー2",
+        "description": "複雑に考えてないですか?答えはシンプルです。",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:24:30.500Z",
+        "order": 8,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "複雑に考えてないですか?答えはシンプルです。<<HondaJankenName>>の心を読む、それだけです。",
+          "正確にはじゃんけんを味方につけた<<HondaJankenOre>>の勝ち!",
+          "1年間何やってたんですか？この結果はじゃんけんに対する意識の差です。"
+        ]
+      },
+      "HondaJankenV": {
+        "id": "HondaJankenV",
+        "key": "HondaJankenV",
+        "name": "じゃんけん:勝利",
+        "description": "勝てば、ペプシ ジャパンコーラ 1本もらえる!",
+        "createdAt": "2025-08-11T15:34:29.298Z",
+        "updatedAt": "2026-01-13T05:20:19.104Z",
+        "order": 9,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": ["じゃんけん"],
+        "values": [
+          "やるやん。明日は<<HondaJankenOre>>にリベンジさせて。",
+          "でも、今度は絶対、<<HondaJankenOre>>が勝つから!また明日やろう!",
+          "明日、<<HondaJankenOre>>が勝つからまたやろう!",
+          "やるやん。今日は負けを認めます。ただ、勝ち逃げは許しませんよ。"
+        ]
+      }
+    },
+    "characters": {
+      "omiken": {
+        "id": "ECSNONHJP7ObEjAazNWCa",
+        "key": "omiken",
+        "name": "サンプル",
+        "description": "",
+        "createdAt": "2026-10-19T13:44:35.985Z",
+        "updatedAt": "2026-11-29T03:43:05.561Z",
+        "order": 1,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "displayName": "三角形",
+        "color": { "name": "#01579B", "text": "#36505E", "background": "#E1F5FE", "accent": "#F8BBD0" },
+        "image": {
+          "default": { "label": "通常", "src": ["honda/default.webp"] },
+          "happy": { "label": "嬉しい", "src": ["honda/happy.webp", "honda/default.webp"] },
+          "sad": { "label": "悲しみ", "src": ["honda/sad.webp", "honda/default.webp"] },
+          "angry": { "label": "怒り", "src": [] },
+          "thinking": { "label": "考え中", "src": [] },
+          "surprised": { "label": "驚き", "src": [] }
+        },
+        "displayOption": {
+          "mode": "comment",
+          "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFFElEQVR4AYSWa1BUZRjHf+fsHXZZkAVCrrpeEkHDAC+pOJK3TExNpzGRSW0c74qWjqmNg+WMo5RTjuZgTaPEWFoqpAYiY5LXADVCNISVu8Aut13usB3oSzO4yzPnOR/e//P8f+c973nPOeJzW699sCx6YbaXlNyy1zT/ZS98lj9o/f/9RAaJNmsD7WkLCFJcxyBUoak7i2/tPopS3h2k8z/ZKeBichKWjPWMWbSMc9dfcOXH86R99wOZ315l0rwZ5JxaCnY7zsIhoNFSj1/R99RUPqehwYupb4zDVd6K79jXyM7tQaZyZ5i+CVPxE5yFQ0BHTQE6/XBu3a+n9O8rJKw9wP2b9cx/ay8Ju7eyc8UJLl+u4qNZoc78cQhQd5hBUYalRqC2yMCGGfHsOJyEavh43PRufLF+ESOD1QQag6k15TqEiI4US6uCHUcKWLZ0CncLq4mKjaKzs5W25gZKy6ppszQxctgEch6UoNIGOLJxPIPKWhvt7jI0TXoCO1T0SoupFETs1hI8GrpRhIdxLrmWSK0reoM3jsLhDIb6j2RmhJFGWSelXgZWJiZzJekb9u46zJLDZ5gb9yVB4w18sGmtI+/+cYeANjlMDJqO/yshjOn0In6kUbpNCzHWVpM4LoyUPVsYF9CL94TwfiNHJ4eAseERaL2HkFeQSXxSHDEr56GTC0SFGJl1LAH30Voq75oImPm+I+/+cYeAPjUqIZGs263UZVyi9M4flFUVgsaTrqICfjmWinz+6r4yp+kU0NeZsOY9zqfdJih6Kkmnc7GMjqbLxQUPbz9s8p6+EqcpOlUl8VDmb0yYvZD8Ry/QdppRWgu5ePUeFeZO0q9lSBXOD8cA6bFM3LGT9AtZ7Pt4F5qn/xATuwC7xo3ZAb7culNAmqRtW7XOKWEAwC4Z93XYWqzk3zTRI5MTbQzhbnEJ/j4GtDIZMev2EuallzZRLxVFTdiam/paXpoDAIIg9Bfm3X6Ii0aP0A1jVAo+P3uJyNjlRK/ZgF41BJ2nDo3KlclRc/g5NbW/52WnAYBPtmxmXkQ0Z0+eodsuEjg0kOBJI1gTHsmUoCA2RU7mQkYKPepAuro7yZTWwWJqYPnsWDbHxw1g9AOsLc1cS7/K634hXDyTjcHTAwENGqUGs6WFYlsDmw9u4bNVi9kW/zY6oYvGRisKuRdKtYzHhcUUPy6lssjO7LC5nDp6gpvXs/ph4uljJ5kfvoS96w7h5mokMiKG/LxndNmrMJXn4e05gjKVisz7j9CNNSKMCiZh9Yc8qv8dP58RmBtK6KGJrk4QRRVDfV6lpUzBgU1fk335BmJTox29mzcGgw+CTMBsNuPp4U/uvccEBLvSK9i48dCGR2AIvT7+ZN0zMW3zfkytvmjdoLa+mJwbebhpg5DLlFRUlJOe/isd7T30WkXEVRvjqKurQRSV2NrakUmvg9Y2G4KoQCa6otf6UVffisuIUNxHTWdy3EaKqgWePC3HVFZMVNRUxo+biEIpUF5RJkHkiKIcb29fgkMDEV30LixYHMusN+eglXaoTBJtbdVMmxGK0j4Ka0s7LZY29K46lHI1gT46QsP8Uau1eHmG4K4bw9btK7BKPwdDPHyQy9XsP5qAQvTDGBJE/yLvPrqF+auiOXj8U/Yc2c7y5Rspf27hzwcZdHV1SN91BXHL4pFJV1lhsZKWegHsAiqlmkXvRJB8/CemTI8hQNqAKdlfMXnWJFJy9tEX/wIAAP//gMutIAAAAAZJREFUAwB+Axv0LCL/BwAAAABJRU5ErkJggg==",
+          "frameId": ""
+        }
+      },
+      "omiken2": {
+        "id": "79qb1jM6r7cdMmwqvCO5T",
+        "key": "omiken2",
+        "name": "サンプル2",
+        "description": "",
+        "createdAt": "2026-10-19T13:48:36.283Z",
+        "updatedAt": "2026-11-29T03:43:17.929Z",
+        "order": 2,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "displayName": "四角形",
+        "color": { "name": "#FFA574", "text": "#FFF0E6", "background": "#3A0A0A", "accent": "#C1121F" },
+        "image": {
+          "default": { "label": "通常", "src": ["honda/default.webp"] },
+          "happy": { "label": "嬉しい", "src": ["honda/happy.webp", "honda/default.webp"] },
+          "sad": { "label": "悲しみ", "src": ["honda/sad.webp", "honda/default.webp"] },
+          "angry": { "label": "怒り", "src": [] },
+          "thinking": { "label": "考え中", "src": [] },
+          "surprised": { "label": "驚き", "src": [] }
+        },
+        "displayOption": {
+          "mode": "comment",
+          "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFDElEQVR4AZSVeUxUVxSHv/dmY4YZZoBhWIQBZVFAXAEVN1TUVluXLsY2KrG1Ma0VlZrWGm1i7F6LrdG0TWxM2lrTqqlVqy1ucakKVlyCiIqAgCDbDAjDMsPM6wP+aNM4Q3qSe15yzz2/75yX3HPFDJ1OGmhNMwdKOdNipXcXjZJy5o4f8Py/9UQGsACzie0fJ7L9u+Vs/fYT1m3O5EzxOjZ9ljVAZn/YJ8A4OIx1uYkkLlzEgdP1HP/5IEf2/MjJPX8wcV4Wi3NSEESfEniPKpWsmOKPo8uB3R7CpIkj8Fd2EJ48ijNX3Sg0JlITDVgS4vFlXgGDYwwYjEO4eKWJilvHyV35PlfONzF3zmZyN67lnSVfc+xYLQ+rb/jS997B4MggUFVheyTQUGpmVWY267floRkykgBjANvfWEh8jB/W2BgsVoNXiOgtUlllZ/3nxSx6MYOCkjrS56XjdHbQ+dhORVUdnbZW4geP4cL1clptHm8y3jt47NbSZVKgbTVi7dbgkSTUgojUXk6gvQfV6BQO7G4gTe+P09GBN/PageAUmZ4aS4vCSUWImWVbd3M87xs2b9jG89t+4KmlXxA90szy1SuRZPj/BtQ21jIuegqRYUkkOkPIjo+Vf9N8Yhvq2Doihb2b1jAiykNQcpI37b59rx2oetzoLUEUFZ8gO28pM5Y9jUEpkJ4Uy8xduZiG6nlYUMnGZTl9Qt6cV0Bvwo5Pd3DqUgeN+YepuPwnVbUloA3GVVrML7v20TZ2Tu8xn8snwO12szhzLAePXCJ66iTyvr+KbehUXDodgZZBFFw67VO8Nyj2Ol9rzc4vGTNrPtdu1qN3NqNuL+HX3wupaXaSf/6cr9S+mE9AW1AE9S4d7729Ae3de8yY9yySNoBZUeFcvFxMg8fAA0nfJ+TNeQXoTMGoTaNxK5RMjU2ioKycyFAzeoWCGa9vJiXEKF8iD4MSpqMzmbzpy2eeEBIEgW5FADqtEaEHEjUqPvzpMGnzXmbqilUYNUEYgg1oNf5MSJ9Ng8vzBJX+LbH/849/ICm4J1owJU+kRxKxRliJGR/HitFpZERHszptAofy9+L2s+LqcXLiZD5ZL63GHjaM+y4J8T/jux8gj+Z2hZY7qigeS1aGjUxBQItWraXZ1kaZw07OR2v44JXnWJf9DAbBRUtLOyplCGo/BbdLyrC1dBM1dCGNlgzadCG0evqLFoWIOGr902hSpWDUx5GWOoNrRfdxSbVUVhdhCY6jSqPhxJWbGJJjERJiyH31NW42nWNQaBzN9nLctOJyIlevISJ0GFkvbMIdNpMOZRCivakHY4AFszkUQSHQ3NxMcGAkVwtvExXjj0dwcPaGg0BrEp7QSE4VVjI5ZwuVHeHoA6ChqYwLZ4sI0EejVKipqanm6NHf6O5yk5q5ADHG5Kax8ZFMV+Po7EIhj4OOTgeCqEIh+stdDaKxqQNd3HBMCVOYsPRNSusE7tytprKqjPT0SYwcMQ6VWqC6pkqGKGUtJRZLOKWXjiG2NFQzKSONmVmz0cs3VCEqZVAdkzOHo5YSaG/ros3WidHfgFrphzXUwPCUSPz89IQEJ2EyJLL2rSW0t9sJCgxFqfQjOcyBUojA45ALR7aa0zsp3L+FUGcZevs10uLTqX5g46/r+bhc3fI4VrF0UTYKucoaWztH9h0CSUCj9mPhglR2f7WfiEAzkZHh8ltxgvpb5xDu58nK8DcAAAD//7LLIkkAAAAGSURBVAMAI57OsRp3h54AAAAASUVORK5CYII=",
+          "frameId": ""
+        }
+      },
+      "honda": {
+        "id": "876P4mV0YjxhqQ2RGHxsI",
+        "key": "honda",
+        "name": "じゃんけん演出用",
+        "description": "",
+        "createdAt": "2026-11-11T06:24:04.028Z",
+        "updatedAt": "2026-11-29T03:43:31.288Z",
+        "order": 3,
+        "isEnabled": true,
+        "tagColor": "primary",
+        "tags": [],
+        "displayName": "じゃんけん",
+        "color": { "name": "#212121", "text": "#212121", "background": "#FAFAFA", "accent": "#FF9800" },
+        "image": {
+          "default": { "label": "デフォルト", "src": ["honda/janken_4.webp"] },
+          "janken_1": { "label": "グー", "src": ["honda/janken_1.webp"] },
+          "janken_2": { "label": "チョキ", "src": ["honda/janken_2.webp"] },
+          "janken_3": { "label": "パー", "src": ["honda/janken_3.webp"] },
+          "janken_4": { "label": "Love & Peace", "src": ["honda/janken_4.webp"] },
+          "janken_lose": { "label": "You Lose", "src": ["honda/janken_lose.webm"] },
+          "janken_win": { "label": "You Win", "src": ["honda/janken_win.webm"] }
+        },
+        "displayOption": {
+          "mode": "comment",
+          "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAGlElEQVR4AXSUD1SX1RnHP++F30+QhECFTAWRdDrFnEabmshJ82hJKbbQMrfmah5tipimm9uxSWv+IyndqbN5Mm0z/6SsaY1AEUUkERJliiQg/2QQf0Tk34/f+7t73hfNOh3vee99nufe536/z3Pv817lcrn0vXpOTo4+n5ehN6yerWPGOPUTE4P0UzGDRPfRSavi9Plz6dryudd+a15xjzZ6WBiDAlPZtvkNYn7SxdoF/iS9Opzk13/K6ud7M31sNX43dhEReJSRQ0PvgQI/IFixYjm7Nz9F+v5YfLQPb67exIlTJmhv6R60IViGwtBi4sHbMMk6NIeP35lLQsJyWfz+p75rvpuSzPSwNMaGd6AEwFsA/HQ7XsoHVLe4GjKvMWQeaYbdhVjkuOEeZkfmsGXjGrHuft8SrEhcTmx0KL5mKx7DEBAwzS72fZZOVUWthGu5akxZM+1VLX53gQzJxNerk6igL1n12spvF6xdthGuMnEazXi0FlujtQcfw0H8/LkEOfuj7dP0sjNQ9jmBYUsPVvOYEoPYvRxuYib+yJqyu7LGkUNCGBEsUUp0li2uIgw72pobrQwIG0I73hK3gaAKmUixwAK3dHqaEFiBTY2eyOgRQ+05lZd3lvcX++Ilzt7anpPBC2u/WxmUVdYz0M9JXfMQLEATP5Ryi24594Bry1lUw1CSucHMJxdyaO868vLyUKr7G7poRk4Et52P7DUEQIvExJDY+/Xtx9odBeSW9KfFEU9F43wKKh6k1RWI5WbYo6JbOyh3x5OwYg2qy00vrzbUZwdSBEkilvEOPrrHNs0ABg/2p8WvD4uemcPFS508Mno4I/uG06YmYPaeRfrJNtlpcKOjN0cLwunV4qK0pMgG/88nO1HZWdnioKWDl+c2hVQEEpVWNwkKDOTJ+fOIHzuS5+LmYXTe4kJ1IxMmPIq7o5vFif/A5QmgyZzLsmfmsWPPAV5Z+pxgOcnKzkKV1SkGjvoTfe5fyN/25dBtH4+yCQvO1VJ4/ioN1dcpKf0f9TUNZB7PJe1UDsNC/Diy62OUdrLrwyZ8yq4Qt+yPJCxyYni65WiRNemDQsNovuXDmKhpTIkYy4adEk2LhW/wyPgHyMg6x5+TNpNTfI3mqho++vBzKQcHR/b9i73H84mdMBXfGyZJuz9i0xrNA/4awzAsALuwlbOznNaKP3DsdD5DBg8gcmgEyzZcxu3xpvJ6AGUVdbyw6GUuF+biH/ogoWERtLtaOZh+Fq0cLJ0xispbLSx4ebwUcjOeHmws4ZYqVo/FxKCMTuqvvcfS3yfz5uuvsXLRK7yRVMZXRQ42Ji4hoq2KQ3s2kvflWXYfOcT0mKkUFn/NE9GTKO1wUVjTRNQwF146ACUMWjIwhSE6egpqVvwSuU7F4BAXS1dMYv+BA7y45BdsTtnKrHHjcd36hhOF52lt6WC0TwC/jp5MrVTJs3FxbNyyloEdNwm834lTdaHlQdRSIPKgoIVgxrMvodxewRhuN4ZhEDlyGKHh+ZTkFHGpupp+j00mMvYFnl6VxH2BfRj34xBeio9m3TvrWL9uMe1NLXxa1UpE+BCa2vqBIcVhePD2OGiVJ8Nt9kFFRT1K4t/9MbUGJfWvKtjx3lsUHv43ubu3U1OUS8P1cgKnPU340BDKrzfg138Qzt6B1BWeITPvAqEDa7l4pVYy0BjyD2mliY3byvioKIQSisqruVw/AI1wuB3MmRvIV7UFZBw9QXvJJTzXSqiT/6Wpy0NFTSXK7GT/hvXkZZ7EcZ8fD4V5Ez1OgpP91peZfZarZZWW2kNgaRXm47gkJYslxL+dSWP6k3wkg3cPnuHAP1NprKjmYmE9us3gygf7+FnEUI5fa6S4vJjIscGsf7/IgsF0+HMi+5KtW4OdgaW8vS2FT7Or6JTL8sgNxTw+jNOnXyX15DH+mnaG6SvXyZPhS+jDUSzfc4yY9dtJy7+Au7OTLzKq+d1vRslb5ORMdSSbtiRbkHZX9nh7+O3yRE7WLCC/zElXtwPXzWB8Hd0sfnEBCfPj+G95CZ9k51DdWE+/kAj6BgXz8xmDGfFQKIVXvEm9OJGVazbeRusR3yOwppK3pvCr1WnMXPgBXxzP5PPUndR3tTNlQhSzn/8lwSFBTJ4US8Twh+lWTv7y1mwWJR5kQcJhtr5tPZwWyt3+A4I7S1dLq4iZuYZ2YwBXS4tYm7KNLdu2sPfwQU7lphLQx2R7ygZKG6ZR/HXPhd7Z+135fwAAAP//3FtlKQAAAAZJREFUAwBi7tTY6W3zsQAAAABJRU5ErkJggg==",
+          "frameId": ""
+        }
+      }
+    }
+  },
+  "ui": {
+    "layout": "commentBubble",
+    "settings": {
+      "commentBubble": {
+        "component": "standard",
+        "persistentCharacter": "omiken",
+        "characterSize": 160,
+        "bubbleMotion": "slideUp"
+      }
+    },
+    "fontFamily": "default"
+  },
+  "jsonMerge": [],
+  "settings": {
+    "generator": {
+      "commentType": "OneComme",
+      "soundEnabled": true,
+      "basicDelaySeconds": 1,
+      "showCooldownNotice": false
+    },
+    "editor": { "locale": "ja" },
+    "developer": { "daisyUiTheme": "corporate" }
+  }
+}
