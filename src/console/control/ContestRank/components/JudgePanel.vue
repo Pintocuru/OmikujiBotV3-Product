@@ -3,11 +3,16 @@
 <template>
   <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
     <div class="flex flex-wrap items-center gap-2">
-      <h2 class="flex items-center gap-2 font-bold"><Gavel class="h-4 w-4" />判定</h2>
-      <select class="select select-sm w-auto" aria-label="判定ルール" :value="rule ?? ''" @change="onRuleChange">
-        <option value="">ルールなし(手動)</option>
-        <option value="kakuzuke">格付け(不正解は1段下がる)</option>
-        <option value="survival">勝ち残り(不正解は敗退)</option>
+      <h2 class="flex items-center gap-2 font-bold"><Gavel class="h-4 w-4" />{{ t('contestRank.judge.title') }}</h2>
+      <select
+        class="select select-sm w-auto"
+        :aria-label="t('contestRank.judge.ruleLabel')"
+        :value="rule ?? ''"
+        @change="onRuleChange"
+      >
+        <option value="">{{ t('contestRank.judge.ruleNone') }}</option>
+        <option value="kakuzuke">{{ t('contestRank.judge.ruleKakuzuke') }}</option>
+        <option value="survival">{{ t('contestRank.judge.ruleSurvival') }}</option>
       </select>
       <button
         class="btn btn-sm btn-ghost ml-auto bg-base-100"
@@ -15,7 +20,7 @@
         @click="emit('undo')"
       >
         <Undo2 class="h-4 w-4" />
-        {{ undoCount > 0 ? `戻す(${undoCount}人)` : '戻す' }}
+        {{ undoCount > 0 ? t('contestRank.undo.buttonCount', { count: undoCount }) : t('contestRank.undo.button') }}
       </button>
     </div>
 
@@ -35,17 +40,19 @@
           {{ value }}
         </button>
       </div>
-      <p class="text-xs opacity-60">無回答は不正解です。実行すると、回答は自動でリセットされます</p>
+      <p class="text-xs opacity-60">{{ t('contestRank.judge.hint') }}</p>
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { Gavel, Undo2 } from '@lucide/vue'
   import { ANSWER_VALUES, CONTEST_RULES, type AnswerValue, type ContestRule } from '../scripts/contestRank'
   import type { JudgeKind } from '../scripts/judge'
 
+  const { t } = useI18n()
   const props = defineProps<{ rule: ContestRule | null; undoCount: number; busy: boolean }>()
   const emit = defineEmits<{
     'update:rule': [rule: ContestRule | null]
@@ -54,8 +61,8 @@
   }>()
 
   const rows = computed<{ kind: JudgeKind; label: string }[]>(() => [
-    { kind: 'question', label: '正解の番号' },
-    ...(props.rule === 'survival' ? [{ kind: 'revival' as const, label: '敗者復活の正解' }] : []),
+    { kind: 'question', label: t('contestRank.judge.question') },
+    ...(props.rule === 'survival' ? [{ kind: 'revival' as const, label: t('contestRank.judge.revival') }] : []),
   ])
 
   const onRuleChange = (event: Event) => {

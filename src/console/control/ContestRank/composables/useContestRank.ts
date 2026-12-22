@@ -2,9 +2,11 @@
 // ユーザーの読み込みと、ランク・回答タグの操作(移行・戻す・名称変更・回答のリセット)
 // - 操作は、画面にすぐ反映してからサーバーに送り、終わったら取り直して合わせる
 // - 操作を送っている間は、自動更新で画面を上書きしない
+import { useI18n } from 'vue-i18n'
 import { nanoid } from 'nanoid'
 import { computed, ref, watch, type Ref } from 'vue'
 import { useContestRankUsers } from './useContestRankUsers'
+import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 import { ApiError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import {
@@ -42,6 +44,7 @@ type PendingRankReset = {
 }
 
 export function useContestRank(settings: Ref<ContestRankSettings>) {
+  const { t } = useI18n()
   const { users, status, errorMessage, lastLoadedAt, autoRefresh, refresh, reload, actionError, busy, apply } =
     useContestRankUsers()
   /** 直前の移行を戻すための記録。1 回だけ戻せる(戻したあとは null。次の移行で更新する) */
@@ -108,7 +111,7 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     if (!(await apply(updates))) return false
     if (!(await apply(answerUpdates))) return false
     lastMigration.value = null
-    addHistory('戻す', moves)
+    addHistory(t('contestRank.cause.undo'), moves)
     return true
   }
 
@@ -169,7 +172,7 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     const succeeded = await apply(pendingReset.updates)
     if (succeeded) {
       lastMigration.value = null
-      addHistory('リセット', pendingReset.moves)
+      addHistory(t('contestRank.cause.reset'), pendingReset.moves)
       pendingRankReset.value = null
     }
     return succeeded

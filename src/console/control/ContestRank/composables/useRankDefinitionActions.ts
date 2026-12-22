@@ -1,4 +1,5 @@
 // products/src/console/control/ContestRank/composables/useRankDefinitionActions.ts
+import { useI18n } from 'vue-i18n'
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { UserListItemType } from '@/types/api'
@@ -15,8 +16,6 @@ import {
 import { rankNameErrorText } from '../scripts/validationMessages'
 import { applyPreset, findPreset } from '../presets/contestRankPresets'
 
-const SEPARATOR = '、'
-
 type UseRankDefinitionActionsOptions = {
   settings: Ref<ContestRankSettings>
   counts: ComputedRef<Map<string, number>>
@@ -32,6 +31,9 @@ export function useRankDefinitionActions({
   reload,
   renameRankTags,
 }: UseRankDefinitionActionsOptions) {
+  const { t, locale } = useI18n()
+  const separator = () => t('contestRank.common.listSeparator')
+
   const addRankByName = (name: string) => {
     settings.value = addRank(settings.value, name)
   }
@@ -46,7 +48,7 @@ export function useRankDefinitionActions({
 
   /** プリセットのランク一覧で、今の一覧を置き換える(Key と、ユーザーのタグは変えない) */
   const applyPresetById = async (id: string) => {
-    const preset = findPreset(id)
+    const preset = findPreset(id, locale.value)
     if (!preset || busy.value) return
     const presetNames = new Set(preset.ranks.map((rank) => rank.name))
     const orphaned = settings.value.ranks.reduce(
@@ -55,17 +57,16 @@ export function useRankDefinitionActions({
     )
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: `「${preset.name}」のプリセットを入れますか?`,
-      text: '今のランク一覧を、プリセットのランク一覧に置き換えます。ランク Key・回答 Key と、ユーザーのタグは変わりません。',
+      title: t('contestRank.applyPreset.title', { name: preset.name }),
+      text: t('contestRank.applyPreset.text'),
       items: [
-        `今のランク: ${settings.value.ranks.map((rank) => rank.name).join(SEPARATOR) || 'なし'}`,
-        `プリセット: ${preset.ranks.map((rank) => rank.name).join(SEPARATOR)}`,
+        t('contestRank.applyPreset.current', {
+          names: settings.value.ranks.map((rank) => rank.name).join(separator()) || t('contestRank.common.none'),
+        }),
+        t('contestRank.applyPreset.preset', { names: preset.ranks.map((rank) => rank.name).join(separator()) }),
       ],
-      note:
-        orphaned > 0
-          ? `今のランクにいる ${orphaned} 人は、プリセットにない名前のため、未登録のランク扱い(移行の対象外)になります`
-          : undefined,
-      confirmLabel: '入れる',
+      note: orphaned > 0 ? t('contestRank.applyPreset.orphaned', { count: orphaned }) : undefined,
+      confirmLabel: t('contestRank.applyPreset.confirm'),
     })
     if (confirmed) settings.value = applyPreset(settings.value, preset)
   }
@@ -73,13 +74,13 @@ export function useRankDefinitionActions({
   const renameRankByName = async (name: string) => {
     if (busy.value) return
     const input = await dialog.prompt({
-      title: `「${name}」の名前を変更`,
+      title: t('contestRank.renameRank.title', { name }),
       defaultValue: name,
-      placeholder: '新しいランク名',
-      confirmLabel: '変更',
+      placeholder: t('contestRank.renameRank.placeholder'),
+      confirmLabel: t('contestRank.renameRank.confirm'),
       validate: (value) => {
         const error = validateRankName(value.trim(), settings.value.ranks, name)
-        return error ? rankNameErrorText(error) : null
+        return error ? rankNameErrorText(t, error) : null
       },
     })
     const next = input?.trim()
@@ -89,13 +90,13 @@ export function useRankDefinitionActions({
     const affected = latest.filter((user) => tagValueOf(user, settings.value.rankKey) === name).length
     const confirmed = await dialog.confirm({
       tone: 'question',
-      title: 'ランク名を変更しますか?',
-      items: [`変更前: ${name}`, `変更後: ${next}`],
+      title: t('contestRank.renameRank.confirmTitle'),
+      items: [t('contestRank.renameRank.before', { name }), t('contestRank.renameRank.after', { name: next })],
       note:
         affected > 0
-          ? `「${settings.value.rankKey}」の値が「${name}」の ${affected} 人も、「${next}」に変更されます`
-          : '該当するユーザーはいません',
-      confirmLabel: '変更',
+          ? t('contestRank.renameRank.affected', { key: settings.value.rankKey, from: name, to: next, count: affected })
+          : t('contestRank.renameRank.noUsers'),
+      confirmLabel: t('contestRank.renameRank.confirm'),
     })
     if (!confirmed) return
 
@@ -105,10 +106,10 @@ export function useRankDefinitionActions({
 
   const removeRankByName = async (name: string) => {
     const confirmed = await dialog.confirmDelete({
-      title: `「${name}」を削除しますか?`,
-      text: 'このランクの定義を削除します。',
-      note: `「${name}」の値を持つ ${counts.value.get(name) ?? 0} 人は、そのまま未登録のランク扱い(移行の対象外)になります。ランクの記録が必要なら、先に GameLog などの記録機能で残してください`,
-      confirmLabel: '削除',
+      title: t('contestRank.removeRank.title', { name }),
+      text: t('contestRank.removeRank.text'),
+      note: t('contestRank.removeRank.note', { name, count: counts.value.get(name) ?? 0 }),
+      confirmLabel: t('contestRank.common.delete'),
     })
     if (confirmed) settings.value = removeRank(settings.value, name)
   }

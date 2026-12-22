@@ -1,16 +1,18 @@
 // products/src/console/control/ContestRank/presets/contestRankPresets.test.ts
 import { describe, expect, it } from 'vitest'
 import { defaultContestRankSettings, validateRankName, type RankDefinition } from '../scripts/contestRank'
-import { applyPreset, CONTEST_RANK_PRESETS, DEFAULT_PRESET_ID, findPreset } from './contestRankPresets'
+import { applyPreset, contestRankPresets, DEFAULT_PRESET_ID, findPreset } from './contestRankPresets'
 
-describe('CONTEST_RANK_PRESETS', () => {
+describe.each(['ja', 'en'])('contestRankPresets(%s)', (locale) => {
+  const presets = contestRankPresets(locale)
+
   it('id と名前が重ならない', () => {
-    expect(new Set(CONTEST_RANK_PRESETS.map((preset) => preset.id)).size).toBe(CONTEST_RANK_PRESETS.length)
-    expect(new Set(CONTEST_RANK_PRESETS.map((preset) => preset.name)).size).toBe(CONTEST_RANK_PRESETS.length)
+    expect(new Set(presets.map((preset) => preset.id)).size).toBe(presets.length)
+    expect(new Set(presets.map((preset) => preset.name)).size).toBe(presets.length)
   })
 
   it('どのプリセットも、ランク名がランクとして使える(空・長すぎ・重複がない)', () => {
-    for (const preset of CONTEST_RANK_PRESETS) {
+    for (const preset of presets) {
       const accepted: RankDefinition[] = []
       for (const rank of preset.ranks) {
         expect(validateRankName(rank.name, accepted), `${preset.id}/${rank.name}`).toBeNull()

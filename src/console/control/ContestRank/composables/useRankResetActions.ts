@@ -1,4 +1,5 @@
 // products/src/console/control/ContestRank/composables/useRankResetActions.ts
+import { useI18n } from 'vue-i18n'
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { ContestRankSettings } from '../scripts/contestRank'
@@ -15,6 +16,8 @@ type UseRankResetActionsOptions = {
 }
 
 export function useRankResetActions({ settings, busy, reload, resetAnswers, resetRanks }: UseRankResetActionsOptions) {
+  const { t } = useI18n()
+
   const confirmResetRanks = async () => {
     if (busy.value) return
     const latest = await reload()
@@ -23,17 +26,17 @@ export function useRankResetActions({ settings, busy, reload, resetAnswers, rese
     const logged = buildRankResetLogs({ resetId: '', users: latest, settings: settings.value, createdAt: 0 }).length
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: 'ランクをリセットしますか?',
-      text: `全ユーザーの「${settings.value.rankKey}」の値を空にします(ランク未設定になります)。リセット前の状態(誰がどのランクだったか)は、GameLog に記録します。`,
-      note: `対象: ${total} 人(GameLog に記録: ${logged} 人)。「戻す」では取り消せません。移行の「戻す」も使えなくなります`,
-      confirmLabel: 'リセット',
+      title: t('contestRank.confirmReset.ranksTitle'),
+      text: t('contestRank.confirmReset.ranksText', { key: settings.value.rankKey }),
+      note: t('contestRank.confirmReset.ranksNote', { total, logged }),
+      confirmLabel: t('contestRank.confirmReset.confirm'),
       danger: true,
     })
     if (!confirmed) return
     await resetRanks({
-      label: 'コンテストランク',
-      scoreLabel: 'ランクの順番',
-      itemLabel: 'リセット前のランク',
+      label: t('contestRank.gameLog.label'),
+      scoreLabel: t('contestRank.gameLog.scoreLabel'),
+      itemLabel: t('contestRank.gameLog.itemLabel'),
     })
   }
 
@@ -43,10 +46,10 @@ export function useRankResetActions({ settings, busy, reload, resetAnswers, rese
     if (count === 0) return
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: '回答タグをリセットしますか?',
-      text: `全ユーザーの「${settings.value.answerKey}」の値を空にします(無回答になります)。ランクには影響しません。`,
-      note: `対象: ${count} 人。「戻す」では取り消せません`,
-      confirmLabel: 'リセット',
+      title: t('contestRank.confirmReset.answersTitle'),
+      text: t('contestRank.confirmReset.answersText', { key: settings.value.answerKey }),
+      note: t('contestRank.confirmReset.answersNote', { count }),
+      confirmLabel: t('contestRank.confirmReset.confirm'),
       danger: true,
     })
     if (confirmed) await resetAnswers()

@@ -1,4 +1,5 @@
 // products/src/console/control/ContestRank/composables/useRankMigrationActions.ts
+import { useI18n } from 'vue-i18n'
 import type { ComputedRef, Ref } from 'vue'
 import { dialog } from '@/common/Dialog/dialogState'
 import {
@@ -15,8 +16,6 @@ import {
 import { planJudge, type JudgeKind } from '../scripts/judge'
 import type { UserListItemType } from '@/types/api'
 
-const SEPARATOR = '、'
-
 type UseRankMigrationActionsOptions = {
   settings: Ref<ContestRankSettings>
   busy: ComputedRef<boolean>
@@ -26,7 +25,10 @@ type UseRankMigrationActionsOptions = {
 }
 
 export function useRankMigrationActions({ settings, busy, reload, migrate, judge }: UseRankMigrationActionsOptions) {
-  const answerLabel = (condition: AnswerCondition) => (condition === 'none' ? '無回答' : `回答${condition}`)
+  const { t } = useI18n()
+  const separator = () => t('contestRank.common.listSeparator')
+  const answerLabel = (condition: AnswerCondition) =>
+    condition === 'none' ? t('contestRank.answer.none') : t('contestRank.answer.value', { value: condition })
 
   /** 回答条件を使うのに、回答不可のランクを対象にしているときの、そのランク名(移行の対象外になる) */
   const unansweredTargets = (options: MigrationOptions) =>
@@ -46,14 +48,14 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
         const blocked = unansweredTargets(options)
         await dialog.alert({
           tone: 'info',
-          title: '移行する人がいません',
+          title: t('contestRank.confirmMigration.noneTitle'),
           text:
             confirmedSignature !== null
-              ? '確認している間に状況が変わり、移行する人がいなくなりました。'
-              : '条件に当てはまる人がいないか、すでに端のランクにいます。',
+              ? t('contestRank.confirmMigration.changedNone')
+              : t('contestRank.confirmMigration.noMatch'),
           note:
             blocked.length > 0
-              ? `回答条件を使うと、回答できないランクの人は対象外になります。対象外のランク: ${blocked.join(SEPARATOR)}(ランクのタブで「回答可能」をオンにできます)`
+              ? t('contestRank.confirmMigration.blocked', { names: blocked.join(separator()) })
               : undefined,
         })
         return
@@ -69,32 +71,34 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
       const answers = ANSWER_CONDITIONS.filter((condition) => options.answerConditions.has(condition)).map(answerLabel)
       const confirmed = await dialog.confirm({
         tone: 'question',
-        title: `${plan.moves.length}人のランクを移行します`,
-        text: '移行後は、移行先ランクの回答可能設定がすぐに適用されます。「戻す」で、直前の1回だけ取り消せます(移行後にランクが変わった人は戻しません)。',
+        title: t('contestRank.confirmMigration.title', { count: plan.moves.length }),
+        text: t('contestRank.confirmMigration.text'),
         items: [
-          `対象ランク: ${rankNames.join(SEPARATOR)}`,
-          `回答条件: ${answers.length > 0 ? answers.join(SEPARATOR) : 'なし(回答では絞り込まない)'}`,
-          `移動: ${options.direction === 'left' ? '左' : '右'}へ ${options.steps} 段階`,
-          `対象人数: ${plan.matched} 人(ランクが変わる人 ${plan.moves.length} 人)`,
+          t('contestRank.confirmMigration.ranks', { names: rankNames.join(separator()) }),
+          t('contestRank.confirmMigration.answers', {
+            names: answers.length > 0 ? answers.join(separator()) : t('contestRank.confirmMigration.noFilter'),
+          }),
+          t('contestRank.confirmMigration.move', {
+            direction: options.direction === 'left' ? t('contestRank.common.left') : t('contestRank.common.right'),
+            steps: options.steps,
+          }),
+          t('contestRank.confirmMigration.count', { matched: plan.matched, moves: plan.moves.length }),
         ],
-        note:
-          confirmedSignature !== null
-            ? '確認している間に、対象が変わりました。変わった内容で、もう一度確認します'
-            : undefined,
-        confirmLabel: '移行する',
+        note: confirmedSignature !== null ? t('contestRank.confirmMigration.changed') : undefined,
+        confirmLabel: t('contestRank.migration.run'),
       })
       if (!confirmed) return
 
       confirmedSignature = signature
       plan = planMigration(await reload(), settings.value, options)
     }
-    await migrate(plan.moves, '手動')
+    await migrate(plan.moves, t('contestRank.cause.manual'))
   }
 
   const runJudge = async (kind: JudgeKind, correct: AnswerValue) => {
     const { rule } = settings.value
     if (busy.value || !rule) return
-    const cause = `${kind === 'revival' ? '敗者復活' : '判定'}(正解${correct})`
+    const cause = t(`contestRank.cause.${kind === 'revival' ? 'revival' : 'judge'}`, { correct })
     let plan = planJudge(await reload(), settings.value, rule, kind, correct)
     let changed = false
 
@@ -102,18 +106,24 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
       if (plan.matched === 0) {
         await dialog.alert({
           tone: 'info',
-          title: '判定する人がいません',
-          text: kind === 'revival' ? '敗退した人がいません。' : '回答できるランクに人がいません。',
+          title: t('contestRank.confirmJudge.noneTitle'),
+          text:
+            kind === 'revival'
+              ? t('contestRank.confirmJudge.noEliminated')
+              : t('contestRank.confirmJudge.noAnswerable'),
         })
         return
       }
       const signature = planSignature(plan)
       const confirmed = await dialog.confirm({
         tone: 'question',
-        title: `正解は「${correct}」で判定しますか?`,
-        items: [`対象: ${plan.matched} 人`, `ランクが変わる人: ${plan.moves.length} 人`],
-        note: `${changed ? '確認している間に、対象が変わりました。' : ''}実行すると、全員の回答をリセットします`,
-        confirmLabel: '判定する',
+        title: t('contestRank.confirmJudge.title', { correct }),
+        items: [
+          t('contestRank.confirmJudge.matched', { count: plan.matched }),
+          t('contestRank.confirmJudge.moves', { count: plan.moves.length }),
+        ],
+        note: changed ? t('contestRank.confirmJudge.changedNote') : t('contestRank.confirmJudge.note'),
+        confirmLabel: t('contestRank.confirmJudge.confirm'),
       })
       if (!confirmed) return
       plan = planJudge(await reload(), settings.value, rule, kind, correct)

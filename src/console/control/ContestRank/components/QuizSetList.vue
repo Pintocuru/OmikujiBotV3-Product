@@ -3,17 +3,17 @@
   <section class="flex flex-col gap-3 rounded-box border border-base-300 bg-base-100 p-3">
     <div class="flex flex-wrap items-center gap-2">
       <h2 class="mr-auto flex items-center gap-2 text-sm font-bold text-base-content">
-        <ListChecks class="h-4 w-4 text-primary" />問題セット
+        <ListChecks class="h-4 w-4 text-primary" />{{ t('contestRank.quiz.sets') }}
       </h2>
       <button type="button" class="btn btn-sm btn-primary" :disabled="store.busy.value" @click="emit('create')">
-        <Plus class="h-4 w-4" />新規
+        <Plus class="h-4 w-4" />{{ t('contestRank.quiz.create') }}
       </button>
       <button
         type="button"
         class="btn btn-sm btn-ghost btn-square text-base-content/75"
         :disabled="store.busy.value"
-        title="JSONインポート"
-        aria-label="JSONインポート"
+        :title="t('contestRank.quiz.import')"
+        :aria-label="t('contestRank.quiz.import')"
         @click="fileInput?.click()"
       >
         <Upload class="h-4 w-4" />
@@ -22,8 +22,8 @@
         type="button"
         class="btn btn-sm btn-ghost btn-square text-base-content/75"
         :disabled="store.busy.value || store.problemSets.value.length === 0"
-        title="すべてJSONエクスポート"
-        aria-label="すべてJSONエクスポート"
+        :title="t('contestRank.quiz.exportAll')"
+        :aria-label="t('contestRank.quiz.exportAll')"
         @click="download(store.problemSets.value, 'quiz-problem-sets')"
       >
         <Download class="h-4 w-4" />
@@ -32,7 +32,9 @@
     </div>
     <ErrorAlert v-if="store.error.value">{{ store.error.value }}</ErrorAlert>
     <p v-else-if="store.message.value" class="text-sm text-success">{{ store.message.value }}</p>
-    <p v-if="store.problemSets.value.length === 0" class="py-2 text-center text-sm text-base-content/50">セットなし</p>
+    <p v-if="store.problemSets.value.length === 0" class="py-2 text-center text-sm text-base-content/50">
+      {{ t('contestRank.quiz.noSets') }}
+    </p>
     <ul v-else class="grid grid-cols-2 gap-1.5">
       <li v-for="set in store.problemSets.value" :key="set.id" class="flex min-w-0 items-center gap-1">
         <button
@@ -49,7 +51,7 @@
           <span class="min-w-0 flex-1 truncate text-left">{{ set.name }}</span>
           <span
             class="badge badge-sm shrink-0 border-0 bg-base-content/10 text-base-content/75 tabular-nums"
-            :title="`${set.problems.length}問`"
+            :title="t('contestRank.quiz.problemCount', { count: set.problems.length })"
           >
             {{ set.problems.length }}
           </span>
@@ -59,8 +61,8 @@
             type="button"
             class="btn btn-sm btn-ghost btn-square text-base-content/60 hover:text-base-content"
             :disabled="store.busy.value"
-            :aria-label="`「${set.name}」のメニュー`"
-            title="メニュー"
+            :aria-label="t('contestRank.quiz.setMenu', { name: set.name })"
+            :title="t('contestRank.quiz.menu')"
             tabindex="0"
           >
             <EllipsisVertical class="h-4 w-4" />
@@ -77,8 +79,8 @@
                     v-model="store.draft.value.name"
                     type="text"
                     class="min-w-0 flex-1"
-                    aria-label="セット名"
-                    placeholder="セット名"
+                    :aria-label="t('contestRank.quiz.setName')"
+                    :placeholder="t('contestRank.quiz.setName')"
                     :maxlength="QUIZ_SET_NAME_MAX_LENGTH"
                   />
                 </label>
@@ -86,12 +88,12 @@
             </template>
             <li>
               <button type="button" :disabled="store.busy.value" @click="download([set], `quiz-${set.id}`)">
-                <Download class="h-4 w-4 text-base-content/70" /><span>JSON出力</span>
+                <Download class="h-4 w-4 text-base-content/70" /><span>{{ t('contestRank.quiz.exportJson') }}</span>
               </button>
             </li>
             <li>
               <button type="button" class="text-error" :disabled="store.busy.value" @click="emit('remove', set)">
-                <Trash2 class="h-4 w-4" /><span>削除</span>
+                <Trash2 class="h-4 w-4" /><span>{{ t('contestRank.common.delete') }}</span>
               </button>
             </li>
           </ul>
@@ -102,6 +104,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { ref } from 'vue'
   import { Download, EllipsisVertical, ListChecks, Pencil, Plus, Trash2, Upload } from '@lucide/vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -109,6 +112,7 @@
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'
   import { serializeProblemSets } from '../scripts/quizProblemSet'
 
+  const { t } = useI18n()
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
   const emit = defineEmits<{
     create: []

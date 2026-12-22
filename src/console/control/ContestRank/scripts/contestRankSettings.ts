@@ -71,9 +71,9 @@ export const serializeContestRankSettings = (settings: ContestRankSettings): str
  * 起動したときの設定。保存された設定がなければ(最初の起動)、既定のプリセットのランクを入れる
  * 一度保存されたあとは、ランクを全部消しても、プリセットを入れ直さない
  */
-export function initialContestRankSettings(raw: string | null): ContestRankSettings {
+export function initialContestRankSettings(raw: string | null, locale = 'ja'): ContestRankSettings {
   if (raw !== null) return parseContestRankSettings(raw)
-  const preset = findPreset(DEFAULT_PRESET_ID)
+  const preset = findPreset(DEFAULT_PRESET_ID, locale)
   const defaults = defaultContestRankSettings()
   return preset ? applyPreset(defaults, preset) : defaults
 }

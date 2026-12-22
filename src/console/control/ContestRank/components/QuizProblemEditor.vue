@@ -2,18 +2,20 @@
 <template>
   <section v-if="store.draft.value" class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="mr-auto min-w-0 truncate font-bold">{{ store.draft.value.name || '名称未設定' }}</span>
-      <span v-if="store.dirty.value" class="badge badge-warning badge-sm">未保存</span>
+      <span class="mr-auto min-w-0 truncate font-bold">{{
+        store.draft.value.name || t('contestRank.quiz.untitled')
+      }}</span>
+      <span v-if="store.dirty.value" class="badge badge-warning badge-sm">{{ t('contestRank.quiz.unsaved') }}</span>
       <button
         type="button"
         class="btn btn-sm btn-primary"
         :disabled="store.busy.value || !valid || !store.dirty.value"
         @click="store.save"
       >
-        <Save class="h-4 w-4" />保存
+        <Save class="h-4 w-4" />{{ t('contestRank.quiz.save') }}
       </button>
     </div>
-    <p v-if="!valid" class="text-xs text-warning">セット名・全問題文を入力してください</p>
+    <p v-if="!valid" class="text-xs text-warning">{{ t('contestRank.quiz.invalid') }}</p>
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
       <div ref="listArea" class="flex shrink-0 flex-col gap-2 sm:w-56">
         <VueDraggable
@@ -30,7 +32,7 @@
             :class="problem.id === store.selectedProblemId.value ? 'bg-primary text-primary-content' : 'bg-base-100'"
             :data-selected="problem.id === store.selectedProblemId.value"
           >
-            <span class="problem-handle cursor-grab opacity-50" title="ドラッグして並び替え">
+            <span class="problem-handle cursor-grab opacity-50" :title="t('contestRank.quiz.dragHint')">
               <GripVertical class="h-4 w-4" />
             </span>
             <button
@@ -40,11 +42,13 @@
               @click="store.selectedProblemId.value = problem.id"
             >
               <span class="font-bold tabular-nums">{{ index + 1 }}</span>
-              <span class="min-w-0 flex-1 truncate">{{ problem.question.trim() || '(未入力)' }}</span>
-              <StickyNote v-if="problem.note" class="h-3 w-3 shrink-0" aria-label="備考あり" />
+              <span class="min-w-0 flex-1 truncate">{{ problem.question.trim() || t('contestRank.quiz.blank') }}</span>
+              <StickyNote v-if="problem.note" class="h-3 w-3 shrink-0" :aria-label="t('contestRank.quiz.hasNote')" />
               <span
                 class="text-xs tabular-nums opacity-70"
-                :title="`${problem.choices.filter((choice) => choice.trim()).length}択`"
+                :title="
+                  t('contestRank.quiz.choiceCount', { count: problem.choices.filter((choice) => choice.trim()).length })
+                "
               >
                 {{ problem.choices.filter((choice) => choice.trim()).length }}
               </span>
@@ -55,10 +59,10 @@
           type="button"
           class="btn btn-sm"
           :disabled="store.draft.value.problems.length >= QUIZ_PROBLEM_MAX"
-          title="問題を追加"
+          :title="t('contestRank.quiz.addProblem')"
           @click="addProblem"
         >
-          <Plus class="h-4 w-4" />追加
+          <Plus class="h-4 w-4" />{{ t('contestRank.quiz.add') }}
         </button>
       </div>
       <div v-if="selected" class="flex min-w-0 flex-1 flex-col gap-2 rounded-box bg-base-100 p-3">
@@ -70,16 +74,16 @@
             type="button"
             class="btn btn-sm"
             :disabled="!selected.question.trim()"
-            title="現在の問題として読み込む(配信画面は変わりません)"
+            :title="t('contestRank.quiz.loadHint')"
             @click="emit('load', selected)"
           >
-            <FileInput class="h-4 w-4" />読み込む
+            <FileInput class="h-4 w-4" />{{ t('contestRank.quiz.load') }}
           </button>
           <button
             type="button"
             class="btn btn-sm btn-ghost btn-square text-error"
-            title="問題を削除"
-            aria-label="問題を削除"
+            :title="t('contestRank.quiz.deleteProblem')"
+            :aria-label="t('contestRank.quiz.deleteProblem')"
             @click="removeProblem(selectedIndex)"
           >
             <Trash2 class="h-4 w-4" />
@@ -95,30 +99,31 @@
             type="button"
             class="btn btn-sm"
             :disabled="selectedIndex <= 0"
-            title="前の問題へ"
-            aria-label="前の問題へ"
+            :title="t('contestRank.quiz.prevHint')"
+            :aria-label="t('contestRank.quiz.prevHint')"
             @click="selectAt(selectedIndex - 1)"
           >
-            <ChevronLeft class="h-4 w-4" />前へ
+            <ChevronLeft class="h-4 w-4" />{{ t('contestRank.quiz.prev') }}
           </button>
           <button
             type="button"
             class="btn btn-sm"
             :disabled="selectedIndex >= store.draft.value.problems.length - 1"
-            title="次の問題へ"
-            aria-label="次の問題へ"
+            :title="t('contestRank.quiz.nextHint')"
+            :aria-label="t('contestRank.quiz.nextHint')"
             @click="selectAt(selectedIndex + 1)"
           >
-            次へ<ChevronRight class="h-4 w-4" />
+            {{ t('contestRank.quiz.next') }}<ChevronRight class="h-4 w-4" />
           </button>
         </div>
       </div>
-      <p v-else class="flex-1 py-4 text-center text-sm opacity-60">問題なし</p>
+      <p v-else class="flex-1 py-4 text-center text-sm opacity-60">{{ t('contestRank.quiz.noProblems') }}</p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, nextTick, ref, watch } from 'vue'
   import { ChevronLeft, ChevronRight, FileInput, GripVertical, Plus, Save, StickyNote, Trash2 } from '@lucide/vue'
   import { VueDraggable } from 'vue-draggable-plus'
@@ -128,6 +133,7 @@
   import { createProblem, selectionAfterRemove } from '../scripts/quizProblemSet'
   import QuizProblemFields from './QuizProblemFields.vue'
 
+  const { t } = useI18n()
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
   const emit = defineEmits<{ load: [problem: QuizProblem] }>()
   const store = props.store
@@ -165,9 +171,9 @@
     const confirmed =
       empty ||
       (await dialog.confirmDelete({
-        title: `${index + 1}問目を削除しますか?`,
-        text: '保存すると確定します。',
-        confirmLabel: '削除',
+        title: t('contestRank.quiz.deleteProblemTitle', { number: index + 1 }),
+        text: t('contestRank.quiz.deleteProblemText'),
+        confirmLabel: t('contestRank.common.delete'),
       }))
     if (!confirmed || !props.store.draft.value) return
     const next = selectionAfterRemove(props.store.draft.value.problems, index)

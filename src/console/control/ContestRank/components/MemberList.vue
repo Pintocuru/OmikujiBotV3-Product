@@ -6,7 +6,7 @@
       <button
         type="button"
         class="flex max-w-full cursor-pointer items-center gap-1 rounded-full bg-base-200 py-0.5 pr-2 pl-0.5 text-xs hover:bg-base-300"
-        :title="`${user.userName}(クリックで個別編集)`"
+        :title="t('contestRank.member.clickToEdit', { name: user.userName })"
         @click="emit('select', user)"
       >
         <UserIcon :src="user.profileImage" :userName="user.userName" />
@@ -14,13 +14,15 @@
       </button>
     </li>
   </ul>
-  <p v-else class="text-xs opacity-40">なし</p>
+  <p v-else class="text-xs opacity-40">{{ t('contestRank.common.none') }}</p>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import type { UserListItemType } from '@/types/api'
 
+  const { t } = useI18n()
   defineProps<{ users: readonly UserListItemType[] }>()
   const emit = defineEmits<{ select: [user: UserListItemType] }>()
 </script>

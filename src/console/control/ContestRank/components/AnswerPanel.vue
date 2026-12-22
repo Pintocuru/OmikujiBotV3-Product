@@ -3,13 +3,18 @@
 <template>
   <section class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
     <div class="flex items-center gap-3">
-      <h2 class="flex items-center gap-2 font-bold"><MessageCircle class="h-4 w-4" />回答</h2>
-      <span class="flex items-center gap-1 text-sm tabular-nums opacity-70" title="回答あり">
+      <h2 class="flex items-center gap-2 font-bold">
+        <MessageCircle class="h-4 w-4" />{{ t('contestRank.answerPanel.title') }}
+      </h2>
+      <span
+        class="flex items-center gap-1 text-sm tabular-nums opacity-70"
+        :title="t('contestRank.answerPanel.answered')"
+      >
         <Users class="h-4 w-4" />{{ answeredCount }}
       </span>
       <button type="button" class="btn btn-sm btn-ghost bg-base-100 ml-auto" :disabled="busy" @click="emit('options')">
         <Settings class="h-4 w-4" />
-        オプション
+        {{ t('contestRank.answerPanel.options') }}
       </button>
       <button
         class="btn btn-sm btn-ghost bg-base-100 text-warning"
@@ -17,18 +22,16 @@
         @click="emit('resetAnswers')"
       >
         <RotateCcw class="h-4 w-4" />
-        回答タグをリセット
+        {{ t('contestRank.answerPanel.reset') }}
       </button>
     </div>
     <p class="text-xs opacity-60">
       <template v-if="settings.showUnanswerable">
-        薄い表示の人は、回答できるランクにいないため、回答条件で移行するときの対象外です
+        {{ t('contestRank.answerPanel.dimmedHint') }}
       </template>
       <template v-else>
-        回答できるランクにいる人だけを表示しています
-        <template v-if="hiddenCount > 0"
-          >(回答できない人 {{ hiddenCount }} 人は非表示。オプションで表示できます)</template
-        >
+        {{ t('contestRank.answerPanel.onlyAnswerable') }}
+        <template v-if="hiddenCount > 0">{{ t('contestRank.answerPanel.hidden', { count: hiddenCount }) }}</template>
       </template>
     </p>
 
@@ -51,12 +54,14 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { MessageCircle, RotateCcw, Settings, Users } from '@lucide/vue'
   import { groupByAnswer, rankOf, tagValueOf, type AnswerGroup, type ContestRankSettings } from '../scripts/contestRank'
   import MemberList from './MemberList.vue'
   import type { UserListItemType } from '@/types/api'
 
+  const { t } = useI18n()
   const props = defineProps<{
     settings: ContestRankSettings
     users: readonly UserListItemType[]
@@ -78,5 +83,7 @@
     groupByAnswer(visibleUsers.value, props.settings).filter((g) => g.condition !== 'invalid' || g.users.length > 0)
   )
   const groupLabel = (condition: AnswerGroup<UserListItemType>['condition']) =>
-    condition === 'none' ? '無回答' : condition === 'invalid' ? '範囲外' : `回答${condition}`
+    condition === 'none' || condition === 'invalid'
+      ? t(`contestRank.answer.${condition}`)
+      : t('contestRank.answer.value', { value: condition })
 </script>

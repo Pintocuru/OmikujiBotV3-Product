@@ -2,17 +2,10 @@
 // 入力の検証結果(コード)に対応する、画面の文言
 import { RANK_NAME_MAX_LENGTH, TAG_KEY_MAX_LENGTH, type KeyError, type RankNameError } from './contestRank'
 
-export const rankNameErrorText = (code: RankNameError): string =>
-  ({
-    empty: '入力してください',
-    tooLong: `${RANK_NAME_MAX_LENGTH} 文字以内で入力してください`,
-    duplicate: '同じ名前のランクがあります',
-  })[code]
+type Translate = (key: string, params?: Record<string, unknown>) => string
 
-export const tagKeyErrorText = (code: KeyError): string =>
-  ({
-    empty: '入力してください',
-    tooLong: `${TAG_KEY_MAX_LENGTH} 文字以内で入力してください`,
-    reserved: 'この名前は使えません',
-    same: 'ランク Key と回答 Key は別の名前にしてください',
-  })[code]
+export const rankNameErrorText = (t: Translate, code: RankNameError): string =>
+  t(`contestRank.validation.${code}`, { max: RANK_NAME_MAX_LENGTH })
+
+export const tagKeyErrorText = (t: Translate, code: KeyError): string =>
+  t(`contestRank.validation.${code}`, { max: TAG_KEY_MAX_LENGTH })

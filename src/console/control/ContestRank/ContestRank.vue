@@ -12,7 +12,9 @@
 
     <main v-if="status === 'loading' || status === 'online'" class="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">
       <!-- エラー時 -->
-      <ErrorAlert v-if="actionError">操作に失敗しました: {{ actionError }}</ErrorAlert>
+      <ErrorAlert v-if="actionError">{{
+        t('contestRank.common.operationFailed', { message: actionError })
+      }}</ErrorAlert>
 
       <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く -->
       <div role="tablist" class="tabs tabs-box w-fit">
@@ -27,7 +29,7 @@
           @click="tab = item.id"
         >
           <component :is="item.icon" class="h-4 w-4" />
-          {{ item.label }}
+          {{ t(`contestRank.tabs.${item.id}`) }}
         </button>
       </div>
 
@@ -39,7 +41,7 @@
         :totalUsers="users.length"
         :rankedUsers="rankedUsers"
         :resettableUsers="resettableUsers"
-        :presets="CONTEST_RANK_PRESETS"
+        :presets="presets"
         :busy="busy"
         @add="addRankByName"
         @rename="renameRankByName"
@@ -81,7 +83,7 @@
         />
         <!-- 判定ルールがないときだけ、手動の移行を開いておく -->
         <details :key="String(settings.rule)" :open="!settings.rule">
-          <summary class="cursor-pointer py-1 text-sm opacity-70">手動で移行する</summary>
+          <summary class="cursor-pointer py-1 text-sm opacity-70">{{ t('contestRank.manualMigration') }}</summary>
           <RankMigration
             :settings="settings"
             :users="users"
@@ -129,6 +131,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, ref } from 'vue'
   import { ArrowLeftRight, History, ListChecks, Trophy } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
@@ -138,7 +141,7 @@
   import { countAnswered, groupByRank, resetRankUpdates } from './scripts/contestRank'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
-  import { CONTEST_RANK_PRESETS } from './presets/contestRankPresets'
+  import { contestRankPresets } from './presets/contestRankPresets'
   import { useRankDefinitionActions } from './composables/useRankDefinitionActions'
   import { useRankMigrationActions } from './composables/useRankMigrationActions'
   import { useRankResetActions } from './composables/useRankResetActions'
@@ -159,12 +162,15 @@
   import type { UserListItemType } from '@/types/api'
 
   // 回答を見ながら移動するため、回答と移動は 1 つのタブにまとめる
+  const { t, locale } = useI18n()
+  const presets = computed(() => contestRankPresets(locale.value))
+
   type TabId = 'rank' | 'answerMove' | 'quizSets' | 'history'
-  const TABS: { id: TabId; label: string; icon: typeof Trophy }[] = [
-    { id: 'rank', label: 'ランク', icon: Trophy },
-    { id: 'answerMove', label: '回答・移動', icon: ArrowLeftRight },
-    { id: 'quizSets', label: '問題セット管理', icon: ListChecks },
-    { id: 'history', label: '履歴', icon: History },
+  const TABS: { id: TabId; icon: typeof Trophy }[] = [
+    { id: 'rank', icon: Trophy },
+    { id: 'answerMove', icon: ArrowLeftRight },
+    { id: 'quizSets', icon: ListChecks },
+    { id: 'history', icon: History },
   ]
   const tab = ref<TabId>('rank')
   const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
@@ -178,9 +184,9 @@
       !quiz.currentEdited.value ||
       (await dialog.confirm({
         tone: 'warning',
-        title: '現在の問題を置き換えますか?',
-        text: '現在の問題に加えた変更は失われます。',
-        confirmLabel: '置き換える',
+        title: t('contestRank.replaceProblem.title'),
+        text: t('contestRank.replaceProblem.text'),
+        confirmLabel: t('contestRank.replaceProblem.confirm'),
       }))
     if (!confirmed) return
     quiz.loadCurrent(problem)

@@ -1,6 +1,7 @@
 // products/src/console/control/ContestRank/composables/useQuizPublish.ts
 // 現在の問題を、QuizChoice へ公開する(共有ステートに書くのは Console だけ)
 // サーバー上の公開状態を唯一の正とし、複数 Console はポーリングと expectedRev で同期する
+import { useI18n } from 'vue-i18n'
 import { onScopeDispose, ref } from 'vue'
 import { liveStateApi, LiveStateConflictError } from '@product/manager/services/liveStateApi'
 import {
@@ -21,6 +22,7 @@ function applyServerData(data: QuizChoiceData | null | undefined): QuizChoiceDat
 }
 
 export function useQuizPublish() {
+  const { t } = useI18n()
   /** サーバー上の公開内容。null は非公開。ローカル想定値ではない */
   const published = ref<QuizChoiceData | null>(null)
   /** 初期 restore 完了。完了前は公開・非公開・強調を禁止する */
@@ -100,7 +102,7 @@ export function useQuizPublish() {
     } catch (e) {
       if (e instanceof LiveStateConflictError) {
         applyFromValue(e.conflict.value, e.conflict.rev)
-        error.value = '他の Console で更新されています。最新の状態を反映しました'
+        error.value = t('contestRank.currentProblem.conflict')
       } else {
         error.value = errorMessageOf(e)
       }

@@ -10,7 +10,7 @@ export const QUIZ_FILE_VERSION = 1
 
 export const createQuizId = () => nanoid(12)
 export const createProblem = (): QuizProblem => ({ id: createQuizId(), question: '', choices: [] })
-export const createProblemSet = (): QuizProblemSet => ({ id: createQuizId(), name: '新しい問題セット', problems: [] })
+export const createProblemSet = (name: string): QuizProblemSet => ({ id: createQuizId(), name, problems: [] })
 
 export const cloneData = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
@@ -30,7 +30,9 @@ const FileSchema = z.object({
   problemSets: z.array(QuizProblemSetSchema).min(1),
 })
 
-export type ParseResult = { ok: true; problemSets: QuizProblemSet[] } | { ok: false; error: string }
+export type ParseResult =
+  | { ok: true; problemSets: QuizProblemSet[] }
+  | { ok: false; error: 'invalidJson' | 'invalidFormat'; path?: string; message?: string }
 
 /** 1 件でも形式が違えば、全体を取り込まない */
 export const parseProblemSetFile = (text: string): ParseResult => {
@@ -38,12 +40,12 @@ export const parseProblemSetFile = (text: string): ParseResult => {
   try {
     raw = JSON.parse(text)
   } catch {
-    return { ok: false, error: 'JSON として読み込めません' }
+    return { ok: false, error: 'invalidJson' }
   }
   const parsed = FileSchema.safeParse(raw)
   if (parsed.success) return { ok: true, problemSets: parsed.data.problemSets }
   const issue = parsed.error.issues[0]
-  return { ok: false, error: `形式が違います(${issue?.path.join('.') || '全体'}: ${issue?.message})` }
+  return { ok: false, error: 'invalidFormat', path: issue?.path.join('.'), message: issue?.message }
 }
 
 /**

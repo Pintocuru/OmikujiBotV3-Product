@@ -1,10 +1,10 @@
 <!-- products/src/console/control/ContestRank/components/RankOptionsDialog.vue -->
 <!-- ランクのオプション: ランクを入れるタグの Key (回答 Key は、回答のオプションで設定する) -->
 <template>
-  <ModalDialog ref="modal" title="ランクのオプション" size="lg">
-    <p class="my-2 text-xs opacity-60">ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</p>
+  <ModalDialog ref="modal" :title="t('contestRank.rankOptions.title')" size="lg">
+    <p class="my-2 text-xs opacity-60">{{ t('contestRank.answerOptions.keyHint') }}</p>
     <label class="flex flex-col gap-1">
-      <span class="text-sm opacity-70">ランク Key</span>
+      <span class="text-sm opacity-70">{{ t('contestRank.rankOptions.key') }}</span>
       <input
         v-model="draft"
         type="text"
@@ -14,21 +14,23 @@
         @change="commit"
         @keydown.enter="onEnter($event, commit)"
       />
-      <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(error) }}</span>
+      <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(t, error) }}</span>
     </label>
     <template #actions>
-      <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
+      <button type="button" class="btn btn-sm" @click="modal?.close()">{{ t('contestRank.common.close') }}</button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, ref, watch } from 'vue'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings } from '../scripts/contestRank'
   import { tagKeyErrorText } from '../scripts/validationMessages'
 
+  const { t } = useI18n()
   const props = defineProps<{
     settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey'>
   }>()

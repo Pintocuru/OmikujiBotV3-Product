@@ -5,8 +5,8 @@
     <textarea
       class="textarea textarea-sm w-full"
       rows="2"
-      placeholder="問題文"
-      aria-label="問題文"
+      :placeholder="t('contestRank.quiz.question')"
+      :aria-label="t('contestRank.quiz.question')"
       :maxlength="QUIZ_QUESTION_MAX_LENGTH"
       :value="problem.question"
       @input="update({ question: ($event.target as HTMLTextAreaElement).value })"
@@ -16,7 +16,7 @@
         <span class="opacity-60">{{ label }}</span>
         <input
           type="text"
-          :aria-label="`選択肢${label}`"
+          :aria-label="t('contestRank.quiz.choice', { label })"
           :maxlength="QUIZ_CHOICE_MAX_LENGTH"
           :value="problem.choices[index] ?? ''"
           @input="update({ choices: setChoice(problem.choices, index, ($event.target as HTMLInputElement).value) })"
@@ -26,8 +26,8 @@
     <textarea
       class="textarea textarea-sm w-full"
       rows="2"
-      placeholder="備考(正解など。配信画面には出ません)"
-      aria-label="備考"
+      :placeholder="t('contestRank.quiz.notePlaceholder')"
+      :aria-label="t('contestRank.quiz.note')"
       :maxlength="QUIZ_NOTE_MAX_LENGTH"
       :value="problem.note ?? ''"
       @input="update({ note: ($event.target as HTMLTextAreaElement).value || undefined })"
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import {
     QUIZ_CHOICE_MAX_LENGTH,
     QUIZ_NOTE_MAX_LENGTH,
@@ -44,6 +45,7 @@
   } from '@product/types/api'
   import { setChoice } from '../scripts/quizProblemSet'
 
+  const { t } = useI18n()
   const LABELS = ['A', 'B', 'C', 'D']
 
   const props = defineProps<{ problem: QuizProblem }>()

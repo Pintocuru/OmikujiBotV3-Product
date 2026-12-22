@@ -1,23 +1,25 @@
 <!-- products/src/console/control/ContestRank/components/MemberEditDialog.vue -->
 <!-- リスナー 1 人のランクと回答の訂正(クリックですぐ反映する) -->
 <template>
-  <ModalDialog ref="modal" title="個別編集" size="lg" @close="emit('close')">
+  <ModalDialog ref="modal" :title="t('contestRank.member.title')" size="lg" @close="emit('close')">
     <div v-if="user" class="my-3 flex flex-col gap-4">
       <p class="flex min-w-0 items-center gap-2 font-bold">
         <UserIcon :src="user.profileImage" :userName="user.userName" />
         <span class="truncate">{{ user.userName }}</span>
       </p>
 
-      <ErrorAlert v-if="error">操作に失敗しました: {{ error }}</ErrorAlert>
+      <ErrorAlert v-if="error">{{ t('contestRank.common.operationFailed', { message: error }) }}</ErrorAlert>
 
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
-          <span class="mr-auto text-sm opacity-70">ランク: {{ rankValue || 'ランクなし' }}</span>
+          <span class="mr-auto text-sm opacity-70">{{
+            t('contestRank.member.rank', { name: rankValue || t('contestRank.member.noRank') })
+          }}</span>
           <button
             type="button"
             class="btn btn-sm btn-square"
-            title="左のランクへ"
-            aria-label="左のランクへ"
+            :title="t('contestRank.member.toLeft')"
+            :aria-label="t('contestRank.member.toLeft')"
             :disabled="busy || rankIndex <= 0"
             @click="emit('rank', settings.ranks[rankIndex - 1]!.name)"
           >
@@ -26,8 +28,8 @@
           <button
             type="button"
             class="btn btn-sm btn-square"
-            title="右のランクへ"
-            aria-label="右のランクへ"
+            :title="t('contestRank.member.toRight')"
+            :aria-label="t('contestRank.member.toRight')"
             :disabled="busy || rankIndex < 0 || rankIndex >= settings.ranks.length - 1"
             @click="emit('rank', settings.ranks[rankIndex + 1]!.name)"
           >
@@ -51,10 +53,10 @@
       </div>
 
       <div class="flex flex-col gap-2">
-        <span class="text-sm opacity-70">回答: {{ answerText }}</span>
+        <span class="text-sm opacity-70">{{ t('contestRank.member.answer', { value: answerText }) }}</span>
         <div class="flex flex-wrap gap-1">
           <button
-            v-for="option in ANSWER_OPTIONS"
+            v-for="option in answerOptions"
             :key="option.value"
             type="button"
             class="btn btn-sm min-w-10"
@@ -69,12 +71,13 @@
       </div>
     </div>
     <template #actions>
-      <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
+      <button type="button" class="btn btn-sm" @click="modal?.close()">{{ t('contestRank.common.close') }}</button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, ref } from 'vue'
   import { ChevronLeft, ChevronRight } from '@lucide/vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -83,10 +86,11 @@
   import type { UserListItemType } from '@/types/api'
   import { ANSWER_VALUES, parseAnswer, tagValueOf, type ContestRankSettings } from '../scripts/contestRank'
 
-  const ANSWER_OPTIONS = [
+  const { t } = useI18n()
+  const answerOptions = computed(() => [
     ...ANSWER_VALUES.map((n) => ({ condition: n, value: String(n), label: String(n) })),
-    { condition: 'none' as const, value: '', label: 'なし' },
-  ]
+    { condition: 'none' as const, value: '', label: t('contestRank.common.none') },
+  ])
 
   const props = defineProps<{
     user: UserListItemType | null
@@ -101,13 +105,13 @@
   const rankIndex = computed(() => props.settings.ranks.findIndex((rank) => rank.name === rankValue.value))
   const rankOptions = computed(() => [
     ...props.settings.ranks.map((rank) => ({ value: rank.name, label: rank.name })),
-    { value: '', label: 'ランクなし' },
+    { value: '', label: t('contestRank.member.noRank') },
   ])
 
   const rawAnswer = computed(() => (props.user ? tagValueOf(props.user, props.settings.answerKey) : undefined))
   /** 範囲外・不正な値は null(どのボタンも強調しない) */
   const answer = computed(() => parseAnswer(rawAnswer.value))
-  const answerText = computed(() => (answer.value === 'none' ? 'なし' : rawAnswer.value))
+  const answerText = computed(() => (answer.value === 'none' ? t('contestRank.common.none') : rawAnswer.value))
 
   const modal = ref<InstanceType<typeof ModalDialog> | null>(null)
   defineExpose({ open: () => modal.value?.open() })

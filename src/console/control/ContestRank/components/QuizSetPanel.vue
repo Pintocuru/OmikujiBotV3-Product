@@ -7,6 +7,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { onMounted } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import type { QuizProblem, QuizProblemSet } from '@product/types/api'
@@ -14,6 +15,7 @@
   import QuizProblemEditor from './QuizProblemEditor.vue'
   import QuizSetList from './QuizSetList.vue'
 
+  const { t } = useI18n()
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
   const emit = defineEmits<{ load: [problem: QuizProblem] }>()
   const store = props.store
@@ -23,8 +25,8 @@
   const confirmDiscard = async () =>
     !store.dirty.value || (await dialog.confirm({
       tone: 'warning',
-      title: '保存していない変更を破棄しますか?',
-      confirmLabel: '破棄する',
+      title: t('contestRank.quiz.discardTitle'),
+      confirmLabel: t('contestRank.quiz.discard'),
     }))
 
   const createSet = async () => {
@@ -36,9 +38,9 @@
   }
   const removeSet = async (set: QuizProblemSet) => {
     const confirmed = await dialog.confirmDelete({
-      title: `「${set.name}」を削除しますか?`,
-      text: `この問題セット(${set.problems.length}問)を削除します。元に戻せません。`,
-      confirmLabel: '削除',
+      title: t('contestRank.quiz.deleteSetTitle', { name: set.name }),
+      text: t('contestRank.quiz.deleteSetText', { count: set.problems.length }),
+      confirmLabel: t('contestRank.common.delete'),
     })
     if (confirmed) await store.remove(set.id)
   }

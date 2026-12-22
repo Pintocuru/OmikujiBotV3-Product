@@ -7,10 +7,22 @@ import { reactionRescue as jaReactionRescue } from './ja/reactionRescue'
 import { reactionRescue as enReactionRescue } from './en/reactionRescue'
 import { deadAir as jaDeadAir } from './ja/deadAir'
 import { deadAir as enDeadAir } from './en/deadAir'
+import { contestRank as jaContestRank } from './ja/contestRank'
+import { contestRank as enContestRank } from './en/contestRank'
 
 export const productConsoleMessages = {
-  ja: { consoleViews: jaConsoleViews, oshikuraChain: jaOshikuraChain, reactionRescue: jaReactionRescue },
-  en: { consoleViews: enConsoleViews, oshikuraChain: enOshikuraChain, reactionRescue: enReactionRescue },
+  ja: {
+    consoleViews: jaConsoleViews,
+    oshikuraChain: jaOshikuraChain,
+    reactionRescue: jaReactionRescue,
+    contestRank: jaContestRank,
+  },
+  en: {
+    consoleViews: enConsoleViews,
+    oshikuraChain: enOshikuraChain,
+    reactionRescue: enReactionRescue,
+    contestRank: enContestRank,
+  },
 } as const
 
 export const deadAirConsoleMessages = {

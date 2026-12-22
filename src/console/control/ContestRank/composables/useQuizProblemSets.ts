@@ -1,5 +1,6 @@
 // products/src/console/control/ContestRank/composables/useQuizProblemSets.ts
 // 問題セットの一覧・編集中の下書き・現在の問題。タブを切り替えても消えないよう、画面の本体で 1 つ持つ
+import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import { gameConfigApi } from '@/manager/services/gameConfigApi'
 import { QuizProblemSetSchema, type QuizProblem, type QuizProblemSet } from '@product/types/api'
@@ -12,12 +13,12 @@ const GAME_CONFIG_KEY = 'contestRank'
 const sortProblemSets = (sets: QuizProblemSet[]) => sets.sort((a, b) => a.name.localeCompare(b.name, 'ja'))
 
 /** 保存済みデータを読み込む。形式が壊れている場合は空扱いにせず、エラーにする */
-const readProblemSets = async (): Promise<QuizProblemSet[]> => {
+const readProblemSets = async (invalidMessage: string): Promise<QuizProblemSet[]> => {
   const config = await gameConfigApi.loadConfig(GAME_CONFIG_KEY)
   if (!config || config.problemSets === undefined) return []
 
   const parsed = QuizProblemSetSchema.array().safeParse(config.problemSets)
-  if (!parsed.success) throw new Error('保存済みの問題セットの形式が正しくありません')
+  if (!parsed.success) throw new Error(invalidMessage)
   return sortProblemSets(parsed.data)
 }
 
@@ -29,6 +30,8 @@ const writeProblemSets = async (sets: QuizProblemSet[]) => {
 }
 
 export function useQuizProblemSets() {
+  const { t } = useI18n()
+  const readStored = () => readProblemSets(t('contestRank.quiz.invalidStored'))
   const problemSets = ref<QuizProblemSet[]>([])
   const draft = ref<QuizProblemSet | null>(null)
   /** 下書きを開いた(保存した)時点の内容。新規で未保存なら空 */
@@ -61,7 +64,7 @@ export function useQuizProblemSets() {
   }
 
   const fetchList = async () => {
-    problemSets.value = await readProblemSets()
+    problemSets.value = await readStored()
   }
   const refresh = () => run(fetchList)
 
@@ -71,7 +74,7 @@ export function useQuizProblemSets() {
     selectedProblemId.value = set.problems[0]?.id ?? ''
   }
   const create = () => {
-    draft.value = createProblemSet()
+    draft.value = createProblemSet(t('contestRank.quiz.newSetName'))
     savedDraft.value = ''
     selectedProblemId.value = ''
   }
@@ -84,16 +87,16 @@ export function useQuizProblemSets() {
       if (!draft.value) return
       const snapshot = cloneData(draft.value)
       // 直前に最新一覧を取得し、別セットへの更新をできるだけ保持する
-      const latest = await readProblemSets()
+      const latest = await readStored()
       const next = await writeProblemSets([...latest.filter((set) => set.id !== snapshot.id), snapshot])
       problemSets.value = next
       savedDraft.value = JSON.stringify(snapshot)
-      message.value = '保存しました'
+      message.value = t('contestRank.quiz.saved')
     })
 
   const remove = (id: string) =>
     run(async () => {
-      const latest = await readProblemSets()
+      const latest = await readStored()
       problemSets.value = await writeProblemSets(latest.filter((set) => set.id !== id))
       if (draft.value?.id === id) close()
     })
@@ -101,15 +104,22 @@ export function useQuizProblemSets() {
   const importText = (text: string) =>
     run(async () => {
       const parsed = parseProblemSetFile(text)
-      if (!parsed.ok) throw new Error(parsed.error)
+      if (!parsed.ok) {
+        const { error: code, path, message: detail } = parsed
+        throw new Error(
+          code === 'invalidJson'
+            ? t('contestRank.quiz.invalidJson')
+            : t('contestRank.quiz.invalidFormat', { path: path || t('contestRank.quiz.wholeFile'), message: detail })
+        )
+      }
 
-      const latest = await readProblemSets()
+      const latest = await readStored()
       const sets = resolveImportIds(parsed.problemSets, [
         ...latest.map((set) => set.id),
         ...(draft.value ? [draft.value.id] : []),
       ])
       problemSets.value = await writeProblemSets([...latest, ...sets])
-      message.value = `${sets.length} 件を追加しました`
+      message.value = t('contestRank.quiz.imported', { count: sets.length })
     })
 
   /** 現在の問題にする(コピーなので、編集しても問題セットは変わらない) */

@@ -1,10 +1,10 @@
 <!-- products/src/console/control/ContestRank/components/AnswerOptionsDialog.vue -->
 <!-- 回答のオプション: 回答を入れるタグの Key、回答できない人の表示 -->
 <template>
-  <ModalDialog ref="modal" title="回答のオプション" size="lg">
+  <ModalDialog ref="modal" :title="t('contestRank.answerOptions.title')" size="lg">
     <div class="flex flex-col gap-4">
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">回答 Key</span>
+        <span class="text-sm opacity-70">{{ t('contestRank.answerOptions.key') }}</span>
         <input
           v-model="draft"
           type="text"
@@ -14,10 +14,8 @@
           @change="commit"
           @keydown.enter="onEnter($event, commit)"
         />
-        <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(error) }}</span>
-        <span class="text-xs opacity-60"
-          >ユーザーのタグの Key です。変更しても、すでに付いているタグは移し替えません</span
-        >
+        <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(t, error) }}</span>
+        <span class="text-xs opacity-60">{{ t('contestRank.answerOptions.keyHint') }}</span>
       </label>
       <label class="flex cursor-pointer items-start gap-2">
         <input
@@ -27,24 +25,26 @@
           @change="emit('update:showUnanswerable', ($event.target as HTMLInputElement).checked)"
         />
         <span class="flex flex-col">
-          <span class="text-sm">回答できないランクの人も表示する</span>
-          <span class="text-xs opacity-60">オフのときは、回答できるランクの人だけを表示します</span>
+          <span class="text-sm">{{ t('contestRank.answerOptions.showUnanswerable') }}</span>
+          <span class="text-xs opacity-60">{{ t('contestRank.answerOptions.showUnanswerableHint') }}</span>
         </span>
       </label>
     </div>
     <template #actions>
-      <button type="button" class="btn btn-sm" @click="modal?.close()">閉じる</button>
+      <button type="button" class="btn btn-sm" @click="modal?.close()">{{ t('contestRank.common.close') }}</button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, ref, watch } from 'vue'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings } from '../scripts/contestRank'
   import { tagKeyErrorText } from '../scripts/validationMessages'
 
+  const { t } = useI18n()
   const props = defineProps<{
     settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey' | 'showUnanswerable'>
   }>()
