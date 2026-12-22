@@ -5,6 +5,8 @@ import {
   type LiveStateActionName,
   LoadLiveStateResponseSchema,
   type LoadLiveStateResponseType,
+  SaveLiveStateConflictSchema,
+  type SaveLiveStateConflictType,
   SaveLiveStateResponseSchema,
   type SaveLiveStateResponseType,
 } from '@product/types/api'
@@ -17,18 +19,41 @@ const LIVE_STATE_ERROR_MESSAGES: Record<LiveStateActionName, string> = {
 }
 registerActionErrorMessages(LIVE_STATE_ERROR_MESSAGES)
 
+/** expectedRev 不一致時に投げる。current にサーバー上の最新状態が入る */
+export class LiveStateConflictError extends Error {
+  readonly conflict: SaveLiveStateConflictType
+  constructor(conflict: SaveLiveStateConflictType) {
+    super('共有ステートが他で更新されています')
+    this.name = 'LiveStateConflictError'
+    this.conflict = conflict
+  }
+}
+
 /**
  * 共有ステートの API (汎用)
- * - 書く側 (LiveConsole): save。値はキーごとに最新で上書きされる
+ * - 書く側 (LiveConsole): save。値はキーごとに最新で上書きされる。expectedRev で楽観的ロック可
  * - 読む側 (OBS 側の UI): load を sinceRev 付きでポーリングする
  * 値の型と検証は、使う側が持つ (このクライアントは value を unknown のまま返す)
  */
 class LiveStateApiService extends BaseApiClient {
-  /** 値を預ける (同じキーは上書き) */
-  async save(key: string, value: unknown): Promise<SaveLiveStateResponseType> {
-    const response = await this.post(LIVE_STATE_ACTION.saveLiveState.action, { key, value })
-    this.validateResponse(response, '共有ステートの保存に失敗しました')
+  /**
+   * 値を預ける (同じキーは上書き)
+   * @param expectedRev 指定時、サーバーの rev と一致しなければ LiveStateConflictError
+   */
+  async save(key: string, value: unknown, expectedRev?: number): Promise<SaveLiveStateResponseType> {
+    const body: { key: string; value: unknown; expectedRev?: number } = { key, value }
+    if (expectedRev !== undefined) body.expectedRev = expectedRev
 
+    const response = await this.post(LIVE_STATE_ACTION.saveLiveState.action, body)
+
+    // 409: 楽観的ロック失敗。data に現在の rev/value が入る
+    if (response.status === 409 || (response.data as { code?: number } | undefined)?.code === 409) {
+      const raw = (response.data as { data?: unknown })?.data ?? response.data
+      const conflict = SaveLiveStateConflictSchema.parse(raw)
+      throw new LiveStateConflictError(conflict)
+    }
+
+    this.validateResponse(response, '共有ステートの保存に失敗しました')
     return SaveLiveStateResponseSchema.parse(response.data)
   }
 

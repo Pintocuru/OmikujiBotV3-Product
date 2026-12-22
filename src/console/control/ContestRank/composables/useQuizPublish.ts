@@ -1,7 +1,8 @@
 // products/src/console/control/ContestRank/composables/useQuizPublish.ts
 // 現在の問題を、QuizChoice へ公開する(共有ステートに書くのは Console だけ)
-import { ref } from 'vue'
-import { liveStateApi } from '@product/manager/services/liveStateApi'
+// サーバー上の公開状態を唯一の正とし、複数 Console はポーリングと expectedRev で同期する
+import { onScopeDispose, ref } from 'vue'
+import { liveStateApi, LiveStateConflictError } from '@product/manager/services/liveStateApi'
 import {
   QUIZ_CHOICE_STATE_KEY,
   QuizChoiceStateSchema,
@@ -12,46 +13,111 @@ import type { QuizProblem } from '@product/types/api'
 import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 import { toQuizChoiceData } from '../scripts/quizProblemSet'
 
+const POLL_MS = 1500
+
+function applyServerData(data: QuizChoiceData | null | undefined): QuizChoiceData | null {
+  if (!data) return null
+  return data.question ? data : null
+}
+
 export function useQuizPublish() {
-  /** 公開中の内容。null は非公開 */
+  /** サーバー上の公開内容。null は非公開。ローカル想定値ではない */
   const published = ref<QuizChoiceData | null>(null)
+  /** 初期 restore 完了。完了前は公開・非公開・強調を禁止する */
+  const ready = ref(false)
   const busy = ref(false)
   const error = ref('')
+  /** 最後に確定したサーバー rev (楽観的ロック・ポーリング用) */
+  let lastRev = 0
+  let pollTimer: ReturnType<typeof setTimeout> | null = null
+  let stopped = false
+  /** 操作中に届いた古いポーリング結果で上書きしない */
+  let inFlight = false
 
-  const send = async (data: QuizChoiceData) => {
-    if (busy.value) return
-    busy.value = true
-    error.value = ''
+  const applyFromValue = (value: unknown, rev: number) => {
+    if (rev < lastRev) return
+    lastRev = rev
+    if (value == null) {
+      published.value = null
+      return
+    }
+    const parsed = QuizChoiceStateSchema.safeParse(value)
+    if (!parsed.success) return
+    published.value = applyServerData(parsed.data.data)
+  }
+
+  const schedulePoll = () => {
+    if (stopped) return
+    if (pollTimer) clearTimeout(pollTimer)
+    pollTimer = setTimeout(() => void poll(), POLL_MS)
+  }
+
+  const poll = async () => {
+    if (stopped || inFlight) {
+      schedulePoll()
+      return
+    }
     try {
-      const state: QuizChoiceStateType = { v: 1, data }
-      await liveStateApi.save(QUIZ_CHOICE_STATE_KEY, state)
-      published.value = data.question ? data : null
-    } catch (e) {
-      error.value = errorMessageOf(e)
+      const result = await liveStateApi.load(QUIZ_CHOICE_STATE_KEY, lastRev)
+      if (stopped || inFlight) return
+      if (result.changed) applyFromValue(result.value, result.rev)
+    } catch {
+      // サーバー未接続時は無視
     } finally {
-      busy.value = false
+      schedulePoll()
     }
   }
 
-  // 画面を開き直しても、公開中の内容を非公開にできるように、サーバーの値を受け取る
   const restore = async () => {
     try {
       const result = await liveStateApi.load(QUIZ_CHOICE_STATE_KEY)
-      const parsed = QuizChoiceStateSchema.safeParse(result.value)
-      if (parsed.success && parsed.data.data.question && !busy.value) published.value = parsed.data.data
+      if (!inFlight) applyFromValue(result.value, result.rev)
     } catch (e) {
       error.value = errorMessageOf(e)
+    } finally {
+      ready.value = true
+      schedulePoll()
     }
   }
   void restore()
 
-  const publish = (problem: QuizProblem) => send(toQuizChoiceData(problem))
-  const unpublish = () => send({ question: '', choices: [], highlight: null })
-  /** 公開中の内容の強調を切り替える(同じ番号なら解除) */
-  const highlight = (number: number) => {
-    const data = published.value
-    if (data) return send({ ...data, highlight: data.highlight === number ? null : number })
+  onScopeDispose(() => {
+    stopped = true
+    if (pollTimer) clearTimeout(pollTimer)
+    pollTimer = null
+  })
+
+  const send = async (data: QuizChoiceData) => {
+    if (!ready.value || busy.value) return
+    busy.value = true
+    inFlight = true
+    error.value = ''
+    const state: QuizChoiceStateType = { v: 1, data }
+    try {
+      const saved = await liveStateApi.save(QUIZ_CHOICE_STATE_KEY, state, lastRev)
+      lastRev = saved.rev
+      published.value = applyServerData(data)
+    } catch (e) {
+      if (e instanceof LiveStateConflictError) {
+        applyFromValue(e.conflict.value, e.conflict.rev)
+        error.value = '他の Console で更新されています。最新の状態を反映しました'
+      } else {
+        error.value = errorMessageOf(e)
+      }
+    } finally {
+      inFlight = false
+      busy.value = false
+    }
   }
 
-  return { published, busy, error, publish, unpublish, highlight }
+  const publish = (problem: QuizProblem) => send(toQuizChoiceData(problem))
+  const unpublish = () => send({ question: '', choices: [], highlight: null })
+  /** 公開中の内容の強調を切り替える(同じ番号なら解除)。サーバー公開内容のみ対象 */
+  const highlight = (number: number) => {
+    const data = published.value
+    if (!data) return
+    return send({ ...data, highlight: data.highlight === number ? null : number })
+  }
+
+  return { published, ready, busy, error, publish, unpublish, highlight }
 }
