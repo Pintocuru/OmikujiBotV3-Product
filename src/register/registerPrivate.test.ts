@@ -31,6 +31,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
         'labelMaker',
         'campFesta',
         'promptCard',
+        'quizChoice',
         'lifeHourglass',
         'liveClock',
         'liverBingo',

@@ -16,6 +16,7 @@ import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layou
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
 import { eternalDoorLayout } from '@product/layout/2026-Q4/eternalDoor.layout'
 import { sesupinSpikiLayout } from '@product/layout/2026-Q4/sesupinSpiki.layout'
+import { quizChoiceUi } from '@product/ui/game/QuizChoice/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { eternalDoorRuntime } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
@@ -73,6 +74,7 @@ const sesupinTestLayout = defineLayout({
     labelMakerUi,
     campFestaUi,
     promptCardUi,
+    quizChoiceUi,
     lifeHourglassRuntime,
     liveClockUi,
     liverBingoRuntime,

@@ -32,6 +32,10 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
+      quizChoice: {
+        label: 'Quiz choices',
+        description: 'Shows a question with up to four choices and highlights the chosen one',
+      },
       eternalDoor: {
         label: 'Eternal Door',
         description:
