@@ -53,7 +53,7 @@ export async function saveLiveState(body: unknown): Promise<ApiResult> {
       rev: currentRev,
       value: previous ? previous.value : null,
     }
-    return { code: 409, error: 'conflict: expectedRev does not match current rev', data: conflict }
+    return { code: 409, data: conflict }
   }
 
   if (!previous && store.size >= LIVE_STATE_MAX_KEYS) {
