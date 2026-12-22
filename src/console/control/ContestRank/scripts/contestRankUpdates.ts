@@ -1,8 +1,8 @@
 // ランク・回答タグの更新データと移行取り消し記録
 import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
-import type { ContestRankSettings, MigrationPlan } from './contestRankDefinitions'
+import type { ContestRankSettings } from './contestRankDefinitions'
+import type { MigrationPlan, PlannedMove } from './contestRankPlanning'
 import { rankOf, tagValueOf } from './contestRankGrouping'
-import { type PlannedMove } from './contestRankPlanning'
 
 // ---- 送る更新の組み立て(タグは key 単位の置換 setTag で送る。他のタグは変えない) ----
 const setTagUpdate = (userId: string, key: string, value: string): UserStatsUpdateType => ({
