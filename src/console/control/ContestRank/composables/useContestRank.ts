@@ -4,16 +4,14 @@
 // - 操作を送っている間は、自動更新で画面を上書きしない
 import { nanoid } from 'nanoid'
 import { computed, ref, watch, type Ref } from 'vue'
+import { useContestRankUsers } from './useContestRankUsers'
 import { ApiError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { userStatsApi } from '@/manager/services/userStatsApi'
 import {
   MAX_GAME_LOGS_PER_APPEND,
   type GameLogType,
-  type UserListItemType,
   type UserStatsUpdateType,
 } from '@/types/api'
-import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 import {
   buildUndo,
   chunkUpdates,
@@ -34,8 +32,6 @@ import {
 } from '../scripts/contestRank'
 import { buildRankResetLogs, CONTEST_RANK_EVENT_KEY, type RankResetLogDisplay } from '../scripts/rankResetLog'
 
-const REFRESH_INTERVAL_MS = 3000
-
 /** 移行の履歴 1 件。to が空はランク未設定 */
 export type RankHistoryEntry = { id: string; at: number; userName: string; from: string; to: string; cause: string }
 
@@ -45,27 +41,9 @@ type PendingRankReset = {
   moves: { userName: string; from: string; to: string }[]
 }
 
-/** 更新のうち setTag だけを、手元のユーザー一覧に反映する(画面を先に変えるため) */
-const applySetTags = (users: UserListItemType[], updates: readonly UserStatsUpdateType[]): UserListItemType[] => {
-  const tags = new Map<string, { key: string; value: string }[]>()
-  for (const update of updates) {
-    if (!update.setTag) continue
-    tags.set(update.userId, [...(tags.get(update.userId) ?? []), update.setTag])
-  }
-  if (tags.size === 0) return users
-  return users.map((user) => {
-    const changes = tags.get(user.userId)
-    if (!changes) return user
-    const next = { ...user.tags }
-    for (const { key, value } of changes) next[key] = value
-    return { ...user, tags: next }
-  })
-}
-
 export function useContestRank(settings: Ref<ContestRankSettings>) {
-  const users = ref<UserListItemType[]>([])
-  const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
-  const busy = ref(false)
+  const { users, status, errorMessage, lastLoadedAt, autoRefresh, refresh, reload, actionError, busy, apply } =
+    useContestRankUsers()
   /** 直前の移行を戻すための記録。1 回だけ戻せる(戻したあとは null。次の移行で更新する) */
   const lastMigration = ref<MigrationUndo | null>(null)
   /** GameLog 追記後にタグ更新が失敗した場合、同じログ ID で再試行する */
@@ -82,46 +60,6 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   }
   /** 判定は複数回の送信になるため、終わるまで次の操作を止める */
   const judging = ref(false)
-
-  let pending = 0
-
-  const { status, errorMessage, lastLoadedAt, autoRefresh, refresh } = useConsoleRefresh({
-    intervalMs: REFRESH_INTERVAL_MS,
-    load: async (isStale) => {
-      if (pending > 0) return false
-      const response = await userStatsApi.loadUsers()
-      // 取得中に操作が始まっていたり、新しい取得が始まっていたら、古い内容で上書きしない
-      if (pending > 0 || isStale()) return false
-      users.value = response.users
-    },
-  })
-
-  /** 操作の直前に、最新のユーザーを取り直す(画面の内容が古いまま移行しないため) */
-  const reload = async (): Promise<UserListItemType[]> => {
-    await refresh()
-    return users.value
-  }
-
-  /** 画面を先に変えて、サーバーに送る。終わったらサーバーの内容に取り直す。成功したら true */
-  const apply = async (updates: UserStatsUpdateType[]): Promise<boolean> => {
-    if (updates.length === 0) return true
-    pending += 1
-    busy.value = true
-    actionError.value = ''
-    users.value = applySetTags(users.value, updates)
-    let succeeded = false
-    try {
-      for (const chunk of chunkUpdates(updates)) await userStatsApi.updateUserStats(chunk)
-      succeeded = true
-    } catch (error) {
-      actionError.value = errorMessageOf(error)
-    } finally {
-      pending -= 1
-      busy.value = pending > 0
-    }
-    await refresh()
-    return succeeded
-  }
 
   // --- 操作 ---
 
