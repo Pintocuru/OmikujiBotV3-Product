@@ -79,18 +79,25 @@ export function useQuizProblemSets() {
         ...problemSets.value.map((set) => set.id),
         ...(draft.value ? [draft.value.id] : []),
       ])
-      let saved = 0
+      const savedIds: string[] = []
       try {
         for (const set of sets) {
           await quizProblemSetApi.save(set)
-          saved += 1
+          savedIds.push(set.id)
         }
       } catch (e) {
+        // 部分成功したままにすると、同じファイルを再試行した際に重複するため、
+        // 今回追加した分をロールバックしてから再試行可能な状態に戻す。
+        const rollback = await Promise.allSettled(savedIds.map((id) => quizProblemSetApi.remove(id)))
+        const rollbackFailed = savedIds.filter((_, index) => rollback[index]?.status === 'rejected')
         await fetchList()
-        throw new Error(`${sets.length} 件中 ${saved} 件を取り込んだところで失敗しました: ${errorMessageOf(e)}`)
+        const detail = rollbackFailed.length
+          ? ` ロールバックできなかった ID: ${rollbackFailed.join(', ')}`
+          : ' 追加済みの分は取り消しました。'
+        throw new Error(`${sets.length} 件の取り込みに失敗しました。${detail} ${errorMessageOf(e)}`)
       }
       await fetchList()
-      message.value = `${saved} 件を追加しました`
+      message.value = `${savedIds.length} 件を追加しました`
     })
 
   /** 現在の問題にする(コピーなので、編集しても問題セットは変わらない) */
