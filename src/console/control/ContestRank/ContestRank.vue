@@ -94,10 +94,13 @@
         </details>
       </template>
 
+      <!-- 問題セット管理 -->
       <QuizSetPanel v-else-if="tab === 'quizSets'" :store="quiz" @load="loadProblem" />
 
+      <!-- 履歴 -->
       <HistoryList v-else :history="history" />
 
+      <!-- 個別メンバー管理 -->
       <MemberEditDialog
         ref="memberDialog"
         :user="selectedUser"

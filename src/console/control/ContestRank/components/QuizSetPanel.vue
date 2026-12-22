@@ -86,7 +86,7 @@
           tag="ol"
           handle=".problem-handle"
           :animation="150"
-          class="flex gap-1 overflow-x-auto sm:max-h-[28rem] sm:flex-col sm:overflow-x-hidden sm:overflow-y-auto"
+          class="flex gap-1 overflow-x-auto sm:max-h-112 sm:flex-col sm:overflow-x-hidden sm:overflow-y-auto"
         >
           <li
             v-for="(problem, index) in draft.problems"
