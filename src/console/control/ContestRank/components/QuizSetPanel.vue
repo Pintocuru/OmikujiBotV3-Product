@@ -21,10 +21,14 @@
       <input ref="fileInput" type="file" accept=".json,application/json" class="hidden" @change="onFile" />
     </div>
 
+    <!-- エラー時 -->
     <ErrorAlert v-if="error">{{ error }}</ErrorAlert>
     <p v-else-if="message" class="text-sm text-success">{{ message }}</p>
 
+    <!-- 問題がない -->
     <p v-if="problemSets.length === 0" class="py-2 text-center text-sm opacity-60">保存した問題セットはありません</p>
+
+    <!-- 問題セットのリスト -->
     <ul v-else class="flex flex-col gap-1">
       <li v-for="set in problemSets" :key="set.id" class="flex items-center gap-2 rounded-box bg-base-100 p-2">
         <button
