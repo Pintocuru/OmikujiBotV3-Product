@@ -8,6 +8,7 @@ import { z } from 'zod'
  * - 値の型と検証は、使う側 (書く側と読む側) が持つ。サーバーには、機能固有のコードも型も置かない
  * - 保存はしない (サーバーを再起動したら空に戻る)
  * - 書き込みは LiveConsole だけ。OBS 側は読むだけ (docs: development/conventions/obs-server-access.md)
+ * - 任意の expectedRev で楽観的ロックできる。不一致時は 409 と現在の値を返す
  */
 
 /** 預けるキー。英数字・アンダースコア・ハイフンのみ (プロトタイプ汚染や、パスとしての誤用を避ける) */
@@ -31,6 +32,12 @@ export type LiveStateVersionedType = z.infer<typeof LiveStateVersionedSchema>
 export const SaveLiveStateRequestSchema = z.object({
   key: LiveStateKeySchema,
   value: z.unknown().refine((value) => value !== undefined, 'value is required'),
+  /**
+   * 楽観的ロック用。指定時、サーバー上の rev と一致しなければ保存せず 409 を返す。
+   * 未指定なら従来どおり無条件上書き。
+   * 未保存キーは rev 0 として扱う (expectedRev: 0 で新規作成を明示できる)。
+   */
+  expectedRev: z.number().int().min(0).optional(),
 })
 export type SaveLiveStateRequestType = z.infer<typeof SaveLiveStateRequestSchema>
 
@@ -44,6 +51,17 @@ export const SaveLiveStateResponseSchema = z.object({
   updatedAt: z.number().int(),
 })
 export type SaveLiveStateResponseType = z.infer<typeof SaveLiveStateResponseSchema>
+
+/**
+ * save-live-state: 競合時 (expectedRev 不一致) のレスポンス body
+ * HTTP 相当 code は 409。現在の rev と value を返し、呼び出し側が再取得なしで追従できる。
+ */
+export const SaveLiveStateConflictSchema = z.object({
+  key: z.string(),
+  rev: z.number().int().min(0),
+  value: z.unknown().nullable(),
+})
+export type SaveLiveStateConflictType = z.infer<typeof SaveLiveStateConflictSchema>
 
 /**
  * load-live-state: レスポンス

@@ -122,6 +122,99 @@ describe('liveStateHandler', () => {
     expect((await handler.saveLiveState({ key: 'key0', value: 'updated' })).code).toBe(200)
   })
 
+  // --- expectedRev (楽観的ロック) ---
+
+  it('expectedRev 省略時は従来どおり無条件上書きできる', async () => {
+    const first = (await handler.saveLiveState({ key: 'a', value: { v: 1, n: 1 } })).data as SaveData
+    const second = await handler.saveLiveState({ key: 'a', value: { v: 1, n: 2 } })
+    expect(second.code).toBe(200)
+    const secondData = second.data as SaveData
+    expect(secondData.rev).toBeGreaterThan(first.rev)
+    expect(((await handler.loadLiveState('a')).data as LoadData).value).toEqual({ v: 1, n: 2 })
+  })
+
+  it('expectedRev が現在の rev と一致すれば保存できる (正常系)', async () => {
+    const first = (await handler.saveLiveState({ key: 'a', value: { v: 1, n: 1 } })).data as SaveData
+    const okSave = await handler.saveLiveState({ key: 'a', value: { v: 1, n: 2 }, expectedRev: first.rev })
+    expect(okSave.code).toBe(200)
+    const second = okSave.data as SaveData
+    expect(second.rev).toBeGreaterThan(first.rev)
+    expect(((await handler.loadLiveState('a')).data as LoadData).value).toEqual({ v: 1, n: 2 })
+  })
+
+  it('expectedRev 不一致なら 409 と現在の rev/value を返し、値は変わらない (競合系)', async () => {
+    const first = (await handler.saveLiveState({ key: 'a', value: { v: 1, n: 1 } })).data as SaveData
+    const second = (await handler.saveLiveState({ key: 'a', value: { v: 1, n: 2 }, expectedRev: first.rev })).data as SaveData
+
+    const conflict = await handler.saveLiveState({ key: 'a', value: { v: 1, n: 9 }, expectedRev: first.rev })
+    expect(conflict.code).toBe(409)
+    expect(conflict.data).toEqual({ key: 'a', rev: second.rev, value: { v: 1, n: 2 } })
+    // 競合時はサーバー値を上書きしない
+    expect(((await handler.loadLiveState('a')).data as LoadData).value).toEqual({ v: 1, n: 2 })
+  })
+
+  it('未保存キーは expectedRev: 0 で作成でき、0 以外は 409', async () => {
+    const conflict = await handler.saveLiveState({ key: 'new', value: { v: 1 }, expectedRev: 1 })
+    expect(conflict.code).toBe(409)
+    expect(conflict.data).toEqual({ key: 'new', rev: 0, value: null })
+
+    expect((await handler.saveLiveState({ key: 'new', value: { v: 1 }, expectedRev: 0 })).code).toBe(200)
+  })
+
+  it('複数クライアント想定: 後勝ちではなく、古い expectedRev の更新は拒否される', async () => {
+    // Console A が公開
+    const a1 = (await handler.saveLiveState({
+      key: 'quizChoice',
+      value: { v: 1, data: { question: 'A', choices: ['1'], highlight: null } },
+    })).data as SaveData
+
+    // Console B が同じ rev を基に別内容を公開 (成功)
+    const b1 = await handler.saveLiveState({
+      key: 'quizChoice',
+      value: { v: 1, data: { question: 'B', choices: ['2'], highlight: null } },
+      expectedRev: a1.rev,
+    })
+    expect(b1.code).toBe(200)
+    const b1Data = b1.data as SaveData
+
+    // Console A が古い rev のまま強調変更しようとする → 409、B の内容が残る
+    const a2 = await handler.saveLiveState({
+      key: 'quizChoice',
+      value: { v: 1, data: { question: 'A', choices: ['1'], highlight: 1 } },
+      expectedRev: a1.rev,
+    })
+    expect(a2.code).toBe(409)
+    expect(a2.data).toEqual({
+      key: 'quizChoice',
+      rev: b1Data.rev,
+      value: { v: 1, data: { question: 'B', choices: ['2'], highlight: null } },
+    })
+    expect(((await handler.loadLiveState('quizChoice')).data as LoadData).value).toEqual({
+      v: 1,
+      data: { question: 'B', choices: ['2'], highlight: null },
+    })
+
+    // Console A が 409 の rev で再試行すれば成功
+    const a3 = await handler.saveLiveState({
+      key: 'quizChoice',
+      value: { v: 1, data: { question: 'B', choices: ['2'], highlight: 1 } },
+      expectedRev: b1Data.rev,
+    })
+    expect(a3.code).toBe(200)
+    expect(((await handler.loadLiveState('quizChoice')).data as LoadData).value).toEqual({
+      v: 1,
+      data: { question: 'B', choices: ['2'], highlight: 1 },
+    })
+  })
+
+  it('複数クライアント想定: expectedRev 省略の既存呼び出しは他クライアントの内容を上書きできる (互換)', async () => {
+    await handler.saveLiveState({ key: 'deadAir', value: { v: 1, seq: 1 } })
+    // Amidakuji / DeadAir など expectedRev なしの既存 save は従来どおり上書き
+    const legacy = await handler.saveLiveState({ key: 'deadAir', value: { v: 1, seq: 2 } })
+    expect(legacy.code).toBe(200)
+    expect(((await handler.loadLiveState('deadAir')).data as LoadData).value).toEqual({ v: 1, seq: 2 })
+  })
+
   it('預けた値は呼び出し元の参照と切り離される', async () => {
     const value = { v: 1, list: [1, 2] }
     await handler.saveLiveState({ key: 'a', value })
