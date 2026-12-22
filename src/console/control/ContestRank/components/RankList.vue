@@ -9,7 +9,16 @@
           <span class="flex items-center gap-1" title="全ユーザー"><Users class="h-4 w-4" />{{ totalUsers }}</span>
           <span class="flex items-center gap-1" title="ランクあり"><Trophy class="h-4 w-4" />{{ rankedUsers }}</span>
         </p>
-        <!-- ランクの追加・名前変更・削除・並び替え・プリセット・リセットは、最初の設定のときだけ使うため、編集ボタンの中に隠す -->
+        <!-- リセットは通常操作のため、編集状態に関係なく表示する -->
+        <button
+          type="button"
+          class="btn btn-sm btn-ghost bg-base-100 text-warning"
+          :disabled="busy || resettableUsers === 0"
+          @click="emit('resetRanks')"
+        >
+          <RotateCcw class="h-4 w-4" />
+          ランクをリセット
+        </button>
         <button
           type="button"
           class="btn btn-sm"
@@ -103,16 +112,6 @@
           <option value="" disabled>プリセットを選ぶ</option>
           <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
         </select>
-        <!-- ランクのリセット(全ユーザーのランクを空にする。リセット前の状態は GameLog に残る) -->
-        <button
-          class="btn btn-sm btn-ghost bg-base-100 ml-auto text-warning"
-          :disabled="busy || rankedUsers === 0"
-          @click="emit('resetRanks')"
-        >
-          <RotateCcw class="h-4 w-4" />
-          ランクをリセット
-        </button>
-
         <!-- ランクの Key を変更 -->
         <button type="button" class="btn btn-sm btn-ghost bg-base-100" @click="emit('options')">
           <Settings class="h-4 w-4" />
@@ -159,6 +158,8 @@
     members: ReadonlyMap<string, readonly UserListItemType[]>
     totalUsers: number
     rankedUsers: number
+    /** リセット対象のタグを持つユーザー数(未登録ランクも含む) */
+    resettableUsers: number
     /** 選べるプリセット */
     presets: readonly { id: string; name: string }[]
     busy: boolean
