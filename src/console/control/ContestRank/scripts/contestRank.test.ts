@@ -20,6 +20,7 @@ import {
   undoUpdates,
   undoableEntries,
   isUndoValid,
+  judgeAnswerResetUpdates,
   planSignature,
   validateRankName,
   validateTagKey,
@@ -220,6 +221,39 @@ describe('送る更新の組み立て', () => {
     expect(planSignature({ matched: 1, moves: [moves[0]] })).not.toBe(planSignature(a))
   })
 
+  it('計画の署名は、ランク名に区切り文字が含まれても衝突しない。対象人数が違えば違う', () => {
+    const move = (userId: string, from: string, to: string) => ({ userId, userName: userId, from, to })
+    // 旧形式 "userId:from>to" を "|" でつなぐと、どちらも "a:x>y|b:z>w" になる組み合わせ
+    const a = { matched: 2, moves: [move('a', 'x', 'y'), move('b', 'z', 'w')] }
+    const b = { matched: 1, moves: [move('a', 'x', 'y|b:z>w')] }
+    expect(planSignature(a)).not.toBe(planSignature(b))
+    expect(planSignature({ ...a, matched: 3 })).not.toBe(planSignature(a))
+  })
+
+  it('回答 Key が変わったら、判定の戻す記録は使えない', () => {
+    const undo = {
+      ...buildUndo('contestRank', moves),
+      answers: { key: 'answer', entries: [{ userId: 'a', value: '1' }] },
+    }
+    expect(isUndoValid(undo, settings())).toBe(true)
+    expect(isUndoValid(undo, { ...settings(), answerKey: 'other' })).toBe(false)
+  })
+
+  it('判定後の回答リセットは、判定開始時点で記録した回答のうち今も同じ値のものだけを消す', () => {
+    const recorded = [
+      { userId: 'a', value: '1' },
+      { userId: 'b', value: '2' },
+    ]
+    const users = [
+      user('a', { answer: '1' }), // 判定時点と同じ → 消す
+      user('b', { answer: '3' }), // 判定中に変えた → 残す
+      user('c', { answer: '4' }), // 判定中に届いた → 残す
+    ]
+    expect(judgeAnswerResetUpdates(recorded, users, 'answer')).toEqual([
+      { userId: 'a', setTag: { key: 'answer', value: '' } },
+    ])
+  })
+
   it('ランク名の変更は、そのランクのユーザーだけを新しい名前にする', () => {
     const users = [user('a', { contestRank: '普通' }), user('b', { contestRank: '一流' }), user('c')]
     expect(renameUpdates(users, 'contestRank', '普通', '標準')).toEqual([
@@ -303,6 +337,8 @@ describe('個別編集', () => {
 
   it('ランクなしから付けた移行は、戻せる', () => {
     const undo = buildUndo('contestRank', planMemberRank({ ...user, tags: {} }, 'contestRank', 'A'))
-    expect(isUndoValid(undo, { rankKey: 'contestRank', ranks: [{ name: 'A', answerable: true }] })).toBe(true)
+    expect(
+      isUndoValid(undo, { rankKey: 'contestRank', answerKey: 'answer', ranks: [{ name: 'A', answerable: true }] })
+    ).toBe(true)
   })
 })

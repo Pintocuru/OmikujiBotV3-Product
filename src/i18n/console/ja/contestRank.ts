@@ -3,6 +3,8 @@
 export const contestRank = {
   common: {
     close: '閉じる',
+    cancel: 'キャンセル',
+    apply: '適用',
     delete: '削除',
     none: 'なし',
     listSeparator: '、',

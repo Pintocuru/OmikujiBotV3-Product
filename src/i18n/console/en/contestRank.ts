@@ -3,6 +3,8 @@
 export const contestRank = {
   common: {
     close: 'Close',
+    cancel: 'Cancel',
+    apply: 'Apply',
     delete: 'Delete',
     none: 'None',
     listSeparator: ', ',

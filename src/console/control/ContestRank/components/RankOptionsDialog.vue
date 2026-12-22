@@ -11,20 +11,22 @@
         :maxlength="TAG_KEY_MAX_LENGTH"
         class="input input-sm w-52"
         :class="{ 'input-error': error }"
-        @change="commit"
-        @keydown.enter="onEnter($event, commit)"
+        @keydown.enter="onEnter($event, apply)"
       />
       <span v-if="error" class="text-xs text-error">{{ tagKeyErrorText(t, error) }}</span>
     </label>
     <template #actions>
-      <button type="button" class="btn btn-sm" @click="modal?.close()">{{ t('contestRank.common.close') }}</button>
+      <button type="button" class="btn btn-sm" @click="cancel">{{ t('contestRank.common.cancel') }}</button>
+      <button type="button" class="btn btn-sm btn-primary" :disabled="!!error || !changed" @click="apply">
+        {{ t('contestRank.common.apply') }}
+      </button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed, ref, watch } from 'vue'
+  import { computed, ref } from 'vue'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { TAG_KEY_MAX_LENGTH, validateTagKey, type ContestRankSettings } from '../scripts/contestRank'
@@ -36,19 +38,21 @@
   }>()
   const emit = defineEmits<{ 'update:rankKey': [key: string] }>()
 
-  // 入力中の値(正しい値になったときだけ、設定に反映する)
+  // 入力中の値。「適用」を押すまで設定に反映しない(キャンセル・閉じるでは破棄する)
   const draft = ref(props.settings.rankKey)
-  watch(
-    () => props.settings.rankKey,
-    (key) => (draft.value = key)
-  )
 
   const error = computed(() => validateTagKey(draft.value.trim(), props.settings.answerKey))
+  const changed = computed(() => draft.value.trim() !== props.settings.rankKey)
 
-  const commit = () => {
+  const apply = () => {
     const key = draft.value.trim()
-    if (validateTagKey(key, props.settings.answerKey) === null) emit('update:rankKey', key)
-    else draft.value = props.settings.rankKey
+    if (validateTagKey(key, props.settings.answerKey) !== null) return
+    emit('update:rankKey', key)
+    modal.value?.close()
+  }
+  const cancel = () => {
+    draft.value = props.settings.rankKey
+    modal.value?.close()
   }
 
   const modal = ref<InstanceType<typeof ModalDialog> | null>(null)
