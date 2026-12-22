@@ -10,9 +10,9 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <p class="text-sm">
-          <span v-if="selected.size === 0" class="opacity-60">移行するランクを選んでください</span>
+          <span v-if="options.sourceRanks.size === 0" class="opacity-60">移行するランクを選んでください</span>
           <template v-else>
-            選んだ {{ selected.size }} ランクの人を、{{ direction === 'left' ? '左' : '右' }}へ {{ options.steps }} 段階
+            選んだ {{ options.sourceRanks.size }} ランクの人を、{{ options.direction === 'left' ? '左' : '右' }}へ {{ options.steps }} 段階
             <span class="tabular-nums">(対象 {{ plan.matched }} 人 / ランクが変わる人 {{ plan.moves.length }} 人)</span>
           </template>
         </p>
@@ -21,7 +21,7 @@
             <Undo2 class="h-4 w-4" />
             {{ undoCount > 0 ? `戻す(${undoCount}人)` : '戻す' }}
           </button>
-          <button class="btn btn-sm btn-primary" :disabled="busy || selected.size === 0" @click="run">移行する</button>
+          <button class="btn btn-sm btn-primary" :disabled="busy || options.sourceRanks.size === 0" @click="run">移行する</button>
         </div>
       </div>
     </template>
@@ -61,12 +61,6 @@
     answerConditions: new Set(),
   })
   const plan = computed(() => planMigration(props.users, props.settings, options.value))
-
-  const selectAllRanks = () => {
-    selectedRanks.value = ranks.value.map((rank) => rank.name)
-  }
-
-  const answerLabel = (condition: AnswerCondition) => (condition === 'none' ? '無回答' : `回答${condition}`)
 
   const run = () => emit('migrate', options.value)
 </script>
