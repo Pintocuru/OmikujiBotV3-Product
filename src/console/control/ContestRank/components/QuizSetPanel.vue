@@ -29,52 +29,86 @@
     <p v-if="problemSets.length === 0" class="py-2 text-center text-sm opacity-60">保存した問題セットはありません</p>
 
     <!-- 問題セットのリスト -->
-    <ul v-else class="flex flex-col gap-1">
-      <li v-for="set in problemSets" :key="set.id" class="flex items-center gap-2 rounded-box bg-base-100 p-2">
+    <ul v-else class="grid grid-cols-2 gap-1">
+      <li
+        v-for="set in problemSets"
+        :key="set.id"
+        class="flex min-w-0 items-center gap-1 rounded-box bg-base-100 p-1"
+      >
         <button
           type="button"
-          class="btn btn-sm btn-ghost min-w-0 flex-1 justify-start"
+          class="btn btn-sm btn-ghost min-w-0 flex-1 justify-start gap-1 px-2"
           :class="{ 'btn-active': draft?.id === set.id }"
           :disabled="busy"
           @click="openSet(set)"
         >
-          <span class="truncate">{{ set.name }}</span>
-          <span class="badge badge-ghost tabular-nums">{{ set.problems.length }}問</span>
+          <span class="min-w-0 flex-1 truncate text-left">{{ set.name }}</span>
+          <span class="badge badge-ghost badge-sm shrink-0 tabular-nums">{{ set.problems.length }}問</span>
         </button>
-        <button
-          type="button"
-          class="btn btn-sm btn-ghost btn-square"
-          title="エクスポート"
-          aria-label="エクスポート"
-          :disabled="busy"
-          @click="download([set], `quiz-${set.id}`)"
-        >
-          <Download class="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          class="btn btn-sm btn-ghost btn-square text-error"
-          title="削除"
-          aria-label="削除"
-          :disabled="busy"
-          @click="removeSet(set)"
-        >
-          <Trash2 class="h-4 w-4" />
-        </button>
+        <div class="dropdown dropdown-end">
+          <button
+            type="button"
+            class="btn btn-sm btn-ghost btn-square"
+            :disabled="busy"
+            :aria-label="`「${set.name}」のメニュー`"
+            title="メニュー"
+            tabindex="0"
+          >
+            <EllipsisVertical class="h-4 w-4" />
+          </button>
+          <ul
+            tabindex="0"
+            class="dropdown-content menu z-20 w-52 rounded-box bg-base-100 p-2 shadow"
+          >
+            <template v-if="draft?.id === set.id">
+              <li class="menu-title px-2 py-1">
+                <span>問題セット名</span>
+              </li>
+              <li class="px-1">
+                <input
+                  v-model="draft.name"
+                  type="text"
+                  class="input input-sm w-full"
+                  aria-label="問題セット名"
+                  placeholder="問題セット名"
+                  :maxlength="QUIZ_SET_NAME_MAX_LENGTH"
+                />
+              </li>
+            </template>
+            <li>
+              <button
+                type="button"
+                :disabled="busy"
+                title="エクスポート"
+                aria-label="エクスポート"
+                @click="download([set], `quiz-${set.id}`)"
+              >
+                <Download class="h-4 w-4" />
+                <span>エクスポート</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="text-error"
+                :disabled="busy"
+                title="削除"
+                aria-label="削除"
+                @click="removeSet(set)"
+              >
+                <Trash2 class="h-4 w-4" />
+                <span>削除</span>
+              </button>
+            </li>
+          </ul>
+        </div>
       </li>
     </ul>
   </section>
 
   <section v-if="draft" class="flex flex-col gap-3 rounded-box bg-base-200 p-3">
     <div class="flex flex-wrap items-center gap-2">
-      <input
-        v-model="draft.name"
-        type="text"
-        class="input input-sm min-w-0 flex-1 font-bold"
-        aria-label="問題セット名"
-        placeholder="問題セット名"
-        :maxlength="QUIZ_SET_NAME_MAX_LENGTH"
-      />
+      <span class="mr-auto min-w-0 truncate font-bold">{{ draft.name || '（名称未設定）' }}</span>
       <span v-if="dirty" class="badge badge-warning">未保存</span>
       <button type="button" class="btn btn-sm btn-primary" :disabled="busy || !valid || !dirty" @click="save">
         <Save class="h-4 w-4" />保存
@@ -176,6 +210,7 @@
     ChevronLeft,
     ChevronRight,
     Download,
+    EllipsisVertical,
     FileInput,
     GripVertical,
     ListChecks,
