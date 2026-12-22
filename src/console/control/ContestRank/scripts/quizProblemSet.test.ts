@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   parseProblemSetFile,
   resolveImportIds,
+  selectionAfterRemove,
   serializeProblemSets,
   setChoice,
   toQuizChoiceData,
@@ -47,6 +48,21 @@ describe('quizProblemSet', () => {
   })
 })
 
+describe('備考', () => {
+  const noted = { ...set, problems: [{ id: 'q1', question: '問題', choices: ['a'], note: '正解:a' }] }
+
+  it('エクスポート → インポートで保持され、備考なしのデータも読める', () => {
+    expect(parseProblemSetFile(serializeProblemSets([noted, { ...set, id: 's2' }]))).toEqual({
+      ok: true,
+      problemSets: [noted, { ...set, id: 's2' }],
+    })
+  })
+
+  it('公開データに含めない', () => {
+    expect(toQuizChoiceData(noted.problems[0]!)).toEqual({ question: '問題', choices: ['a'], highlight: null })
+  })
+})
+
 describe('toQuizChoiceData', () => {
   it('空白と末尾の空欄を落とし、強調はなしにする', () => {
     expect(toQuizChoiceData({ id: 'q', question: ' 問 ', choices: ['a', ' ', 'c', ' '] })).toEqual({
@@ -54,5 +70,15 @@ describe('toQuizChoiceData', () => {
       choices: ['a', '', 'c'],
       highlight: null,
     })
+  })
+})
+
+describe('selectionAfterRemove', () => {
+  const problems = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
+
+  it('次を選び、なければ前を選ぶ', () => {
+    expect(selectionAfterRemove(problems, 0)).toBe('b')
+    expect(selectionAfterRemove(problems, 2)).toBe('b')
+    expect(selectionAfterRemove([{ id: 'a' }], 0)).toBe('')
   })
 })

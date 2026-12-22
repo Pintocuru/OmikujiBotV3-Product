@@ -1,5 +1,5 @@
 <!-- products/src/console/control/ContestRank/components/QuizProblemFields.vue -->
-<!-- 問題文と選択肢(最大 4 個)の入力欄 -->
+<!-- 問題文・選択肢(最大 4 個)・備考の入力欄 -->
 <template>
   <div class="flex min-w-0 flex-col gap-2">
     <textarea
@@ -23,11 +23,25 @@
         />
       </label>
     </div>
+    <textarea
+      class="textarea textarea-sm w-full"
+      rows="2"
+      placeholder="備考(正解など。配信画面には出ません)"
+      aria-label="備考"
+      :maxlength="QUIZ_NOTE_MAX_LENGTH"
+      :value="problem.note ?? ''"
+      @input="update({ note: ($event.target as HTMLTextAreaElement).value || undefined })"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { QUIZ_CHOICE_MAX_LENGTH, QUIZ_QUESTION_MAX_LENGTH, type QuizProblem } from '@product/types/api'
+  import {
+    QUIZ_CHOICE_MAX_LENGTH,
+    QUIZ_NOTE_MAX_LENGTH,
+    QUIZ_QUESTION_MAX_LENGTH,
+    type QuizProblem,
+  } from '@product/types/api'
   import { setChoice } from '../scripts/quizProblemSet'
 
   const LABELS = ['A', 'B', 'C', 'D']

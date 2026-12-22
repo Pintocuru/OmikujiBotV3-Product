@@ -78,25 +78,61 @@
     </div>
     <p v-if="!valid" class="text-xs text-warning">セット名と、すべての問題文を入力すると保存できます</p>
 
-    <VueDraggable
-      v-model="draft.problems"
-      tag="ol"
-      handle=".problem-handle"
-      :animation="150"
-      class="flex flex-col gap-2"
-    >
-      <li v-for="(problem, index) in draft.problems" :key="problem.id" class="rounded-box bg-base-100 p-3">
-        <div class="mb-2 flex items-center gap-2">
-          <span class="problem-handle cursor-grab opacity-50" title="ドラッグして並び替え">
-            <GripVertical class="h-4 w-4" />
-          </span>
-          <span class="mr-auto font-bold tabular-nums">{{ index + 1 }}</span>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+      <!-- 問題リスト(狭い幅では上に横並び) -->
+      <div ref="listArea" class="flex shrink-0 flex-col gap-2 sm:w-56">
+        <VueDraggable
+          v-model="draft.problems"
+          tag="ol"
+          handle=".problem-handle"
+          :animation="150"
+          class="flex gap-1 overflow-x-auto sm:max-h-[28rem] sm:flex-col sm:overflow-x-hidden sm:overflow-y-auto"
+        >
+          <li
+            v-for="(problem, index) in draft.problems"
+            :key="problem.id"
+            class="flex w-44 shrink-0 items-center gap-1 rounded-box p-1 sm:w-full"
+            :class="problem.id === selectedProblemId ? 'bg-primary text-primary-content' : 'bg-base-100'"
+            :data-selected="problem.id === selectedProblemId"
+          >
+            <span class="problem-handle cursor-grab opacity-50" title="ドラッグして並び替え">
+              <GripVertical class="h-4 w-4" />
+            </span>
+            <button
+              type="button"
+              class="flex min-w-0 flex-1 cursor-pointer items-center gap-1 py-1 text-left text-sm"
+              :aria-current="problem.id === selectedProblemId"
+              @click="selectedProblemId = problem.id"
+            >
+              <span class="font-bold tabular-nums">{{ index + 1 }}</span>
+              <span class="min-w-0 flex-1 truncate">{{ problem.question.trim() || '(未入力)' }}</span>
+              <StickyNote v-if="problem.note" class="h-3 w-3 shrink-0" aria-label="備考あり" />
+              <span class="text-xs tabular-nums opacity-70" title="選択肢の数">
+                {{ problem.choices.filter((choice) => choice.trim()).length }}択
+              </span>
+            </button>
+          </li>
+        </VueDraggable>
+        <button
+          type="button"
+          class="btn btn-sm"
+          :disabled="draft.problems.length >= QUIZ_PROBLEM_MAX"
+          @click="addProblem"
+        >
+          <Plus class="h-4 w-4" />問題を追加
+        </button>
+      </div>
+
+      <!-- 選択中の問題 -->
+      <div v-if="selected" class="flex min-w-0 flex-1 flex-col gap-2 rounded-box bg-base-100 p-3">
+        <div class="flex items-center gap-2">
+          <span class="mr-auto font-bold tabular-nums">{{ selectedIndex + 1 }} / {{ draft.problems.length }}</span>
           <button
             type="button"
             class="btn btn-sm"
-            :disabled="!problem.question.trim()"
+            :disabled="!selected.question.trim()"
             title="現在の問題として読み込む(配信画面は変わりません)"
-            @click="emit('load', problem)"
+            @click="emit('load', selected)"
           >
             <FileInput class="h-4 w-4" />読み込む
           </button>
@@ -105,29 +141,46 @@
             class="btn btn-sm btn-ghost btn-square text-error"
             title="問題を削除"
             aria-label="問題を削除"
-            @click="removeProblem(index)"
+            @click="removeProblem(selectedIndex)"
           >
             <Trash2 class="h-4 w-4" />
           </button>
         </div>
-        <QuizProblemFields :problem="problem" @update="draft.problems[index] = $event" />
-      </li>
-    </VueDraggable>
-
-    <button
-      type="button"
-      class="btn btn-sm"
-      :disabled="draft.problems.length >= QUIZ_PROBLEM_MAX"
-      @click="draft.problems.push(createProblem())"
-    >
-      <Plus class="h-4 w-4" />問題を追加
-    </button>
+        <QuizProblemFields :key="selected.id" :problem="selected" @update="draft.problems[selectedIndex] = $event" />
+        <div class="flex justify-between gap-2">
+          <button type="button" class="btn btn-sm" :disabled="selectedIndex <= 0" @click="selectAt(selectedIndex - 1)">
+            <ChevronLeft class="h-4 w-4" />前の問題へ
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            :disabled="selectedIndex >= draft.problems.length - 1"
+            @click="selectAt(selectedIndex + 1)"
+          >
+            次の問題へ<ChevronRight class="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+      <p v-else class="flex-1 py-4 text-center text-sm opacity-60">「問題を追加」で問題を作れます</p>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref } from 'vue'
-  import { Download, FileInput, GripVertical, ListChecks, Plus, Save, Trash2, Upload } from '@lucide/vue'
+  import { computed, nextTick, onMounted, ref, watch } from 'vue'
+  import {
+    ChevronLeft,
+    ChevronRight,
+    Download,
+    FileInput,
+    GripVertical,
+    ListChecks,
+    Plus,
+    Save,
+    StickyNote,
+    Trash2,
+    Upload,
+  } from '@lucide/vue'
   import { VueDraggable } from 'vue-draggable-plus'
   import { dialog } from '@/common/Dialog/dialogState'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -139,15 +192,50 @@
     type QuizProblemSet,
   } from '@product/types/api'
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'
-  import { createProblem, serializeProblemSets } from '../scripts/quizProblemSet'
+  import { createProblem, selectionAfterRemove, serializeProblemSets } from '../scripts/quizProblemSet'
   import QuizProblemFields from './QuizProblemFields.vue'
 
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
   const emit = defineEmits<{ load: [problem: QuizProblem] }>()
 
   // store は画面の本体が持つ 1 つを使い続ける(差し替わらない)
-  const { problemSets, draft, dirty, busy, error, message, refresh, open, create, save, remove, importText } =
-    props.store
+  const {
+    problemSets,
+    draft,
+    dirty,
+    selectedProblemId,
+    busy,
+    error,
+    message,
+    refresh,
+    open,
+    create,
+    save,
+    remove,
+    importText,
+  } = props.store
+
+  const selectedIndex = computed(
+    () => draft.value?.problems.findIndex((problem) => problem.id === selectedProblemId.value) ?? -1
+  )
+  const selected = computed(() => draft.value?.problems[selectedIndex.value] ?? null)
+
+  const selectAt = (index: number) => {
+    const problem = draft.value?.problems[index]
+    if (problem) selectedProblemId.value = problem.id
+  }
+  const addProblem = () => {
+    const problem = createProblem()
+    draft.value?.problems.push(problem)
+    selectedProblemId.value = problem.id
+  }
+
+  // 前後への移動や追加で、選択中の行がリストの外に出ないようにする
+  const listArea = ref<HTMLElement | null>(null)
+  watch(selectedProblemId, async () => {
+    await nextTick()
+    listArea.value?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  })
 
   const fileInput = ref<HTMLInputElement | null>(null)
   const valid = computed(() => QuizProblemSetSchema.safeParse(draft.value).success)
@@ -190,7 +278,10 @@
         text: '保存すると確定します。',
         confirmLabel: '削除',
       }))
-    if (confirmed) draft.value?.problems.splice(index, 1)
+    if (!confirmed || !draft.value) return
+    const next = selectionAfterRemove(draft.value.problems, index)
+    draft.value.problems.splice(index, 1)
+    selectedProblemId.value = next
   }
 
   /** 保存済みの内容を書き出す(編集中の下書きは含まない) */

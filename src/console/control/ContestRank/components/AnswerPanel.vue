@@ -38,11 +38,12 @@
           <span class="font-bold">{{ groupLabel(group.condition) }}</span>
           <span class="badge badge-ghost gap-1 tabular-nums"><Users class="h-3 w-3" />{{ group.users.length }}</span>
         </div>
-        <MemberList :users="group.users.filter(canAnswer)" />
+        <MemberList :users="group.users.filter(canAnswer)" @select="emit('selectUser', $event)" />
         <MemberList
           v-if="settings.showUnanswerable && group.users.some((user) => !canAnswer(user))"
           class="opacity-40"
           :users="group.users.filter((user) => !canAnswer(user))"
+          @select="emit('selectUser', $event)"
         />
       </div>
     </div>
@@ -63,7 +64,7 @@
     answeredCount: number
     busy: boolean
   }>()
-  const emit = defineEmits<{ resetAnswers: []; options: [] }>()
+  const emit = defineEmits<{ resetAnswers: []; options: []; selectUser: [user: UserListItemType] }>()
 
   const canAnswer = (user: UserListItemType) => rankOf(user, props.settings)?.answerable === true
 

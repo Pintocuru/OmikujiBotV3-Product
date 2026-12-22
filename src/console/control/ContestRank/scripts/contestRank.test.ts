@@ -26,6 +26,7 @@ import {
   type AnswerCondition,
   type ContestRankSettings,
   type MigrationOptions,
+  planMemberRank,
 } from './contestRank'
 
 const settings = (): ContestRankSettings => ({
@@ -286,5 +287,22 @@ describe('groupByRank / groupByAnswer', () => {
       groupByAnswer(users, settings).map((g) => [g.condition, g.users.map((u) => u.userId)])
     )
     expect(ids).toEqual({ 1: [], 2: ['a'], 3: [], 4: [], none: ['b'], invalid: ['d'] })
+  })
+})
+
+describe('個別編集', () => {
+  const user = { userId: 'u1', userName: 'n', tags: { contestRank: '旧ランク', job: 'x' } }
+
+  it('1 人分の移行を作り、同じ値なら送らない', () => {
+    expect(planMemberRank(user, 'contestRank', 'A')).toEqual([
+      { userId: 'u1', userName: 'n', from: '旧ランク', to: 'A' },
+    ])
+    expect(planMemberRank(user, 'contestRank', '旧ランク')).toEqual([])
+    expect(planMemberRank({ ...user, tags: {} }, 'contestRank', '')).toEqual([])
+  })
+
+  it('ランクなしから付けた移行は、戻せる', () => {
+    const undo = buildUndo('contestRank', planMemberRank({ ...user, tags: {} }, 'contestRank', 'A'))
+    expect(isUndoValid(undo, { rankKey: 'contestRank', ranks: [{ name: 'A', answerable: true }] })).toBe(true)
   })
 })

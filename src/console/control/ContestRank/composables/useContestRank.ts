@@ -240,6 +240,10 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   /** 全ユーザーの回答 Key を空にする(ランクには影響しない。戻す対象外) */
   const resetAnswers = () => apply(resetAnswerUpdates(users.value, settings.value.answerKey))
 
+  /** 1 人の回答を変える(空は「なし」)。履歴には残さない */
+  const setAnswer = (userId: string, value: string) =>
+    apply([{ userId, setTag: { key: settings.value.answerKey, value } }])
+
   // ランクを消した・プリセットで入れ替えた・Key を変えたときは、戻し先が一覧にないランクになるため、戻す記録を捨てる
   watch(
     () => settings.value,
@@ -275,5 +279,6 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     renameRankTags,
     resetAnswers,
     resetRanks,
+    setAnswer,
   }
 }

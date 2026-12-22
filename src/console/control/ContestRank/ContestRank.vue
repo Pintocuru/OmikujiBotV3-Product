@@ -49,6 +49,7 @@
         @setAnswerable="setAnswerable"
         @applyPreset="applyPresetById"
         @resetRanks="confirmResetRanks"
+        @selectUser="openMember"
       />
 
       <!-- 回答・移動 -->
@@ -68,6 +69,7 @@
           :busy="busy"
           @resetAnswers="confirmResetAnswers"
           @options="answerOptionsDialog?.open()"
+          @selectUser="openMember"
         />
         <JudgePanel
           :rule="settings.rule"
@@ -95,6 +97,17 @@
       <QuizSetPanel v-else-if="tab === 'quizSets'" :store="quiz" @load="loadProblem" />
 
       <HistoryList v-else :history="history" />
+
+      <MemberEditDialog
+        ref="memberDialog"
+        :user="selectedUser"
+        :settings="settings"
+        :busy="memberBusy"
+        :error="actionError"
+        @rank="changeRank"
+        @answer="changeAnswer"
+        @close="selectedUserId = ''"
+      />
 
       <!-- オプション(ランクの Key は「ランク」の編集から、回答の Key は「回答」から) -->
       <RankOptionsDialog
@@ -126,6 +139,8 @@
   import { useRankDefinitionActions } from './composables/useRankDefinitionActions'
   import { useRankMigrationActions } from './composables/useRankMigrationActions'
   import { useRankResetActions } from './composables/useRankResetActions'
+  import { useMemberEditActions } from './composables/useMemberEditActions'
+  import MemberEditDialog from './components/MemberEditDialog.vue'
   import HistoryList from './components/HistoryList.vue'
   import JudgePanel from './components/JudgePanel.vue'
   import AnswerPanel from './components/AnswerPanel.vue'
@@ -138,6 +153,7 @@
   import { useQuizProblemSets } from './composables/useQuizProblemSets'
   import { useQuizPublish } from './composables/useQuizPublish'
   import type { QuizProblem } from '@product/types/api'
+  import type { UserListItemType } from '@/types/api'
 
   // 回答を見ながら移動するため、回答と移動は 1 つのタブにまとめる
   type TabId = 'rank' | 'answerMove' | 'quizSets' | 'history'
@@ -187,6 +203,7 @@
     renameRankTags,
     resetAnswers,
     resetRanks,
+    setAnswer,
   } = useContestRank(settings)
 
   const members = computed(() => groupByRank(users.value, settings.value))
@@ -206,6 +223,20 @@
   const resetActions = useRankResetActions({ settings, busy, reload, resetAnswers, resetRanks })
   const { addRankByName, reorderRanks, setAnswerable, applyPresetById, renameRankByName, removeRankByName } =
     definitionActions
+  const { selectedUserId, selectedUser, memberBusy, changeRank, changeAnswer } = useMemberEditActions({
+    settings,
+    users,
+    busy,
+    reload,
+    migrate,
+    setAnswer,
+  })
+  const memberDialog = ref<InstanceType<typeof MemberEditDialog> | null>(null)
+  const openMember = (user: UserListItemType) => {
+    actionError.value = ''
+    selectedUserId.value = user.userId
+    memberDialog.value?.open()
+  }
   const { runMigration, runJudge } = migrationActions
   const { confirmResetRanks, confirmResetAnswers } = resetActions
 </script>

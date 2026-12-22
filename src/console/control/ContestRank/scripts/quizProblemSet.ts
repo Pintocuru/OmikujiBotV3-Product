@@ -75,3 +75,7 @@ export const toQuizChoiceData = (problem: QuizProblem): QuizChoiceData => {
   while (choices.length && !choices[choices.length - 1]) choices.pop()
   return { question: problem.question.trim(), choices, highlight: null }
 }
+
+/** index の問題を消したあとに選ぶ ID(次、なければ前。残らなければ空) */
+export const selectionAfterRemove = (problems: readonly Pick<QuizProblem, 'id'>[], index: number): string =>
+  (problems[index + 1] ?? problems[index - 1])?.id ?? ''

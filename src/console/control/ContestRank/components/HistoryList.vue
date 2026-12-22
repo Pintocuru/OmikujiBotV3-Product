@@ -17,7 +17,7 @@
           <tr v-for="entry in history" :key="entry.id">
             <td class="tabular-nums">{{ new Date(entry.at).toLocaleTimeString('ja-JP') }}</td>
             <td class="max-w-40 truncate" :title="entry.userName">{{ entry.userName }}</td>
-            <td>{{ entry.from }} → {{ entry.to || '未設定' }}</td>
+            <td>{{ entry.from || '未設定' }} → {{ entry.to || '未設定' }}</td>
             <td>{{ entry.cause }}</td>
           </tr>
         </tbody>

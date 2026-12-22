@@ -49,7 +49,7 @@
             <Users class="h-3 w-3" />{{ members.get(rank.name)?.length ?? 0 }}
           </span>
         </div>
-        <MemberList :users="members.get(rank.name) ?? []" />
+        <MemberList :users="members.get(rank.name) ?? []" @select="emit('selectUser', $event)" />
         <div class="mt-auto flex items-center gap-1">
           <label class="label cursor-pointer gap-2 p-0 text-sm">
             <input
@@ -177,6 +177,7 @@
     setAnswerable: [name: string, answerable: boolean]
     applyPreset: [id: string]
     resetRanks: []
+    selectUser: [user: UserListItemType]
   }>()
 
   const orderedRanks = computed({

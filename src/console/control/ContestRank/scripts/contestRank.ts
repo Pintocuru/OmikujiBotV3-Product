@@ -280,10 +280,10 @@ export function undoableEntries(
   return undo.entries.filter((entry) => current.get(entry.userId) === entry.to)
 }
 
-/** 戻す記録が、今のランク一覧でも使えるか。戻し先のランクが一覧にないとき(削除・プリセット入れ替え)は使えない */
+/** 戻す記録が、今のランク一覧でも使えるか(ランクなしへは、いつでも戻せる)。戻し先のランクが一覧にないとき(削除・プリセット入れ替え)は使えない */
 export const isUndoValid = (undo: MigrationUndo, settings: Pick<ContestRankSettings, 'rankKey' | 'ranks'>): boolean =>
   undo.rankKey === settings.rankKey &&
-  undo.entries.every((entry) => settings.ranks.some((rank) => rank.name === entry.from))
+  undo.entries.every((entry) => entry.from === '' || settings.ranks.some((rank) => rank.name === entry.from))
 
 export const undoUpdates = (
   undo: MigrationUndo,
@@ -359,3 +359,14 @@ export const restoreAnswerUpdates = (
   users: readonly Pick<UserListItemType, 'userId' | 'tags'>[]
 ): UserStatsUpdateType[] =>
   restorableAnswers(undo, users).map((entry) => setTagUpdate(entry.userId, undo.answers!.key, entry.value))
+
+// ---- 個別編集 ----
+/** 1 人のランクを変える移行。同じ値への変更は空(送らない)。to が空はランクなし */
+export function planMemberRank(
+  user: Pick<UserListItemType, 'userId' | 'userName' | 'tags'>,
+  rankKey: string,
+  to: string
+): PlannedMove[] {
+  const from = tagValueOf(user, rankKey) ?? ''
+  return from === to ? [] : [{ userId: user.userId, userName: user.userName, from, to }]
+}

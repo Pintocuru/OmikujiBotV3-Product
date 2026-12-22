@@ -33,6 +33,8 @@ export function useQuizProblemSets() {
   const draft = ref<QuizProblemSet | null>(null)
   /** 下書きを開いた(保存した)時点の内容。新規で未保存なら空 */
   const savedDraft = ref('')
+  /** 下書きの中で、編集欄に出している問題。タブを切り替えても保つ */
+  const selectedProblemId = ref('')
   const current = ref<QuizProblem | null>(null)
   const loadedCurrent = ref('')
   const busy = ref(false)
@@ -66,10 +68,12 @@ export function useQuizProblemSets() {
   const open = (set: QuizProblemSet) => {
     draft.value = cloneData(set)
     savedDraft.value = JSON.stringify(set)
+    selectedProblemId.value = set.problems[0]?.id ?? ''
   }
   const create = () => {
     draft.value = createProblemSet()
     savedDraft.value = ''
+    selectedProblemId.value = ''
   }
   const close = () => {
     draft.value = null
@@ -118,6 +122,7 @@ export function useQuizProblemSets() {
     problemSets,
     draft,
     dirty,
+    selectedProblemId,
     current,
     currentEdited,
     busy,
