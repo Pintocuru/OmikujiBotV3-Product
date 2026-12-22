@@ -60,7 +60,7 @@ export function planJudge(
     } else {
       if (!isPlaying(from)) continue
       matched += 1
-      if (rule === 'kakuzuke') to = isCorrect ? from : Math.max(0, from - 1)
+      if (rule === 'kakuzuke') to = isCorrect ? from : Math.min(ranks.length - 1, from + 1)
       else to = isCorrect ? Math.min(ranks.length - 1, from + 1) : 0
     }
     if (to !== from) {

@@ -16,7 +16,7 @@ describe('planJudge: 格付け', () => {
   const settings = settingsOf('kakuzukeCheck')
 
   it('不正解・無回答・範囲外は 1 段下がり、正解は変化なし', () => {
-    const users = [user('a', '一流', '1'), user('b', '一流', '2'), user('c', '普通'), user('d', 'そっくりさん', '9')]
+    const users = [user('a', '一流', '1'), user('b', '一流', '2'), user('c', '普通'), user('d', '三流', '9')]
     const plan = planJudge(users, settings, 'kakuzuke', 'question', 1)
     expect(plan.matched).toBe(4)
     expect(results(plan)).toEqual(['b:普通', 'c:二流', 'd:映す価値なし'])
