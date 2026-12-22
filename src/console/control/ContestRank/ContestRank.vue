@@ -52,6 +52,14 @@
 
       <!-- 回答・移動 -->
       <template v-else-if="tab === 'answerMove'">
+        <!-- 現在の問題(問題セットから読み込んだコピー。「公開」するまで配信画面は変わらない) -->
+        <CurrentProblemPanel
+          v-if="quiz.current.value || quizPublish.published.value"
+          :problem="quiz.current.value"
+          :publish="quizPublish"
+          @update="quiz.current.value = $event"
+          @close="quiz.current.value = null"
+        />
         <AnswerPanel
           :settings="settings"
           :users="users"
@@ -83,6 +91,8 @@
         </details>
       </template>
 
+      <QuizSetPanel v-else-if="tab === 'quizSets'" :store="quiz" @load="loadProblem" />
+
       <HistoryList v-else :history="history" />
 
       <!-- オプション(ランクの Key は「ランク」の編集から、回答の Key は「回答」から) -->
@@ -103,7 +113,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { ArrowLeftRight, History, Trophy } from '@lucide/vue'
+  import { ArrowLeftRight, History, ListChecks, Trophy } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -140,19 +150,42 @@
   import RankOptionsDialog from './components/RankOptionsDialog.vue'
   import RankList from './components/RankList.vue'
   import RankMigration from './components/RankMigration.vue'
+  import CurrentProblemPanel from './components/CurrentProblemPanel.vue'
+  import QuizSetPanel from './components/QuizSetPanel.vue'
+  import { useQuizProblemSets } from './composables/useQuizProblemSets'
+  import { useQuizPublish } from './composables/useQuizPublish'
+  import type { QuizProblem } from '@product/types/api'
 
   const SEPARATOR = '、'
 
   // 回答を見ながら移動するため、回答と移動は 1 つのタブにまとめる
-  type TabId = 'rank' | 'answerMove' | 'history'
+  type TabId = 'rank' | 'answerMove' | 'quizSets' | 'history'
   const TABS: { id: TabId; label: string; icon: typeof Trophy }[] = [
     { id: 'rank', label: 'ランク', icon: Trophy },
     { id: 'answerMove', label: '回答・移動', icon: ArrowLeftRight },
+    { id: 'quizSets', label: '問題セット管理', icon: ListChecks },
     { id: 'history', label: '履歴', icon: History },
   ]
   const tab = ref<TabId>('rank')
   const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
   const answerOptionsDialog = ref<InstanceType<typeof AnswerOptionsDialog> | null>(null)
+
+  // --- 問題セット ---
+  const quiz = useQuizProblemSets()
+  const quizPublish = useQuizPublish()
+  const loadProblem = async (problem: QuizProblem) => {
+    const confirmed =
+      !quiz.currentEdited.value ||
+      (await dialog.confirm({
+        tone: 'warning',
+        title: '現在の問題を置き換えますか?',
+        text: '現在の問題に加えた変更は失われます。',
+        confirmLabel: '置き換える',
+      }))
+    if (!confirmed) return
+    quiz.loadCurrent(problem)
+    tab.value = 'answerMove'
+  }
 
   const { settings } = useContestRankSettings()
   const {

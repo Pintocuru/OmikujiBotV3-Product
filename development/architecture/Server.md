@@ -13,7 +13,7 @@ Product Server は、商品固有の API ルートとハンドラーを提供し
 
 ## ルート登録
 
-registerPrivateServerRoutes() が、本家の registerApiRoutes を使って Product API を登録します。現在はビンゴ機能の API と、汎用の共有ステート API が対象です。
+registerPrivateServerRoutes() が、本家の registerApiRoutes を使って Product API を登録します。現在はビンゴ機能の API、汎用の共有ステート API、ContestRank の問題セット API が対象です。
 
 | メソッド | 用途 |
 | --- | --- |
@@ -26,6 +26,7 @@ registerPrivateServerRoutes() が、本家の registerApiRoutes を使って Pro
 
 - bingoHandler: ビンゴ命令キューやスナップショットなど、実行中のビンゴ状態を扱う。
 - bingoPatternHandler: 保存パターンの一覧・読み込み・保存・削除を扱う。
+- quizProblemSetHandler: ContestRank の問題セットの一覧・保存・削除を扱う。
 - liveStateHandler: 共有ステート (後述) を扱う。キーごとに JSON を 1 つ預かるだけで、機能固有の型・コードは持たない。
 
 実際の保存先・状態の保持方法・再起動時の扱いは各ハンドラーの実装を正とします。ドキュメントだけから永続化範囲を推測しないでください。
