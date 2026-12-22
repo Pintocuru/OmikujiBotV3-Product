@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   parseProblemSetFile,
+  problemSetSaveConflict,
   resolveImportIds,
   selectionAfterRemove,
   serializeProblemSets,
@@ -45,6 +46,16 @@ describe('quizProblemSet', () => {
   it('途中の空欄は残し、末尾の空欄は落とす', () => {
     expect(setChoice(['a'], 2, 'c')).toEqual(['a', '', 'c'])
     expect(setChoice(['a', '', 'c'], 2, '')).toEqual(['a'])
+  })
+})
+
+describe('problemSetSaveConflict', () => {
+  it('他 Console の変更・削除・新規 ID 衝突を検出する', () => {
+    expect(problemSetSaveConflict([set], 's1', JSON.stringify(set))).toBeNull()
+    expect(problemSetSaveConflict([{ ...set, name: '変更後' }], 's1', JSON.stringify(set))).toBe('changed')
+    expect(problemSetSaveConflict([], 's1', JSON.stringify(set))).toBe('deleted')
+    expect(problemSetSaveConflict([set], 's1', '')).toBe('changed')
+    expect(problemSetSaveConflict([], 's1', '')).toBeNull()
   })
 })
 

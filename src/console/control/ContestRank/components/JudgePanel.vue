@@ -8,6 +8,7 @@
         class="select select-sm w-auto"
         :aria-label="t('contestRank.judge.ruleLabel')"
         :value="rule ?? ''"
+        :disabled="busy"
         @change="onRuleChange"
       >
         <option value="">{{ t('contestRank.judge.ruleNone') }}</option>

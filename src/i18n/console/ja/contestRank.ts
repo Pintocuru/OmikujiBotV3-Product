@@ -3,6 +3,8 @@
 export const contestRank = {
   common: {
     close: '閉じる',
+    cancel: 'キャンセル',
+    apply: '適用',
     delete: '削除',
     none: 'なし',
     listSeparator: '、',
@@ -27,6 +29,7 @@ export const contestRank = {
     confirm: '置き換える',
   },
   manualMigration: '手動で移行する',
+  settingsSaveFailed: '設定を保存できませんでした。画面を閉じると設定が戻る場合があります',
   answerOptions: {
     title: '回答のオプション',
     key: '回答 Key',
@@ -54,6 +57,7 @@ export const contestRank = {
     unpublish: '非公開',
     highlight: '強調',
     conflict: '他の Console で更新されています。最新の状態を反映しました',
+    invalidPublished: '公開状態のデータが壊れているため、非公開として扱いました',
   },
   history: {
     empty: 'まだ移行していません',
@@ -135,6 +139,7 @@ export const contestRank = {
     deleteSetTitle: '「{name}」を削除しますか?',
     deleteSetText: 'この問題セット({count}問)を削除します。元に戻せません。',
     invalidStored: '保存済みの問題セットの形式が正しくありません',
+    conflict: '他の Console で変更または削除されています。保存せず、最新の一覧を表示しました',
     saved: '保存しました',
     imported: '{count} 件を追加しました',
     invalidJson: 'JSON として読み込めません',

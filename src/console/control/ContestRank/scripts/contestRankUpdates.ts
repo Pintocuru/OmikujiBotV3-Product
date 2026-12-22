@@ -39,9 +39,17 @@ export function undoableEntries(
   return undo.entries.filter((entry) => current.get(entry.userId) === entry.to)
 }
 
-/** 戻す記録が、今のランク一覧でも使えるか(ランクなしへは、いつでも戻せる)。戻し先のランクが一覧にないとき(削除・プリセット入れ替え)は使えない */
-export const isUndoValid = (undo: MigrationUndo, settings: Pick<ContestRankSettings, 'rankKey' | 'ranks'>): boolean =>
+/**
+ * 戻す記録が、今の設定でも使えるか(ランクなしへは、いつでも戻せる)
+ * 戻し先のランクが一覧にないとき(削除・プリセット入れ替え)と、
+ * ランク Key・回答 Key が変わったとき(旧 Key へ戻しても画面に出ない)は使えない
+ */
+export const isUndoValid = (
+  undo: MigrationUndo,
+  settings: Pick<ContestRankSettings, 'rankKey' | 'answerKey' | 'ranks'>
+): boolean =>
   undo.rankKey === settings.rankKey &&
+  (undo.answers === undefined || undo.answers.key === settings.answerKey) &&
   undo.entries.every((entry) => entry.from === '' || settings.ranks.some((rank) => rank.name === entry.from))
 
 export const undoUpdates = (
@@ -50,12 +58,17 @@ export const undoUpdates = (
 ): UserStatsUpdateType[] =>
   undoableEntries(undo, users).map((entry) => setTagUpdate(entry.userId, undo.rankKey, entry.from))
 
-/** 移行の計画の中身を、比較用の文字列にする(確認した内容と、実行直前の内容が同じか見るため) */
+/**
+ * 移行の計画の中身を、比較用の文字列にする(確認した内容と、実行直前の内容が同じか見るため)
+ * ランク名・userId に区切り文字が含まれても衝突しないよう、JSON で組み立てる。対象人数も含める
+ */
 export const planSignature = (plan: MigrationPlan): string =>
-  plan.moves
-    .map((move) => `${move.userId}:${move.from}>${move.to}`)
-    .sort()
-    .join('|')
+  JSON.stringify([
+    plan.matched,
+    plan.moves
+      .map((move) => [move.userId, move.from, move.to])
+      .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+  ])
 
 /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える更新 */
 export function renameUpdates(
@@ -80,6 +93,21 @@ export function resetAnswerUpdates(
   return users
     .filter((user) => (tagValueOf(user, answerKey) ?? '') !== '')
     .map((user) => setTagUpdate(user.userId, answerKey, ''))
+}
+
+/**
+ * 判定後の回答リセット: 判定開始時点で記録した回答のうち、今も同じ値のものだけを空にする
+ * 判定中に届いた新しい回答・判定中に変えられた回答は、次の問題の回答として残す
+ */
+export function judgeAnswerResetUpdates(
+  recorded: readonly { userId: string; value: string }[],
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[],
+  answerKey: string
+): UserStatsUpdateType[] {
+  const current = new Map(users.map((user) => [user.userId, tagValueOf(user, answerKey) ?? '']))
+  return recorded
+    .filter((entry) => entry.value !== '' && current.get(entry.userId) === entry.value)
+    .map((entry) => setTagUpdate(entry.userId, answerKey, ''))
 }
 
 /**

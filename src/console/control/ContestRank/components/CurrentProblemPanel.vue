@@ -59,8 +59,8 @@
           class="btn btn-sm btn-square"
           :class="{ 'btn-accent': publish.published.value.highlight === index + 1 }"
           :aria-pressed="publish.published.value.highlight === index + 1"
-          :title="choice"
-          :disabled="!publish.ready.value || publish.busy.value || !choice"
+          :title="unsent ? t('contestRank.currentProblem.unsentHint') : choice"
+          :disabled="!publish.ready.value || publish.busy.value || !choice || unsent"
           @click="publish.highlight(index + 1)"
         >
           {{ 'ABCD'[index] }}
@@ -84,7 +84,7 @@
   const props = defineProps<{ problem: QuizProblem | null; publish: ReturnType<typeof useQuizPublish> }>()
   const emit = defineEmits<{ update: [problem: QuizProblem]; close: [] }>()
 
-  /** 公開中の内容(サーバー)と、編集中の問題が違う */
+  /** 公開中の内容(サーバー)と、編集中の問題が違う。違う間は、公開中の旧問題を誤って強調しないよう強調を止める */
   const unsent = computed(() => {
     const published = props.publish.published.value
     if (!published || !props.problem) return false
