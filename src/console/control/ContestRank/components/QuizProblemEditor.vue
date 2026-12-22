@@ -60,6 +60,7 @@
   import { computed, nextTick, ref, watch } from 'vue'
   import { ChevronLeft, ChevronRight, FileInput, GripVertical, Plus, Save, StickyNote, Trash2 } from '@lucide/vue'
   import { VueDraggable } from 'vue-draggable-plus'
+  import { dialog } from '@/common/Dialog/dialogState'
   import { QUIZ_PROBLEM_MAX, QuizProblemSetSchema, type QuizProblem } from '@product/types/api'
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'
   import { createProblem, selectionAfterRemove } from '../scripts/quizProblemSet'
@@ -67,6 +68,7 @@
 
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
   const emit = defineEmits<{ load: [problem: QuizProblem] }>()
+  const store = props.store
 
   const selectedIndex = computed(() =>
     props.store.draft.value?.problems.findIndex((problem) => problem.id === props.store.selectedProblemId.value) ?? -1
