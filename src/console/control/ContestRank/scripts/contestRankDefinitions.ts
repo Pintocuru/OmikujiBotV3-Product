@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/scripts/contestRankDefinitions.ts
 // ランク設定・定義の編集と入力検証
 import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH } from '@/types/api'
 

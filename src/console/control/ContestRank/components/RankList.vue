@@ -6,8 +6,12 @@
       <h2 class="flex items-center gap-2 font-bold"><Trophy class="h-4 w-4" />{{ t('contestRank.rankList.title') }}</h2>
       <div class="flex flex-wrap items-center gap-2">
         <p class="flex items-center gap-3 text-sm opacity-70 tabular-nums">
-          <span class="flex items-center gap-1" :title="t('contestRank.rankList.allUsers')"><Users class="h-4 w-4" />{{ totalUsers }}</span>
-          <span class="flex items-center gap-1" :title="t('contestRank.rankList.rankedUsers')"><Trophy class="h-4 w-4" />{{ rankedUsers }}</span>
+          <span class="flex items-center gap-1" :title="t('contestRank.rankList.allUsers')"
+            ><Users class="h-4 w-4" />{{ totalUsers }}</span
+          >
+          <span class="flex items-center gap-1" :title="t('contestRank.rankList.rankedUsers')"
+            ><Trophy class="h-4 w-4" />{{ rankedUsers }}</span
+          >
         </p>
 
         <button
@@ -100,8 +104,15 @@
       </button>
     </div>
 
-    <RankListEditor v-show="editing" :ranks="ranks" :presets="presets" :busy="busy"
-      @add="emit('add', $event)" @options="emit('options')" @apply-preset="emit('applyPreset', $event)" />
+    <RankListEditor
+      v-show="editing"
+      :ranks="ranks"
+      :presets="presets"
+      :busy="busy"
+      @add="emit('add', $event)"
+      @options="emit('options')"
+      @apply-preset="emit('applyPreset', $event)"
+    />
   </section>
 </template>
 
@@ -147,5 +158,4 @@
 
   // 編集中だけ、ランクの追加・名前変更・削除・並び替え・プリセット・リセットを出す
   const editing = ref(false)
-
 </script>

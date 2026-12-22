@@ -1,3 +1,4 @@
+<!-- products/src/console/control/ContestRank/components/QuizSetPanel.vue -->
 <!-- 問題セット管理: 一覧と編集画面を組み立てる -->
 <template>
   <div class="flex flex-col gap-3">
@@ -23,7 +24,8 @@
   onMounted(store.refresh)
 
   const confirmDiscard = async () =>
-    !store.dirty.value || (await dialog.confirm({
+    !store.dirty.value ||
+    (await dialog.confirm({
       tone: 'warning',
       title: t('contestRank.quiz.discardTitle'),
       confirmLabel: t('contestRank.quiz.discard'),

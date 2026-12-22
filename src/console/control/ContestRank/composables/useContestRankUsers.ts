@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/composables/useContestRankUsers.ts
 // ContestRank のユーザー一覧同期とタグ更新
 // 楽観的に画面へ反映し、通信完了後にサーバーの内容へ合わせる
 import { ref } from 'vue'

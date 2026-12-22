@@ -9,11 +9,7 @@ import { useContestRankUsers } from './useContestRankUsers'
 import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 import { ApiError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import {
-  MAX_GAME_LOGS_PER_APPEND,
-  type GameLogType,
-  type UserStatsUpdateType,
-} from '@/types/api'
+import { MAX_GAME_LOGS_PER_APPEND, type GameLogType, type UserStatsUpdateType } from '@/types/api'
 import {
   buildUndo,
   chunkUpdates,

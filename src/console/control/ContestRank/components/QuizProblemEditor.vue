@@ -1,3 +1,4 @@
+<!-- products/src/console/control/ContestRank/components/QuizProblemEditor.vue -->
 <!-- 問題セットの下書き編集・問題の追加削除・並び替え -->
 <template>
   <section v-if="store.draft.value" class="flex flex-col gap-3 rounded-box bg-base-200 p-3">

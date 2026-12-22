@@ -1,3 +1,4 @@
+<!-- products/src/console/control/ContestRank/components/QuizSetList.vue -->
 <!-- 問題セット一覧・作成・JSON 入出力 -->
 <template>
   <section class="flex flex-col gap-3 rounded-box border border-base-300 bg-base-100 p-3">

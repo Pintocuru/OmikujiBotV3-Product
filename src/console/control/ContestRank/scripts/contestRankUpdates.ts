@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/scripts/contestRankUpdates.ts
 // ランク・回答タグの更新データと移行取り消し記録
 import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
 import type { ContestRankSettings } from './contestRankDefinitions'

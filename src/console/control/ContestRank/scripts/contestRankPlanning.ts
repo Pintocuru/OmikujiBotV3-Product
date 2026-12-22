@@ -1,3 +1,4 @@
+// products/src/console/control/ContestRank/scripts/contestRankPlanning.ts
 // ランク移行の条件・計画
 import type { UserListItemType } from '@/types/api'
 import type { AnswerCondition, ContestRankSettings, RankDefinition } from './contestRankDefinitions'

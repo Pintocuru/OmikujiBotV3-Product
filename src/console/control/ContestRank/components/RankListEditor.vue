@@ -1,9 +1,16 @@
+<!-- products/src/console/control/ContestRank/components/RankListEditor.vue -->
 <!-- ランクの追加・プリセット・Key 設定を行う編集パネル -->
 <template>
   <section class="flex flex-col gap-3 rounded-box border border-base-300 p-3">
     <p class="text-sm font-bold">{{ t('contestRank.rankList.edit') }}</p>
     <div class="flex flex-wrap items-center gap-2">
-      <select class="select select-sm w-44" :value="''" :disabled="busy" :aria-label="t('contestRank.rankEditor.preset')" @change="onPresetChange">
+      <select
+        class="select select-sm w-44"
+        :value="''"
+        :disabled="busy"
+        :aria-label="t('contestRank.rankEditor.preset')"
+        @change="onPresetChange"
+      >
         <option value="" disabled>{{ t('contestRank.rankEditor.choosePreset') }}</option>
         <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
       </select>
@@ -13,8 +20,15 @@
     </div>
     <div class="flex flex-col gap-1">
       <div class="flex items-center gap-2">
-        <input v-model="newName" type="text" :maxlength="RANK_NAME_MAX_LENGTH" :placeholder="t('contestRank.rankEditor.rankName')" :aria-label="t('contestRank.rankEditor.rankName')"
-          class="input input-sm w-56" @keydown.enter="onEnter($event, add)" />
+        <input
+          v-model="newName"
+          type="text"
+          :maxlength="RANK_NAME_MAX_LENGTH"
+          :placeholder="t('contestRank.rankEditor.rankName')"
+          :aria-label="t('contestRank.rankEditor.rankName')"
+          class="input input-sm w-56"
+          @keydown.enter="onEnter($event, add)"
+        />
         <button class="btn btn-sm btn-neutral" :disabled="!canAdd" @click="add">
           <Plus class="h-4 w-4" />{{ t('contestRank.rankEditor.add') }}
         </button>
