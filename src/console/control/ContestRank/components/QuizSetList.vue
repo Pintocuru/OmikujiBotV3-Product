@@ -61,6 +61,7 @@
     remove: [set: QuizProblemSet]
   }>()
 
+  const store = props.store
   const fileInput = ref<HTMLInputElement | null>(null)
 
   /** 保存済みの内容を書き出す(編集中の下書きは含まない) */
