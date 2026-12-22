@@ -47,7 +47,7 @@ class LiveStateApiService extends BaseApiClient {
     const response = await this.post(LIVE_STATE_ACTION.saveLiveState.action, body)
 
     // 409: 楽観的ロック失敗。data に現在の rev/value が入る
-    if (response.status === 409 || (response.data as { code?: number } | undefined)?.code === 409) {
+    if (response.code === 409) {
       const raw = (response.data as { data?: unknown })?.data ?? response.data
       const conflict = SaveLiveStateConflictSchema.parse(raw)
       throw new LiveStateConflictError(conflict)
