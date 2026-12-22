@@ -51,7 +51,7 @@
       />
 
       <!-- 回答・移動 -->
-      <template v-else>
+      <template v-else-if="tab === 'answerMove'">
         <AnswerPanel
           :settings="settings"
           :users="users"
@@ -60,16 +60,30 @@
           @resetAnswers="confirmResetAnswers"
           @options="answerOptionsDialog?.open()"
         />
-        <RankMigration
-          :settings="settings"
-          :users="users"
-          :counts="counts"
+        <JudgePanel
+          :rule="settings.rule"
           :undoCount="undoCount"
           :busy="busy"
-          @migrate="runMigration"
+          @update:rule="settings = { ...settings, rule: $event }"
+          @judge="runJudge"
           @undo="undoMigration"
         />
+        <!-- 判定ルールがないときだけ、手動の移行を開いておく -->
+        <details :key="String(settings.rule)" :open="!settings.rule">
+          <summary class="cursor-pointer py-1 text-sm opacity-70">手動で移行する</summary>
+          <RankMigration
+            :settings="settings"
+            :users="users"
+            :counts="counts"
+            :undoCount="undoCount"
+            :busy="busy"
+            @migrate="runMigration"
+            @undo="undoMigration"
+          />
+        </details>
       </template>
+
+      <HistoryList v-else :history="history" />
 
       <!-- オプション(ランクの Key は「ランク」の編集から、回答の Key は「回答」から) -->
       <RankOptionsDialog
@@ -89,7 +103,7 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { ArrowLeftRight, Trophy } from '@lucide/vue'
+  import { ArrowLeftRight, History, Trophy } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
@@ -109,14 +123,18 @@
     tagValueOf,
     validateRankName,
     type AnswerCondition,
+    type AnswerValue,
     type MigrationOptions,
     type RankDefinition,
   } from './scripts/contestRank'
+  import { planJudge, type JudgeKind } from './scripts/judge'
   import { buildRankResetLogs } from './scripts/rankResetLog'
   import { rankNameErrorText } from './scripts/validationMessages'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
   import { applyPreset, CONTEST_RANK_PRESETS, findPreset } from './presets/contestRankPresets'
+  import HistoryList from './components/HistoryList.vue'
+  import JudgePanel from './components/JudgePanel.vue'
   import AnswerPanel from './components/AnswerPanel.vue'
   import AnswerOptionsDialog from './components/AnswerOptionsDialog.vue'
   import RankOptionsDialog from './components/RankOptionsDialog.vue'
@@ -126,10 +144,11 @@
   const SEPARATOR = '、'
 
   // 回答を見ながら移動するため、回答と移動は 1 つのタブにまとめる
-  type TabId = 'rank' | 'answerMove'
+  type TabId = 'rank' | 'answerMove' | 'history'
   const TABS: { id: TabId; label: string; icon: typeof Trophy }[] = [
     { id: 'rank', label: 'ランク', icon: Trophy },
     { id: 'answerMove', label: '回答・移動', icon: ArrowLeftRight },
+    { id: 'history', label: '履歴', icon: History },
   ]
   const tab = ref<TabId>('rank')
   const optionsDialog = ref<InstanceType<typeof RankOptionsDialog> | null>(null)
@@ -146,6 +165,8 @@
     reload,
     actionError,
     busy,
+    history,
+    judge,
     undoCount,
     migrate,
     undoMigration,
@@ -248,7 +269,9 @@
   const unansweredTargets = (options: MigrationOptions) =>
     options.answerConditions.size === 0
       ? []
-      : settings.value.ranks.filter((rank) => options.sourceRanks.has(rank.name) && !rank.answerable).map((rank) => rank.name)
+      : settings.value.ranks
+          .filter((rank) => options.sourceRanks.has(rank.name) && !rank.answerable)
+          .map((rank) => rank.name)
 
   const runMigration = async (options: MigrationOptions) => {
     if (busy.value) return
@@ -306,7 +329,41 @@
       confirmedSignature = signature
       plan = planMigration(await reload(), settings.value, options)
     }
-    await migrate(plan.moves)
+    await migrate(plan.moves, '手動')
+  }
+
+  // --- 判定(正解の番号から移行して、回答をリセットする) ---
+  const runJudge = async (kind: JudgeKind, correct: AnswerValue) => {
+    const { rule } = settings.value
+    if (busy.value || !rule) return
+    const cause = `${kind === 'revival' ? '敗者復活' : '判定'}(正解${correct})`
+    let plan = planJudge(await reload(), settings.value, rule, kind, correct)
+    let changed = false
+
+    // 確認した内容と、実行直前の内容が同じになるまで確認する
+    for (;;) {
+      if (plan.matched === 0) {
+        await dialog.alert({
+          tone: 'info',
+          title: '判定する人がいません',
+          text: kind === 'revival' ? '敗退した人がいません。' : '回答できるランクに人がいません。',
+        })
+        return
+      }
+      const signature = planSignature(plan)
+      const confirmed = await dialog.confirm({
+        tone: 'question',
+        title: `正解は「${correct}」で判定しますか?`,
+        items: [`対象: ${plan.matched} 人`, `ランクが変わる人: ${plan.moves.length} 人`],
+        note: `${changed ? '確認している間に、対象が変わりました。' : ''}実行すると、全員の回答をリセットします`,
+        confirmLabel: '判定する',
+      })
+      if (!confirmed) return
+      plan = planJudge(await reload(), settings.value, rule, kind, correct)
+      if (planSignature(plan) === signature) break
+      changed = true
+    }
+    await judge(plan.moves, cause)
   }
 
   // --- ランクのリセット(全ユーザー。リセット前の状態を GameLog に残す。戻せない) ---

@@ -2,6 +2,7 @@
 // ランク・回答の設定の保存(画面だけの設定。localStorage に保存する)
 // サーバーには保存しない。ユーザーのタグそのものは、サーバーが持つ
 import {
+  CONTEST_RULES,
   defaultContestRankSettings,
   RANK_NAME_MAX_LENGTH,
   validateTagKey,
@@ -56,10 +57,12 @@ export function parseContestRankSettings(raw: string | null): ContestRankSetting
       ? parsed.answerKey
       : defaults.answerKey
 
+  const rule = CONTEST_RULES.find((value) => value === parsed.rule) ?? null
+
   // 2 つの Key が重なったときは、両方を既定値に戻す
   const showUnanswerable = parsed.showUnanswerable === true
-  if (rankKey === answerKey) return { ...defaults, ranks: ranksOf(parsed.ranks), showUnanswerable }
-  return { rankKey, answerKey, ranks: ranksOf(parsed.ranks), showUnanswerable }
+  if (rankKey === answerKey) return { ...defaults, rule, ranks: ranksOf(parsed.ranks), showUnanswerable }
+  return { rule, rankKey, answerKey, ranks: ranksOf(parsed.ranks), showUnanswerable }
 }
 
 export const serializeContestRankSettings = (settings: ContestRankSettings): string => JSON.stringify(settings)

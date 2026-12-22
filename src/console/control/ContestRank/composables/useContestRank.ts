@@ -13,9 +13,13 @@ import {
   chunkUpdates,
   isUndoValid,
   migrationUpdates,
+  rankOf,
   renameUpdates,
   resetAnswerUpdates,
   resetRankUpdates,
+  restorableAnswers,
+  restoreAnswerUpdates,
+  tagValueOf,
   undoableEntries,
   undoUpdates,
   type ContestRankSettings,
@@ -25,6 +29,9 @@ import {
 import { buildRankResetLogs, CONTEST_RANK_EVENT_KEY, type RankResetLogDisplay } from '../scripts/rankResetLog'
 
 const REFRESH_INTERVAL_MS = 3000
+
+/** 移行の履歴 1 件。to が空はランク未設定 */
+export type RankHistoryEntry = { id: string; at: number; userName: string; from: string; to: string; cause: string }
 
 /** 更新のうち setTag だけを、手元のユーザー一覧に反映する(画面を先に変えるため) */
 const applySetTags = (users: UserListItemType[], updates: readonly UserStatsUpdateType[]): UserListItemType[] => {
@@ -49,6 +56,18 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   const busy = ref(false)
   /** 直前の移行を戻すための記録。1 回だけ戻せる(戻したあとは null。次の移行で更新する) */
   const lastMigration = ref<MigrationUndo | null>(null)
+
+  /** この画面で行った移行の履歴(新しい順。画面を閉じると消える) */
+  const history = ref<RankHistoryEntry[]>([])
+  const addHistory = (cause: string, moves: readonly { userName: string; from: string; to: string }[]) => {
+    const at = Date.now()
+    history.value = [
+      ...moves.map(({ userName, from, to }) => ({ id: nanoid(8), at, userName, from, to, cause })),
+      ...history.value,
+    ]
+  }
+  /** 判定は複数回の送信になるため、終わるまで次の操作を止める */
+  const judging = ref(false)
 
   let pending = 0
 
@@ -93,22 +112,51 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   // --- 操作 ---
 
   /** 移行を実行する。移行前のランクを、戻す用に記録する(直前の 1 回だけ) */
-  const migrate = (moves: readonly PlannedMove[]) => {
+  const migrate = async (moves: readonly PlannedMove[], cause: string) => {
     lastMigration.value = buildUndo(settings.value.rankKey, moves)
-    return apply(migrationUpdates(settings.value.rankKey, moves))
+    const succeeded = await apply(migrationUpdates(settings.value.rankKey, moves))
+    if (succeeded) addHistory(cause, moves)
+    return succeeded
+  }
+
+  /** 判定による移行をして、回答をリセットする。移行に失敗したら、回答は残す */
+  const judge = async (moves: readonly PlannedMove[], cause: string) => {
+    judging.value = true
+    try {
+      const { answerKey, rankKey } = settings.value
+      const answers = users.value
+        .map((user) => ({ userId: user.userId, value: tagValueOf(user, answerKey) ?? '' }))
+        .filter((entry) => entry.value !== '')
+      if (!(await migrate(moves, cause))) return false
+      const succeeded = await apply(resetAnswerUpdates(users.value, answerKey))
+      lastMigration.value = { ...buildUndo(rankKey, moves), answers: { key: answerKey, entries: answers } }
+      return succeeded
+    } finally {
+      judging.value = false
+    }
   }
 
   /**
    * 直前の移行を、移行前のランクへ戻す。戻したあとは、もう一度は戻せない
    * 最新のユーザーを取り直し、今も移行先のランクにいる人だけ戻す(移行後に変えられたランクは上書きしない)
+   * 判定を戻すときは、消した回答も復元する
    */
   const undoMigration = async () => {
     const undo = lastMigration.value
     if (!undo) return true
     const latest = await reload()
+    const names = new Map(latest.map((user) => [user.userId, user.userName]))
+    const moves = undoableEntries(undo, latest).map((entry) => ({
+      userName: names.get(entry.userId) ?? entry.userId,
+      from: entry.to,
+      to: entry.from,
+    }))
     const updates = undoUpdates(undo, latest)
+    const answerUpdates = restoreAnswerUpdates(undo, latest)
     lastMigration.value = null
-    return apply(updates)
+    if (!(await apply(updates))) return false
+    addHistory('戻す', moves)
+    return apply(answerUpdates)
   }
 
   /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える(古い名前へは戻さないよう、戻す記録は捨てる) */
@@ -147,7 +195,13 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     busy.value = false
 
     lastMigration.value = null
-    return apply(updates)
+    const moves = users.value.flatMap((user) => {
+      const rank = rankOf(user, settings.value)
+      return rank ? [{ userName: user.userName, from: rank.name, to: '' }] : []
+    })
+    const succeeded = await apply(updates)
+    if (succeeded) addHistory('リセット', moves)
+    return succeeded
   }
 
   /** 全ユーザーの回答 Key を空にする(ランクには影響しない。戻す対象外) */
@@ -163,9 +217,12 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   )
 
   /** 戻せる人数(今も移行先のランクにいる人だけ。0 は戻せない) */
-  const undoCount = computed(() =>
-    lastMigration.value ? undoableEntries(lastMigration.value, users.value).length : 0
-  )
+  const undoCount = computed(() => {
+    const undo = lastMigration.value
+    if (!undo) return 0
+    const targets = [...undoableEntries(undo, users.value), ...restorableAnswers(undo, users.value)]
+    return new Set(targets.map((entry) => entry.userId)).size
+  })
 
   return {
     users,
@@ -176,7 +233,9 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     refresh,
     reload,
     actionError,
-    busy,
+    busy: computed(() => busy.value || judging.value),
+    history,
+    judge,
     undoCount,
     migrate,
     undoMigration,

@@ -29,6 +29,7 @@ import {
 } from './contestRank'
 
 const settings = (): ContestRankSettings => ({
+  rule: null,
   rankKey: 'contestRank',
   answerKey: 'answer',
   showUnanswerable: false,
@@ -199,7 +200,13 @@ describe('送る更新の組み立て', () => {
 
   it('戻し先のランクが一覧から消えたら、戻す記録は使えない', () => {
     const undo = buildUndo('contestRank', moves)
-    const full = { ...settings(), ranks: [{ name: '参加', answerable: true }, { name: '普通', answerable: true }] }
+    const full = {
+      ...settings(),
+      ranks: [
+        { name: '参加', answerable: true },
+        { name: '普通', answerable: true },
+      ],
+    }
     expect(isUndoValid(undo, full)).toBe(true)
     expect(isUndoValid(undo, { ...full, ranks: [{ name: '普通', answerable: true }] })).toBe(false)
     expect(isUndoValid(undo, { ...full, rankKey: 'other' })).toBe(false)
@@ -241,7 +248,13 @@ describe('送る更新の組み立て', () => {
 
 describe('defaultContestRankSettings', () => {
   it('Key は contestRank と answer、ランクは空', () => {
-    expect(defaultContestRankSettings()).toEqual({ rankKey: 'contestRank', answerKey: 'answer', ranks: [], showUnanswerable: false })
+    expect(defaultContestRankSettings()).toEqual({
+      rule: null,
+      rankKey: 'contestRank',
+      answerKey: 'answer',
+      ranks: [],
+      showUnanswerable: false,
+    })
   })
 })
 

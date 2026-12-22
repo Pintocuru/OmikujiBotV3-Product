@@ -11,6 +11,7 @@ import {
 describe('parseContestRankSettings', () => {
   it('保存した設定を、そのまま読み戻せる', () => {
     const settings = {
+      rule: 'survival' as const,
       rankKey: 'grade',
       answerKey: 'ans',
       showUnanswerable: true,

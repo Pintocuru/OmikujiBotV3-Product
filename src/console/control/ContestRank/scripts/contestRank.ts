@@ -28,7 +28,17 @@ export type RankDefinition = {
   answerable: boolean
 }
 
+/**
+ * 判定ルール
+ * - kakuzuke: 不正解・無回答は 1 段下がる
+ * - survival: 正解は 1 段進む。不正解・無回答は左端(敗退)へ。敗者復活は左端の正解者が戻る
+ */
+export const CONTEST_RULES = ['kakuzuke', 'survival'] as const
+export type ContestRule = (typeof CONTEST_RULES)[number]
+
 export type ContestRankSettings = {
+  /** null は判定ルールなし(手動の移行だけ) */
+  rule: ContestRule | null
   rankKey: string
   answerKey: string
   /** 並び順が、左右移行の基準 */
@@ -38,6 +48,7 @@ export type ContestRankSettings = {
 }
 
 export const defaultContestRankSettings = (): ContestRankSettings => ({
+  rule: null,
   rankKey: DEFAULT_RANK_KEY,
   answerKey: DEFAULT_ANSWER_KEY,
   ranks: [],
@@ -245,7 +256,12 @@ export const migrationUpdates = (rankKey: string, moves: readonly PlannedMove[])
   moves.map((move) => setTagUpdate(move.userId, rankKey, move.to))
 
 /** 直前の移行を戻すための記録(移行前のランクと、移行先のランク) */
-export type MigrationUndo = { rankKey: string; entries: { userId: string; from: string; to: string }[] }
+export type MigrationUndo = {
+  rankKey: string
+  entries: { userId: string; from: string; to: string }[]
+  /** 判定で消した回答(戻すときに、回答も復元する) */
+  answers?: { key: string; entries: { userId: string; value: string }[] }
+}
 
 export const buildUndo = (rankKey: string, moves: readonly PlannedMove[]): MigrationUndo => ({
   rankKey,
@@ -326,3 +342,20 @@ export function chunkUpdates<T>(updates: readonly T[], size = 200): T[][] {
   for (let i = 0; i < updates.length; i += size) chunks.push(updates.slice(i, i + size))
   return chunks
 }
+
+/** 消した回答のうち、復元できるもの(今の回答が空の人だけ。新しい回答は上書きしない) */
+export function restorableAnswers(
+  undo: MigrationUndo,
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[]
+): { userId: string; value: string }[] {
+  if (!undo.answers) return []
+  const { key, entries } = undo.answers
+  const current = new Map(users.map((user) => [user.userId, tagValueOf(user, key) ?? '']))
+  return entries.filter((entry) => current.get(entry.userId) === '')
+}
+
+export const restoreAnswerUpdates = (
+  undo: MigrationUndo,
+  users: readonly Pick<UserListItemType, 'userId' | 'tags'>[]
+): UserStatsUpdateType[] =>
+  restorableAnswers(undo, users).map((entry) => setTagUpdate(entry.userId, undo.answers!.key, entry.value))

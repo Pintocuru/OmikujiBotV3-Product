@@ -5,6 +5,7 @@ import { resetRankUpdates } from './contestRank'
 import { buildRankResetLogs } from './rankResetLog'
 
 const settings: ContestRankSettings = {
+  rule: null,
   rankKey: 'contestRank',
   answerKey: 'answer',
   showUnanswerable: false,
