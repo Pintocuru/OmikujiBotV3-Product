@@ -100,7 +100,7 @@
       </button>
     </div>
 
-    <RankListEditor v-if="editing" :ranks="ranks" :presets="presets" :busy="busy"
+    <RankListEditor v-show="editing" :ranks="ranks" :presets="presets" :busy="busy"
       @add="emit('add', $event)" @options="emit('options')" @apply-preset="emit('applyPreset', $event)" />
   </section>
 </template>
