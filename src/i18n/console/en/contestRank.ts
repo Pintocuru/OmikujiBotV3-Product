@@ -29,6 +29,7 @@ export const contestRank = {
     confirm: 'Replace',
   },
   manualMigration: 'Move manually',
+  settingsSaveFailed: 'Settings could not be saved. They may revert when you close this screen.',
   answerOptions: {
     title: 'Answer options',
     key: 'Answer key',
@@ -56,6 +57,7 @@ export const contestRank = {
     unpublish: 'Unpublish',
     highlight: 'Highlight',
     conflict: 'Updated from another Console. The latest state has been loaded.',
+    invalidPublished: 'The published state was invalid, so it is treated as unpublished.',
   },
   history: {
     empty: 'No moves yet',
@@ -137,6 +139,7 @@ export const contestRank = {
     deleteSetTitle: 'Delete "{name}"?',
     deleteSetText: 'This deletes the question set (questions: {count}). This cannot be undone.',
     invalidStored: 'The saved question sets have an invalid format',
+    conflict: 'Changed or deleted from another Console. Nothing was saved; the latest list is shown.',
     saved: 'Saved',
     imported: 'Sets added: {count}',
     invalidJson: 'Could not read the file as JSON',

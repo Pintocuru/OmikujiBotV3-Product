@@ -35,15 +35,15 @@ export function useRankDefinitionActions({
   const separator = () => t('contestRank.common.listSeparator')
 
   const addRankByName = (name: string) => {
-    settings.value = addRank(settings.value, name)
+    if (!busy.value) settings.value = addRank(settings.value, name)
   }
 
   const reorderRanks = (ranks: RankDefinition[]) => {
-    settings.value = { ...settings.value, ranks }
+    if (!busy.value) settings.value = { ...settings.value, ranks }
   }
 
   const setAnswerable = (name: string, answerable: boolean) => {
-    settings.value = setRankAnswerable(settings.value, name, answerable)
+    if (!busy.value) settings.value = setRankAnswerable(settings.value, name, answerable)
   }
 
   /** プリセットのランク一覧で、今の一覧を置き換える(Key と、ユーザーのタグは変えない) */
@@ -105,6 +105,7 @@ export function useRankDefinitionActions({
   }
 
   const removeRankByName = async (name: string) => {
+    if (busy.value) return
     const confirmed = await dialog.confirmDelete({
       title: t('contestRank.removeRank.title', { name }),
       text: t('contestRank.removeRank.text'),

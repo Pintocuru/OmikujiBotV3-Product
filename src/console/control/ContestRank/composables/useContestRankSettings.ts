@@ -18,21 +18,24 @@ const loadSettings = (locale: string): ContestRankSettings => {
   }
 }
 
-const saveSettings = (value: ContestRankSettings) => {
-  try {
-    localStorage.setItem(CONTEST_RANK_STORAGE_KEY, serializeContestRankSettings(value))
-  } catch {
-    // 保存できなくても、画面は使える
-  }
-}
-
 export function useContestRankSettings() {
   const { locale } = useI18n()
   const settings = ref<ContestRankSettings>(loadSettings(locale.value))
+  /** 保存に失敗している(閉じると設定が戻る)ことを画面に出す */
+  const saveFailed = ref(false)
+
+  const saveSettings = (value: ContestRankSettings) => {
+    try {
+      localStorage.setItem(CONTEST_RANK_STORAGE_KEY, serializeContestRankSettings(value))
+      saveFailed.value = false
+    } catch {
+      saveFailed.value = true
+    }
+  }
 
   // 最初の起動で入れたプリセットも、すぐ保存する(次の起動で、ランクを消したことと区別するため)
   saveSettings(settings.value)
   watch(settings, saveSettings, { deep: true })
 
-  return { settings }
+  return { settings, saveFailed }
 }

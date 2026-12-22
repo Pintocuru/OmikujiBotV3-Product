@@ -12,6 +12,7 @@
 
     <main v-if="status === 'loading' || status === 'online'" class="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">
       <!-- エラー時 -->
+      <ErrorAlert v-if="settingsSaveFailed">{{ t('contestRank.settingsSaveFailed') }}</ErrorAlert>
       <ErrorAlert v-if="actionError">{{
         t('contestRank.common.operationFailed', { message: actionError })
       }}</ErrorAlert>
@@ -62,7 +63,7 @@
           :problem="quiz.current.value"
           :publish="quizPublish"
           @update="quiz.current.value = $event"
-          @close="quiz.current.value = null"
+          @close="closeProblem"
         />
         <AnswerPanel
           :settings="settings"
@@ -192,8 +193,18 @@
     quiz.loadCurrent(problem)
     tab.value = 'answerMove'
   }
+  const closeProblem = async () => {
+    const confirmed =
+      !quiz.currentEdited.value ||
+      (await dialog.confirm({
+        tone: 'warning',
+        title: t('contestRank.quiz.discardTitle'),
+        confirmLabel: t('contestRank.quiz.discard'),
+      }))
+    if (confirmed) quiz.current.value = null
+  }
 
-  const { settings } = useContestRankSettings()
+  const { settings, saveFailed: settingsSaveFailed } = useContestRankSettings()
   const {
     users,
     status,
@@ -242,6 +253,7 @@
   })
   const memberDialog = ref<InstanceType<typeof MemberEditDialog> | null>(null)
   const openMember = (user: UserListItemType) => {
+    if (busy.value) return
     actionError.value = ''
     selectedUserId.value = user.userId
     memberDialog.value?.open()

@@ -14,7 +14,7 @@
         <option value="" disabled>{{ t('contestRank.rankEditor.choosePreset') }}</option>
         <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
       </select>
-      <button type="button" class="btn btn-sm btn-ghost bg-base-100" @click="emit('options')">
+      <button type="button" class="btn btn-sm btn-ghost bg-base-100" :disabled="busy" @click="emit('options')">
         <Settings class="h-4 w-4" />{{ t('contestRank.rankEditor.changeKey') }}
       </button>
     </div>
@@ -27,6 +27,7 @@
           :placeholder="t('contestRank.rankEditor.rankName')"
           :aria-label="t('contestRank.rankEditor.rankName')"
           class="input input-sm w-56"
+          :disabled="busy"
           @keydown.enter="onEnter($event, add)"
         />
         <button class="btn btn-sm btn-neutral" :disabled="!canAdd" @click="add">
@@ -61,7 +62,7 @@
   const newName = ref('')
   const trimmedName = computed(() => newName.value.trim())
   const nameError = computed(() => (trimmedName.value === '' ? null : validateRankName(trimmedName.value, props.ranks)))
-  const canAdd = computed(() => trimmedName.value !== '' && nameError.value === null)
+  const canAdd = computed(() => !props.busy && trimmedName.value !== '' && nameError.value === null)
   const addError = computed(() => (nameError.value ? rankNameErrorText(t, nameError.value) : ''))
 
   const onPresetChange = (event: Event) => {

@@ -10,7 +10,7 @@
         class="flex items-center gap-1 text-sm tabular-nums opacity-70"
         :title="t('contestRank.answerPanel.answered')"
       >
-        <Users class="h-4 w-4" />{{ answeredCount }}
+        <Users class="h-4 w-4" />{{ displayedAnsweredCount }}
       </span>
       <button type="button" class="btn btn-sm btn-ghost bg-base-100 ml-auto" :disabled="busy" @click="emit('options')">
         <Settings class="h-4 w-4" />
@@ -81,6 +81,10 @@
   // 範囲外の値は、あるときだけ表示する
   const shownGroups = computed(() =>
     groupByAnswer(visibleUsers.value, props.settings).filter((g) => g.condition !== 'invalid' || g.users.length > 0)
+  )
+  // 見出しは、表示中のグループ(回答あり)の合計と合わせる。リセット対象の全数は answeredCount のまま
+  const displayedAnsweredCount = computed(() =>
+    shownGroups.value.filter((g) => g.condition !== 'none').reduce((sum, g) => sum + g.users.length, 0)
   )
   const groupLabel = (condition: AnswerGroup<UserListItemType>['condition']) =>
     condition === 'none' || condition === 'invalid'

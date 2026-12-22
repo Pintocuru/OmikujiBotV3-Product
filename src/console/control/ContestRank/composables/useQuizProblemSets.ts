@@ -5,7 +5,13 @@ import { computed, ref } from 'vue'
 import { gameConfigApi } from '@/manager/services/gameConfigApi'
 import { QuizProblemSetSchema, type QuizProblem, type QuizProblemSet } from '@product/types/api'
 import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
-import { cloneData, createProblemSet, parseProblemSetFile, resolveImportIds } from '../scripts/quizProblemSet'
+import {
+  cloneData,
+  createProblemSet,
+  parseProblemSetFile,
+  problemSetSaveConflict,
+  resolveImportIds,
+} from '../scripts/quizProblemSet'
 
 /** GameConfig API では、ContestRank の問題セットを 1 つの設定として保存する */
 const GAME_CONFIG_KEY = 'contestRank'
@@ -88,6 +94,10 @@ export function useQuizProblemSets() {
       const snapshot = cloneData(draft.value)
       // 直前に最新一覧を取得し、別セットへの更新をできるだけ保持する
       const latest = await readStored()
+      problemSets.value = latest
+      if (problemSetSaveConflict(latest, snapshot.id, savedDraft.value)) {
+        throw new Error(t('contestRank.quiz.conflict'))
+      }
       const next = await writeProblemSets([...latest.filter((set) => set.id !== snapshot.id), snapshot])
       problemSets.value = next
       savedDraft.value = JSON.stringify(snapshot)

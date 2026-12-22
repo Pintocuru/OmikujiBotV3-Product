@@ -2,17 +2,64 @@
 // ランク・回答の設定の保存(画面だけの設定。localStorage に保存する)
 // サーバーには保存しない。ユーザーのタグそのものは、サーバーが持つ
 import {
+  ANSWER_CONDITIONS,
   CONTEST_RULES,
   defaultContestRankSettings,
   RANK_NAME_MAX_LENGTH,
   validateTagKey,
+  normalizeSteps,
+  type AnswerCondition,
   type ContestRankSettings,
+  type MigrationDirection,
   type RankDefinition,
 } from './contestRank'
 import { applyPreset, findPreset, DEFAULT_PRESET_ID } from '../presets/contestRankPresets'
 
 /** localStorage のキー (UsersConsole の liveConsole.usersConsoleView と同じ命名) */
 export const CONTEST_RANK_STORAGE_KEY = 'liveConsole.contestRank'
+/** 手動移行の選択(方向・段数・対象ランク・回答条件)の保存キー。タブ切替・再起動で消えないようにする */
+export const MIGRATION_OPTIONS_STORAGE_KEY = 'liveConsole.contestRank.migrationOptions'
+
+export type StoredMigrationOptions = {
+  direction: MigrationDirection
+  steps: number
+  selectedRanks: string[]
+  answerConditions: AnswerCondition[]
+}
+
+export const defaultMigrationOptions = (): StoredMigrationOptions => ({
+  direction: 'right',
+  steps: 1,
+  selectedRanks: [],
+  answerConditions: [],
+})
+
+/** 保存済みの手動移行の選択を読む。読めない項目は既定値に戻す */
+export function parseMigrationOptions(raw: string | null): StoredMigrationOptions {
+  const defaults = defaultMigrationOptions()
+  if (!raw) return defaults
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return defaults
+  }
+  if (!isRecord(parsed)) return defaults
+  const strings = (value: unknown): string[] =>
+    Array.isArray(value) ? [...new Set(value.filter((v): v is string => typeof v === 'string'))] : []
+  return {
+    direction: parsed.direction === 'left' ? 'left' : 'right',
+    steps: normalizeSteps(typeof parsed.steps === 'number' ? parsed.steps : 1),
+    selectedRanks: strings(parsed.selectedRanks),
+    answerConditions: Array.isArray(parsed.answerConditions)
+      ? [...new Set(parsed.answerConditions)].filter((v): v is AnswerCondition =>
+          (ANSWER_CONDITIONS as readonly unknown[]).includes(v)
+        )
+      : [],
+  }
+}
+
+export const serializeMigrationOptions = (options: StoredMigrationOptions): string => JSON.stringify(options)
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

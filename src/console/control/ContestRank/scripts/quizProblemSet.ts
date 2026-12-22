@@ -78,6 +78,18 @@ export const toQuizChoiceData = (problem: QuizProblem): QuizChoiceData => {
   return { question: problem.question.trim(), choices, highlight: null }
 }
 
+/** 保存直前の競合。開いた時点(savedDraft: 新規は空)と最新一覧が食い違う場合は、他 Console の変更を上書きしない */
+export const problemSetSaveConflict = (
+  latest: readonly QuizProblemSet[],
+  id: string,
+  savedDraft: string
+): 'changed' | 'deleted' | null => {
+  const current = latest.find((set) => set.id === id)
+  if (!savedDraft) return current ? 'changed' : null
+  if (!current) return 'deleted'
+  return JSON.stringify(current) === savedDraft ? null : 'changed'
+}
+
 /** index の問題を消したあとに選ぶ ID(次、なければ前。残らなければ空) */
 export const selectionAfterRemove = (problems: readonly Pick<QuizProblem, 'id'>[], index: number): string =>
   (problems[index + 1] ?? problems[index - 1])?.id ?? ''

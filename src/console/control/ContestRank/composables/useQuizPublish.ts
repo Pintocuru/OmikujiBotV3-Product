@@ -44,7 +44,12 @@ export function useQuizPublish() {
       return
     }
     const parsed = QuizChoiceStateSchema.safeParse(value)
-    if (!parsed.success) return
+    if (!parsed.success) {
+      // 古い表示を固定化せず、非公開として扱って知らせる(rev は進んでいるので再取得では直らない)
+      published.value = null
+      error.value = t('contestRank.currentProblem.invalidPublished')
+      return
+    }
     published.value = applyServerData(parsed.data.data)
   }
 
