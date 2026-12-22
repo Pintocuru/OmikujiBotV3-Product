@@ -9,16 +9,7 @@
           <span class="flex items-center gap-1" title="全ユーザー"><Users class="h-4 w-4" />{{ totalUsers }}</span>
           <span class="flex items-center gap-1" title="ランクあり"><Trophy class="h-4 w-4" />{{ rankedUsers }}</span>
         </p>
-        <!-- リセットは通常操作のため、編集状態に関係なく表示する -->
-        <button
-          type="button"
-          class="btn btn-sm btn-ghost bg-base-100 text-warning"
-          :disabled="busy || resettableUsers === 0"
-          @click="emit('resetRanks')"
-        >
-          <RotateCcw class="h-4 w-4" />
-          ランクをリセット
-        </button>
+
         <button
           type="button"
           class="btn btn-sm"
@@ -95,6 +86,19 @@
         </div>
       </li>
     </VueDraggable>
+
+    <!-- リセット -->
+    <div class="flex justify-end items-center gap-2">
+      <button
+        type="button"
+        class="btn btn-sm btn-ghost bg-base-100 text-warning"
+        :disabled="busy || resettableUsers === 0"
+        @click="emit('resetRanks')"
+      >
+        <RotateCcw class="h-4 w-4" />
+        ランクをリセット
+      </button>
+    </div>
 
     <!-- 編集: 初回設定のための操作 -->
     <div v-if="editing" class="flex flex-col gap-3 rounded-box border border-base-300 p-3">
