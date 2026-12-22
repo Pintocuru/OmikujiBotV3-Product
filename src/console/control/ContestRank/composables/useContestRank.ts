@@ -4,9 +4,15 @@
 // - 操作を送っている間は、自動更新で画面を上書きしない
 import { nanoid } from 'nanoid'
 import { computed, ref, watch, type Ref } from 'vue'
+import { ApiError } from '@/manager/services/baseApiClient'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import { MAX_GAME_LOGS_PER_APPEND, type UserListItemType, type UserStatsUpdateType } from '@/types/api'
+import {
+  MAX_GAME_LOGS_PER_APPEND,
+  type GameLogType,
+  type UserListItemType,
+  type UserStatsUpdateType,
+} from '@/types/api'
 import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 import {
   buildUndo,
@@ -33,6 +39,12 @@ const REFRESH_INTERVAL_MS = 3000
 /** 移行の履歴 1 件。to が空はランク未設定 */
 export type RankHistoryEntry = { id: string; at: number; userName: string; from: string; to: string; cause: string }
 
+type PendingRankReset = {
+  updates: UserStatsUpdateType[]
+  logs: GameLogType[]
+  moves: { userName: string; from: string; to: string }[]
+}
+
 /** 更新のうち setTag だけを、手元のユーザー一覧に反映する(画面を先に変えるため) */
 const applySetTags = (users: UserListItemType[], updates: readonly UserStatsUpdateType[]): UserListItemType[] => {
   const tags = new Map<string, { key: string; value: string }[]>()
@@ -56,6 +68,8 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
   const busy = ref(false)
   /** 直前の移行を戻すための記録。1 回だけ戻せる(戻したあとは null。次の移行で更新する) */
   const lastMigration = ref<MigrationUndo | null>(null)
+  /** GameLog 追記後にタグ更新が失敗した場合、同じログ ID で再試行する */
+  const pendingRankReset = ref<PendingRankReset | null>(null)
 
   /** この画面で行った移行の履歴(新しい順。画面を閉じると消える) */
   const history = ref<RankHistoryEntry[]>([])
@@ -153,10 +167,11 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     }))
     const updates = undoUpdates(undo, latest)
     const answerUpdates = restoreAnswerUpdates(undo, latest)
-    lastMigration.value = null
     if (!(await apply(updates))) return false
+    if (!(await apply(answerUpdates))) return false
+    lastMigration.value = null
     addHistory('戻す', moves)
-    return apply(answerUpdates)
+    return true
   }
 
   /** ランク名の変更に合わせて、そのランクのユーザーのタグ Value を変える(古い名前へは戻さないよう、戻す記録は捨てる) */
@@ -171,36 +186,54 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
    * リセットしたあとは、移行を戻せない(戻すと、リセット前のランクが一部だけ復活してしまうため)
    */
   const resetRanks = async (display: RankResetLogDisplay): Promise<boolean> => {
-    const updates = resetRankUpdates(users.value, settings.value.rankKey)
-    if (updates.length === 0) return true
+    if (busy.value) return false
 
-    const createdAt = Date.now()
-    const logs = buildRankResetLogs({
-      resetId: `rr-${createdAt.toString(36)}-${nanoid(8)}`,
-      users: users.value,
-      settings: settings.value,
-      createdAt,
-    })
+    // 途中で失敗して再実行するときは、同じログ ID・同じ更新内容を使う。
+    // これにより、先に成功した GameLog のチャンクを二重登録しない。
+    if (!pendingRankReset.value) {
+      const updates = resetRankUpdates(users.value, settings.value.rankKey)
+      if (updates.length === 0) return true
+
+      const createdAt = Date.now()
+      pendingRankReset.value = {
+        updates,
+        logs: buildRankResetLogs({
+          resetId: `rr-${createdAt.toString(36)}-${nanoid(8)}`,
+          users: users.value,
+          settings: settings.value,
+          createdAt,
+        }),
+        moves: users.value.flatMap((user) => {
+          const rank = rankOf(user, settings.value)
+          return rank ? [{ userName: user.userName, from: rank.name, to: '' }] : []
+        }),
+      }
+    }
+
+    const pendingReset = pendingRankReset.value
+    if (!pendingReset) return false
     busy.value = true
     actionError.value = ''
     try {
-      for (const chunk of chunkUpdates(logs, MAX_GAME_LOGS_PER_APPEND)) {
+      for (const chunk of chunkUpdates(pendingReset.logs, MAX_GAME_LOGS_PER_APPEND)) {
         await gameStateApi.appendGameLogs(CONTEST_RANK_EVENT_KEY, chunk, display)
       }
     } catch (error) {
-      actionError.value = errorMessageOf(error)
+      actionError.value =
+        error instanceof ApiError && error.serverMessage
+          ? `${errorMessageOf(error)}: ${error.serverMessage}`
+          : errorMessageOf(error)
       busy.value = false
       return false
     }
     busy.value = false
 
-    lastMigration.value = null
-    const moves = users.value.flatMap((user) => {
-      const rank = rankOf(user, settings.value)
-      return rank ? [{ userName: user.userName, from: rank.name, to: '' }] : []
-    })
-    const succeeded = await apply(updates)
-    if (succeeded) addHistory('リセット', moves)
+    const succeeded = await apply(pendingReset.updates)
+    if (succeeded) {
+      lastMigration.value = null
+      addHistory('リセット', pendingReset.moves)
+      pendingRankReset.value = null
+    }
     return succeeded
   }
 

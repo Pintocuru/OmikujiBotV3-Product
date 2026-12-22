@@ -38,6 +38,7 @@
         :members="members"
         :totalUsers="users.length"
         :rankedUsers="rankedUsers"
+        :resettableUsers="resettableUsers"
         :presets="CONTEST_RANK_PRESETS"
         :busy="busy"
         @add="addRankByName"
@@ -211,6 +212,7 @@
   const members = computed(() => groupByRank(users.value, settings.value))
   const counts = computed(() => new Map([...members.value].map(([name, list]) => [name, list.length])))
   const rankedUsers = computed(() => [...counts.value.values()].reduce((sum, count) => sum + count, 0))
+  const resettableUsers = computed(() => resetRankUpdates(users.value, settings.value.rankKey).length)
   const answeredCount = computed(() => countAnswered(users.value, settings.value.answerKey))
 
   // --- ランク定義の編集(ユーザーのランクは変えない。名称変更だけは、タグの Value も合わせて変える) ---
