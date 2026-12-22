@@ -63,7 +63,7 @@
   const selectedRanks = ref<string[]>([])
   const answerConditions = ref<AnswerCondition[]>([])
   const maxSteps = computed(() => Math.max(1, props.ranks.length - 1))
-  const selected = computed(() => new Set(selectedRanks.value.filter((name) => props.ranks.some((rank) => rank.name === name)))
+  const selected = computed(() => new Set(selectedRanks.value.filter((name) => props.ranks.some((rank) => rank.name === name))))
   const blockedRanks = computed(() => answerConditions.value.length === 0 ? [] :
     props.ranks.filter((rank) => selected.value.has(rank.name) && !rank.answerable).map((rank) => rank.name))
   const options = computed<MigrationOptions>(() => ({
