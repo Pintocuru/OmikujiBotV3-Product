@@ -10,11 +10,11 @@ import { gameStateApi } from '@/manager/services/gameStateApi'
 import {
   MAX_GAME_LOGS_PER_APPEND,
   type GameLogType,
-  type UserListItemType,
   type UserStatsUpdateType,
 } from '@/types/api'
 import {
   buildUndo,
+  chunkUpdates,
   isUndoValid,
   migrationUpdates,
   rankOf,
