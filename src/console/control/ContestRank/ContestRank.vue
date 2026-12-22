@@ -58,7 +58,7 @@
           :problem="quiz.current.value"
           :publish="quizPublish"
           @update="quiz.current.value = $event"
-          @close="quiz.current.value = null"
+          @close="closeCurrentProblem"
         />
         <AnswerPanel
           :settings="settings"
@@ -185,6 +185,19 @@
     if (!confirmed) return
     quiz.loadCurrent(problem)
     tab.value = 'answerMove'
+  }
+
+  const closeCurrentProblem = async () => {
+    if (
+      quiz.currentEdited.value &&
+      !(await dialog.confirm({
+        tone: 'warning',
+        title: '現在の問題を閉じますか?',
+        text: '保存されていない変更は失われます。',
+        confirmLabel: '閉じる',
+      }))
+    ) return
+    quiz.current.value = null
   }
 
   const { settings } = useContestRankSettings()
