@@ -125,6 +125,9 @@ LiveConsole の `control` カテゴリの画面。特定のゲームや企画に
 | `scripts/contestRankSettings.ts`        | 設定の保存形式(読み込み時に項目ごとに検証)                       |
 | `scripts/quizProblemSet.ts`             | 問題セットの組み立てと JSON の入出力(通信を持たない)             |
 | `scripts/judge.ts`                      | 判定による移行の計画(通信を持たない)                             |
-| `composables/useContestRank.ts`         | ユーザーの読み込み、移行・戻す・名称変更・回答リセットの送信     |
-| `composables/useContestRankSettings.ts` | 設定の読み込みと自動保存                                         |
-| `components/`                           | ランク一覧・ランク移行・回答・オプション                               |
+| `composables/useContestRank.ts`         | ユーザー状態と、移行・戻す・名称変更・リセットの送信               |
+| `composables/useRankDefinitionActions.ts` | ランク定義の編集とプリセット適用                                  |
+| `composables/useRankMigrationActions.ts` | 手動移行・判定の確認、再検証、実行                                 |
+| `composables/useRankResetActions.ts`    | ランク・回答リセットの確認と実行                                   |
+| `composables/useContestRankSettings.ts` | 設定の読み込みと自動保存                                           |
+| `components/`                           | ランク一覧・ランク移行・回答・オプション                           |
