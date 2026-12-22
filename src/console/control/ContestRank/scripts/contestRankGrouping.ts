@@ -1,6 +1,6 @@
 // ユーザーのランク・回答タグの読み取りと集計
 import type { UserListItemType } from '@/types/api'
-import type { ContestRankSettings, RankDefinition, AnswerCondition } from './contestRankDefinitions'
+import { ANSWER_CONDITIONS, ANSWER_VALUES, type ContestRankSettings, type RankDefinition, type AnswerCondition } from './contestRankDefinitions'
 
 /** タグの値。タグがなければ undefined('constructor' などの継承プロパティは読まない) */
 export function tagValueOf(user: Pick<UserListItemType, 'tags'>, key: string): string | undefined {
