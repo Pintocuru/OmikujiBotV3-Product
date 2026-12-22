@@ -211,6 +211,7 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     }
 
     const pendingReset = pendingRankReset.value
+    if (!pendingReset) return false
     busy.value = true
     actionError.value = ''
     try {
