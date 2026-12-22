@@ -1,7 +1,7 @@
 // 移行計画・取り消し・ユーザー更新データの組み立て
 import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
 import type { AnswerCondition, ContestRankSettings, RankDefinition } from './contestRankDefinitions'
-import { rankOf, tagValueOf } from './contestRankGrouping'
+import { parseAnswer, rankOf, tagValueOf } from './contestRankGrouping'
 
 export type MigrationDirection = 'left' | 'right'
 
