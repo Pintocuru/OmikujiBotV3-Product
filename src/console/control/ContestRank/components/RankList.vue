@@ -22,13 +22,6 @@
         </button>
       </div>
     </div>
-    <p class="text-xs opacity-60">
-      左から順に並びます。
-      <template v-if="editing">
-        <GripVertical class="inline h-3 w-3" />をドラッグして並び替えます(今いるランクは変わりません)
-      </template>
-      <template v-else>ランクの追加・名前変更・削除などは、「編集」から行います</template>
-    </p>
 
     <p v-if="ranks.length === 0" class="py-4 text-center text-sm opacity-60">
       ランクがまだありません。「編集」から追加してください(ユーザーには付きません)
@@ -97,6 +90,36 @@
     <!-- 編集: 初回設定のための操作 -->
     <div v-if="editing" class="flex flex-col gap-3 rounded-box border border-base-300 p-3">
       <p class="text-sm font-bold">編集</p>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- プリセット(商品ごとのランク一覧)。選ぶと、確認のうえ、今のランク一覧を置き換える -->
+        <select
+          class="select select-sm w-44"
+          :value="''"
+          :disabled="busy"
+          aria-label="プリセット"
+          @change="onPresetChange"
+        >
+          <option value="" disabled>プリセットを選ぶ</option>
+          <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
+        </select>
+        <!-- ランクのリセット(全ユーザーのランクを空にする。リセット前の状態は GameLog に残る) -->
+        <button
+          class="btn btn-sm btn-ghost bg-base-100 ml-auto text-warning"
+          :disabled="busy || rankedUsers === 0"
+          @click="emit('resetRanks')"
+        >
+          <RotateCcw class="h-4 w-4" />
+          ランクをリセット
+        </button>
+
+        <!-- ランクの Key を変更 -->
+        <button type="button" class="btn btn-sm btn-ghost bg-base-100" @click="emit('options')">
+          <Settings class="h-4 w-4" />
+          ランク Key を変更
+        </button>
+      </div>
+
       <!-- ランクの追加(定義だけ登録する。ユーザーには付けない) -->
       <div class="flex flex-col gap-1">
         <div class="flex items-center gap-2">
@@ -115,32 +138,6 @@
           </button>
         </div>
         <p v-if="addError" class="text-xs text-error">{{ addError }}</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- プリセット(商品ごとのランク一覧)。選ぶと、確認のうえ、今のランク一覧を置き換える -->
-        <select
-          class="select select-sm w-44"
-          :value="''"
-          :disabled="busy"
-          aria-label="プリセット"
-          @change="onPresetChange"
-        >
-          <option value="" disabled>プリセットを選ぶ</option>
-          <option v-for="preset in presets" :key="preset.id" :value="preset.id">{{ preset.name }}</option>
-        </select>
-        <button type="button" class="btn btn-sm btn-ghost bg-base-100" @click="emit('options')">
-          <Settings class="h-4 w-4" />
-          ランク Key を変更
-        </button>
-        <!-- ランクのリセット(全ユーザーのランクを空にする。リセット前の状態は GameLog に残る) -->
-        <button
-          class="btn btn-sm btn-ghost bg-base-100 ml-auto text-warning"
-          :disabled="busy || rankedUsers === 0"
-          @click="emit('resetRanks')"
-        >
-          <RotateCcw class="h-4 w-4" />
-          ランクをリセット
-        </button>
       </div>
     </div>
   </section>

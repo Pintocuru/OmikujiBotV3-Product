@@ -23,12 +23,11 @@ export const CONTEST_RANK_PRESETS: readonly ContestRankPreset[] = [
     rule: 'kakuzuke',
     ranks: [
       { name: '参加', answerable: false },
-      { name: '映す価値なし', answerable: false },
-      { name: 'そっくりさん', answerable: true },
-      { name: '三流', answerable: true },
-      { name: '二流', answerable: true },
-      { name: '普通', answerable: true },
       { name: '一流', answerable: true },
+      { name: '普通', answerable: true },
+      { name: '二流', answerable: true },
+      { name: '三流', answerable: true },
+      { name: '映す価値なし', answerable: false },
     ],
   },
   {
