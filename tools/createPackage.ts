@@ -68,17 +68,17 @@ try {
     fs.mkdirSync(path.dirname(docsTargetDir), { recursive: true })
     fs.mkdirSync(path.dirname(productTargetDir), { recursive: true })
 
+    createdTargets.push(docsTargetDir)
     fs.cpSync(docsTemplateDir, docsTargetDir, {
       recursive: true,
       errorOnExist: true,
     })
-    createdTargets.push(docsTargetDir)
 
+    createdTargets.push(productTargetDir)
     fs.cpSync(productTemplateDir, productTargetDir, {
       recursive: true,
       errorOnExist: true,
     })
-    createdTargets.push(productTargetDir)
 
     // テンプレート内の置換用トークンを入力値で埋める。
     const createdDate = new Date().toLocaleDateString('sv-SE')
