@@ -1,4 +1,3 @@
-// products/tools/createPackage.ts
 import fs from 'node:fs'
 import path from 'node:path'
 import readline from 'node:readline/promises'
@@ -24,19 +23,34 @@ try {
   console.log('')
 
   if (!fs.existsSync(docsDir)) {
-    throw new Error(`Docsが見つかりません。\\n${docsDir}`)
+    throw new Error(`Docsが見つかりません。\n${docsDir}`)
   }
 
   if (!fs.existsSync(docsTemplateDir)) {
-    throw new Error(`Docs用パッケージテンプレートが見つかりません。\\n${docsTemplateDir}`)
+    throw new Error(`Docs用パッケージテンプレートが見つかりません。\n${docsTemplateDir}`)
   }
 
   if (!fs.existsSync(productTemplateDir)) {
-    throw new Error(`Product用パッケージテンプレートが見つかりません。\\n${productTemplateDir}`)
+    throw new Error(`Product用パッケージテンプレートが見つかりません。\n${productTemplateDir}`)
   }
 
-  const quarter = (await rl.question('作成する四半期を入力してください（例: 2027-Q1）: ')).trim()
-  if (!/^\\d{4}-Q[1-4]$/.test(quarter)) {
+  // 現在の日付が属する四半期を初期値にする。
+  const now = new Date()
+  const currentQuarter = `${now.getFullYear()}-Q${Math.floor(now.getMonth() / 3) + 1}`
+
+  const confirmation = (await rl.question(`作成する四半期は ${currentQuarter} でいいですか？ (Y/n): `))
+    .trim()
+    .toLowerCase()
+
+  let quarter = currentQuarter
+
+  if (confirmation === 'n') {
+    quarter = (await rl.question('作成する四半期を入力してください（例: 2027-Q1）: ')).trim()
+  } else if (confirmation !== '' && confirmation !== 'y') {
+    throw new Error('Y または n を入力してください。')
+  }
+
+  if (!/^\d{4}-Q[1-4]$/.test(quarter)) {
     throw new Error('四半期は YYYY-Q1 ～ YYYY-Q4 の形式で入力してください。')
   }
 
@@ -59,7 +73,7 @@ try {
   // どちらか一方でも存在する場合は、両方とも作成しない。
   const existingTargets = [docsTargetDir, productTargetDir].filter((target) => fs.existsSync(target))
   if (existingTargets.length > 0) {
-    throw new Error(`すでに存在するパッケージです。\\n${existingTargets.join('\\n')}`)
+    throw new Error(`すでに存在するパッケージです。\n${existingTargets.join('\n')}`)
   }
 
   const createdTargets: string[] = []
@@ -87,9 +101,7 @@ try {
       if (!fs.existsSync(filePath)) continue
 
       const source = fs.readFileSync(filePath, 'utf8')
-      const replaced = source
-        .replaceAll('{{PACKAGE_NAME}}', packageName)
-        .replaceAll('{{CREATED_DATE}}', createdDate)
+      const replaced = source.replaceAll('{{PACKAGE_NAME}}', packageName).replaceAll('{{CREATED_DATE}}', createdDate)
       fs.writeFileSync(filePath, replaced, 'utf8')
     }
   } catch (error) {
