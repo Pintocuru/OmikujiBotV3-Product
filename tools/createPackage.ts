@@ -11,7 +11,7 @@ const rl = readline.createInterface({
 try {
   // createPackage.ts:
   // C:\_root\_nodejs\OmikujiBotV3\products\tools
-  const toolsDir = __dirname
+  const toolsDir = import.meta.dirname
 
   // C:\_root\_nodejs\OmikujiBotV3\products
   const productsDir = path.resolve(toolsDir, '..')
