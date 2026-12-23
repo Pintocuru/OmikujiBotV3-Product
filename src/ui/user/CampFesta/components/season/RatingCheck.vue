@@ -26,7 +26,7 @@
             class="rate-icon h-8 w-8 shrink-0 rounded-full"
           />
           <div class="min-w-0 flex-1">
-            <div class="truncate font-bold">{{ entry.userName }}</div>
+            <div class="truncate font-bold">{{ displayName(entry, tiers[i]) }}</div>
             <div v-if="entry.comment" class="truncate text-sm opacity-85">{{ entry.comment }}</div>
           </div>
         </li>
@@ -46,6 +46,11 @@
 
   const tiers = computed(() => props.settings.values.map((_, i) => getRatingTier(i, props.settings.values.length)))
   const tierIcon = { luxury: Crown, fine: Star, shabby: Meh, ruined: Skull } satisfies Record<RatingTier, unknown>
+  const suffix = { luxury: '様', fine: 'さん', shabby: 'ちゃん', ruined: '' } satisfies Record<RatingTier, string>
+  function displayName(entry: CampEntry, tier: RatingTier) {
+    if (tier === 'ruined' && entry.zakoshiName) return entry.zakoshiName
+    return `${entry.userName}${suffix[tier]}`
+  }
 </script>
 
 <style scoped>

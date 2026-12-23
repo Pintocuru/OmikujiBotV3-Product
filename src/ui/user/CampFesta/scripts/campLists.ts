@@ -10,6 +10,7 @@ export type CampEntry = {
   profileImage: string
   comment?: string
   item?: string // itemTagKey のタグ値(アイテム名等)
+  zakoshiName?: string
   timestamp?: number // コメント時刻(FesCommentsの10秒表示に使う)
 }
 
@@ -30,6 +31,7 @@ export function buildCampUserLists(users: UserStatsRecord[], settings: CampFesta
         userName: user.userName,
         profileImage: user.profileImage,
         item: settings.itemTagKey ? user.tags?.[settings.itemTagKey] : undefined,
+        zakoshiName: user.tags?.zakoshi_name,
       }))
   )
 }
@@ -47,6 +49,7 @@ export function buildCampCommentLists(
   const itemByUserId = new Map(
     users.map((user) => [user.userId, settings.itemTagKey ? user.tags?.[settings.itemTagKey] : undefined])
   )
+  const zakoshiByUserId = new Map(users.map((user) => [user.userId, user.tags?.zakoshi_name]))
   return settings.values.map((value) =>
     comments
       .filter((comment) => tagByUserId.get(comment.userId) === value)
@@ -58,6 +61,7 @@ export function buildCampCommentLists(
         profileImage: comment.profileImage,
         comment: comment.comment,
         item: itemByUserId.get(comment.userId),
+        zakoshiName: zakoshiByUserId.get(comment.userId),
         timestamp: comment.timestamp,
       }))
   )
