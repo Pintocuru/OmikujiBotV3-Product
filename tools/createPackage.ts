@@ -10,95 +10,108 @@ const rl = readline.createInterface({
 })
 
 try {
-  // createPackage.ts:
-  // C:\_root\_nodejs\OmikujiBotV3\products\tools
+  // このスクリプトは本体リポジトリの products/tools から実行する。
   const toolsDir = import.meta.dirname
-
-  // C:\_root\_nodejs\OmikujiBotV3\products
   const productsDir = path.resolve(toolsDir, '..')
-
-  // C:\_root\_nodejs\OmikujiBotV3
   const omikujiBotV3Dir = path.resolve(productsDir, '..')
-
-  // C:\_root\_nodejs\OmikujiBotV3-Docs
   const docsDir = path.resolve(omikujiBotV3Dir, '..', 'OmikujiBotV3-Docs')
 
-  // テンプレート原本
-  // C:\_root\_nodejs\OmikujiBotV3-Docs\assets\package
-  const templateDir = path.join(docsDir, 'assets', 'package')
+  const docsTemplateDir = path.join(docsDir, 'assets', 'package')
+  const productTemplateDir = path.join(productsDir, 'assets', 'package')
 
   console.log('')
   console.log('=== OmikujiBotV3 Product Package 作成 ===')
   console.log('')
 
-  // Docsの存在確認
   if (!fs.existsSync(docsDir)) {
-    throw new Error(`Docsが見つかりません。\n${docsDir}`)
+    throw new Error(`Docsが見つかりません。\\n${docsDir}`)
   }
 
-  // テンプレートの存在確認
-  if (!fs.existsSync(templateDir)) {
-    throw new Error(`パッケージテンプレートが見つかりません。\n${templateDir}`)
+  if (!fs.existsSync(docsTemplateDir)) {
+    throw new Error(`Docs用パッケージテンプレートが見つかりません。\\n${docsTemplateDir}`)
   }
 
-  // 四半期
+  if (!fs.existsSync(productTemplateDir)) {
+    throw new Error(`Product用パッケージテンプレートが見つかりません。\\n${productTemplateDir}`)
+  }
+
   const quarter = (await rl.question('作成する四半期を入力してください（例: 2027-Q1）: ')).trim()
-
-  if (!quarter) {
-    throw new Error('四半期が入力されていません。')
+  if (!/^\\d{4}-Q[1-4]$/.test(quarter)) {
+    throw new Error('四半期は YYYY-Q1 ～ YYYY-Q4 の形式で入力してください。')
   }
 
-  // パッケージ名
   const packageName = (await rl.question('パッケージ名を入力してください: ')).trim()
-
-  if (!packageName) {
-    throw new Error('パッケージ名が入力されていません。')
+  if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(packageName)) {
+    throw new Error('パッケージ名は英字で始まる英数字・ハイフン・アンダースコアのみ使用できます。')
   }
 
-  // パスとして不正な入力を防止
-  if (quarter.includes('/') || quarter.includes('\\') || quarter === '.' || quarter === '..') {
-    throw new Error('四半期にフォルダ区切り文字は使用できません。')
-  }
-
-  if (packageName.includes('/') || packageName.includes('\\') || packageName === '.' || packageName === '..') {
-    throw new Error('パッケージ名にフォルダ区切り文字は使用できません。')
-  }
-
-  // 作成先
-  const targetQuarterDir = path.join(docsDir, quarter)
-
-  const targetDir = path.join(targetQuarterDir, packageName)
+  const docsTargetDir = path.join(docsDir, quarter, packageName)
+  const productTargetDir = path.join(productsDir, 'packages', quarter, packageName)
 
   console.log('')
-  console.log('作成先:')
-  console.log(targetDir)
+  console.log('Docs 作成先:')
+  console.log(docsTargetDir)
+  console.log('')
+  console.log('Product 作成先:')
+  console.log(productTargetDir)
   console.log('')
 
-  // 既存パッケージを上書きしない
-  if (fs.existsSync(targetDir)) {
-    throw new Error(`すでに存在するパッケージです。\n${targetDir}`)
+  // どちらか一方でも存在する場合は、両方とも作成しない。
+  const existingTargets = [docsTargetDir, productTargetDir].filter((target) => fs.existsSync(target))
+  if (existingTargets.length > 0) {
+    throw new Error(`すでに存在するパッケージです。\\n${existingTargets.join('\\n')}`)
   }
 
-  // 四半期フォルダを作成
-  fs.mkdirSync(targetQuarterDir, {
-    recursive: true,
-  })
+  const createdTargets: string[] = []
 
-  // テンプレート一式をコピー
-  fs.cpSync(templateDir, targetDir, {
-    recursive: true,
-    errorOnExist: true,
-  })
+  try {
+    fs.mkdirSync(path.dirname(docsTargetDir), { recursive: true })
+    fs.mkdirSync(path.dirname(productTargetDir), { recursive: true })
+
+    createdTargets.push(docsTargetDir)
+    fs.cpSync(docsTemplateDir, docsTargetDir, {
+      recursive: true,
+      errorOnExist: true,
+    })
+
+    createdTargets.push(productTargetDir)
+    fs.cpSync(productTemplateDir, productTargetDir, {
+      recursive: true,
+      errorOnExist: true,
+    })
+
+    // テンプレート内の置換用トークンを入力値で埋める。
+    const createdDate = new Date().toLocaleDateString('sv-SE')
+    for (const fileName of ['build.ts', 'README.md']) {
+      const filePath = path.join(productTargetDir, fileName)
+      if (!fs.existsSync(filePath)) continue
+
+      const source = fs.readFileSync(filePath, 'utf8')
+      const replaced = source
+        .replaceAll('{{PACKAGE_NAME}}', packageName)
+        .replaceAll('{{CREATED_DATE}}', createdDate)
+      fs.writeFileSync(filePath, replaced, 'utf8')
+    }
+  } catch (error) {
+    // 今回作成したディレクトリだけを取り消し、既存データには触れない。
+    for (const target of createdTargets.reverse()) {
+      fs.rmSync(target, { recursive: true, force: true })
+    }
+    throw error
+  }
 
   console.log('パッケージを作成しました。')
   console.log('')
-  console.log(targetDir)
+  console.log('Docs:')
+  console.log(docsTargetDir)
+  console.log('')
+  console.log('Product:')
+  console.log(productTargetDir)
   console.log('')
 } catch (error) {
   console.error('')
   console.error(error instanceof Error ? error.message : error)
   console.error('')
-
   process.exitCode = 1
 } finally {
   rl.close()
