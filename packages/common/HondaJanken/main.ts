@@ -1,4 +1,4 @@
-// packages/HondaJanken/main.ts
+// products/packages/common/HondaJanken/main.ts
 import App from '@/generator/App.vue'
 import { startGenerator } from '@/register/start/startGenerator'
 import { manifest } from './manifest'

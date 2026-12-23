@@ -13,11 +13,22 @@ import {
 
 describe('parseMigrationOptions', () => {
   it('保存した選択を読み戻せる。壊れた値は既定値に戻す', () => {
-    const options = { direction: 'left' as const, steps: 2, selectedRanks: ['一流', '普通'], answerConditions: [1, 'none'] as const }
-    expect(parseMigrationOptions(serializeMigrationOptions({ ...options, answerConditions: [...options.answerConditions] }))).toEqual(options)
+    const options = {
+      direction: 'left' as const,
+      steps: 2,
+      selectedRanks: ['一流', '普通'],
+      answerConditions: [1, 'none'] as const,
+    }
+    expect(
+      parseMigrationOptions(serializeMigrationOptions({ ...options, answerConditions: [...options.answerConditions] }))
+    ).toEqual(options)
     expect(parseMigrationOptions(null)).toEqual(defaultMigrationOptions())
     expect(parseMigrationOptions('{')).toEqual(defaultMigrationOptions())
-    expect(parseMigrationOptions(JSON.stringify({ direction: 'up', steps: 0, selectedRanks: ['一流', 3, '一流'], answerConditions: ['9', 'x'] }))).toEqual({
+    expect(
+      parseMigrationOptions(
+        JSON.stringify({ direction: 'up', steps: 0, selectedRanks: ['一流', 3, '一流'], answerConditions: ['9', 'x'] })
+      )
+    ).toEqual({
       direction: 'right',
       steps: 1,
       selectedRanks: ['一流'],

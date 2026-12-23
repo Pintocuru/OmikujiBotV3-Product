@@ -1,4 +1,4 @@
-// packages/HondaJanken/build.ts
+// products/packages/common/HondaJanken/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 

@@ -6,7 +6,13 @@
       <ArrowLeftRight class="h-4 w-4" />{{ t('contestRank.migration.title') }}
     </h2>
 
-    <RankMigrationOptions v-show="ranks.length > 0" :ranks="ranks" :counts="counts" :busy="busy" @change="options = $event" />
+    <RankMigrationOptions
+      v-show="ranks.length > 0"
+      :ranks="ranks"
+      :counts="counts"
+      :busy="busy"
+      @change="options = $event"
+    />
     <p v-if="ranks.length === 0" class="text-sm opacity-60">{{ t('contestRank.migration.noRanks') }}</p>
     <template v-else>
       <div class="flex flex-wrap items-center gap-3">

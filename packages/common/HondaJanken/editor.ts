@@ -1,4 +1,4 @@
-// packages/HondaJanken/editor.ts
+// products/packages/common/HondaJanken/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { startEditor } from '@/register/start/startEditor'
 import { manifest } from './manifest'

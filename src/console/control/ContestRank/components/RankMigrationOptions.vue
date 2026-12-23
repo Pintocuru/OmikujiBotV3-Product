@@ -10,7 +10,7 @@
             type="button"
             class="btn btn-sm join-item"
             :class="direction === 'left' ? 'btn-primary' : 'btn-ghost bg-base-100'"
-             :disabled="busy"
+            :disabled="busy"
             :aria-pressed="direction === 'left'"
             @click="direction = 'left'"
           >
@@ -20,7 +20,7 @@
             type="button"
             class="btn btn-sm join-item"
             :class="direction === 'right' ? 'btn-primary' : 'btn-ghost bg-base-100'"
-             :disabled="busy"
+            :disabled="busy"
             :aria-pressed="direction === 'right'"
             @click="direction = 'right'"
           >
@@ -30,7 +30,15 @@
       </div>
       <label class="flex flex-col gap-1">
         <span class="text-sm opacity-70">{{ t('contestRank.migration.steps') }}</span>
-        <input v-model.number="steps" :disabled="busy" type="number" min="1" :max="maxSteps" step="1" class="input input-sm w-24" />
+        <input
+          v-model.number="steps"
+          :disabled="busy"
+          type="number"
+          min="1"
+          :max="maxSteps"
+          step="1"
+          class="input input-sm w-24"
+        />
       </label>
       <p class="min-w-0 flex-1 text-xs opacity-60">
         {{ t('contestRank.migration.order', { names: ranks.map((rank) => rank.name).join(' → ') }) }}
@@ -53,7 +61,13 @@
           :key="rank.name"
           class="label cursor-pointer gap-2 rounded-box bg-base-100 px-3 py-1 text-sm"
         >
-          <input v-model="selectedRanks" :disabled="busy" type="checkbox" class="checkbox checkbox-sm" :value="rank.name" />
+          <input
+            v-model="selectedRanks"
+            :disabled="busy"
+            type="checkbox"
+            class="checkbox checkbox-sm"
+            :value="rank.name"
+          />
           <span class="max-w-40 truncate" :title="rank.name">{{ rank.name }}</span>
           <span class="tabular-nums opacity-60">{{ counts.get(rank.name) ?? 0 }}</span>
         </label>
@@ -68,7 +82,13 @@
           :key="condition"
           class="label cursor-pointer gap-2 rounded-box bg-base-100 px-3 py-1 text-sm"
         >
-          <input v-model="answerConditions" :disabled="busy" type="checkbox" class="checkbox checkbox-sm" :value="condition" />
+          <input
+            v-model="answerConditions"
+            :disabled="busy"
+            type="checkbox"
+            class="checkbox checkbox-sm"
+            :value="condition"
+          />
           {{ answerLabel(condition) }}
         </label>
       </div>

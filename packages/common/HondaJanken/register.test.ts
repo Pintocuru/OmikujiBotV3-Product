@@ -1,4 +1,4 @@
-// packages/HondaJanken/register.test.ts
+// products/packages/common/HondaJanken/register.test.ts
 // 配布パッケージ(registerAll を通らない)の登録でも、同期漏れとアイコン欠けがないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
