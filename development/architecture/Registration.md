@@ -15,33 +15,33 @@ Product は本家の登録 API を利用し、Product 固有の定義を追加�
 配布パッケージは全部入り登録を使わず、各パッケージの Manifest に必要なレイアウトとゲームスクリプトだけを列挙します。
 
 - `main.ts`: `startGenerator(manifest, App)`
-- `editor.ts`: 翻訳を追加してから `startEditor(manifest, editors, EditorApp)`
+- `editor.ts`: 翻訳を追加してから `startEditor(manifest, EditorApp)`
 - `console.ts`: `startConsole(views, LiveConsole)`
 
 ## UI
 
 - 定義関数: 本家の `defineUi`（Runtime / Editor 分離時は `defineUiRuntime()` / `withUiEditor()`）
-- 定義一覧: パッケージごとの Editor 定義、および開発用の `devEditors`
+- 定義一覧: `src/register/productEditorAttachments.ts` の添付表(Product 固有 UI)。Manifest の UI から `resolveManifestEditors()` が導出する
 - 登録関数: 本家の `registerForEditor()` / `startEditor()`
 
-UI は `definition.ts` に定義します。配布 Generator が Editor の loader を同梱しないよう、必要に応じて Runtime と Editor を `defineUiRuntime()` / `withUiEditor()` で分離します。レイアウトが使う Runtime 定義は各 Manifest のレイアウトから登録されます。
+UI は `definition.ts` に定義します。Product 固有の UI は `productEditorAttachments.ts` にも追加します。`editor.ts` と `register.test.ts` は、使うレイアウトに `@product/ui` の UI がある場合、このファイルを import します。配布 Generator が Editor の loader を同梱しないよう、必要に応じて Runtime と Editor を `defineUiRuntime()` / `withUiEditor()` で分離します。レイアウトが使う Runtime 定義は各 Manifest のレイアウトから登録されます。
 
 ## レイアウトの定義
 
-レイアウトは `src/layout/<名前>.layout.ts` に、1 ファイル 1 レイアウトで `defineLayout()` を書きます（`key` / `loader` / `uis`）。`key` が保存データの `ui.layout` の値です。
+レイアウトは `src/layout/<common|YYYY-QN>/<名前>.layout.ts` に、1 ファイル 1 レイアウトで `defineLayout()` を書きます（`key` / `loader` / `uis`）。`key` が保存データの `ui.layout` の値です。
 
 1 ファイル 1 レイアウトにするのは、配布ビルドがコード分割をしないためです。複数のレイアウトを 1 ファイルにまとめると、使わないレイアウトの loader まで他のパッケージに同梱されます。
 
 - 同じ UI は、どのレイアウトでも同じ Runtime 定義オブジェクトを使います。同じ kind で別のオブジェクトを渡すと、登録時に例外になります。
-- UI の表示セットだけを絞りたいときは、本体のレイアウト定義を spread し、`uis` の Runtime の `registerComponents` を差し替えます（Product の `src/layout/kujibikiPanelVariant.ts` が例です）。
+- UI の表示セットだけを絞りたいときは、本体のレイアウト定義を spread し、`uis` の Runtime の `registerComponents` を差し替えます（Product の `src/layout/common/kujibikiPanelVariant.ts` が例です）。
 
 ## ゲームスクリプト
 
 - 定義関数: 本家の `defineGameScript`
-- 定義一覧: `gameScriptDefinitions`
+- 定義一覧: `devManifest.ts` の `privateGames`
 - 登録関数: 本家の `registerGameScriptDefinitions`
 
-スクリプトの実装・meta と定義を作成し、キー、loader、Editor 用 meta、アイコンなどを `defineGameScript()` で定義して `gameScriptDefinitions` に追加します。
+スクリプトの実装・meta と定義を作成し、キー、loader、Editor 用 meta、アイコンなどを `defineGameScript()` で定義して `privateGames` に追加します。
 
 パッケージは Manifest の `games` に使うものを並べます。Product の開発用全部入り Manifest は `src/register/devManifest.ts` に定義します。
 
@@ -69,10 +69,10 @@ UI は `definition.ts` に定義します。配布 Generator が Editor の load
 
 ## 新しいパッケージを作るとき
 
-1. 使うレイアウトを決めます。既存で足りなければ `src/layout/<名前>.layout.ts` を追加します。
-2. `packages/<名前>/manifest.ts` に `defineManifest({ layouts, games })` を書きます。
-3. `main.ts` は `startGenerator(manifest, App)`、`editor.ts` は必要な翻訳を追加してから `startEditor(manifest, editors, EditorApp)`、`console.ts` は `startConsole(views, LiveConsole)` を呼びます。
-4. Editor 定義は、レイアウトが使う UI と過不足なく揃えます。ずれると `startEditor` が不足と過剰を示して例外にします。
+1. 使うレイアウトを決めます。既存で足りなければ `src/layout/<common|YYYY-QN>/<名前>.layout.ts` を追加します。
+2. `packages/<category>/<名前>/manifest.ts` に `defineManifest({ layouts, games, componentSets })` を書きます。
+3. `main.ts` は `startGenerator(manifest, App)`、`editor.ts` は必要な翻訳を追加してから `startEditor(manifest, EditorApp)`、`console.ts` は `startConsole(views, LiveConsole)` を呼びます。
+4. Editor 定義は Manifest から導出されます。添付が足りないと `startEditor` が例外にします。
 5. `register.test.ts` で、エディター定義の過不足と登録の同期漏れを検査します。
 
 ## Server API

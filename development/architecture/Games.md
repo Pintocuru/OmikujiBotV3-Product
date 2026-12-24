@@ -9,29 +9,13 @@ Product Games は、Product に属するゲームスクリプトとツール用�
 - src/games/scripts/game/: ゲーム系スクリプト
 - src/games/scripts/tool/: ツール系スクリプト
 - 各スクリプトの definition.ts: キー、loader、meta、アイコン、リンクなどの定義
-- src/register/registerPrivate.ts: Product スクリプトの登録入口
+- src/register/devManifest.ts: Product スクリプトの登録一覧
 
-## 現在の定義
+## 定義と登録
 
-registerPrivate.ts の gameScriptDefinitions には、現在次の定義が登録されています。
+一覧は `src/register/devManifest.ts` の `privateGames` を正とします。フォルダがあっても、そこに無いスクリプトは未登録です。
 
-| 分類 | スクリプト |
-| --- | --- |
-| game | BomberSpin |
-| game | DwarfBomb |
-| game | MultiplyBonanza |
-| game | GoogolClover |
-| game | HugEmAll |
-| tool | FortuneRanking |
-| tool | SnipeTimer |
-
-登録一覧は実装に合わせて更新してください。フォルダに存在することと、実際に登録・利用可能であることは同じではありません。
-
-## 登録
-
-各スクリプトの definition.ts で、本家の defineGameScript を使って定義します。定義を registerPrivate.ts の gameScriptDefinitions 配列へ追加し、registerGameScriptDefinitions に渡します。
-
-入力・出力の宣言や実行契約などは本家の Games の仕組みに従います。Product 側では、個々のスクリプト実装と、その meta・翻訳などの追加定義を管理します。
+各スクリプトは `definition.ts` で本家の `defineGameScript` を使って定義します。追加手順は [add-feature.md](../conventions/add-feature.md) を参照してください。
 
 ## Console ゲーム画面との違い
 

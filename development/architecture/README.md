@@ -27,7 +27,8 @@ Product は本家リポジトリ内の products/ にサブモジュールとし�
 
 | 用途 | ファイル |
 | --- | --- |
-| UI・ゲームスクリプト・Console・翻訳・レイアウトの登録 | src/register/registerPrivate.ts |
+| UI・ゲームスクリプト・Console・レイアウトの定義一覧 | src/register/devManifest.ts |
+| 開発時の登録(翻訳を含む) | src/register/registerPrivate.ts |
 | Product API の登録 | server/registerPrivateRoutes.ts |
 | パッケージ一覧 | packages/index.ts |
 | パッケージビルドの入口 | packages/build.ts |

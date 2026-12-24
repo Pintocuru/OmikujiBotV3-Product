@@ -8,7 +8,7 @@
 >
 > - `packages/<category>/<PackageName>/` 配下：`build.ts` / `manifest.ts` / `main.ts`、対応に応じて `editor.ts` / `console.ts` / `register.test.ts`
 > - `packages/index.ts` への登録（ビルド対象にするか、コメントアウトのままにするかも含む）
-> - レイアウトが関係する場合：`src/layout/<layout名>.layout.ts` と `src/layout/<category>/<Layout名>.vue`
+> - レイアウトが関係する場合：`src/layout/<category>/<layout名>.layout.ts` と `src/layout/<category>/<Layout名>.vue`
 > - プリセットJSONを使う場合：パッケージフォルダ内ではなく `server/presets/<名前>.json`（Product側。無ければ本体側が使われる）
 >
 > Console専用パッケージだけは構成が異なります（該当節を参照）。
@@ -30,7 +30,7 @@
 - 説明文（`description`）：（未定の場合は空欄。その場合、推測で書かず空欄のままにする旨を明記）
 - タグ（`tags`）：
 - BOOTH ID（`boothId`）：（未定・未発売なら空文字 `''`）
-- ライセンス表記（`licenseLabel`）：（例：`CC-BY 4.0`、`利用規約に準拠`、`利用規約に準拠`。既存パッケージの表記に合わせる）
+- ライセンス表記（`licenseLabel`）：（例：`CC-BY 4.0`、`利用規約に準拠`。既存パッケージの表記に合わせる）
 - シリーズ名（`series`、任意。既定は key）：通常は指定なし
 
 `VARIANTS`（`PackageVariant[]`）に書く内容。**複数バリエーションもあり得ます**（例：LifeHourglass は通常版 `''` と `Adv` の2つで、Editor対応が異なる）。バリエーションごとに指定してください：
@@ -65,16 +65,16 @@
 
 ### レイアウト
 
-- レイアウト：既存利用／新規作成／KujibikiPanelバリエーション型（既存の `src/layout/kujibikiPanelVariant.ts` を利用）
+- レイアウト：既存利用／新規作成／KujibikiPanelバリエーション型（既存の `src/layout/common/kujibikiPanelVariant.ts` を利用）
 - 既存利用の場合：レイアウト名（例：`cookieCounterPetitLayout` にあたる既存レイアウト名）
-- 新規作成の場合、次の2点セットで作ります。置き場所を混同しないこと：
-  - 定義ファイル `src/layout/<layout名>.layout.ts`（`defineLayout({ key, loader, uis })`）。**現行の実例はすべて `src/layout/` 直下にあります。サブフォルダには入れないこと**
-  - 画面ファイル `src/layout/<category>/<Layout名>.vue`（`common` / `2026-Q4` など、パッケージの配置先と揃えるのが実例の形）
+- 新規作成の場合、次の2点セットで作ります。置き場所は、どちらもパッケージの配置先と揃えた `src/layout/common/` か `src/layout/<YYYY-QN>/` です：
+  - 定義ファイル `<layout名>.layout.ts`（`defineLayout({ key, loader, uis })`）
+  - 画面ファイル `<Layout名>.vue`
   - レイアウトの `key`：
   - 配置するUI・要素：（画面に何を置くか。`LayoutPosition` の中に何を置くか程度の指定でよい）
   - レイアウトの構成・補足：
 
-> UI自体の新規作成は、この依頼の範囲外です。新規UIが必要な場合は、その旨を明記してください（`src/ui/` 配下の定義・コンポーネント・エディター・i18nまで含む別作業になります）。
+> 新規の UI・Console 画面・ゲームが必要な場合は、その旨と手本を明記してください。作り方は [add-feature.md](./add-feature.md) を参照します。
 
 ### データ（プリセットJSON）
 
@@ -92,7 +92,7 @@
   - Editor対応がある場合、`editor.ts` の形は使うUIによって変わります。次のどれに当たるかは、類似パッケージを読んで判断してください（推測で統一しないこと）：
     - 本体側UIのみ：翻訳追加なしの最小形
     - Product側の翻訳を使う場合：UI登録より前に `addMessages(privateMessages)` が必要
-    - Product固有UIを使う場合の一部（LifeHourglass / LiverBingo の実例）：`@product/register/productEditorAttachments` の import も必要。ただし CookieCounterPetit / GreedyChocolate の実例には無いため、**使うUIごとに実例を確認すること**
+    - レイアウトに Product 固有 UI（`@product/ui`）がある場合：`@product/register/productEditorAttachments` の import も必要（`register.test.ts` も同様）
 - Console対応：必要／不要
   - 必要な場合は「有無」だけでなく、**同梱する Console画面（View）の一覧**を指定してください。Console画面はレイアウトからは導出できません
     - 例：`gameLogView`（ゲーム記録）、`eventPadsView` / `usersConsoleView`（本体側）、`bingoConsoleView` など Product側の画面（`@product/console/...`）

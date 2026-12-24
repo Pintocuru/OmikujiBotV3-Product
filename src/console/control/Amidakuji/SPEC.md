@@ -30,7 +30,7 @@ LiveConsole の `control` カテゴリの画面。**操作専用パネル**で�
 
 - `definition.ts`(`defineConsoleView`)に、key・loader・meta を 1 つにまとめる。【決定】
 - `category: 'control'`、`launch: 'embedded'`(通常パネル)。別ウィンドウを OBS でキャプチャする前提は、やめた。【決定】
-- `definition.ts` は、`src/register/registerPrivate.ts` の `consoleViewDefinitions` に足す。
+- `definition.ts` は、`src/register/devManifest.ts` の `devConsoleViews` に足す。
 
 ## 参加者
 

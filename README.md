@@ -8,25 +8,18 @@
 
 | フォルダ                             | 内容                                                                                                                                       |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/ui/`                            | 配信画面 UI。`bot/` `comment/` `counter/` `game/` `user/` の役割別。エディターとレイアウトも含む                                           |
-| `src/console/`                       | LiveConsole の画面。`control/` (Amidakuji, BingoConsole)、`game/` (OshikuraChain, UserRace, WordAlchemy)                                   |
-| `src/games/scripts/`                 | ゲーム・ツール用スクリプト。`game/` (BomberSpin, DwarfBomb, GoogolClover, HugEmAll, MultiplyBonanza)、`tool/` (FortuneRanking, SnipeTimer) |
+| `src/ui/`                            | 配信画面 UI。`bot/` `comment/` `counter/` `game/` `user/` の役割別。エディターを含む                      |
+| `src/console/`                       | LiveConsole の画面 (`control/` `game/`)                                                                    |
+| `src/games/scripts/`                 | ゲーム・ツール用スクリプト (`game/` `tool/`)                                                               |
 | `src/layout/`                        | 複数の UI を組み合わせる画面レイアウト (`2026-Q4/` `common/`)                                                                              |
-| `src/maps/` `src/types/` `src/i18n/` | 本体の同名フォルダに足す、Product 側の定義・型・翻訳                                                                                       |
+| `src/types/` `src/i18n/`             | 本体の同名フォルダに足す、Product 側の型・翻訳                                                                                       |
 | `src/manager/`                       | Product 側の API クライアント (ビンゴ)                                                                                                     |
 | `src/register/registerPrivate.ts`    | 本体への登録の入口 (後述)                                                                                                                  |
 | `server/`                            | Product 側のサーバー処理 (`core/handlers/` = ビンゴの保存パターン) と、API 登録 `registerPrivateRoutes.ts`                                 |
 | `server/presets/`                    | Product のプリセット JSON                                                                                                                  |
 | `packages/`                          | 配布パッケージの定義。`YYYY-QN/<パッケージ名>/` に `build.ts` `editor.ts` `main.ts`。一覧は `index.ts`                                     |
 
-### 今あるパッケージ (`packages/2026-Q4/`)
-
-| パッケージ    | 状態                                                                 |
-| ------------- | -------------------------------------------------------------------- |
-| HondaJanken   | `packages/index.ts` に登録済み                                       |
-| LifeHourglass | `packages/index.ts` に登録済み                                       |
-| MaidenOmikuji | `packages/index.ts` に登録済み                                       |
-| LiverBingo    | `bingoCard/` のみ。`build.ts` が無く、`packages/index.ts` にも未登録 |
+パッケージの一覧とビルド対象は `packages/index.ts` を参照してください。
 
 ## 取得方法
 
@@ -50,14 +43,7 @@ Product を変更したら、**先に Product 側をコミット・プッシュ*
 
 ## 追加するときの手順
 
-開発用の全部入り登録は `src/register/devManifest.ts` と `src/register/registerPrivate.ts` にあります。配布パッケージは各自の `manifest.ts`・`main.ts`・`editor.ts`・`console.ts` から必要な定義だけを登録します。
-
-- **UI**: `src/ui/<役割>/<名前>/` に実装し、同じフォルダの `definition.ts` (`defineUi`) に loader・エディター・アイコン・スロット (`messageSpec`)・コンポーネントの登録関数をまとめる。配布 Generator と Editor を分離する場合は `defineUiRuntime()` / `withUiEditor()` を使う。使用するレイアウトは Manifest に列挙する。
-- **レイアウト**: `src/layout/<名前>.layout.ts` に `defineLayout()` で key・loader・Runtime 定義をまとめ、各パッケージの `manifest.ts` から参照する。
-- **ゲームスクリプト**: `src/games/scripts/<game|tool>/<名前>/` に実装と `definition.ts` (`defineGameScript`) を作り、使用するものを各パッケージの Manifest の `games` に列挙する。
-- **Console の画面**: `src/console/<control|game>/<名前>/<名前>.vue` と `definition.ts` (`defineConsoleView`) を作る。パッケージの `console.ts` で `startConsole([画面], LiveConsole)` を呼び、配列順でタブ順を指定する。
-- **確認**: `npx vitest run products/src/register` が、登録の同期漏れを検査する (本体のルートで実行)。詳しくは本体の `development/architecture/Registration.md`。
-- **パッケージ**: `packages/YYYY-QN/<名前>/` に `build.ts` `editor.ts` `main.ts` を作り、`packages/index.ts` に足す。
+[AGENTS.md](AGENTS.md) を参照してください。
 
 ## 開発・ビルド
 

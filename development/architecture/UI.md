@@ -10,7 +10,7 @@ Product UI は、配信画面に表示する商品固有の UI と、UI を組�
 - src/layout/: 複数 UI を組み合わせる Product レイアウト
 - src/register/devManifest.ts: 開発用の Product UI・レイアウト定義
 - src/i18n/: Product UI に必要な翻訳
-- src/types/、src/maps/: 本家の型・マップへ追加する Product 側の定義
+- src/types/: 本家の型へ追加する Product 側の定義
 
 ## UI の分類
 

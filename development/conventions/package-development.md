@@ -23,6 +23,34 @@ Product のパッケージを、既存実装との整合性を保ちながら生
 - 既存のパッケージを上書きしない。入力値と作成先を検証し、作成先が存在する場合は処理を中止する。
 - 作成先の片方だけに生成された場合に、もう片方の既存データを上書きしたり削除したりしない。
 
+### 実行方法
+
+`products/` で実行する(初回は `npm install`)。Docs は本体の隣(`../OmikujiBotV3-Docs`)に必要。
+
+```bash
+npm run create-package
+```
+
+対話で四半期とパッケージ名を入力する。作れるのは `YYYY-QN/` だけなので、`common/` `wip/` は手で作る。
+雛形の `manifest.ts` は未定義で、`main.ts` `editor.ts` などは含まれない。[package-creation-request.md](./package-creation-request.md) に沿って追加する。依頼書の例は [package-creation-example.md](./package-creation-example.md)。
+
+## Docs 側の作業
+
+パッケージの追加は Docs とセットで行う。作成先は `OmikujiBotV3-Docs/<四半期またはcommon>/<PackageName>/`。
+
+| ファイル | 扱い |
+| --- | --- |
+| `README.template.ja.md` | 利用者向け説明。`{{ }}` を埋める。末尾の Templater タグは残す |
+| `BOOTH.md` | 商品ページの下書き |
+| `SPEC.md` | 商品の仕様(コンセプト、ルール、商品化) |
+| `CHARACTER.md` | キャラクターがある場合だけ残す |
+| `README.ja.md` / `README.md` | 書かない。開発者が Obsidian で生成する |
+
+- 書く前に、Docs の `development/conventions/readme-template-rules.md` と `booth-md-rules.md` を読む。
+- 共有部品(`template/`)は変更しない。英語版は依頼があるときだけ扱う。
+- 説明する機能は、実装で確認する。価格・BOOTH ID・クレジットは推測しない。
+- Docs の `SPEC.md` は商品の仕様を書く。Product の機能の仕様は機能フォルダの `SPEC.md` に書き、重複させない。
+
 ## 生成 AI による開発フロー
 
 1. 要件整理

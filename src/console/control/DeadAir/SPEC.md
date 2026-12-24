@@ -156,7 +156,7 @@ console は、状態を、汎用の共有ステート API(`liveStateApi`。`deve
 
 - `definition.ts`(`defineConsoleView`)に、key・loader・meta を 1 つにまとめる。
 - `key: 'deadAir'`、`category: 'control'`、`launch: 'window'`、`icon: 'Bomb'`(既存の UI と同じ)。`windowSize` は実機で調整【保留】。
-- `definition.ts` は、`src/register/registerPrivate.ts` の `consoleViewDefinitions` に足す。
+- `definition.ts` は、`src/register/devManifest.ts` の `devConsoleViews` に足す。
 
 ## 構成
 
@@ -187,6 +187,11 @@ DeadAir/
 src/types/ui/game/DeadAirState.ts   共有ステートのキー・スキーマ、表示まわりの共有定数・関数
 src/ui/game/DeadAir/composables/    deadAirView.ts (表示値の組み立て) / useDeadAirView.ts (補間)
 ```
+
+## 手本にするとき
+
+- 流用する形: console が状態を持ち、共有ステートで UI へ渡す分担。`components/` `composables/` `scripts/`(純粋関数とテスト)の分け方。
+- この機能だけの事情: ライフ・タイマーのルール、配信カウンターの購読とピーク基準、旧 generator 版からの移行。
 
 ## テスト
 

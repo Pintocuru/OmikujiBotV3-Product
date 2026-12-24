@@ -52,6 +52,11 @@ V2 の FlashBanner から移植した実験枠。
 - kind は増やさない。表示のバリエーションは内部のコンポーネントで増やす。
 - 定型文は slots で受け、設定には持たない。
 
+## 手本にするとき
+
+- 流用する形: `definition.ts`、表示タイプのレジストリと `components/standard/register.ts`、`editor/`(編集とプレビュー)、slots で受ける表示。
+- この機能だけの事情: `defaultMessage` の保持と30秒ごとの解決、往復型・ループ型のスクロール、V2 からの移植。
+
 ## 非目標
 
 - コメントを積んで流すこと（CommentBubble の責務）。
