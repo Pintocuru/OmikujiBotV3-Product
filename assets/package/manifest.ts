@@ -1,3 +1,4 @@
+// products/assets/package/manifest.ts
 // このパッケージが登録・同梱するレイアウトやUIを定義する。
 //
 // 注意:

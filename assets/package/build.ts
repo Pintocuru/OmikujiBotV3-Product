@@ -1,3 +1,4 @@
+// products/assets/package/build.ts
 // パッケージのビルド定義
 import { definePackage } from '@tools/viteBuild'
 import type { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
