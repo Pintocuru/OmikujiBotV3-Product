@@ -5,7 +5,7 @@ export const liverBingoRuntime = defineUiRuntime({
   kind: 'liverBingo',
   icon: 'LayoutGrid',
   loader: () => import('@product/ui/game/LiverBingo/LiverBingo.vue'),
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
 })
 
 export const liverBingoUi = /* @__PURE__ */ withUiEditor(

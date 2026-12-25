@@ -5,7 +5,7 @@ export const eternalDoorRuntime = defineUiRuntime({
   kind: 'eternalDoor',
   icon: 'Gamepad2',
   loader: () => import('@product/ui/game/EternalDoor/EternalDoor.vue'),
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
 })
 
 export const eternalDoorUi = /* @__PURE__ */ withUiEditor(

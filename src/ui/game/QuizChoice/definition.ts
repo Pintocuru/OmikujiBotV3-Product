@@ -12,7 +12,6 @@ export const quizChoiceUi = defineUi({
   },
   // 表示は slots のみ。投稿は投稿stepが担う
   messageSpec: {
-    bubble: false,
     slots: QuizChoiceSlotKeys,
     postSlots: ['question', 'choice1', 'choice2', 'choice3', 'choice4'],
     postSeparator: '\n',

@@ -12,12 +12,7 @@
       :auto-hide="false"
       @after-leave="() => removeComment(item.id)"
     >
-      <slot
-        :speaker="item.bubble.name ?? ''"
-        :message="item.bubble.message"
-        :color="colorOf(item)"
-        :index="indexOf(item)"
-      />
+      <slot :speaker="item.name ?? ''" :message="item.slots.message" :color="colorOf(item)" :index="indexOf(item)" />
     </MotionWrapper>
   </div>
 </template>
@@ -48,5 +43,5 @@
   const { getCharacterColor } = useAppCharacters()
   const previewColor = inject(previewColorKey, null)
   const colorOf = (item: DisplayedBotMessage): CharacterColorType =>
-    previewColor?.value ?? getCharacterColor(item.bubble.characterKey) ?? DEFAULT_COLOR
+    previewColor?.value ?? getCharacterColor(item.characterKey ?? '') ?? DEFAULT_COLOR
 </script>

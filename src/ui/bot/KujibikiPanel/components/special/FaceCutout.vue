@@ -24,13 +24,13 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { BotMessageBubbleType } from '@/types/generator'
+  import { BotMessageTextType } from '@/types/generator'
   import type { ShownCharacter } from '@/types/ui'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 
   const props = defineProps<{
-    messages: BotMessageBubbleType[]
+    messages: BotMessageTextType[]
     character?: ShownCharacter | null
     iconSize?: number
   }>()

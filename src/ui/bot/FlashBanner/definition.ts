@@ -12,6 +12,10 @@ export const flashBannerUi = defineUi({
     preview: () => import('@product/ui/bot/FlashBanner/editor/FlashBannerMessagePreview.vue'),
   },
   // 表示は slots のみ(message=表示文言、defaultMessage=コメントがないときの文言)。投稿は投稿stepが担う
-  messageSpec: { bubble: false, slots: FlashBannerSlotKeys, usesCharacter: true, postSlots: ['message'] },
+  messageSpec: {
+    slots: FlashBannerSlotKeys,
+    usesCharacter: true,
+    postSlots: ['message'],
+  },
   registerComponents: (select) => registerStandardFlashBannerComponents(select),
 })

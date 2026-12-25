@@ -24,7 +24,6 @@ export class ExecuteScript implements ScriptClass {
       delaySeconds: 0,
       uiKey: 'snipeTimer',
       slots: { targetAt: String(target.getTime()) },
-      message: '',
     })
     return { steps: [step] }
   }

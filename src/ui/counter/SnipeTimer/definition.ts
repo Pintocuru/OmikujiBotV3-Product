@@ -8,6 +8,6 @@ export const snipeTimerUi = defineUi({
   icon: 'Timer',
   loader: () => import('@product/ui/counter/SnipeTimer/SnipeTimer.vue'),
   editor: () => import('@product/ui/counter/SnipeTimer/editor/SnipeTimerEditor.vue'),
-  messageSpec: { bubble: false, slots: SnipeTimerSlotKeys },
+  messageSpec: { slots: SnipeTimerSlotKeys },
   registerComponents: (select) => registerStandardSnipeTimerComponents(select),
 })

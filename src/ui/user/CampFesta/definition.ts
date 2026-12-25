@@ -8,7 +8,7 @@ export const campFestaUi = defineUi({
   icon: 'Gift',
   loader: () => import('@product/ui/user/CampFesta/CampFesta.vue'),
   editor: () => import('@product/ui/user/CampFesta/editor/CampFestaEditor.vue'),
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
   registerComponents: (select) => {
     registerStandardCampFestaComponents(select)
     registerSeasonCampFestaComponents(select)

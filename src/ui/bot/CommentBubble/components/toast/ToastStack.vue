@@ -16,7 +16,7 @@
     >
       <component
         :is="ITEMS[variant]"
-        :message="item.bubble.message"
+        :message="item.slots.message"
         :color="colorOf(item)"
         :icon-layers="iconLayersOf(item)"
         :side="side"
@@ -44,7 +44,11 @@
     }
   >()
 
-  const ITEMS = { standard: ToastStandardItem, simple: ToastSimpleItem, card: ToastCardItem } as const
+  const ITEMS = {
+    standard: ToastStandardItem,
+    simple: ToastSimpleItem,
+    card: ToastCardItem,
+  } as const
   const DEFAULT_COLOR = CharacterColorSchema.parse({})
 
   // displayedComments は新しい順。トーストは新しいものが下
@@ -54,7 +58,7 @@
   const previewColor = inject(previewColorKey, null)
 
   const colorOf = (item: DisplayedBotMessage): CharacterColorType =>
-    previewColor?.value ?? getCharacterColor(item.bubble.characterKey) ?? DEFAULT_COLOR
+    previewColor?.value ?? getCharacterColor(item.characterKey ?? '') ?? DEFAULT_COLOR
 
   // 登録済みのキャラで、画像があるときだけアイコンを出す(なければ空)
   const iconLayersOf = (item: DisplayedBotMessage): string[] => getCharacterLayers(item)

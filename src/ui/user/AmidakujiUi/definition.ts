@@ -7,6 +7,6 @@ export const amidakujiUiUi = defineUi({
   icon: 'Gift',
   loader: () => import('@product/ui/user/AmidakujiUi/AmidakujiUi.vue'),
   editor: () => import('@product/ui/user/AmidakujiUi/editor/AmidakujiUiEditor.vue'),
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
   registerComponents: (select) => registerStandardAmidakujiUiComponents(select),
 })

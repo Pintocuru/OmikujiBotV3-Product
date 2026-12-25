@@ -43,14 +43,14 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { Orbit } from '@lucide/vue'
-  import type { BotMessageBubbleType } from '@/types/generator'
+  import type { BotMessageTextType } from '@/types/generator'
   import BigBangSpace from './BigBangSpace.vue'
   import BigBangEarth from './BigBangEarth.vue'
   import BigBangResult from './BigBangResult.vue'
   import BigBangUserName from './BigBangUserName.vue'
 
   const props = defineProps<{
-    messages: BotMessageBubbleType[]
+    messages: BotMessageTextType[]
   }>()
 
   const current = computed(() => props.messages[0])

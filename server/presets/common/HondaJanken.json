@@ -6,9 +6,11 @@
     "version": "2026.11.12-3.0.0-alpha8",
     "generatorName": "omikuji-bot",
     "generatorVersion": "3.0.0-beta4",
-    "dataVersion": 3.000003,
+    "dataVersion": 3.000005,
     "author": "Pintocuru(せすじピンとしてます)",
-    "tags": ["じゃんけん"],
+    "tags": [
+      "じゃんけん"
+    ],
     "license": "利用規約に準拠",
     "url": "https://pintocuru.booth.pm/items/7383088",
     "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main2026-Q4/HondaJanken/HondaJanken.webp"
@@ -25,16 +27,27 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "mikujiKey": "HondaJanken",
+        "tags": [
+          "じゃんけん"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "HondaJanken"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["^じゃんけん", "^ジャンケン", "^janken"],
+          "comment": [
+            "^じゃんけん",
+            "^ジャンケン",
+            "^janken"
+          ],
           "expression": ""
         }
       },
@@ -48,16 +61,28 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "mikujiKey": "HondaJankenRock",
+        "tags": [
+          "じゃんけん"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "HondaJankenRock"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["^グー", "^ぐー", "✊️", "👊"],
+          "comment": [
+            "^グー",
+            "^ぐー",
+            "✊️",
+            "👊"
+          ],
           "expression": ""
         }
       },
@@ -71,16 +96,27 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "mikujiKey": "HondaJankenScissors",
+        "tags": [
+          "じゃんけん"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "HondaJankenScissors"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["^チョキ", "^ちょき", "✌️"],
+          "comment": [
+            "^チョキ",
+            "^ちょき",
+            "✌️"
+          ],
           "expression": ""
         }
       },
@@ -94,16 +130,28 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "mikujiKey": "HondaJankenPaper",
+        "tags": [
+          "じゃんけん"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "HondaJankenPaper"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["^パー", "^ぱー", "✋️", "🖐️"],
+          "comment": [
+            "^パー",
+            "^ぱー",
+            "✋️",
+            "🖐️"
+          ],
           "expression": ""
         }
       }
@@ -125,7 +173,9 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "omikuji": [
           {
             "id": "cdff0850-4464-4dbd-b4b3-3428753fee77",
@@ -134,7 +184,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 38,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b",
             "cooldownSeconds": 0
@@ -146,7 +200,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 38,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64",
             "cooldownSeconds": 0
@@ -158,7 +216,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 38, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 38,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911",
             "cooldownSeconds": 0
@@ -170,7 +232,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 6, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 6,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_acd7e5a8-a7dc-46c0-8912-db577cbc2eae",
             "cooldownSeconds": 0
@@ -187,7 +253,9 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "omikuji": [
           {
             "id": "7af2597e-1573-43c1-9e47-f55595102049",
@@ -196,7 +264,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 19,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_8d2b99bc-9209-48a0-aefe-af206ffc999b"
           },
@@ -207,7 +279,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJankenRock_8acc4353-d3bd-4a5d-b96d-56142181eba6"
           }
@@ -223,7 +299,9 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "omikuji": [
           {
             "id": "064baa39-2dd4-48a2-a044-572103f01e4b",
@@ -232,7 +310,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 19,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_d7546009-ad4c-4808-830e-222ecf1d1b64"
           },
@@ -243,7 +325,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJankenScissors_f66eb02e-7dc7-4091-b477-d26332f68a6c"
           }
@@ -259,7 +345,9 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "omikuji": [
           {
             "id": "4a5cb593-ebc6-491d-a6fa-0d790e4230dd",
@@ -268,7 +356,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 19, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 19,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJanken_61a4d743-7b0a-48a3-a3b0-14e94c8ce911"
           },
@@ -279,7 +371,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.297Z",
             "updatedAt": "2025-08-11T15:34:29.297Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "HondaJankenPaper_45d2613d-1b64-47ef-a9b1-fa0b7f4fddab"
           }
@@ -297,18 +393,22 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "c6e919a6-6c41-47f7-925e-9608037dbe0a": {
             "delaySeconds": 0,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "じゃんけんぽん!"
+            },
             "characterKey": "omiken",
             "iconKey": "default",
             "sound": "",
             "soundPath": "",
-            "message": "じゃんけんぽん!",
+            "post": true,
             "id": "c6e919a6-6c41-47f7-925e-9608037dbe0a"
           }
         }
@@ -323,18 +423,22 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "05438e06-6a60-4a02-9c9b-be16756b00d8": {
             "delaySeconds": 0,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "じゃんけんぽん!"
+            },
             "characterKey": "omiken2",
             "iconKey": "default",
             "sound": "",
             "soundPath": "",
-            "message": "じゃんけんぽん!",
+            "post": true,
             "id": "05438e06-6a60-4a02-9c9b-be16756b00d8"
           }
         }
@@ -349,12 +453,16 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "49c40f82-aec2-4568-92c2-040130b12f29": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "49c40f82-aec2-4568-92c2-040130b12f29"
           },
           "cae71812-51f7-455a-a15f-d6335889245d": {
@@ -375,7 +483,7 @@
             "iconKey": "janken_3",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "cae71812-51f7-455a-a15f-d6335889245d"
           },
           "fa1648ed-0fcd-41dc-ac66-b21be775dd0d": {
@@ -396,19 +504,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "fa1648ed-0fcd-41dc-ac66-b21be775dd0d"
           },
           "d844f5f3-2c18-44bb-8480-c7d40915762a": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA1>>"
+            },
             "characterKey": "omiken",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA1>>",
+            "post": true,
             "id": "d844f5f3-2c18-44bb-8480-c7d40915762a"
           },
           "cdQV-OWBNVnTFKeiLyoeQ": {
@@ -429,12 +539,16 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "4kFNhRAnlhLYwfHfYiGXj": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "4kFNhRAnlhLYwfHfYiGXj"
           },
           "s6msaTCOUhGD7Mw1h7W9J": {
@@ -455,7 +569,7 @@
             "iconKey": "janken_3",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "s6msaTCOUhGD7Mw1h7W9J"
           },
           "ObD5OHl5oWTuvHJtZm9rY": {
@@ -476,19 +590,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "ObD5OHl5oWTuvHJtZm9rY"
           },
           "8zta5LEhBJ8TNyl_nDbU8": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA2>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenA2>>",
+            "post": true,
             "id": "8zta5LEhBJ8TNyl_nDbU8"
           },
           "2CScdBzj5GR4MJPm6Xkm7": {
@@ -509,12 +625,16 @@
         "order": 5,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "9ZB6J2PLtMIm-Fngd7p0b": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "9ZB6J2PLtMIm-Fngd7p0b"
           },
           "L8i71-HFAl2gJow4uwQzn": {
@@ -535,7 +655,7 @@
             "iconKey": "janken_1",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "L8i71-HFAl2gJow4uwQzn"
           },
           "-eHB88PUQChIW8BV1KNLM": {
@@ -556,19 +676,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "-eHB88PUQChIW8BV1KNLM"
           },
           "wFtYQ0zI-47nbBRxbm3R2": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB1>>"
+            },
             "characterKey": "omiken",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB1>>",
+            "post": true,
             "id": "wFtYQ0zI-47nbBRxbm3R2"
           },
           "sxM-rA-0jQYaUyt5-Wsfb": {
@@ -589,12 +711,16 @@
         "order": 6,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "rMEjsYq4PV5OYsilsO1H_": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "rMEjsYq4PV5OYsilsO1H_"
           },
           "dKYAiiESr1GNRXsoAmbBs": {
@@ -615,7 +741,7 @@
             "iconKey": "janken_1",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "dKYAiiESr1GNRXsoAmbBs"
           },
           "Sefj2nuYiFlHbsGuqpnsI": {
@@ -636,19 +762,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "Sefj2nuYiFlHbsGuqpnsI"
           },
           "dAYyEbIecz2PWhMkHLjFn": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB2>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenB2>>",
+            "post": true,
             "id": "dAYyEbIecz2PWhMkHLjFn"
           },
           "UL61MGcJ9fftzWSdTp_rM": {
@@ -669,12 +797,16 @@
         "order": 7,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "f8TlaP_czZ2G7sY5S5cFQ": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "f8TlaP_czZ2G7sY5S5cFQ"
           },
           "lXmMfZS6WHjJIgHgTMQmv": {
@@ -695,7 +827,7 @@
             "iconKey": "janken_2",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "lXmMfZS6WHjJIgHgTMQmv"
           },
           "wePZa9L3NQEJ5NG9d25nU": {
@@ -716,19 +848,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "wePZa9L3NQEJ5NG9d25nU"
           },
           "GHNzSbVNq4mW25YmDlTGi": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC1>>"
+            },
             "characterKey": "omiken",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC1>>",
+            "post": true,
             "id": "GHNzSbVNq4mW25YmDlTGi"
           },
           "36FBYwaYVKRWNeRiG1uUH": {
@@ -749,12 +883,16 @@
         "order": 8,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "dBjGhHrSzoSTE3Uos3mPE": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "dBjGhHrSzoSTE3Uos3mPE"
           },
           "56oiQ1lg2hKrG5fHUwr8o": {
@@ -775,7 +913,7 @@
             "iconKey": "janken_2",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "56oiQ1lg2hKrG5fHUwr8o"
           },
           "1xRpR4XNE0Eu3nsNlaPs3": {
@@ -796,19 +934,21 @@
             "iconKey": "janken_lose",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "1xRpR4XNE0Eu3nsNlaPs3"
           },
           "ZqA8ydLYnk6oyqzGj-0ir": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC2>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "happy",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の勝ち!<<HondaJankenC2>>",
+            "post": true,
             "id": "ZqA8ydLYnk6oyqzGj-0ir"
           },
           "oSxqSMYAsb5ElAV8KICM4": {
@@ -829,12 +969,16 @@
         "order": 9,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "jSl2HhVuWSnsaDh2-N6Ee": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "jSl2HhVuWSnsaDh2-N6Ee"
           },
           "IBzyA5Tbdf_cJE5XKqkUg": {
@@ -855,7 +999,7 @@
             "iconKey": "janken_2",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "IBzyA5Tbdf_cJE5XKqkUg"
           },
           "6oTXMDB91-EDq5VNI7cw5": {
@@ -876,19 +1020,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "6oTXMDB91-EDq5VNI7cw5"
           },
           "MzikOW9BRXt2CQzc1TyxX": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "MzikOW9BRXt2CQzc1TyxX"
           },
           "RAdtWY1GjZqy_YNkkC7Ao": {
@@ -909,12 +1055,16 @@
         "order": 10,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "pxSXb9-QjFPBys4edsr-m": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "pxSXb9-QjFPBys4edsr-m"
           },
           "E51lCb1__57d5toS3QauE": {
@@ -935,7 +1085,7 @@
             "iconKey": "janken_2",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "E51lCb1__57d5toS3QauE"
           },
           "BKGKhs3ELGHdaIgl3CUM3": {
@@ -956,19 +1106,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "BKGKhs3ELGHdaIgl3CUM3"
           },
           "mIJbder2m304KJ_YPPx9N": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "mIJbder2m304KJ_YPPx9N"
           },
           "G_mWo-izpLEU-n2AFkY2J": {
@@ -989,12 +1141,16 @@
         "order": 11,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "m0nQOHqbUrQsQ1gcHLQTg": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "m0nQOHqbUrQsQ1gcHLQTg"
           },
           "RyV5NplIQRsW6X3T80Xd4": {
@@ -1015,7 +1171,7 @@
             "iconKey": "janken_3",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "RyV5NplIQRsW6X3T80Xd4"
           },
           "CyyWP_utl3ro0kjmEbKFg": {
@@ -1036,19 +1192,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "CyyWP_utl3ro0kjmEbKFg"
           },
           "I6IcujYzZo9RhIBYNxQXR": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "I6IcujYzZo9RhIBYNxQXR"
           },
           "916eCEC_qOpbe3eVJ6WYM": {
@@ -1069,12 +1227,16 @@
         "order": 12,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "wqMZn5xp_rnIK-Gywrxe-": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "wqMZn5xp_rnIK-Gywrxe-"
           },
           "B3j-n0Z9Dq30-UqgF-zDQ": {
@@ -1095,7 +1257,7 @@
             "iconKey": "janken_3",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "B3j-n0Z9Dq30-UqgF-zDQ"
           },
           "pYK4BbE9M0UaK93uU9jWJ": {
@@ -1116,19 +1278,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "pYK4BbE9M0UaK93uU9jWJ"
           },
           "G3EcBNTmLXwvLDK0Bjxjn": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "G3EcBNTmLXwvLDK0Bjxjn"
           },
           "6dnuqaJyOMlZwm4SR4ORS": {
@@ -1149,12 +1313,16 @@
         "order": 13,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "qC1K-e1VD2QyVZ3v-Da8k": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "qC1K-e1VD2QyVZ3v-Da8k"
           },
           "ktDPHecxCYaCy-3XYhSu3": {
@@ -1175,7 +1343,7 @@
             "iconKey": "janken_1",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "ktDPHecxCYaCy-3XYhSu3"
           },
           "qwEaVTnq4WBU6VuBPAFI1": {
@@ -1196,19 +1364,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "qwEaVTnq4WBU6VuBPAFI1"
           },
           "Zl3jV-kv3o9yiccdKtq6H": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "Zl3jV-kv3o9yiccdKtq6H"
           },
           "wreUJ8R5iA5sBj7LTRIWt": {
@@ -1229,12 +1399,16 @@
         "order": 14,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "x7bk78W93we1P__Q9RxHy": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "x7bk78W93we1P__Q9RxHy"
           },
           "YBpX1nT3hppardZX-RY7Y": {
@@ -1255,7 +1429,7 @@
             "iconKey": "janken_3",
             "sound": "carnival",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "YBpX1nT3hppardZX-RY7Y"
           },
           "YbHDgcb0RLR8IHTJP3xi5": {
@@ -1276,19 +1450,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "YbHDgcb0RLR8IHTJP3xi5"
           },
           "96K2JBu_x3pHsScGSCJF4": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "96K2JBu_x3pHsScGSCJF4"
           },
           "JWNZ1UQbFAFy3eJnfALqC": {
@@ -1309,12 +1485,16 @@
         "order": 15,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "8RhP-gdw6OKX_IcC_1He9": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyA"],
+            "callKeys": [
+              "HondaJankenReadyA"
+            ],
             "id": "8RhP-gdw6OKX_IcC_1He9"
           },
           "oiOO6FUcYCxyngO2V_9-O": {
@@ -1335,7 +1515,7 @@
             "iconKey": "janken_4",
             "sound": "fanfare",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "oiOO6FUcYCxyngO2V_9-O"
           },
           "_Dop5m0SNkVGtqSEEk84k": {
@@ -1356,19 +1536,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "_Dop5m0SNkVGtqSEEk84k"
           },
           "U1dUSij59engtUQleDsE2": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "U1dUSij59engtUQleDsE2"
           },
           "X5RPOQojSbUbyMKPi4wwr": {
@@ -1389,12 +1571,16 @@
         "order": 16,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "steps": {
           "_wCzv-Vv5oqLJqsmwSJU5": {
             "delaySeconds": 0,
             "kind": "scenarioCall",
-            "callKeys": ["HondaJankenReadyB"],
+            "callKeys": [
+              "HondaJankenReadyB"
+            ],
             "id": "_wCzv-Vv5oqLJqsmwSJU5"
           },
           "2zSwgryfBbX6ptG41A48s": {
@@ -1415,7 +1601,7 @@
             "iconKey": "janken_4",
             "sound": "fanfare",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "2zSwgryfBbX6ptG41A48s"
           },
           "SP2pqrZDMPDQvp5y8nDtS": {
@@ -1436,19 +1622,21 @@
             "iconKey": "janken_win",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "SP2pqrZDMPDQvp5y8nDtS"
           },
           "Eis44Dd1bKEqduBnCK-7N": {
             "delaySeconds": 4,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>"
+            },
             "characterKey": "omiken2",
             "iconKey": "sad",
             "sound": "decision",
             "soundPath": "",
-            "message": "<<HondaJankenOre>>の負け!<<HondaJankenV>>",
+            "post": true,
             "id": "Eis44Dd1bKEqduBnCK-7N"
           },
           "FPm2zmlt6SDdyvHLB69XN": {
@@ -1475,8 +1663,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 35, "content": "HondaJankenRockA" },
-              { "weight": 3, "content": "HondaJankenRockB" }
+              {
+                "weight": 35,
+                "content": "HondaJankenRockA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenRockB"
+              }
             ],
             "id": "7806c8bd-1bd0-4d67-9404-1b23682e02da"
           }
@@ -1498,8 +1692,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 35, "content": "HondaJankenScissorsA" },
-              { "weight": 3, "content": "HondaJankenScissorsB" }
+              {
+                "weight": 35,
+                "content": "HondaJankenScissorsA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenScissorsB"
+              }
             ],
             "id": "297b8a2f-e854-4825-8eb9-70ea7dee6f93"
           }
@@ -1521,8 +1721,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 35, "content": "HondaJankenPaperA" },
-              { "weight": 3, "content": "HondaJankenPaperB" }
+              {
+                "weight": 35,
+                "content": "HondaJankenPaperA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenPaperB"
+              }
             ],
             "id": "42504f29-fcec-49b9-b622-173c9ed9182a"
           }
@@ -1573,8 +1779,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 3, "content": "HondaJankenVictoryRockA" },
-              { "weight": 3, "content": "HondaJankenVictoryRockB" },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryRockA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryRockB"
+              },
               "HondaJankenVictoryA",
               "HondaJankenVictoryB"
             ],
@@ -1598,8 +1810,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 3, "content": "HondaJankenVictoryScissorsA" },
-              { "weight": 3, "content": "HondaJankenVictoryScissorsB" },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryScissorsA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryScissorsB"
+              },
               "HondaJankenVictoryA",
               "HondaJankenVictoryB"
             ],
@@ -1623,8 +1841,14 @@
             "delaySeconds": 1,
             "kind": "scenarioCall",
             "callKeys": [
-              { "weight": 3, "content": "HondaJankenVictoryPaperA" },
-              { "weight": 3, "content": "HondaJankenVictoryPaperB" },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryPaperA"
+              },
+              {
+                "weight": 3,
+                "content": "HondaJankenVictoryPaperB"
+              },
               "HondaJankenVictoryA",
               "HondaJankenVictoryB"
             ],
@@ -1644,8 +1868,12 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "values": ["ケイスケ ホンダ"]
+        "tags": [
+          "じゃんけん"
+        ],
+        "values": [
+          "ケイスケ ホンダ"
+        ]
       },
       "HondaJankenOre": {
         "id": "HondaJankenOre",
@@ -1657,8 +1885,12 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
-        "values": ["俺"]
+        "tags": [
+          "じゃんけん"
+        ],
+        "values": [
+          "俺"
+        ]
       },
       "HondaJankenA1": {
         "id": "HondaJankenA1",
@@ -1670,7 +1902,9 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "負けは次につながるチャンスです!ネバーギブアップ!",
           "じゃんけんの向こう側に何があるか、考えてみてください。",
@@ -1688,7 +1922,9 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "<<HondaJankenName>> の心なんて読めるわけがない、そう思ってないですか。あきらめへん人だけに見える景色があるはずです。",
           "ちゃんと分析してます?じっくり結果に向き合ってください。",
@@ -1705,7 +1941,9 @@
         "order": 5,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "たかがじゃんけん、そう思ってないですか？それやったら明日も、<<HondaJankenOre>>が勝ちますよ。",
           "ウラのウラのウラまで読む訓練をしてくださいね。どこまで読もうとするかで結果が変わってきます。",
@@ -1723,7 +1961,9 @@
         "order": 6,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "自信を持って勝負にしっかりと向き合える、そう思えるまで、準備してください。",
           "ただの運やと思ってませんか?運も実力のうち!聞いたことありますよね?",
@@ -1740,7 +1980,9 @@
         "order": 7,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "なんで負けたか、明日まで考えといてください。そしたら何かが見えてくるはずです。",
           "どんな事でも絶対に勝つんや!というメンタリティーが大事ですよ。",
@@ -1758,7 +2000,9 @@
         "order": 8,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "複雑に考えてないですか?答えはシンプルです。<<HondaJankenName>>の心を読む、それだけです。",
           "正確にはじゃんけんを味方につけた<<HondaJankenOre>>の勝ち!",
@@ -1775,7 +2019,9 @@
         "order": 9,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["じゃんけん"],
+        "tags": [
+          "じゃんけん"
+        ],
         "values": [
           "やるやん。明日は<<HondaJankenOre>>にリベンジさせて。",
           "でも、今度は絶対、<<HondaJankenOre>>が勝つから!また明日やろう!",
@@ -1797,14 +2043,45 @@
         "tagColor": "primary",
         "tags": [],
         "displayName": "三角形",
-        "color": { "name": "#01579B", "text": "#36505E", "background": "#E1F5FE", "accent": "#F8BBD0" },
+        "color": {
+          "name": "#01579B",
+          "text": "#36505E",
+          "background": "#E1F5FE",
+          "accent": "#F8BBD0"
+        },
         "image": {
-          "default": { "label": "通常", "src": ["honda/default.webp"] },
-          "happy": { "label": "嬉しい", "src": ["honda/happy.webp", "honda/default.webp"] },
-          "sad": { "label": "悲しみ", "src": ["honda/sad.webp", "honda/default.webp"] },
-          "angry": { "label": "怒り", "src": [] },
-          "thinking": { "label": "考え中", "src": [] },
-          "surprised": { "label": "驚き", "src": [] }
+          "default": {
+            "label": "通常",
+            "src": [
+              "honda/default.webp"
+            ]
+          },
+          "happy": {
+            "label": "嬉しい",
+            "src": [
+              "honda/happy.webp",
+              "honda/default.webp"
+            ]
+          },
+          "sad": {
+            "label": "悲しみ",
+            "src": [
+              "honda/sad.webp",
+              "honda/default.webp"
+            ]
+          },
+          "angry": {
+            "label": "怒り",
+            "src": []
+          },
+          "thinking": {
+            "label": "考え中",
+            "src": []
+          },
+          "surprised": {
+            "label": "驚き",
+            "src": []
+          }
         },
         "displayOption": {
           "mode": "comment",
@@ -1824,14 +2101,45 @@
         "tagColor": "primary",
         "tags": [],
         "displayName": "四角形",
-        "color": { "name": "#FFA574", "text": "#FFF0E6", "background": "#3A0A0A", "accent": "#C1121F" },
+        "color": {
+          "name": "#FFA574",
+          "text": "#FFF0E6",
+          "background": "#3A0A0A",
+          "accent": "#C1121F"
+        },
         "image": {
-          "default": { "label": "通常", "src": ["honda/default.webp"] },
-          "happy": { "label": "嬉しい", "src": ["honda/happy.webp", "honda/default.webp"] },
-          "sad": { "label": "悲しみ", "src": ["honda/sad.webp", "honda/default.webp"] },
-          "angry": { "label": "怒り", "src": [] },
-          "thinking": { "label": "考え中", "src": [] },
-          "surprised": { "label": "驚き", "src": [] }
+          "default": {
+            "label": "通常",
+            "src": [
+              "honda/default.webp"
+            ]
+          },
+          "happy": {
+            "label": "嬉しい",
+            "src": [
+              "honda/happy.webp",
+              "honda/default.webp"
+            ]
+          },
+          "sad": {
+            "label": "悲しみ",
+            "src": [
+              "honda/sad.webp",
+              "honda/default.webp"
+            ]
+          },
+          "angry": {
+            "label": "怒り",
+            "src": []
+          },
+          "thinking": {
+            "label": "考え中",
+            "src": []
+          },
+          "surprised": {
+            "label": "驚き",
+            "src": []
+          }
         },
         "displayOption": {
           "mode": "comment",
@@ -1851,15 +2159,55 @@
         "tagColor": "primary",
         "tags": [],
         "displayName": "じゃんけん",
-        "color": { "name": "#212121", "text": "#212121", "background": "#FAFAFA", "accent": "#FF9800" },
+        "color": {
+          "name": "#212121",
+          "text": "#212121",
+          "background": "#FAFAFA",
+          "accent": "#FF9800"
+        },
         "image": {
-          "default": { "label": "デフォルト", "src": ["honda/janken_4.webp"] },
-          "janken_1": { "label": "グー", "src": ["honda/janken_1.webp"] },
-          "janken_2": { "label": "チョキ", "src": ["honda/janken_2.webp"] },
-          "janken_3": { "label": "パー", "src": ["honda/janken_3.webp"] },
-          "janken_4": { "label": "Love & Peace", "src": ["honda/janken_4.webp"] },
-          "janken_lose": { "label": "You Lose", "src": ["honda/janken_lose.webm"] },
-          "janken_win": { "label": "You Win", "src": ["honda/janken_win.webm"] }
+          "default": {
+            "label": "デフォルト",
+            "src": [
+              "honda/janken_4.webp"
+            ]
+          },
+          "janken_1": {
+            "label": "グー",
+            "src": [
+              "honda/janken_1.webp"
+            ]
+          },
+          "janken_2": {
+            "label": "チョキ",
+            "src": [
+              "honda/janken_2.webp"
+            ]
+          },
+          "janken_3": {
+            "label": "パー",
+            "src": [
+              "honda/janken_3.webp"
+            ]
+          },
+          "janken_4": {
+            "label": "Love & Peace",
+            "src": [
+              "honda/janken_4.webp"
+            ]
+          },
+          "janken_lose": {
+            "label": "You Lose",
+            "src": [
+              "honda/janken_lose.webm"
+            ]
+          },
+          "janken_win": {
+            "label": "You Win",
+            "src": [
+              "honda/janken_win.webm"
+            ]
+          }
         },
         "displayOption": {
           "mode": "comment",
@@ -1889,7 +2237,11 @@
       "basicDelaySeconds": 1,
       "showCooldownNotice": false
     },
-    "editor": { "locale": "ja" },
-    "developer": { "daisyUiTheme": "corporate" }
+    "editor": {
+      "locale": "ja"
+    },
+    "developer": {
+      "daisyUiTheme": "corporate"
+    }
   }
 }

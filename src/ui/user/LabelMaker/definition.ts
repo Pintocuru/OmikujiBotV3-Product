@@ -7,6 +7,6 @@ export const labelMakerUi = defineUi({
   icon: 'Tags',
   loader: () => import('@product/ui/user/LabelMaker/LabelMaker.vue'),
   editor: () => import('@product/ui/user/LabelMaker/editor/LabelMakerEditor.vue'),
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
   registerComponents: (select) => registerStandardLabelMakerComponents(select),
 })

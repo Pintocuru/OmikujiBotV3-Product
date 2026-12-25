@@ -14,7 +14,7 @@ export const promptCardUi = defineUi({
     preview: () => import('@product/ui/bot/PromptCard/editor/PromptCardMessagePreview.vue'),
   },
   // 表示は slots のみ。投稿は投稿stepが担う
-  messageSpec: { bubble: false, slots: PromptCardSlotKeys, postSeparator: '\n' },
+  messageSpec: { slots: PromptCardSlotKeys, postSeparator: '\n' },
   registerComponents: (select) => {
     registerStandardPromptCardComponents(select)
     registerSeasonPromptCardComponents(select)

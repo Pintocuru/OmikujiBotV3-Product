@@ -6,9 +6,13 @@
     "version": "2026.11.12-3.0.0-alpha8",
     "generatorName": "omikuji-bot",
     "generatorVersion": "3.0.0-beta9",
-    "dataVersion": 3.000003,
+    "dataVersion": 3.000005,
     "author": "Pintocuru(せすじピンとしてます)",
-    "tags": ["おみくじ", "巫女さんのおみくじ", "占い"],
+    "tags": [
+      "おみくじ",
+      "巫女さんのおみくじ",
+      "占い"
+    ],
     "license": "利用規約に準拠",
     "url": "https://pintocuru.booth.pm/items/5471598",
     "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main2026-Q4/MaidenOmikuji/MaidenOmikuji.webp"
@@ -25,16 +29,30 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
-        "mikujiKey": "MaidenOmikuji",
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "MaidenOmikuji"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["みくじ", "omikuji", "^御神籤", "^運勢", "^うんせい"],
+          "comment": [
+            "みくじ",
+            "omikuji",
+            "^御神籤",
+            "^運勢",
+            "^うんせい"
+          ],
           "expression": ""
         }
       }
@@ -56,7 +74,10 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "omikuji": [
           {
             "id": "7dea9559-8c11-4063-8e4b-bfbde2858a21",
@@ -65,7 +86,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 15, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 15,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_c4dcf0cd-554d-4dfc-8880-eab00077e9fc"
           },
@@ -76,7 +101,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 20, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 20,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_ea8cfca6-7c08-46e5-96b3-d93cdf95783a"
           },
@@ -87,7 +116,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 20, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 20,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_5cd77096-dca9-4714-a0a9-e24b5b8cee62"
           },
@@ -98,7 +131,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 15, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 15,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_e6d4e9f7-e72c-4e31-9f18-920557fec162"
           },
@@ -109,7 +146,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 15, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 15,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_81e073ba-a404-4dff-b066-be59b9cc2010"
           },
@@ -120,7 +161,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 10, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 10,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_1066e6ff-58ad-4264-b684-09cc0dd8ca6d"
           },
@@ -131,7 +176,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 5, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 5,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_768d962f-2271-4da6-845b-f2034172b99c"
           },
@@ -142,7 +191,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 0, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 0,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "MaidenOmikuji_1c6e7104-a7f6-45c3-90f2-48f0c627acee"
           }
@@ -180,7 +233,7 @@
             "iconKey": "omikuji_01",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "a56d7086-a83d-49c8-a3aa-e4c995cbdce4"
           },
           "d42faf24-a312-4e78-958b-98869e8e0420": {
@@ -197,7 +250,7 @@
             "iconKey": "default",
             "sound": "baseball",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "d42faf24-a312-4e78-958b-98869e8e0420"
           },
           "4yhkm1uwosaUF3H4nWz1N": {
@@ -231,7 +284,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "8zjRBODpsNPCZYUDdrNY2"
           }
         }
@@ -266,7 +319,7 @@
             "iconKey": "omikuji_02",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "Syc_-OF9D-5V5Eb08RVWv"
           },
           "5kkW6MW_g5AfSdYjFWI_X": {
@@ -283,7 +336,7 @@
             "iconKey": "default",
             "sound": "fanfare",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "5kkW6MW_g5AfSdYjFWI_X"
           },
           "_26BsZPGssqUR30ajpZFI": {
@@ -317,7 +370,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "KaJhRcd9UvRQnH8hYGlpv"
           }
         }
@@ -352,7 +405,7 @@
             "iconKey": "omikuji_03",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "_9OSCXy4zmOQLKuAY8Sgo"
           },
           "XNvBYj8Zsm0gy3d2jbXoj": {
@@ -369,7 +422,7 @@
             "iconKey": "default",
             "sound": "congrats",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "XNvBYj8Zsm0gy3d2jbXoj"
           },
           "gSE2fiiAvHB6LYvvBASnZ": {
@@ -403,7 +456,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "6A14tf_a4sDb6ZPXE2K7p"
           }
         }
@@ -438,7 +491,7 @@
             "iconKey": "omikuji_04",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "-7yjk_7WiNbEZ6Unj9C46"
           },
           "deJYpQincwDyVNOOk5xty": {
@@ -455,7 +508,7 @@
             "iconKey": "default",
             "sound": "jingle",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "deJYpQincwDyVNOOk5xty"
           },
           "Nw0Ua3Qbhs3C_0JqyFPeg": {
@@ -489,7 +542,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "Xo8V2RsJcAySlH8LRmFzO"
           }
         }
@@ -524,7 +577,7 @@
             "iconKey": "omikuji_05",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "uUWPuboHrKKSeU73SM8rc"
           },
           "uaitzSZ_aRwDDaiaViR-_": {
@@ -541,7 +594,7 @@
             "iconKey": "default",
             "sound": "negative",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "uaitzSZ_aRwDDaiaViR-_"
           },
           "Y4Moo2dCj-SrMRX-PVA4n": {
@@ -575,7 +628,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "CQk5jSCa_EQZBmqUe5FgQ"
           }
         }
@@ -610,7 +663,7 @@
             "iconKey": "omikuji_06",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "pIVz-058WXHQlSFPC6eoM"
           },
           "Og7jECmDwdijMWlU7kNAF": {
@@ -627,7 +680,7 @@
             "iconKey": "default",
             "sound": "fail",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "Og7jECmDwdijMWlU7kNAF"
           },
           "haujdmKLJX1P_zugA8Pa5": {
@@ -661,7 +714,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "MTaayT8nZymaAGb4JppI2"
           }
         }
@@ -696,7 +749,7 @@
             "iconKey": "omikuji_07",
             "sound": "",
             "soundPath": "MaidenOmikuji/おみくじを開ける.mp3",
-            "message": "",
+            "post": false,
             "id": "2_POoLcsebhZ0-Ees3qJi"
           },
           "EG9yRB9CsViIyQVVovKCv": {
@@ -713,7 +766,7 @@
             "iconKey": "default",
             "sound": "fail",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "EG9yRB9CsViIyQVVovKCv"
           },
           "GlNrkerIwkXG03D5vkcCj": {
@@ -747,7 +800,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "n2bJTYx6_LwAWERmECj-d"
           }
         }
@@ -782,7 +835,7 @@
             "iconKey": "omikuji_08",
             "sound": "",
             "soundPath": "MaidenOmikuji/「残念でした」.mp3",
-            "message": "",
+            "post": false,
             "id": "Zv1UvOu1RK23ZQIiotMmx"
           },
           "QaaoaHWhruWjdAUcpGhZD": {
@@ -799,7 +852,7 @@
             "iconKey": "default",
             "sound": "explosion",
             "soundPath": "",
-            "message": "<<user>>さんの運勢は【[[fortune]]】[[mainLuck]]\n : ",
+            "post": false,
             "id": "QaaoaHWhruWjdAUcpGhZD"
           },
           "uE4swx2Q31GSIIyDTAsDz": {
@@ -833,7 +886,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "MaidenOmikuji/bingo_spinner.mp3",
-            "message": "",
+            "post": false,
             "id": "FTTTsxWCs5C4o7f_lv9p9"
           }
         }
@@ -848,7 +901,10 @@
         "order": 8,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "steps": {
           "xFMtIig7BqehQTUKDK8Mr": {
             "delaySeconds": 0,
@@ -870,7 +926,10 @@
         "order": 1,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "人との縁が幸運を呼び込みそう。感謝の気持ちを忘れないことが大事よ。",
           "健康運が特に好調ね。心身ともに充実した日々になるわ。",
@@ -904,7 +963,10 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "積極的に行動すると運気は上がるわ。新しい挑戦はチャンスよ。",
           "周囲の人々に感謝の気持ちを忘れずにね。",
@@ -938,7 +1000,10 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "思いがけない幸運があるかも。チャンスを逃さないようにね。",
           "周囲の人との協力が大切よ。助けを求めることを恐れないで。",
@@ -972,7 +1037,10 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "いまは焦らず、一歩ずつ進むことね。努力すれば、願いは叶うと出ているわ。",
           "いまは慎重に行動が必要な時。きっと吉へと導かれるわ。慌てない事が大切よ。",
@@ -1006,7 +1074,10 @@
         "order": 5,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "油断が思わぬ結果に繋がるわ。慎重に行動して。",
           "今は試練の時期ね。乗り越えれば、大きな成長が待ってるわ。",
@@ -1040,7 +1111,10 @@
         "order": 6,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "運気はやや下がり気味。慎重に行動するといいわ。",
           "周囲の人とのトラブルに注意して。喧嘩になったら、頭を冷やすことね。",
@@ -1074,7 +1148,10 @@
         "order": 7,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "運気が深く沈み込みやすい時期。一度立ち止まって状況を整理してね。",
           "人間関係の誤解が連鎖しやすいわ。言葉選びを丁寧に、早めのフォローが鍵よ。",
@@ -1108,7 +1185,10 @@
         "order": 8,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "笑いすぎに注意だぜ。腹筋が崩壊するかもしれないぜ。",
           "終わったわ、風が強すぎるぜ。強すぎてお亡くなりだぜ。",
@@ -1157,8 +1237,13 @@
         "order": 10,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
-        "values": ["mainLuck='<<MaidenOmikuji0[[rank]]>>';\nsubLuck = '<<subLuck_[[subRand]][[rank]]>>';"]
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
+        "values": [
+          "mainLuck='<<MaidenOmikuji0[[rank]]>>';\nsubLuck = '<<subLuck_[[subRand]][[rank]]>>';"
+        ]
       },
       "subLuck_11": {
         "id": "a1B2c3D4e5F6g7H8i9J0k",
@@ -1170,7 +1255,10 @@
         "order": 11,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "良縁近し。素直な心が吉",
           "神様の後押しで愛が深まる",
@@ -1192,7 +1280,10 @@
         "order": 12,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "穏やかな愛に包まれる時期",
           "優しい気持ちで接すれば好転",
@@ -1214,7 +1305,10 @@
         "order": 13,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "焦らず待てば縁育つ",
           "油断せず感謝の心を忘れないように",
@@ -1236,7 +1330,10 @@
         "order": 14,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さな優しさに気づける日",
           "ささやかなメッセージに心が和む",
@@ -1258,7 +1355,10 @@
         "order": 15,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は控えめに愛を育てる時",
           "待ちの姿勢がやがて花開く",
@@ -1280,7 +1380,10 @@
         "order": 16,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "言葉足らずに注意。一呼吸を",
           "感情的にならず深呼吸をひとつ",
@@ -1302,7 +1405,10 @@
         "order": 17,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "無理に進めば縁乱れる。出直しを",
           "大きくすれ違う前に一旦ストップ",
@@ -1324,7 +1430,10 @@
         "order": 18,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "神様休暇取ってベガス行ってる",
           "縁結びの糸がこんがらがって団子状態",
@@ -1346,7 +1455,10 @@
         "order": 19,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "素晴らしい仲間との出会いあり",
           "周囲との調和が最高潮に達する",
@@ -1368,7 +1480,10 @@
         "order": 20,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "穏やかな人間関係が続く",
           "親しい人との絆が深まる",
@@ -1390,7 +1505,10 @@
         "order": 21,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "調子に乗りすぎぬよう礼儀正しく",
           "親しき仲にも礼儀ありの精神",
@@ -1412,7 +1530,10 @@
         "order": 22,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さな親切が喜ばれる日",
           "身近な人と静かに笑い合う",
@@ -1434,7 +1555,10 @@
         "order": 23,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "一歩引いて人間関係を整える",
           "今は無理に群れずマイペースに",
@@ -1456,7 +1580,10 @@
         "order": 24,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "言葉の選び方に十分注意せよ",
           "余計なひと言をぐっと飲み込む",
@@ -1478,7 +1605,10 @@
         "order": 25,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "人間関係の荒波。一旦距離を置け",
           "大きな誤解を生まぬよう沈黙が金",
@@ -1500,7 +1630,10 @@
         "order": 26,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "狛犬の気まぐれで会話が噛み合わない",
           "手水の水でうっかり友達に水をかける",
@@ -1522,7 +1655,10 @@
         "order": 27,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "神の采配かのように仕事が片付く",
           "最高のアイデアが閃く吉日",
@@ -1544,7 +1680,10 @@
         "order": 28,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "計画通りに作業がはかどる",
           "安定したリズムで業務をこなせる",
@@ -1566,7 +1705,10 @@
         "order": 29,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "慢心せず基本に立ち返ること",
           "順調なときほど確認を怠らぬよう",
@@ -1588,7 +1730,10 @@
         "order": 30,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "地味な作業もコツコツ進める",
           "小さな改善が後で大きな効果に",
@@ -1610,7 +1755,10 @@
         "order": 31,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は新展開より現状維持が吉",
           "焦らず準備期間に充てること",
@@ -1632,7 +1780,10 @@
         "order": 32,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "確認不足に注意。書類は見直せ",
           "うっかりミスを防ぐため二重チェック",
@@ -1654,7 +1805,10 @@
         "order": 33,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "重大な見落としあり。総点検を",
           "計画の練り直しが必要な時",
@@ -1676,7 +1830,10 @@
         "order": 34,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "神社の軒先でタヌキがパソコンを占拠",
           "大事な書類がシュレッダーの神に捧げられた",
@@ -1698,7 +1855,10 @@
         "order": 35,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "知恵が泉のごとく湧き出る吉日",
           "難しい問題もスラスラ解ける",
@@ -1720,7 +1880,10 @@
         "order": 36,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "集中力が続き着実に学べる",
           "コツコツ取り組んだ分だけ身につく",
@@ -1742,7 +1905,10 @@
         "order": 37,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "油断せず基礎固めを怠らぬこと",
           "得意科目ほど慎重に解く姿勢",
@@ -1764,7 +1930,10 @@
         "order": 38,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さな発見が学びを楽しくする",
           "短い時間でも集中して取り組む",
@@ -1786,7 +1955,10 @@
         "order": 39,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今はインプットより復習の時期",
           "あわてず基礎をじっくり育てる",
@@ -1808,7 +1980,10 @@
         "order": 40,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "ケアレスミスに注意。問題をよく読め",
           "うっかり勘違いを防ぐため見直し",
@@ -1830,7 +2005,10 @@
         "order": 41,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "全面的な見直しが必要。一からやり直せ",
           "基礎が揺らいでいるので教科書を開く",
@@ -1852,7 +2030,10 @@
         "order": 42,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "教科書を開いたら中に押し花しかなかった",
           "神社の池の鯉が英語の単語を教えてくれる",
@@ -1874,7 +2055,10 @@
         "order": 43,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "思わぬ臨時収入に恵まれる吉日",
           "財布の巡りが非常に良くなる",
@@ -1896,7 +2080,10 @@
         "order": 44,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "無駄遣いが減り財布が安定する",
           "計画的なやりくりが実を結ぶ",
@@ -1918,7 +2105,10 @@
         "order": 45,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "財布の紐をしっかり締めること",
           "衝動買いに注意して慎重な判断を",
@@ -1940,7 +2130,10 @@
         "order": 46,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さな得をしてちょっぴり嬉しい",
           "ポイントが貯まって得した気分",
@@ -1962,7 +2155,10 @@
         "order": 47,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は大きな買い物を控える時",
           "財布の紐は固く結んでおく",
@@ -1984,7 +2180,10 @@
         "order": 48,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "出費がかさむので要注意。財布を閉めよ",
           "不要な誘惑買いに気を引き締める",
@@ -2006,7 +2205,10 @@
         "order": 49,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "金銭トラブルの気配。財布を厳重に",
           "全ての出費を凍結してリセット",
@@ -2028,7 +2230,10 @@
         "order": 50,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "お財布を開けたら葉っぱが入っていた",
           "お賽銭を投げたら小銭が全部カラスに奪われた",
@@ -2050,7 +2255,10 @@
         "order": 51,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "心身ともに満ち足りた最高のコンディション",
           "爽やかな朝の目覚めで活力がみなぎる",
@@ -2072,7 +2280,10 @@
         "order": 52,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "穏やかな生活リズムで体調良好",
           "十分な休息が取れてすっきり",
@@ -2094,7 +2305,10 @@
         "order": 53,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "油断せず早めの休息を心がけて",
           "疲労を感じる前に一息入れること",
@@ -2116,7 +2330,10 @@
         "order": 54,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さなストレッチでリフレッシュ",
           "深呼吸をして体の中をきれいな空気で",
@@ -2138,7 +2355,10 @@
         "order": 55,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は静養に努めて体力を温存する",
           "無理をせず家でゆっくり過ごす",
@@ -2160,7 +2380,10 @@
         "order": 56,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "無理は禁物。今すぐしっかり休め",
           "疲れが溜まっているため予定を減らす",
@@ -2182,7 +2405,10 @@
         "order": 57,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "完全休養の日。すべての活動を停止せよ",
           "激しい疲れを浄化するため爆睡する",
@@ -2204,7 +2430,10 @@
         "order": 58,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "手水舎の水でうっかり頭からびしょ濡れ",
           "参道の砂利のツボ押し効果で悶絶する",
@@ -2226,7 +2455,10 @@
         "order": 59,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "最高のインスピレーションが湧く吉日",
           "推し活が大満足の結果となる",
@@ -2248,7 +2480,10 @@
         "order": 60,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "自分の世界に浸り楽しい時間を過ごす",
           "お気に入りの道具を手入れしてスッキリ",
@@ -2270,7 +2505,10 @@
         "order": 61,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "のめり込みすぎに注意して楽しむ",
           "時間を忘れて没頭しないよう区切る",
@@ -2292,7 +2530,10 @@
         "order": 62,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "小さなこだわりを大切にする日",
           "身の回りの小物をきれいに磨く",
@@ -2314,7 +2555,10 @@
         "order": 63,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は新しい挑戦より手入れの時期",
           "焦らずコレクションを整理する",
@@ -2336,7 +2580,10 @@
         "order": 64,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "道具の扱い方に注意。不注意を防げ",
           "熱中しすぎて時間を忘れぬこと",
@@ -2358,7 +2605,10 @@
         "order": 65,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "全ての活動を中断して出直そう",
           "大失敗の予感。道具をしまって休む",
@@ -2380,7 +2630,10 @@
         "order": 66,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "おみくじの紙を折り紙にして遊んでしまう",
           "推し活のしすぎで推しに神隠しに遭われる",
@@ -2402,7 +2655,10 @@
         "order": 67,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "思い立ったが吉日。進めば大成功",
           "神風が吹くようにすべてが順調",
@@ -2424,7 +2680,10 @@
         "order": 68,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "計画通りの外出で良い出会い",
           "軽やかなフットワークが吉",
@@ -2446,7 +2705,10 @@
         "order": 69,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "勇み足に注意してよく周りを見る",
           "焦って飛び出さぬよう段取りを",
@@ -2468,7 +2730,10 @@
         "order": 70,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "近所の散歩で小さな発見がある",
           "マイペースな外出で心が和む",
@@ -2490,7 +2755,10 @@
         "order": 71,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "今は動かず待つことが賢明",
           "焦って動かぬようじっくり準備",
@@ -2512,7 +2780,10 @@
         "order": 72,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "軽率な行動に注意。立ち止まれ",
           "焦ると道に迷うため一度引き返す",
@@ -2534,7 +2805,10 @@
         "order": 73,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "全ての外出をとりやめてお祓いせよ",
           "大きな選択は今日一日すべて延期",
@@ -2556,7 +2830,10 @@
         "order": 74,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["おみくじ", "巫女さんのおみくじ"],
+        "tags": [
+          "おみくじ",
+          "巫女さんのおみくじ"
+        ],
         "values": [
           "鳥居をくぐった瞬間に方向を見失う",
           "参道の砂利の上でムーンウォークの練習",
@@ -2582,62 +2859,130 @@
         "tagColor": "primary",
         "tags": [],
         "displayName": "巫女さん",
-        "color": { "name": "#212121", "text": "#212121", "background": "#FFF3E0", "accent": "#FF9800" },
+        "color": {
+          "name": "#212121",
+          "text": "#212121",
+          "background": "#FFF3E0",
+          "accent": "#FF9800"
+        },
         "image": {
           "default": {
             "label": "default",
-            "src": ["omikuji/omikuji.webp"],
-            "animation": { "type": "tilt", "durationSeconds": 0.6, "loop": true }
+            "src": [
+              "omikuji/omikuji.webp"
+            ],
+            "animation": {
+              "type": "tilt",
+              "durationSeconds": 0.6,
+              "loop": true
+            }
           },
           "omikuji_01": {
             "label": "大吉",
-            "src": ["omikuji/omikuji_01.webp"],
-            "animation": { "type": "rubberBand", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_01.webp"
+            ],
+            "animation": {
+              "type": "rubberBand",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_02": {
             "label": "吉",
-            "src": ["omikuji/omikuji_02.webp"],
-            "animation": { "type": "rubberBand", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_02.webp"
+            ],
+            "animation": {
+              "type": "rubberBand",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_03": {
             "label": "中吉",
-            "src": ["omikuji/omikuji_03.webp"],
-            "animation": { "type": "bounce", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_03.webp"
+            ],
+            "animation": {
+              "type": "bounce",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_04": {
             "label": "小吉",
-            "src": ["omikuji/omikuji_04.webp"],
-            "animation": { "type": "bounce", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_04.webp"
+            ],
+            "animation": {
+              "type": "bounce",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_05": {
             "label": "末吉",
-            "src": ["omikuji/omikuji_05.webp"],
-            "animation": { "type": "headShake", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_05.webp"
+            ],
+            "animation": {
+              "type": "headShake",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_06": {
             "label": "凶",
-            "src": ["omikuji/omikuji_06.webp"],
-            "animation": { "type": "headShake", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_06.webp"
+            ],
+            "animation": {
+              "type": "headShake",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_07": {
             "label": "大凶",
-            "src": ["omikuji/omikuji_07.webp"],
-            "animation": { "type": "tilt", "durationSeconds": 1.5, "loop": true }
+            "src": [
+              "omikuji/omikuji_07.webp"
+            ],
+            "animation": {
+              "type": "tilt",
+              "durationSeconds": 1.5,
+              "loop": true
+            }
           },
           "omikuji_08": {
             "label": "残念賞",
-            "src": ["omikuji/omikuji_08.webp"],
-            "animation": { "type": "tilt", "durationSeconds": 1.4, "loop": true }
+            "src": [
+              "omikuji/omikuji_08.webp"
+            ],
+            "animation": {
+              "type": "tilt",
+              "durationSeconds": 1.4,
+              "loop": true
+            }
           }
         },
-        "displayOption": { "mode": "comment", "imageBase64": "", "frameId": "" }
+        "displayOption": {
+          "mode": "comment",
+          "imageBase64": "",
+          "frameId": ""
+        }
       }
     }
   },
   "ui": {
     "layout": "kujibikiPanel",
     "settings": {
-      "kujibikiPanel": { "component": "omikuji", "label": "くじ引き", "animation": "slideUp", "displaySeconds": 10 }
+      "kujibikiPanel": {
+        "component": "omikuji",
+        "label": "くじ引き",
+        "animation": "slideUp",
+        "displaySeconds": 10
+      }
     },
     "fontFamily": "default"
   },
@@ -2649,7 +2994,11 @@
       "basicDelaySeconds": 1,
       "showCooldownNotice": true
     },
-    "editor": { "locale": "ja" },
-    "developer": { "daisyUiTheme": "valentine" }
+    "editor": {
+      "locale": "ja"
+    },
+    "developer": {
+      "daisyUiTheme": "valentine"
+    }
   }
 }

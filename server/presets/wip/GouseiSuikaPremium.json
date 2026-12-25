@@ -6,9 +6,13 @@
     "version": "2026.11.20-3.0.0-beta1",
     "generatorName": "omikuji-bot",
     "generatorVersion": "3.0.0-beta4",
-    "dataVersion": 3.000003,
+    "dataVersion": 3.000005,
     "author": "Pintocuru(せすじピンとしてます)",
-    "tags": ["スイカジェネレーター", "カボチャジェネレーター", "クジラジェネレーター"],
+    "tags": [
+      "スイカジェネレーター",
+      "カボチャジェネレーター",
+      "クジラジェネレーター"
+    ],
     "license": "利用規約に準拠",
     "url": "https://pintocuru.booth.pm/items/5813323",
     "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBot-Docs/refs/heads/main2026-Q4/GouseiSuika/GouseiSuika.webp"
@@ -25,16 +29,30 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター"],
-        "mikujiKey": "GouseiSuika",
+        "tags": [
+          "スイカジェネレーター"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "GouseiSuika"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["スイカ", "^すいか", "^suika", "^suica", "^西瓜", "🍉"],
+          "comment": [
+            "スイカ",
+            "^すいか",
+            "^suika",
+            "^suica",
+            "^西瓜",
+            "🍉"
+          ],
           "expression": ""
         }
       },
@@ -48,16 +66,30 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター", "カボチャジェネレーター"],
-        "mikujiKey": "GouseiSuikaPumpkin",
+        "tags": [
+          "スイカジェネレーター",
+          "カボチャジェネレーター"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "GouseiSuikaPumpkin"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["カボチャ", "^かぼちゃ", "^pumpkin", "南瓜", "🎃"],
+          "comment": [
+            "カボチャ",
+            "^かぼちゃ",
+            "^pumpkin",
+            "南瓜",
+            "🎃"
+          ],
           "expression": ""
         }
       },
@@ -71,16 +103,31 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター", "クジラジェネレーター"],
-        "mikujiKey": "GouseiSuikaWhale",
+        "tags": [
+          "スイカジェネレーター",
+          "クジラジェネレーター"
+        ],
+        "destination": {
+          "kind": "mikuji",
+          "key": "GouseiSuikaWhale"
+        },
         "kind": "comments",
         "trigger": {
-          "conditions": ["comment"],
+          "conditions": [
+            "comment"
+          ],
           "usernames": [],
           "access": [],
           "gift": [],
           "giftKinds": [],
-          "comment": ["クジラ", "^くじら", "^whale", "^鯨", "🐋", "🐳"],
+          "comment": [
+            "クジラ",
+            "^くじら",
+            "^whale",
+            "^鯨",
+            "🐋",
+            "🐳"
+          ],
           "expression": ""
         }
       }
@@ -102,7 +149,9 @@
         "order": 2,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター"],
+        "tags": [
+          "スイカジェネレーター"
+        ],
         "omikuji": [
           {
             "id": "4df704ed-ab99-4dce-950d-304079b0a2b9",
@@ -111,7 +160,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "GouseiSuika_aa1ece5f-6985-4900-a2a4-e6b92f66a41f"
           },
@@ -125,8 +178,10 @@
             "lottery": {
               "isPriority": true,
               "weight": 1,
-              "criteria": {
-                "conditions": ["expression"],
+              "trigger": {
+                "conditions": [
+                  "expression"
+                ],
                 "usernames": [],
                 "access": [],
                 "gift": [],
@@ -134,7 +189,11 @@
                 "comment": [],
                 "expression": "GouseiSuika_<<userId>>_draw > 10",
                 "syoken": [],
-                "count": { "comparison": "lowerBound", "unit": "lc", "value": 11 }
+                "count": {
+                  "comparison": "lowerBound",
+                  "unit": "lc",
+                  "value": 11
+                }
               }
             },
             "kind": "scenario",
@@ -153,7 +212,10 @@
         "order": 3,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター", "カボチャジェネレーター"],
+        "tags": [
+          "スイカジェネレーター",
+          "カボチャジェネレーター"
+        ],
         "omikuji": [
           {
             "id": "e7b52cd5-549a-42c8-8a98-f679e8bc02c2",
@@ -162,7 +224,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "GouseiSuikaPumpkin_aa1ece5f-6985-4900-a2a4-e6b92f66a41f"
           },
@@ -176,8 +242,10 @@
             "lottery": {
               "isPriority": true,
               "weight": 1,
-              "criteria": {
-                "conditions": ["count"],
+              "trigger": {
+                "conditions": [
+                  "count"
+                ],
                 "usernames": [],
                 "access": [],
                 "gift": [],
@@ -185,7 +253,11 @@
                 "comment": [],
                 "expression": "",
                 "syoken": [],
-                "count": { "comparison": "lowerBound", "unit": "lc", "value": 11 }
+                "count": {
+                  "comparison": "lowerBound",
+                  "unit": "lc",
+                  "value": 11
+                }
               }
             },
             "kind": "scenario",
@@ -204,7 +276,10 @@
         "order": 4,
         "isEnabled": true,
         "tagColor": "primary",
-        "tags": ["スイカジェネレーター", "クジラジェネレーター"],
+        "tags": [
+          "スイカジェネレーター",
+          "クジラジェネレーター"
+        ],
         "omikuji": [
           {
             "id": "2aceb85e-a49a-4b09-bc00-250d20ad1355",
@@ -213,7 +288,11 @@
             "description": "",
             "createdAt": "2025-08-11T15:34:29.296Z",
             "updatedAt": "2025-08-11T15:34:29.296Z",
-            "lottery": { "isPriority": false, "weight": 1, "criteria": null },
+            "lottery": {
+              "isPriority": false,
+              "weight": 1,
+              "trigger": null
+            },
             "kind": "scenario",
             "scenarioKey": "GouseiSuikaWhale_aa1ece5f-6985-4900-a2a4-e6b92f66a41f"
           },
@@ -227,8 +306,10 @@
             "lottery": {
               "isPriority": true,
               "weight": 1,
-              "criteria": {
-                "conditions": ["count"],
+              "trigger": {
+                "conditions": [
+                  "count"
+                ],
                 "usernames": [],
                 "access": [],
                 "gift": [],
@@ -236,7 +317,11 @@
                 "comment": [],
                 "expression": "",
                 "syoken": [],
-                "count": { "comparison": "lowerBound", "unit": "lc", "value": 11 }
+                "count": {
+                  "comparison": "lowerBound",
+                  "unit": "lc",
+                  "value": 11
+                }
               }
             },
             "kind": "scenario",
@@ -282,7 +367,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "04wnPWeWKvGLOl0gv3FM0"
           },
           "761895d3-7417-419c-aec2-52b5abb5ce3d": {
@@ -309,12 +394,14 @@
             "delaySeconds": 0,
             "kind": "message",
             "uiKey": "commentBubble",
-            "slots": {},
+            "slots": {
+              "message": "<<user>>さんは10回を超えているよ。また明日遊んでね。"
+            },
             "characterKey": "omiken",
             "iconKey": "default",
             "sound": "warn",
             "soundPath": "",
-            "message": "<<user>>さんは10回を超えているよ。また明日遊んでね。",
+            "post": true,
             "id": "ec274c7a-46ab-4c61-8bb0-485086b32d10"
           }
         }
@@ -354,7 +441,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "2QTAJY48WOtpxjQhPgYu3"
           }
         }
@@ -394,7 +481,7 @@
             "iconKey": "default",
             "sound": "",
             "soundPath": "",
-            "message": "",
+            "post": false,
             "id": "iNB0yn_N0giZP22GZPX7_"
           }
         }
@@ -414,8 +501,18 @@
         "tagColor": "primary",
         "tags": [],
         "displayName": "ポッピィー",
-        "color": { "name": "#212121", "text": "#212121", "background": "#FFF3E0", "accent": "#FF9800" },
-        "image": { "default": { "label": "default", "src": [] } },
+        "color": {
+          "name": "#212121",
+          "text": "#212121",
+          "background": "#FFF3E0",
+          "accent": "#FF9800"
+        },
+        "image": {
+          "default": {
+            "label": "default",
+            "src": []
+          }
+        },
         "displayOption": {
           "mode": "comment",
           "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABlUlEQVR4AeySv0sCYRjHv75iov0CazppaWjIzcIo6A8owamgpn5BjQ1RQ/0ZkVDiIg0NDdHQENkSBIGFIIG0NAhRWkHBaT+E632u85U7vE45HAJffHyfX9/Pczx3TJHjSjONocmnNcBywa0V1b+i7N0L1jbPVCPfUmloIE0tvXgHO3sp3KQfVYvGrg1y69BMLwYUi9+CIstfwq/XMdOLAcuLQfilTtVWloJo9JjpxYCRYQmJWES10JDUKB9mejGAiMzhABkMJ55II1+QRfYpL4NyIqE5pCXTQvViOHkGUu9A7kNN1Porlco4PMqK0v5BBuWyImKdQ2liEZOzGe5LwNUbcFwAkq+63kowOx3AxWUO61tJrG6cInNbwMzUYKWsv885g1jE5GzdivDwqW/Woh6fB/FoGJHwAAcHsLs9ie4ut1Y1XAbG7wCvE+j3AOFeQ3c19HpcGB/rw2jID3cb76+W9B4xiEVMXmGY51/MArcJDve5eMrmjxjEIuacBIb2P57G5ix0OPkAuxALPbOo2y7//wE/AAAA//96+zH6AAAABklEQVQDAHAg1rGOFGyRAAAAAElFTkSuQmCC",
@@ -429,7 +526,12 @@
     "settings": {
       "gameRanking": {
         "component": "suikaGame",
-        "color": { "name": "#8D5A00", "text": "#5E5520", "background": "#FFF9C4", "accent": "#c79800" },
+        "color": {
+          "name": "#8D5A00",
+          "text": "#5E5520",
+          "background": "#FFF9C4",
+          "accent": "#c79800"
+        },
         "limit": 5,
         "sortOrder": "high",
         "uniqueUser": false
@@ -445,7 +547,11 @@
       "basicDelaySeconds": 1,
       "showCooldownNotice": false
     },
-    "editor": { "locale": "ja" },
-    "developer": { "daisyUiTheme": "emerald" }
+    "editor": {
+      "locale": "ja"
+    },
+    "developer": {
+      "daisyUiTheme": "emerald"
+    }
   }
 }
