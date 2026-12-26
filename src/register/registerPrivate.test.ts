@@ -63,6 +63,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
       'contestRank',
       'oshikuraChain',
       'wordAlchemy',
+      'tagRogue',
       'rollPlay',
       'reactionRescue',
       'soundTest',

@@ -77,5 +77,6 @@ export const consoleViews = {
   },
   contestRank: { label: 'Contest Rank' },
   wordAlchemy: { label: 'Word Alchemy' },
+  tagRogue: { label: 'TagRogue' },
   rollPlay: { label: 'Roll Play' },
 } as const

@@ -44,6 +44,7 @@ import { deadAirView } from '@product/console/control/DeadAir/definition'
 import { contestRankView } from '@product/console/control/ContestRank/definition'
 import { oshikuraChainView } from '@product/console/game/OshikuraChain/definition'
 import { wordAlchemyView } from '@product/console/game/WordAlchemy/definition'
+import { tagRogueView } from '@product/console/game/TagRogue/definition'
 import { rollPlayView } from '@product/console/game/RollPlay/definition'
 import { soundTestView } from '@product/console/control/SoundTest/definition'
 import { reactionRescueView } from '@product/console/game/ReactionRescue/definition'
@@ -142,6 +143,7 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   contestRankView,
   oshikuraChainView,
   wordAlchemyView,
+  tagRogueView,
   rollPlayView,
   reactionRescueView,
   // 開発専用(配布パッケージには入れない)
