@@ -140,8 +140,7 @@
   const store = props.store
 
   const selectedIndex = computed(
-    () =>
-      store.draft.value?.problems.findIndex((problem) => problem.id === store.selectedProblemId.value) ?? -1
+    () => store.draft.value?.problems.findIndex((problem) => problem.id === store.selectedProblemId.value) ?? -1
   )
   const selected = computed(() => store.draft.value?.problems[selectedIndex.value] ?? null)
   const valid = computed(() => QuizProblemSetSchema.safeParse(store.draft.value).success)
