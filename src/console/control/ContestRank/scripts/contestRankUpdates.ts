@@ -3,7 +3,7 @@
 import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
 import type { ContestRankSettings } from './contestRankDefinitions'
 import type { MigrationPlan, PlannedMove } from './contestRankPlanning'
-import { rankOf, tagValueOf } from './contestRankGrouping'
+import { tagValueOf } from './contestRankGrouping'
 
 // ---- 送る更新の組み立て(タグは key 単位の置換 setTag で送る。他のタグは変えない) ----
 const setTagUpdate = (userId: string, key: string, value: string): UserStatsUpdateType => ({

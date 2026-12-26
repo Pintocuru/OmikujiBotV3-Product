@@ -141,24 +141,24 @@
 
   const selectedIndex = computed(
     () =>
-      props.store.draft.value?.problems.findIndex((problem) => problem.id === props.store.selectedProblemId.value) ?? -1
+      store.draft.value?.problems.findIndex((problem) => problem.id === store.selectedProblemId.value) ?? -1
   )
-  const selected = computed(() => props.store.draft.value?.problems[selectedIndex.value] ?? null)
-  const valid = computed(() => QuizProblemSetSchema.safeParse(props.store.draft.value).success)
+  const selected = computed(() => store.draft.value?.problems[selectedIndex.value] ?? null)
+  const valid = computed(() => QuizProblemSetSchema.safeParse(store.draft.value).success)
 
   const selectAt = (index: number) => {
-    const problem = props.store.draft.value?.problems[index]
-    if (problem) props.store.selectedProblemId.value = problem.id
+    const problem = store.draft.value?.problems[index]
+    if (problem) store.selectedProblemId.value = problem.id
   }
   const addProblem = () => {
     const problem = createProblem()
-    props.store.draft.value?.problems.push(problem)
-    props.store.selectedProblemId.value = problem.id
+    store.draft.value?.problems.push(problem)
+    store.selectedProblemId.value = problem.id
   }
 
   const listArea = ref<HTMLElement | null>(null)
   watch(
-    () => props.store.selectedProblemId.value,
+    () => store.selectedProblemId.value,
     async () => {
       await nextTick()
       listArea.value?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -166,7 +166,7 @@
   )
 
   const removeProblem = async (index: number) => {
-    const problem = props.store.draft.value?.problems[index]
+    const problem = store.draft.value?.problems[index]
     if (!problem) return
     const empty = !problem.question && problem.choices.length === 0
     const confirmed =
@@ -176,9 +176,9 @@
         text: t('contestRank.quiz.deleteProblemText'),
         confirmLabel: t('contestRank.common.delete'),
       }))
-    if (!confirmed || !props.store.draft.value) return
-    const next = selectionAfterRemove(props.store.draft.value.problems, index)
-    props.store.draft.value.problems.splice(index, 1)
-    props.store.selectedProblemId.value = next
+    if (!confirmed || !store.draft.value) return
+    const next = selectionAfterRemove(store.draft.value.problems, index)
+    store.draft.value.problems.splice(index, 1)
+    store.selectedProblemId.value = next
   }
 </script>
