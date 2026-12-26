@@ -470,7 +470,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -497,7 +497,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -556,7 +556,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -583,7 +583,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -642,7 +642,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -669,7 +669,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -728,7 +728,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -755,7 +755,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -814,7 +814,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -841,7 +841,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -900,7 +900,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -927,7 +927,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -986,7 +986,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1013,7 +1013,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1072,7 +1072,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1099,7 +1099,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1158,7 +1158,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1185,7 +1185,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1244,7 +1244,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1271,7 +1271,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1330,7 +1330,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1357,7 +1357,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1416,7 +1416,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1443,7 +1443,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1502,7 +1502,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1529,7 +1529,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -1588,7 +1588,7 @@
             "kind": "message",
             "uiKey": "characterStage",
             "slots": {
-              "motion": "slideUp",
+              "enterMotion": "slideUp",
               "xMin": "100",
               "xMax": "100",
               "yMax": "100",
@@ -1615,7 +1615,7 @@
               "yMin": "100",
               "seconds": "2",
               "anchor": "bottomRight",
-              "motion": "none",
+              "enterMotion": "none",
               "scale": "1.5"
             },
             "characterKey": "honda",
@@ -2224,7 +2224,7 @@
         "component": "standard",
         "persistentCharacter": "omiken",
         "characterSize": 160,
-        "bubbleMotion": "slideUp"
+        "enterMotion": "slideUp"
       }
     },
     "fontFamily": "default"

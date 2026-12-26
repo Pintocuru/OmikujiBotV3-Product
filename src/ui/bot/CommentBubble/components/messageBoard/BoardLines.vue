@@ -8,7 +8,7 @@
       v-model:visible="item.display.visible"
       class="shrink-0"
       :motion="motion"
-      :leave-motion="motion"
+      :leave-motion="leaveMotion ?? motion"
       :auto-hide="false"
       @after-leave="() => removeComment(item.id)"
     >
@@ -29,6 +29,7 @@
     displayedComments: DisplayedBotMessage[]
     removeComment: (id: string) => void
     motion: EnterMotionType
+    leaveMotion?: EnterMotionType // 未指定なら motion と同じ
   }>()
 
   // 古い行が上端で切れるとき、ぶつ切りに見えないよう上端をぼかす

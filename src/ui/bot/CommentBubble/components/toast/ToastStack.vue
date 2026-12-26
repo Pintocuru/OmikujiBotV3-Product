@@ -9,8 +9,8 @@
       v-for="item in lines"
       :key="item.id"
       v-model:visible="item.display.visible"
-      :motion="settings.bubbleMotion"
-      :leave-motion="settings.bubbleMotion"
+      :motion="settings.enterMotion"
+      :leave-motion="settings.leaveMotion ?? settings.enterMotion"
       :auto-hide="false"
       @after-leave="() => removeComment(item.id)"
     >

@@ -14,7 +14,8 @@
           <BoardLines
             :displayed-comments="displayedComments"
             :remove-comment="removeComment"
-            :motion="settings.bubbleMotion"
+            :motion="settings.enterMotion"
+            :leave-motion="settings.leaveMotion"
           >
             <template #default="{ speaker, message, color }">
               <div class="flex flex-col">

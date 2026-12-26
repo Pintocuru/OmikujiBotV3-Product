@@ -7,6 +7,7 @@ export const uiSettingsPromptCard = {
       sampleLine1: 'Welcome',
       sampleLine2: 'Merry Christmas!',
       sampleLine3: 'Stay tuned for presents',
+      motion: { label: 'Animation' },
       autoHide: {
         label: 'Auto hide',
         description: 'Hides after 10 seconds (off = until the next post)',

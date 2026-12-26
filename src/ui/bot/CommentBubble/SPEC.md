@@ -18,7 +18,7 @@
 - 表示：表示中の全件を縦に積む（新しいものが下）。幅は `max-w-xs`。名前は出さない。
 - 色：メッセージのキャラの色（`previewColor ?? getCharacterColor(characterKey)`）。
 - アイコン：メッセージのキャラが登録済みで画像があるときだけ出す（`getCharacterLayers(message)` が空でないとき）。サイズ 40。右側はアイコンと本文の並びを反転し、card の枠線は左が左辺・右が右辺。
-- 登場・退場のアニメーションは `settings.bubbleMotion`。常駐キャラ（`shown` / `characterSize`）は使わない。
+- 登場は `settings.enterMotion`、退場は `settings.leaveMotion`(未設定は登場と同じ)。常駐キャラ（`shown` / `characterSize`）は使わない。
 - ユーザーアイコンのマークアップは `useFilteredBotMessages` が解決済みで渡すため、各 component では解決しない。
 - 捨てたもの：クリックで消す機能（Selector が `pointer-events-none` で OBS では押せない）、`toastCharacter.ts`（`useAppCharacters` で足りる）、旧 ToastWidgets の kind・スキーマ・設定4項目。
 - 保存データ：旧 `ui.settings.toastWidgets` と宛先 `toastWidgets` のメッセージは移行しない（β未リリースのため）。以後の宛先は `commentBubble`。

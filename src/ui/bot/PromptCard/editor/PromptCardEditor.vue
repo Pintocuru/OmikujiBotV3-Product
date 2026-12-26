@@ -16,7 +16,7 @@
   </SettingItem>
 
   <!-- フキダシアニメーション -->
-  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('motion')">
+  <SettingItem labelKey="uiSettings.promptCard.motion.label" :showReset="true" @reset="resetField('motion')">
     <select
       :value="promptCard.motion"
       @change="(e) => update('motion', (e.target as HTMLSelectElement).value as EnterMotionType)"
