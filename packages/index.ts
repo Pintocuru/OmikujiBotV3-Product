@@ -29,7 +29,7 @@ export default [
   // Omikuji261216,
   // TweetSpiki,
   // SesupinSpiki,
-  SantaHands,
+  // SantaHands,
   RatingCheck,
   // EternalDoor,
 
