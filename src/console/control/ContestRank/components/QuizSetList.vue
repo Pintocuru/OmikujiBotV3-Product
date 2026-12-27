@@ -214,5 +214,4 @@
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-
 </script>
