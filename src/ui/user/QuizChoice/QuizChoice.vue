@@ -21,9 +21,7 @@
   const data = shallowRef<QuizChoiceData>(findQuizChoiceData(appStore.botMessages))
 
   // 設定が無くても既定値(component: standard / color: 未設定=従来色)で表示される
-  const settings = computed<QuizChoiceType>(() =>
-    QuizChoiceSchema.parse(appStore.data.ui?.settings?.quizChoice ?? {})
-  )
+  const settings = computed<QuizChoiceType>(() => QuizChoiceSchema.parse(appStore.data.ui?.settings?.quizChoice ?? {}))
 
   /**
    * Console が共有ステートを一度でも届けたあと (公開・非公開いずれでも) は slots より優先する。

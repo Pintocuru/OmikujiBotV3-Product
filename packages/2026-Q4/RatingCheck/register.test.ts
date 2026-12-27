@@ -1,3 +1,4 @@
+// products/packages/2026-Q4/RatingCheck/register.test.ts
 import { describe, it, expect, vi } from 'vitest'
 
 vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({

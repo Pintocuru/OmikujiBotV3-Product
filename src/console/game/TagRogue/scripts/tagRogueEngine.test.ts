@@ -10,8 +10,7 @@ describe('TagRogue', () => {
       const all = cells.filter(Boolean).length
       const start = cells.indexOf(true)
       const seen = new Set([start])
-      for (const i of seen)
-        for (const j of [i - 1, i + 1, i - SIZE, i + SIZE]) if (cells[j]) seen.add(j)
+      for (const i of seen) for (const j of [i - 1, i + 1, i - SIZE, i + SIZE]) if (cells[j]) seen.add(j)
       expect(seen.size).toBe(all)
     }
   })

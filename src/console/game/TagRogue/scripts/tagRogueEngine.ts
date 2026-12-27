@@ -165,12 +165,21 @@ export class TagRogue {
         this.spend(8 * multiplier(enemy.element, this.element))
         continue
       }
-      const steps = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]
+      const steps = [
+        { x: 1, y: 0 },
+        { x: -1, y: 0 },
+        { x: 0, y: 1 },
+        { x: 0, y: -1 },
+      ]
         .map((d) => ({ x: enemy.x + d.x, y: enemy.y + d.y }))
         .filter((p) => this.floor[p.y]?.[p.x] && !this.enemyAt(p) && !this.exits.some((e) => same(e, p)))
       // 6 マス以内なら追いかけ、遠ければときどきうろつく
       const step =
-        gap <= 6 ? steps.find((p) => distance(p, this.hero) < gap) : this.rng() < 0.3 ? steps[int(this.rng, steps.length)] : undefined
+        gap <= 6
+          ? steps.find((p) => distance(p, this.hero) < gap)
+          : this.rng() < 0.3
+            ? steps[int(this.rng, steps.length)]
+            : undefined
       if (step) Object.assign(enemy, step)
     }
   }

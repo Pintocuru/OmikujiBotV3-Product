@@ -45,7 +45,9 @@
     font-size: clamp(1.5rem, 8cqi, 3.5rem);
     font-weight: 900;
     line-height: 1.25;
-    text-shadow: 0 2px 0 var(--qc-bg, #14214a), 0 4px 14px rgb(0 0 0 / 60%);
+    text-shadow:
+      0 2px 0 var(--qc-bg, #14214a),
+      0 4px 14px rgb(0 0 0 / 60%);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

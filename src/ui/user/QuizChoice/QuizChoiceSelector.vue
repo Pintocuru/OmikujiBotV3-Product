@@ -1,12 +1,7 @@
 <!-- products/src/ui/user/QuizChoice/QuizChoiceSelector.vue -->
 <template>
   <div class="relative h-full w-full">
-    <component
-      :is="currentComponent"
-      v-if="currentComponent"
-      :settings="settings"
-      :data="data"
-    />
+    <component :is="currentComponent" v-if="currentComponent" :settings="settings" :data="data" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
     </div>
