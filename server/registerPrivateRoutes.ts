@@ -1,9 +1,16 @@
 // products/server/registerPrivateRoutes.ts
 import { registerApiRoutes } from '@server/core/router'
+import { registerCommentFilter } from '@server/core/commentFilters'
 import { BINGO_ACTION, LIVE_STATE_ACTION } from '@product/types/api'
 import * as bingoHandler from './core/handlers/bingoHandler'
 import * as bingoPatternHandler from './core/handlers/bingoPatternHandler'
 import * as liveStateHandler from './core/handlers/liveStateHandler'
+import { contestRankCommentFilter } from './core/commentFilters/contestRankCommentFilter'
+
+/** Product のコメントフィルター登録 (本体 plugin.ts が一度だけ呼ぶ) */
+export const registerPrivateCommentFilters = (): void => {
+  registerCommentFilter(contestRankCommentFilter)
+}
 
 export const registerPrivateServerRoutes = (): void => {
   registerApiRoutes({
