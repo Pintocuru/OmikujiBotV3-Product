@@ -1,1 +1,145 @@
-{"meta":{"id":"EternalDoor-3.0.0-beta16+261215","name":"エターナルドアダッシュ EternalDoor  EternalDoor","description":"ドアを突き破れ！","version":"3.0.0-beta16+261215","generatorName":"omikuji-bot","generatorVersion":"3.0.0-beta16","dataVersion":3.000006,"author":"Pintocuru(せすじピンとしてます)","tags":["EternalDoor","エターナルドアダッシュ"],"license":"利用規約に準拠","url":"https://pintocuru.booth.pm/items/","banner":"https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3-Docs/refs/heads/main/2026-Q4/EternalDoor/EternalDoor.webp"},"events":{"comments":[],"timers":[],"services":[],"reactions":[],"pads":[]},"assets":{"mikuji":{},"scenarios":{},"placeholders":{},"characters":{"cucumber":{"id":"4h6JfGCyNF0UmC7gjO7Wj","key":"cucumber","name":"サンプル","description":"","createdAt":"2026-10-23T05:31:32.281Z","updatedAt":"2026-12-15T06:30:40.486Z","order":1,"isEnabled":true,"tagColor":"primary","tags":[],"displayName":"サンプル","color":{"name":"#FFCDD2","text":"#FFFFFF","background":"#C62828","accent":"#EF9A9A"},"image":{"default":{"label":"デフォルト","src":["cucumber/default.webp"]},"door_1":{"label":"ドア1","src":["cucumber/door_1.webp"]},"door_2":{"label":"ドア2","src":["cucumber/door_2.webp"]},"door_3":{"label":"ドア3","src":["cucumber/door_3.webp"]},"door_4":{"label":"ドア4","src":["cucumber/door_4.webp"]}},"displayOption":{"mode":"comment","imageBase64":"","frameId":""}}}},"ui":{"layout":"eternalDoor","settings":{"eternalDoor":{"characterKey":"cafelatte","doorKey":"chocolate","size":96,"characters":[{"characterKey":"cucumber","iconKey":"default"},{"characterKey":"cucumber","iconKey":"door_1"},{"characterKey":"cucumber","iconKey":"door_2"},{"characterKey":"cucumber","iconKey":"door_3"}],"revealByDesign":false,"successSoundPath":"","failureSoundPath":"","background":"stadium","changeBackgroundOnGameOver":false}},"fontFamily":"kaiseiDecol"},"jsonMerge":[],"settings":{"generator":{"commentType":"OneComme","soundEnabled":true,"basicDelaySeconds":1,"showCooldownNotice":true},"editor":{"locale":"ja"},"developer":{"daisyUiTheme":"coffee"}}}
+{
+  "meta": {
+    "id": "RatingCheck-3.0.0-beta23+261227",
+    "name": "リスナー格付け配信セット RatingCheck",
+    "description": "リスナーを格付けする配信企画を、そのまま実行できるセット。問題表示・回答集計・ランク移動をコンソールで管理できます",
+    "version": "3.0.0-beta23+261227",
+    "generatorName": "omikuji-bot",
+    "generatorVersion": "3.0.0-beta23",
+    "dataVersion": 3.000006,
+    "author": "Pintocuru(せすじピンとしてます)",
+    "tags": ["格付けチェック", "クイズ"],
+    "license": "利用規約に準拠",
+    "url": "",
+    "banner": "https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3-Docs/refs/heads/main/2026-Q4/RatingCheck/RatingCheck.webp"
+  },
+  "events": {
+    "comments": [
+      {
+        "id": "f402dcc4c3b4416bb5d33",
+        "key": "ratingCheckJoin",
+        "name": "格付け参加",
+        "description": "「参加」コメントで参加者として登録します",
+        "createdAt": "2026-12-27T03:00:00.000Z",
+        "updatedAt": "2026-12-27T03:00:00.000Z",
+        "order": 1,
+        "isEnabled": true,
+        "tags": ["格付けチェック"],
+        "destination": { "kind": "scenario", "key": "ratingCheckJoinScenario" },
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^参加$"],
+          "expression": "",
+          "server": true
+        }
+      },
+      {
+        "id": "1f53334c30e1452ea87db",
+        "key": "ratingCheckAnswer",
+        "name": "格付け回答",
+        "description": "1〜4のコメントで回答を登録します",
+        "createdAt": "2026-12-27T03:00:00.000Z",
+        "updatedAt": "2026-12-27T03:00:00.000Z",
+        "order": 2,
+        "isEnabled": true,
+        "tags": ["格付けチェック"],
+        "destination": { "kind": "scenario", "key": "ratingCheckAnswerScenario" },
+        "kind": "comments",
+        "trigger": {
+          "conditions": ["comment"],
+          "usernames": [],
+          "access": [],
+          "gift": [],
+          "giftKinds": [],
+          "comment": ["^[1-4]$"],
+          "expression": "",
+          "server": true
+        }
+      }
+    ],
+    "timers": [],
+    "services": [],
+    "reactions": [],
+    "pads": []
+  },
+  "assets": {
+    "mikuji": {},
+    "scenarios": {
+      "ratingCheckJoinScenario": {
+        "id": "ca782ff51e5b4c0096845",
+        "key": "ratingCheckJoinScenario",
+        "name": "格付け参加登録",
+        "description": "",
+        "createdAt": "2026-12-27T03:00:00.000Z",
+        "updatedAt": "2026-12-27T03:00:00.000Z",
+        "order": 1,
+        "isEnabled": true,
+        "tags": ["格付けチェック"],
+        "steps": {
+          "step1": {
+            "delaySeconds": 0,
+            "kind": "gameScript",
+            "scriptKey": "UserTagRegister",
+            "characterKey": "",
+            "queryString": "key=contestRank&value=参加",
+            "id": "step1"
+          }
+        }
+      },
+      "ratingCheckAnswerScenario": {
+        "id": "d8f0575858054ce4a3e3b",
+        "key": "ratingCheckAnswerScenario",
+        "name": "格付け回答登録",
+        "description": "",
+        "createdAt": "2026-12-27T03:00:00.000Z",
+        "updatedAt": "2026-12-27T03:00:00.000Z",
+        "order": 2,
+        "isEnabled": true,
+        "tags": ["格付けチェック"],
+        "steps": {
+          "step1": {
+            "delaySeconds": 0,
+            "kind": "gameScript",
+            "scriptKey": "UserTagRegister",
+            "characterKey": "",
+            "queryString": "key=answer&value=<<comment>>",
+            "id": "step1"
+          }
+        }
+      }
+    },
+    "placeholders": {},
+    "characters": {}
+  },
+  "ui": {
+    "layout": "ratingCheck",
+    "settings": {
+      "campFesta": {
+        "component": "ratingCheck",
+        "tagKey": "contestRank",
+        "values": ["一流", "普通", "二流", "三流"],
+        "isCommentList": false,
+        "itemTagKey": ""
+      },
+      "quizChoice": {}
+    },
+    "fontFamily": "default"
+  },
+  "jsonMerge": [],
+  "settings": {
+    "generator": {
+      "commentType": "OneComme",
+      "soundEnabled": true,
+      "basicDelaySeconds": 1,
+      "showCooldownNotice": true,
+      "locale": "ja"
+    },
+    "editor": { "locale": "ja" },
+    "developer": { "daisyUiTheme": "synthwave" }
+  }
+}
