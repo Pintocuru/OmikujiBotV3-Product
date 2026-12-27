@@ -16,6 +16,9 @@
       <ErrorAlert v-if="actionError">{{
         t('contestRank.common.operationFailed', { message: actionError })
       }}</ErrorAlert>
+      <ErrorAlert v-if="commentFilterError">{{
+        t('contestRank.common.operationFailed', { message: commentFilterError })
+      }}</ErrorAlert>
 
       <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く。スクロール時は上部に固定する -->
       <div class="sticky top-0 z-20 -mx-4 bg-base-100 px-4 py-2">
@@ -146,6 +149,7 @@
   import { countAnswered, groupByRank, resetRankUpdates } from './scripts/contestRank'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
+  import { useContestRankCommentFilter } from './composables/useContestRankCommentFilter'
   import { contestRankPresets, contestStart } from './presets/contestRankPresets'
   import { useRankDefinitionActions } from './composables/useRankDefinitionActions'
   import { useRankMigrationActions } from './composables/useRankMigrationActions'
@@ -209,6 +213,8 @@
   }
 
   const { settings, saveFailed: settingsSaveFailed } = useContestRankSettings()
+  // 格付けのコメント表示ルールは、この画面が開いている間だけ有効化する (閉じれば失効)
+  const { error: commentFilterError } = useContestRankCommentFilter(settings)
   const {
     users,
     status,
