@@ -98,7 +98,10 @@ describe('selectionAfterRemove', () => {
 describe('貼り付け用の最小形式', () => {
   it('IDなしの1セットを取り込める', () => {
     const result = parseProblemSetFile(
-      JSON.stringify({ name: '生成セット', problems: [{ question: 'q', choices: ['a', 'b', 'c', 'd'], note: '正解: 1' }] })
+      JSON.stringify({
+        name: '生成セット',
+        problems: [{ question: 'q', choices: ['a', 'b', 'c', 'd'], note: '正解: 1' }],
+      })
     )
     expect(result.ok).toBe(true)
     if (result.ok) {

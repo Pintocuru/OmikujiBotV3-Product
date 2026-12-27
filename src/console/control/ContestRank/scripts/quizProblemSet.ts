@@ -50,7 +50,12 @@ export const parseProblemSetFile = (text: string): ParseResult => {
   let raw: unknown
   try {
     // 生成AI の回答に付くコードフェンスは外して読む
-    raw = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''))
+    raw = JSON.parse(
+      text
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/, '')
+    )
   } catch {
     return { ok: false, error: 'invalidJson' }
   }
@@ -58,7 +63,10 @@ export const parseProblemSetFile = (text: string): ParseResult => {
   if (parsed.success) return { ok: true, problemSets: parsed.data.problemSets }
 
   // 貼り付け用の最小形式: 1セット、またはセットの配列
-  const pasted = z.array(PastedSetSchema).min(1).safeParse(Array.isArray(raw) ? raw : [raw])
+  const pasted = z
+    .array(PastedSetSchema)
+    .min(1)
+    .safeParse(Array.isArray(raw) ? raw : [raw])
   if (pasted.success) {
     const problemSets = pasted.data.map((set) => ({
       id: createQuizId(),

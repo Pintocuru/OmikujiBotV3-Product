@@ -187,7 +187,18 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed, ref } from 'vue'
-  import { BookOpen, ClipboardPaste, Copy, Download, EllipsisVertical, ListChecks, Pencil, Plus, Sparkles, Trash2 } from '@lucide/vue'
+  import {
+    BookOpen,
+    ClipboardPaste,
+    Copy,
+    Download,
+    EllipsisVertical,
+    ListChecks,
+    Pencil,
+    Plus,
+    Sparkles,
+    Trash2,
+  } from '@lucide/vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import { QUIZ_SET_NAME_MAX_LENGTH, type QuizProblemSet } from '@product/types/api'
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'

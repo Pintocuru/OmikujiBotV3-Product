@@ -107,7 +107,8 @@ export const contestRank = {
     import: 'JSONインポート',
     pasteImport: 'JSON貼り付け',
     pasteTitle: '問題セットJSONを貼り付け',
-    pasteHint: '生成AIで作ったJSONをそのまま貼れます。形式: {\'{"name":"セット名","problems":[{"question":"問題文","choices":["選択肢1","選択肢2","選択肢3","選択肢4"],"note":"正解: 1"}]}\'}',
+    pasteHint:
+      '生成AIで作ったJSONをそのまま貼れます。形式: {\'{"name":"セット名","problems":[{"question":"問題文","choices":["選択肢1","選択肢2","選択肢3","選択肢4"],"note":"正解: 1"}]}\'}',
     pasteApply: '取り込む',
     pastePreview: '{sets}セット / {problems}問を取り込みます',
     addPreset: 'プリセットを追加',
@@ -119,7 +120,8 @@ export const contestRank = {
     guidePromptLabel: '生成AIへの依頼文（例）',
     guideCopy: 'コピー',
     guideCopied: 'コピーしました',
-    guideNote: '正解は備考（note）に入ります。配信画面には表示されません。生成AIの回答は事実と違うことがあるので、正解を確認してから使ってください。',
+    guideNote:
+      '正解は備考（note）に入ります。配信画面には表示されません。生成AIの回答は事実と違うことがあるので、正解を確認してから使ってください。',
     exportAll: 'すべてJSONエクスポート',
     noSets: 'セットなし',
     problemCount: '{count}問',
