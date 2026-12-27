@@ -1,5 +1,5 @@
 // products/src/console/control/ContestRank/composables/useContestRankCommentFilter.test.ts
-// 企画の外でコメントが消えないこと(既定 OFF・解除の送信)の確認
+// 企画の外でコメントが消えないこと(既定 ON・解除の送信)の確認
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
 import type { ContestRankSettings } from '../scripts/contestRank'
@@ -37,18 +37,19 @@ beforeEach(() => {
 })
 
 describe('useContestRankCommentFilter', () => {
-  it('OFF のままなら、開いても閉じても何も送らない', async () => {
-    useContestRankCommentFilter(settings())
+  it('既定 ON で開いたら登録し、閉じると解除する', async () => {
+    const { enabled } = useContestRankCommentFilter(settings())
+    expect(enabled.value).toBe(true)
+    await flushAll()
     mocks.unmount.forEach((hook) => hook())
     await flushAll()
-    expect(mocks.setRules).not.toHaveBeenCalled()
+    expect(sentCounts()).toEqual([1, 0])
   })
 
-  it('ON で登録し、閉じると解除する', async () => {
+  it('OFF にすると解除する', async () => {
     const { enabled } = useContestRankCommentFilter(settings())
-    enabled.value = true
     await flushAll()
-    mocks.unmount.forEach((hook) => hook())
+    enabled.value = false
     await flushAll()
     expect(sentCounts()).toEqual([1, 0])
   })
@@ -56,7 +57,6 @@ describe('useContestRankCommentFilter', () => {
   it('格付け以外に切り替えると OFF に戻して解除する', async () => {
     const source = settings()
     const { enabled } = useContestRankCommentFilter(source)
-    enabled.value = true
     await flushAll()
     source.value = { ...source.value, rule: 'survival' }
     await flushAll()
