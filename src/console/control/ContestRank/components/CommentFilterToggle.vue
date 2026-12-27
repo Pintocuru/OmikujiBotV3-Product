@@ -1,23 +1,31 @@
 <!-- products/src/console/control/ContestRank/components/CommentFilterToggle.vue -->
-<!-- 格付けのコメント表示ルールの ON/OFF と、いま効く内容 -->
+<!-- 格付けのコメント表示ルールの ON/OFF。詳細はツールチップで出す -->
 <template>
-  <section class="flex flex-wrap items-center gap-3 rounded-box bg-base-200 p-3">
-    <label class="flex cursor-pointer items-center gap-2 font-bold">
-      <input v-model="enabled" type="checkbox" class="toggle toggle-warning" />
+  <section class="flex items-center gap-2 rounded-box bg-base-200 px-3 py-2">
+    <MessageSquareOff class="h-4 w-4 shrink-0" aria-hidden="true" />
+    <label class="flex cursor-pointer items-center gap-2 text-sm font-bold whitespace-nowrap">
+      <input v-model="enabled" type="checkbox" class="toggle toggle-warning toggle-sm" />
       {{ t('contestRank.commentFilter.label') }}
     </label>
-    <span class="text-sm" :class="{ 'opacity-60': !enabled }">
+    <span class="truncate text-xs" :class="{ 'opacity-60': !enabled }">
       {{ enabled ? t('contestRank.commentFilter.on') : t('contestRank.commentFilter.off') }}
     </span>
-    <ul class="w-full text-xs opacity-70">
-      <li>{{ t('contestRank.commentFilter.hide', { names: namesOf('hide') }) }}</li>
-      <li>{{ t('contestRank.commentFilter.rename', { names: namesOf('renameFromTag') }) }}</li>
-    </ul>
+    <span
+      class="tooltip tooltip-bottom ml-auto shrink-0"
+      :data-tip="detail"
+      :title="detail"
+      :aria-label="detail"
+      tabindex="0"
+    >
+      <CircleHelp class="h-4 w-4 opacity-60" aria-hidden="true" />
+    </span>
   </section>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { computed } from 'vue'
+  import { CircleHelp, MessageSquareOff } from '@lucide/vue'
   import type { CommentFilterRuleType } from '@/types/api'
 
   const { t } = useI18n()
@@ -32,4 +40,9 @@
     const existing = names.filter((name) => props.rankNames.includes(name))
     return existing.join(t('contestRank.common.listSeparator')) || t('contestRank.common.none')
   }
+
+  const detail = computed(
+    () =>
+      `${t('contestRank.commentFilter.hide', { names: namesOf('hide') })} / ${t('contestRank.commentFilter.rename', { names: namesOf('renameFromTag') })}`
+  )
 </script>
