@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
   import CampFesta from '@product/ui/user/CampFesta/CampFesta.vue'
-  import QuizChoice from '@product/ui/game/QuizChoice/QuizChoice.vue'
+  import QuizChoice from '@product/ui/user/QuizChoice/QuizChoice.vue'
   import { storeToRefs } from 'pinia'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
 
