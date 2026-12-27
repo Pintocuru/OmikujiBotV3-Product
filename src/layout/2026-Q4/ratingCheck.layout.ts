@@ -2,7 +2,7 @@
 // 格付けチェック: ランク一覧(CampFesta ratingCheck)と問題表示(QuizChoice)を1画面に出すレイアウト
 import { defineLayout } from '@/register/define/defineLayout'
 import { campFestaUi } from '@product/ui/user/CampFesta/definition'
-import { quizChoiceUi } from '@product/ui/game/QuizChoice/definition'
+import { quizChoiceUi } from '@product/ui/user/QuizChoice/definition'
 
 export const ratingCheckLayout = defineLayout({
   key: 'ratingCheck',

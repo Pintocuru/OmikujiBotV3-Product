@@ -4,7 +4,7 @@
 // import する。配信画面(main.ts)の配布ビルドからは import しない
 // (エディターのコードが OBS 配布物に同梱されるため)
 import { registerUiEditorAttachment } from '@/register/editor/uiEditorAttachments'
-import { quizChoiceUi } from '@product/ui/game/QuizChoice/definition'
+import { quizChoiceUi } from '@product/ui/user/QuizChoice/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { eternalDoorUi } from '@product/ui/game/EternalDoor/definition'
 import { flashBannerUi } from '@product/ui/bot/FlashBanner/definition'
