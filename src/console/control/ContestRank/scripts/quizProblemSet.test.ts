@@ -9,6 +9,7 @@ import {
   setChoice,
   toQuizChoiceData,
 } from './quizProblemSet'
+import { quizProblemSetPresets } from '../presets/quizProblemSetPresets'
 
 const set = { id: 's1', name: 'セット', problems: [{ id: 'q1', question: '問題', choices: ['a', '', 'c'] }] }
 
@@ -91,5 +92,42 @@ describe('selectionAfterRemove', () => {
     expect(selectionAfterRemove(problems, 0)).toBe('b')
     expect(selectionAfterRemove(problems, 2)).toBe('b')
     expect(selectionAfterRemove([{ id: 'a' }], 0)).toBe('')
+  })
+})
+
+describe('貼り付け用の最小形式', () => {
+  it('IDなしの1セットを取り込める', () => {
+    const result = parseProblemSetFile(
+      JSON.stringify({ name: '生成セット', problems: [{ question: 'q', choices: ['a', 'b', 'c', 'd'], note: '正解: 1' }] })
+    )
+    expect(result.ok).toBe(true)
+    if (result.ok) {
+      expect(result.problemSets[0]!.name).toBe('生成セット')
+      expect(result.problemSets[0]!.problems[0]!.note).toBe('正解: 1')
+      expect(result.problemSets[0]!.id).toBeTruthy()
+    }
+  })
+
+  it('コードフェンス付きでも取り込める', () => {
+    const text = '```json\n' + JSON.stringify({ name: 's', problems: [{ question: 'q', choices: [] }] }) + '\n```'
+    expect(parseProblemSetFile(text).ok).toBe(true)
+  })
+
+  it('問題が空のセットは取り込まない', () => {
+    expect(parseProblemSetFile(JSON.stringify({ name: 's', problems: [] })).ok).toBe(false)
+  })
+})
+
+describe('問題セットのプリセット', () => {
+  it('2セット・各20問・4択・正解の備考つき', () => {
+    expect(quizProblemSetPresets).toHaveLength(2)
+    for (const preset of quizProblemSetPresets) {
+      expect(preset.problems).toHaveLength(20)
+      for (const problem of preset.problems) {
+        expect(problem.choices).toHaveLength(4)
+        expect(problem.note).toContain('正解')
+      }
+    }
+    expect(parseProblemSetFile(serializeProblemSets(quizProblemSetPresets)).ok).toBe(true)
   })
 })

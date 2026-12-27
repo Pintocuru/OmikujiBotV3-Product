@@ -17,7 +17,7 @@ export const COMMENT_FILTER_HEARTBEAT_MS = 5_000
 export function useContestRankCommentFilter(settings: Ref<ContestRankSettings>) {
   /** 直近の送信に失敗したときの知らせ (成功したら空に戻る) */
   const error = ref('')
-  const enabled = ref(false)
+  const enabled = ref(true)
   /** ON にしたときに効くルール (画面の表示にも使う) */
   const rules = computed(() => buildContestRankCommentFilterRules(settings.value))
 

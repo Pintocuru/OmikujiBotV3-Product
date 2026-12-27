@@ -30,6 +30,17 @@ const FileSchema = z.object({
   problemSets: z.array(QuizProblemSetSchema).min(1),
 })
 
+/** 貼り付け用の最小形式 (生成AI に書かせやすい形。ID は取り込み時に振る) */
+const PastedProblemSchema = z.object({
+  question: z.string().trim().min(1),
+  choices: z.array(z.string()).max(QUIZ_CHOICE_MAX).default([]),
+  note: z.string().optional(),
+})
+const PastedSetSchema = z.object({
+  name: z.string().trim().min(1),
+  problems: z.array(PastedProblemSchema).min(1),
+})
+
 export type ParseResult =
   | { ok: true; problemSets: QuizProblemSet[] }
   | { ok: false; error: 'invalidJson' | 'invalidFormat'; path?: string; message?: string }
@@ -38,13 +49,28 @@ export type ParseResult =
 export const parseProblemSetFile = (text: string): ParseResult => {
   let raw: unknown
   try {
-    raw = JSON.parse(text)
+    // 生成AI の回答に付くコードフェンスは外して読む
+    raw = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''))
   } catch {
     return { ok: false, error: 'invalidJson' }
   }
   const parsed = FileSchema.safeParse(raw)
   if (parsed.success) return { ok: true, problemSets: parsed.data.problemSets }
-  const issue = parsed.error.issues[0]
+
+  // 貼り付け用の最小形式: 1セット、またはセットの配列
+  const pasted = z.array(PastedSetSchema).min(1).safeParse(Array.isArray(raw) ? raw : [raw])
+  if (pasted.success) {
+    const problemSets = pasted.data.map((set) => ({
+      id: createQuizId(),
+      name: set.name,
+      problems: set.problems.map((problem) => ({ ...problem, id: createQuizId() })),
+    }))
+    const validated = z.array(QuizProblemSetSchema).safeParse(problemSets)
+    if (validated.success) return { ok: true, problemSets: validated.data }
+    const issue = validated.error.issues[0]
+    return { ok: false, error: 'invalidFormat', path: issue?.path.join('.'), message: issue?.message }
+  }
+  const issue = pasted.error.issues[0]
   return { ok: false, error: 'invalidFormat', path: issue?.path.join('.'), message: issue?.message }
 }
 

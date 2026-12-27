@@ -9,15 +9,36 @@
       <button type="button" class="btn btn-sm btn-primary" :disabled="store.busy.value" @click="emit('create')">
         <Plus class="h-4 w-4" />{{ t('contestRank.quiz.create') }}
       </button>
+      <div class="dropdown dropdown-end">
+        <button
+          type="button"
+          class="btn btn-sm btn-ghost text-base-content/75"
+          :disabled="store.busy.value"
+          tabindex="0"
+        >
+          <BookOpen class="h-4 w-4" />{{ t('contestRank.quiz.addPreset') }}
+        </button>
+        <ul
+          tabindex="0"
+          class="dropdown-content menu z-20 w-60 rounded-box border border-base-300 bg-base-100 p-2 shadow-md"
+        >
+          <li v-for="preset in quizProblemSetPresets" :key="preset.id">
+            <button type="button" :disabled="store.busy.value" @click="addPreset(preset)">
+              <span class="min-w-0 flex-1 truncate">{{ preset.name }}</span>
+              <span class="badge badge-sm border-0 bg-base-content/10">{{ preset.problems.length }}</span>
+            </button>
+          </li>
+        </ul>
+      </div>
       <button
         type="button"
         class="btn btn-sm btn-ghost btn-square text-base-content/75"
         :disabled="store.busy.value"
-        :title="t('contestRank.quiz.import')"
-        :aria-label="t('contestRank.quiz.import')"
-        @click="fileInput?.click()"
+        :title="t('contestRank.quiz.pasteImport')"
+        :aria-label="t('contestRank.quiz.pasteImport')"
+        @click="pasteOpen = true"
       >
-        <Upload class="h-4 w-4" />
+        <ClipboardPaste class="h-4 w-4" />
       </button>
       <button
         type="button"
@@ -29,7 +50,6 @@
       >
         <Download class="h-4 w-4" />
       </button>
-      <input ref="fileInput" type="file" accept=".json,application/json" class="hidden" @change="onFile" />
     </div>
     <ErrorAlert v-if="store.error.value">{{ store.error.value }}</ErrorAlert>
     <p v-else-if="store.message.value" class="text-sm text-success">{{ store.message.value }}</p>
@@ -101,17 +121,45 @@
         </div>
       </li>
     </ul>
+    <dialog class="modal" :open="pasteOpen">
+      <div class="modal-box flex max-w-2xl flex-col gap-3">
+        <h3 class="text-base font-bold">{{ t('contestRank.quiz.pasteTitle') }}</h3>
+        <p class="text-xs opacity-70">{{ t('contestRank.quiz.pasteHint') }}</p>
+        <textarea
+          v-model="pasteText"
+          class="textarea textarea-bordered h-56 w-full font-mono text-xs"
+          :placeholder="pastePlaceholder"
+        />
+        <p v-if="pastePreview" class="text-sm text-success">{{ pastePreview }}</p>
+        <p v-else-if="pasteText.trim()" class="text-sm text-error">{{ pasteError }}</p>
+        <div class="modal-action">
+          <button type="button" class="btn btn-sm" @click="pasteOpen = false">
+            {{ t('contestRank.common.cancel') }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            :disabled="store.busy.value || !pastePreview"
+            @click="applyPaste"
+          >
+            {{ t('contestRank.quiz.pasteApply') }}
+          </button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop" @click="pasteOpen = false"><button>close</button></form>
+    </dialog>
   </section>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { ref } from 'vue'
-  import { Download, EllipsisVertical, ListChecks, Pencil, Plus, Trash2, Upload } from '@lucide/vue'
+  import { computed, ref } from 'vue'
+  import { BookOpen, ClipboardPaste, Download, EllipsisVertical, ListChecks, Pencil, Plus, Trash2 } from '@lucide/vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import { QUIZ_SET_NAME_MAX_LENGTH, type QuizProblemSet } from '@product/types/api'
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'
-  import { serializeProblemSets } from '../scripts/quizProblemSet'
+  import { parseProblemSetFile, serializeProblemSets } from '../scripts/quizProblemSet'
+  import { quizProblemSetPresets } from '../presets/quizProblemSetPresets'
 
   const { t } = useI18n()
   const props = defineProps<{ store: ReturnType<typeof useQuizProblemSets> }>()
@@ -122,7 +170,40 @@
   }>()
 
   const store = props.store
-  const fileInput = ref<HTMLInputElement | null>(null)
+  const pasteOpen = ref(false)
+  const pasteText = ref('')
+  const pastePlaceholder =
+    '{\n  "name": "セット名",\n  "problems": [\n    { "question": "問題文", "choices": ["選択肢1", "選択肢2", "選択肢3", "選択肢4"], "note": "正解: 1" }\n  ]\n}'
+
+  const pasteParsed = computed(() => (pasteText.value.trim() ? parseProblemSetFile(pasteText.value) : null))
+  const pastePreview = computed(() => {
+    const parsed = pasteParsed.value
+    if (!parsed?.ok) return ''
+    const problems = parsed.problemSets.reduce((sum, set) => sum + set.problems.length, 0)
+    return t('contestRank.quiz.pastePreview', { sets: parsed.problemSets.length, problems })
+  })
+  const pasteError = computed(() => {
+    const parsed = pasteParsed.value
+    if (!parsed || parsed.ok) return ''
+    return parsed.error === 'invalidJson'
+      ? t('contestRank.quiz.invalidJson')
+      : t('contestRank.quiz.invalidFormat', {
+          path: parsed.path || t('contestRank.quiz.wholeFile'),
+          message: parsed.message,
+        })
+  })
+
+  const applyPaste = async () => {
+    await props.store.importText(pasteText.value)
+    if (!props.store.error.value) {
+      pasteOpen.value = false
+      pasteText.value = ''
+    }
+  }
+
+  const addPreset = async (preset: QuizProblemSet) => {
+    await props.store.importText(serializeProblemSets([preset]))
+  }
 
   /** 保存済みの内容を書き出す(編集中の下書きは含まない) */
   const download = (sets: readonly QuizProblemSet[], fileName: string) => {
@@ -132,12 +213,5 @@
     link.download = `${fileName}.json`
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
-
-  const onFile = async (event: Event) => {
-    const input = event.target as HTMLInputElement
-    const file = input.files?.[0]
-    input.value = ''
-    if (file) await props.store.importText(await file.text())
   }
 </script>

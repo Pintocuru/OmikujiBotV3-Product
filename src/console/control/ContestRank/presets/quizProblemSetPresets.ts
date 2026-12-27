@@ -1,0 +1,58 @@
+// products/src/console/control/ContestRank/presets/quizProblemSetPresets.ts
+// 問題セットのプリセット。正解は備考(note)に入れる(配信画面には出ない)
+import type { QuizProblemSet } from '@product/types/api'
+
+export const quizProblemSetPresets: QuizProblemSet[] = [
+  {
+    id: 'preset-general',
+    name: "一般常識クイズ",
+    problems: [
+      { id: 'preset-general-1', question: "日本でいちばん長い川はどれでしょう？", choices: ["利根川", "信濃川", "石狩川", "天竜川"], note: "正解: 2. 信濃川（367km）" },
+      { id: 'preset-general-2', question: "富士山の標高は約何メートルでしょう？", choices: ["3,776m", "3,567m", "3,190m", "2,776m"], note: "正解: 1. 3,776m" },
+      { id: 'preset-general-3', question: "水の化学式はどれでしょう？", choices: ["CO2", "O2", "H2O", "NaCl"], note: "正解: 3. H2O" },
+      { id: 'preset-general-4', question: "日本でいちばん大きな湖はどれでしょう？", choices: ["霞ヶ浦", "サロマ湖", "猪苗代湖", "琵琶湖"], note: "正解: 4. 琵琶湖" },
+      { id: 'preset-general-5', question: "北海道の道庁所在地はどこでしょう？", choices: ["函館市", "札幌市", "旭川市", "釧路市"], note: "正解: 2. 札幌市" },
+      { id: 'preset-general-6', question: "沖縄県の県庁所在地はどこでしょう？", choices: ["那覇市", "沖縄市", "名護市", "うるま市"], note: "正解: 1. 那覇市" },
+      { id: 'preset-general-7', question: "警察への緊急通報の番号はどれでしょう？", choices: ["119", "118", "110", "104"], note: "正解: 3. 110番" },
+      { id: 'preset-general-8', question: "火事や救急の緊急通報の番号はどれでしょう？", choices: ["110", "119", "117", "177"], note: "正解: 2. 119番" },
+      { id: 'preset-general-9', question: "鉄の元素記号はどれでしょう？", choices: ["Au", "Ag", "Cu", "Fe"], note: "正解: 4. Fe" },
+      { id: 'preset-general-10', question: "三角形の内角の和は何度でしょう？", choices: ["90度", "180度", "270度", "360度"], note: "正解: 2. 180度" },
+      { id: 'preset-general-11', question: "1キログラムは何グラムでしょう？", choices: ["100g", "500g", "1,000g", "10,000g"], note: "正解: 3. 1,000g" },
+      { id: 'preset-general-12', question: "世界でいちばん大きな大洋はどれでしょう？", choices: ["大西洋", "インド洋", "北極海", "太平洋"], note: "正解: 4. 太平洋" },
+      { id: 'preset-general-13', question: "日本で人口がいちばん多い都道府県はどこでしょう？", choices: ["大阪府", "東京都", "神奈川県", "愛知県"], note: "正解: 2. 東京都" },
+      { id: 'preset-general-14', question: "光の速さは1秒間に約何キロメートルでしょう？", choices: ["約3万km", "約30万km", "約300万km", "約3,000万km"], note: "正解: 2. 約30万km" },
+      { id: 'preset-general-15', question: "四国にある県の数は何県でしょう？", choices: ["3県", "4県", "5県", "6県"], note: "正解: 2. 4県（徳島・香川・愛媛・高知）" },
+      { id: 'preset-general-16', question: "日本の郵便番号は何桁でしょう？", choices: ["5桁", "6桁", "7桁", "8桁"], note: "正解: 3. 7桁" },
+      { id: 'preset-general-17', question: "日本で選挙権が与えられる年齢は何歳からでしょう？", choices: ["16歳", "18歳", "20歳", "25歳"], note: "正解: 2. 18歳" },
+      { id: 'preset-general-18', question: "地球が太陽の周りを1周するのにかかる期間は約どれでしょう？", choices: ["約30日", "約180日", "約365日", "約730日"], note: "正解: 3. 約365日" },
+      { id: 'preset-general-19', question: "直角は何度でしょう？", choices: ["45度", "60度", "90度", "120度"], note: "正解: 3. 90度" },
+      { id: 'preset-general-20', question: "日本の消費税の標準税率は何パーセントでしょう？", choices: ["5%", "8%", "10%", "12%"], note: "正解: 3. 10%（軽減税率は8%）" },
+    ],
+  },
+  {
+    id: 'preset-supermarket',
+    name: "ご当地スーパーマーケット",
+    problems: [
+      { id: 'preset-supermarket-1', question: "「セイコーマート」はどの地域を地盤とするコンビニ・スーパーでしょう？", choices: ["北海道", "青森県", "秋田県", "岩手県"], note: "正解: 1. 北海道" },
+      { id: 'preset-supermarket-2', question: "「ユニバース」はどの県を地盤とするスーパーでしょう？", choices: ["岩手県", "宮城県", "青森県", "秋田県"], note: "正解: 3. 青森県" },
+      { id: 'preset-supermarket-3', question: "「ヤマザワ」はどの県を地盤とするスーパーでしょう？", choices: ["山形県", "福島県", "新潟県", "宮城県"], note: "正解: 1. 山形県" },
+      { id: 'preset-supermarket-4', question: "「カスミ」はどの県を地盤とするスーパーでしょう？", choices: ["栃木県", "茨城県", "群馬県", "千葉県"], note: "正解: 2. 茨城県" },
+      { id: 'preset-supermarket-5', question: "「ヤオコー」はどの県で創業したスーパーでしょう？", choices: ["埼玉県", "東京都", "神奈川県", "千葉県"], note: "正解: 1. 埼玉県（川越市）" },
+      { id: 'preset-supermarket-6', question: "「オオゼキ」はどの地域を地盤とするスーパーでしょう？", choices: ["神奈川県", "東京都", "埼玉県", "千葉県"], note: "正解: 2. 東京都" },
+      { id: 'preset-supermarket-7', question: "「原信」はどの県を地盤とするスーパーでしょう？", choices: ["富山県", "石川県", "新潟県", "長野県"], note: "正解: 3. 新潟県" },
+      { id: 'preset-supermarket-8', question: "「ツルヤ」はどの県を地盤とするスーパーでしょう？", choices: ["群馬県", "山梨県", "長野県", "岐阜県"], note: "正解: 3. 長野県" },
+      { id: 'preset-supermarket-9', question: "「バロー」はどの県で創業したスーパーでしょう？", choices: ["愛知県", "岐阜県", "三重県", "静岡県"], note: "正解: 2. 岐阜県" },
+      { id: 'preset-supermarket-10', question: "「ヤマナカ」はどの県を地盤とするスーパーでしょう？", choices: ["愛知県", "岐阜県", "三重県", "静岡県"], note: "正解: 1. 愛知県" },
+      { id: 'preset-supermarket-11', question: "「平和堂」はどの県で創業したスーパーでしょう？", choices: ["京都府", "滋賀県", "福井県", "奈良県"], note: "正解: 2. 滋賀県（彦根市）" },
+      { id: 'preset-supermarket-12', question: "「フレスコ」はどの地域を地盤とするスーパーでしょう？", choices: ["大阪府", "兵庫県", "京都府", "奈良県"], note: "正解: 3. 京都府" },
+      { id: 'preset-supermarket-13', question: "「万代」はどの地域を地盤とするスーパーでしょう？", choices: ["大阪府", "兵庫県", "京都府", "和歌山県"], note: "正解: 1. 大阪府" },
+      { id: 'preset-supermarket-14', question: "「ハローズ」はどの県を地盤とするスーパーでしょう？", choices: ["広島県", "岡山県", "山口県", "鳥取県"], note: "正解: 2. 岡山県" },
+      { id: 'preset-supermarket-15', question: "「フレスタ」はどの県を地盤とするスーパーでしょう？", choices: ["岡山県", "山口県", "広島県", "島根県"], note: "正解: 3. 広島県" },
+      { id: 'preset-supermarket-16', question: "「フジ」はどの県で創業したスーパーでしょう？", choices: ["香川県", "徳島県", "高知県", "愛媛県"], note: "正解: 4. 愛媛県（松山市）" },
+      { id: 'preset-supermarket-17', question: "「サニーマート」はどの県を地盤とするスーパーでしょう？", choices: ["高知県", "愛媛県", "徳島県", "香川県"], note: "正解: 1. 高知県" },
+      { id: 'preset-supermarket-18', question: "「ハローデイ」はどの県を地盤とするスーパーでしょう？", choices: ["佐賀県", "福岡県", "大分県", "熊本県"], note: "正解: 2. 福岡県（北九州市）" },
+      { id: 'preset-supermarket-19', question: "「タイヨー」はどの県を地盤とするスーパーでしょう？", choices: ["宮崎県", "熊本県", "鹿児島県", "沖縄県"], note: "正解: 3. 鹿児島県" },
+      { id: 'preset-supermarket-20', question: "「サンエー」はどの県を地盤とするスーパーでしょう？", choices: ["鹿児島県", "沖縄県", "宮崎県", "長崎県"], note: "正解: 2. 沖縄県" },
+    ],
+  },
+]
