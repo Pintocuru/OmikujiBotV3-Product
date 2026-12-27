@@ -1,7 +1,7 @@
 // products/src/console/control/ContestRank/composables/useContestRankCommentFilter.ts
 // 格付けのコメント表示ルールを、画面で「ON」にしている間だけ有効化する。
 // 企画の外でコメントが消えないことを最優先にする:
-// - 既定は OFF。ON は保存しない (画面を開き直すと OFF に戻る)
+// - 既定は ON。ON/OFF は保存しない (画面を開き直すと ON に戻る)
 // - 格付けルール以外に切り替えたら OFF に戻す
 // - OFF・画面を閉じる・ページを離れるときは解除を送る。届かなくても、サーバー側の有効期間切れで失効する
 // - OFF の画面は何も送らない (別のウィンドウで有効にしたルールを解除しない)
@@ -61,7 +61,7 @@ export function useContestRankCommentFilter(settings: Ref<ContestRankSettings>) 
       if (rule !== 'kakuzuke') enabled.value = false
     }
   )
-  watch([enabled, rules], () => void flush())
+  watch([enabled, rules], () => void flush(), { immediate: true })
   const stopHeartbeat = startHeartbeat(() => void flush(), COMMENT_FILTER_HEARTBEAT_MS)
 
   /** ウィンドウを直接閉じたときは onBeforeUnmount が呼ばれないため、ここでも解除を送る */
