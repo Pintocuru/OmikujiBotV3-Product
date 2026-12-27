@@ -71,6 +71,7 @@
 
   watch(data, (value) => {
     sourceChoices.value = value.choices
+    choiceCount.value = 4
     previewData.value = value
   })
 
