@@ -1,5 +1,6 @@
 // products/src/i18n/console/contestRank.test.ts
 import { describe, expect, it } from 'vitest'
+import { createI18n } from 'vue-i18n'
 import { contestRank as ja } from './ja/contestRank'
 import { contestRank as en } from './en/contestRank'
 
@@ -39,5 +40,21 @@ describe('ContestRank console 辞書', () => {
       ).toBe(false)
       expect(placeholders(enMessages[key] as string), key).toEqual(names)
     }
+  })
+
+  it.each(['ja', 'en'] as const)('%s の全メッセージが vue-i18n でコンパイルできる', (locale) => {
+    const messages = locale === 'ja' ? jaMessages : enMessages
+    const i18n = createI18n({ legacy: false, locale, messages: { [locale]: locale === 'ja' ? ja : en } })
+    for (const [key, value] of Object.entries(messages)) {
+      const values = Object.fromEntries(placeholders(value as string).map((name) => [name, 'x']))
+      expect(() => i18n.global.t(key, values), key).not.toThrow()
+    }
+  })
+
+  it('pasteHint の JSON 例がそのまま表示される', () => {
+    const i18n = createI18n({ legacy: false, locale: 'ja', messages: { ja, en } })
+    expect(i18n.global.t('quiz.pasteHint')).toContain('{"name":"セット名","problems":[{')
+    i18n.global.locale.value = 'en'
+    expect(i18n.global.t('quiz.pasteHint')).toContain('{"name":"Set name","problems":[{')
   })
 })
