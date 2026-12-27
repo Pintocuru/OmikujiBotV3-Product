@@ -2,19 +2,31 @@
 <template>
   <HudPreview>
     <div class="w-full" :style="resolveFontFamilyStyle(omikujiData.ui.fontFamily)">
-      <QuizChoiceSelector editorPreview :data="data" :settings="settings" />
+      <QuizChoiceSelector editorPreview :data="previewData" :settings="settings" />
     </div>
+
+    <template #hud>
+      <div class="flex gap-1">
+        <button class="btn btn-xs btn-neutral" type="button" @click="toggleHighlight">
+          ハイライト {{ previewData.highlight === 2 ? 'OFF' : 'ON' }}
+        </button>
+        <button class="btn btn-xs btn-neutral" type="button" @click="randomizeQuestion">
+          問題をランダム変更
+        </button>
+      </div>
+    </template>
   </HudPreview>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import { QuizChoiceSchema } from '@product/types/ui'
+  import type { QuizChoiceData } from '@product/types/ui'
   import type { BotMessageSlotsType } from '@product/types/generator'
   import QuizChoiceSelector from '../QuizChoiceSelector.vue'
   import { buildQuizChoiceData } from '../quizChoiceData'
@@ -28,7 +40,7 @@
   const settings = computed(() => QuizChoiceSchema.parse(omikujiData.value.ui.settings.quizChoice ?? {}))
 
   // 投稿フォームに問題文があればそれを、なければサンプルを表示する
-  const data = computed(() => {
+  const data = computed<QuizChoiceData>(() => {
     const input = buildQuizChoiceData(props.slots)
     if (input.question) return input
     return {
@@ -37,4 +49,50 @@
       highlight: 2,
     }
   })
+
+  // 動作確認用の操作結果。投稿内容が更新された場合は投稿内容に戻す
+  const previewData = ref<QuizChoiceData>(data.value)
+  watch(data, (value) => {
+    previewData.value = value
+  })
+
+  const toggleHighlight = () => {
+    previewData.value = {
+      ...previewData.value,
+      highlight: previewData.value.highlight === 2 ? null : 2,
+    }
+  }
+
+  // QuizChoice に正解の概念はない。B は動作確認用のハイライト対象として固定する
+  const sampleQuestions: Omit<QuizChoiceData, 'highlight'>[] = [
+    {
+      question: '配信中に食べるなら、どれが好き？',
+      choices: ['おにぎり', 'ポテトチップス', 'グミ', 'チョコレート'],
+    },
+    {
+      question: '一番好きな配信スタイルは？',
+      choices: ['ゲーム配信', '雑談配信', '歌枠', '企画配信'],
+    },
+    {
+      question: '休日に過ごすなら？',
+      choices: ['外へ出かける', '家でのんびりする', '旅行に行く', '趣味に没頭する'],
+    },
+    {
+      question: '好きな飲み物は？',
+      choices: ['コーヒー', '炭酸飲料', 'お茶', '水'],
+    },
+    {
+      question: '好きな季節は？',
+      choices: ['春', '夏', '秋', '冬'],
+    },
+    {
+      question: '配信のお供にするなら？',
+      choices: ['お気に入りの飲み物', 'お菓子', '軽食', '特に用意しない'],
+    },
+  ]
+
+  const randomizeQuestion = () => {
+    const question = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)]
+    previewData.value = { ...question, highlight: 2 }
+  }
 </script>
