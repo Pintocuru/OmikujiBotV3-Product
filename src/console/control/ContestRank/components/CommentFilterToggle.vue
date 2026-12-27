@@ -1,7 +1,10 @@
 <!-- products/src/console/control/ContestRank/components/CommentFilterToggle.vue -->
 <!-- 格付けのコメント表示ルールの ON/OFF。詳細はツールチップで出す -->
 <template>
-  <section class="flex items-center gap-2 rounded-box bg-base-200 px-3 py-2">
+  <section
+    class="flex items-center gap-2 rounded-box bg-base-200 px-3 py-2"
+    :class="{ 'bg-warning text-warning-content': enabled }"
+  >
     <MessageSquareOff class="h-4 w-4 shrink-0" aria-hidden="true" />
     <label class="flex cursor-pointer items-center gap-2 text-sm font-bold whitespace-nowrap">
       <input v-model="enabled" type="checkbox" class="toggle toggle-warning toggle-sm" />
@@ -10,13 +13,7 @@
     <span class="truncate text-xs" :class="{ 'opacity-60': !enabled }">
       {{ enabled ? t('contestRank.commentFilter.on') : t('contestRank.commentFilter.off') }}
     </span>
-    <span
-      class="tooltip tooltip-bottom ml-auto shrink-0"
-      :data-tip="detail"
-      :title="detail"
-      :aria-label="detail"
-      tabindex="0"
-    >
+    <span class="tooltip tooltip-left ml-auto shrink-0" :data-tip="detail" :title="detail" tabindex="0">
       <CircleHelp class="h-4 w-4 opacity-60" aria-hidden="true" />
     </span>
   </section>
