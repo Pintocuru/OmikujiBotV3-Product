@@ -6,7 +6,18 @@
     </div>
 
     <template #hud>
-      <div class="flex gap-1">
+      <div class="flex flex-wrap gap-1">
+        <span class="self-center text-xs">選択肢数</span>
+        <button
+          v-for="count in [2, 3, 4]"
+          :key="count"
+          class="btn btn-xs"
+          :class="choiceCount === count ? 'btn-primary' : 'btn-neutral'"
+          type="button"
+          @click="setChoiceCount(count)"
+        >
+          {{ count }}
+        </button>
         <button class="btn btn-xs btn-neutral" type="button" @click="toggleHighlight">
           <component :is="previewData.highlight === 2 ? EyeOff : Eye" class="size-4" />
           ハイライト {{ previewData.highlight === 2 ? 'OFF' : 'ON' }}
@@ -55,9 +66,22 @@
 
   // 動作確認用の操作結果。投稿内容が更新された場合は投稿内容に戻す
   const previewData = ref<QuizChoiceData>(data.value)
+  const choiceCount = ref(4)
+  const sourceChoices = ref<string[]>(data.value.choices)
+
   watch(data, (value) => {
+    sourceChoices.value = value.choices
     previewData.value = value
   })
+
+  const setChoiceCount = (count: number) => {
+    choiceCount.value = count
+    previewData.value = {
+      ...previewData.value,
+      choices: sourceChoices.value.slice(0, count),
+      highlight: previewData.value.highlight === 2 && count >= 2 ? 2 : null,
+    }
+  }
 
   const toggleHighlight = () => {
     previewData.value = {
@@ -96,6 +120,11 @@
 
   const randomizeQuestion = () => {
     const question = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)]
-    previewData.value = { ...question, highlight: null }
+    sourceChoices.value = question.choices
+    previewData.value = {
+      ...question,
+      choices: question.choices.slice(0, choiceCount.value),
+      highlight: 2,
+    }
   }
 </script>
