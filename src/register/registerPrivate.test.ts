@@ -99,6 +99,10 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
     expect(Object.keys(promptCardSets.standard)).toEqual(['standard'])
     expect(Object.keys(promptCardSets.season)).toEqual(['christmasCard'])
     expect(Object.keys(promptCardSets.slot)).toEqual(['slotReel'])
+
+    const quizChoiceSets = getUiComponentSets('quizChoice')
+    expect(Object.keys(quizChoiceSets)).toEqual(['standard'])
+    expect(Object.keys(quizChoiceSets.standard ?? {}).sort()).toEqual(['card', 'row', 'standard', 'tv'])
     const kujibikiSets = getUiComponentSets('kujibikiPanel')
     expect(Object.keys(kujibikiSets)).toContain('fortune')
     expect(Object.keys(kujibikiSets.fortune ?? {}).sort()).toEqual(['bigBang', 'flower'])

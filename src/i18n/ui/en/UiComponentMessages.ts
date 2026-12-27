@@ -219,5 +219,20 @@ export const uiComponentMessages = {
         label: 'User card (scroll)',
       },
     },
+
+    quizChoice: {
+      standard: {
+        label: 'Standard (frame + round marks)',
+      },
+      card: {
+        label: 'Cards',
+      },
+      row: {
+        label: 'Row (single line)',
+      },
+      tv: {
+        label: 'TV quiz (large question + square marks)',
+      },
+    },
   },
 } as const

@@ -2,7 +2,7 @@
 <template>
   <HudPreview>
     <div class="w-full" :style="resolveFontFamilyStyle(omikujiData.ui.fontFamily)">
-      <QuizChoiceBoard :data="data" />
+      <QuizChoiceSelector editorPreview :data="data" :settings="settings" />
     </div>
   </HudPreview>
 </template>
@@ -14,14 +14,18 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import HudPreview from '@/editor/parts/HudPreview.vue'
+  import { QuizChoiceSchema } from '@product/types/ui'
   import type { BotMessageSlotsType } from '@product/types/generator'
-  import QuizChoiceBoard from '../QuizChoiceBoard.vue'
+  import QuizChoiceSelector from '../QuizChoiceSelector.vue'
   import { buildQuizChoiceData } from '../quizChoiceData'
 
   const props = defineProps<{ slots?: BotMessageSlotsType }>()
 
   const { t } = useI18n()
   const { data: omikujiData } = storeToRefs(useOmikujiStore())
+
+  // エディターの設定(バリエーション・カラー)をプレビューに反映する。未設定なら既定値
+  const settings = computed(() => QuizChoiceSchema.parse(omikujiData.value.ui.settings.quizChoice ?? {}))
 
   // 投稿フォームに問題文があればそれを、なければサンプルを表示する
   const data = computed(() => {

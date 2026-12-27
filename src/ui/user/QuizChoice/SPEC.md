@@ -4,8 +4,8 @@
 
 - kind: `quizChoice`
 - 配置: Product `src/ui/user/QuizChoice/`(ゲーム進行を持たないため、リスナー参加系表示の `src/ui/user/` に置く)
-- 表示部品: `QuizChoiceBoard.vue`(`data: QuizChoiceData` だけで動く。他の機能からも使える)
-- 配信画面: `QuizChoice.vue`(slots と Console 共有ステートを優先順位に従って `QuizChoiceBoard` に渡す)
+- 表示部品: 表示バリエーションごとのコンポーネント(`components/`。`data: QuizChoiceData` だけで描画する。他の機能からも使える)
+- 配信画面: `QuizChoice.vue`(slots と Console 共有ステートを優先順位に従って `QuizChoiceSelector` に渡す)
 - 登録: `devManifest` の `sesupinTest` とエディター。専用レイアウト・配布パッケージでは未使用
 
 ## 表示
@@ -14,7 +14,26 @@
 - `choices` は 0〜4 個(記号 A〜D)
 - `highlight` は 1 始まり。null・範囲外は強調なし。正解・不正解の概念は持たない
 - 文言はテキストとして表示する(HTML は解釈しない)
-- 横幅が広いときは選択肢を 2 列にする
+
+## 表示バリエーションとカラー
+
+UI 設定 `ui.settings.quizChoice`(`QuizChoiceSchema`)で選ぶ。設定が無い場合は従来どおりの表示。
+
+- `component`: 表示バリエーション。既定は `standard`
+  - `standard`: 標準(枠+丸記号。従来の QuizChoiceBoard と同じ)
+  - `card`: カード型(選択肢をカード状に並べる)
+  - `row`: 横並び(選択肢を横一列に。画面下部配置向け)
+  - `tv`: テレビクイズ風(大きな問題文+四角い A〜D ラベル)
+  - バリエーションは `components/standard/register.ts` で登録し、`devManifest` の `componentSets.quizChoice` と同期する
+- `color`: 配色 4 色(`name`=問題文 / `text`=選択肢 / `background`=背景 / `accent`=強調)。ColorPicker で選ぶ
+  - 未設定のときは、全バリエーションが従来の配色(紺背景 #14214a など)で表示される
+  - どのバリエーションでも効く(付け方はバリエーションごとに工夫。選択肢の背景・枠は text / background から派生)
+
+全バリエーション共通の条件:
+
+- `question` が空なら非表示(空・切断・Console 非公開も同様)
+- `highlight` による強調が効く
+- slots・postSlots の仕様は変更しない
 
 ## slots
 
