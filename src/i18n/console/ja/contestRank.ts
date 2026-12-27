@@ -247,6 +247,18 @@ export const contestRank = {
     changedNote: '確認している間に、対象が変わりました。実行すると、全員の回答をリセットします',
     confirm: '判定する',
   },
+  commentFilter: {
+    label: 'コメントルール',
+    on: 'ON: この画面を閉じるか OFF にするまで有効',
+    off: 'OFF: コメントはそのまま表示されます',
+    hide: '非表示にするランク: {names}',
+    rename: '名前を差し替えるランク: {names}',
+  },
+  retryAnswerReset: {
+    title: '前回の回答が残っています',
+    text: '今回は判定せず、前回の判定の回答だけを消去します。ランクは変わりません。消去のあと、もう一度正解の番号を押してください。',
+    confirm: '回答を消去',
+  },
   confirmReset: {
     confirm: 'リセット',
     ranksTitle: 'ランクをリセットしますか?',

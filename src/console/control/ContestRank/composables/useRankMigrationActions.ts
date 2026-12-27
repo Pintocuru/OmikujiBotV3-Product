@@ -23,9 +23,19 @@ type UseRankMigrationActionsOptions = {
   reload: () => Promise<UserListItemType[]>
   migrate: (moves: readonly PlannedMove[], cause: string) => Promise<boolean>
   judge: (moves: readonly PlannedMove[], cause: string) => Promise<boolean>
+  hasPendingAnswerReset: ComputedRef<boolean>
+  retryAnswerReset: () => Promise<boolean>
 }
 
-export function useRankMigrationActions({ settings, busy, reload, migrate, judge }: UseRankMigrationActionsOptions) {
+export function useRankMigrationActions({
+  settings,
+  busy,
+  reload,
+  migrate,
+  judge,
+  hasPendingAnswerReset,
+  retryAnswerReset,
+}: UseRankMigrationActionsOptions) {
   const { t } = useI18n()
   const separator = () => t('contestRank.common.listSeparator')
   const answerLabel = (condition: AnswerCondition) =>
@@ -109,6 +119,17 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
   const runJudge = async (kind: JudgeKind, correct: AnswerValue) => {
     const { rule } = settings.value
     if (busy.value || !rule) return
+    // 前回の回答が残っているときは、判定せず、消去だけを確認して実行する
+    if (hasPendingAnswerReset.value) {
+      const confirmed = await dialog.confirm({
+        tone: 'warning',
+        title: t('contestRank.retryAnswerReset.title'),
+        text: t('contestRank.retryAnswerReset.text'),
+        confirmLabel: t('contestRank.retryAnswerReset.confirm'),
+      })
+      if (confirmed) await retryAnswerReset()
+      return
+    }
     const cause = t(`contestRank.cause.${kind === 'revival' ? 'revival' : 'judge'}`, { correct })
     let plan = planJudge(await reload(), settings.value, rule, kind, correct)
     let changed = false

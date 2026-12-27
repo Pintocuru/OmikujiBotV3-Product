@@ -20,6 +20,13 @@
         t('contestRank.common.operationFailed', { message: commentFilterError })
       }}</ErrorAlert>
 
+      <CommentFilterToggle
+        v-if="settings.rule === 'kakuzuke'"
+        v-model="commentFilterEnabled"
+        :rules="commentFilterRules"
+        :rankNames="settings.ranks.map((rank) => rank.name)"
+      />
+
       <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く。スクロール時は上部に固定する -->
       <div class="sticky top-0 z-20 -mx-4 bg-base-100 px-4 py-2">
         <div role="tablist" class="tabs tabs-box w-fit">
@@ -155,6 +162,7 @@
   import { useRankMigrationActions } from './composables/useRankMigrationActions'
   import { useRankResetActions } from './composables/useRankResetActions'
   import { useMemberEditActions } from './composables/useMemberEditActions'
+  import CommentFilterToggle from './components/CommentFilterToggle.vue'
   import MemberEditDialog from './components/MemberEditDialog.vue'
   import HistoryList from './components/HistoryList.vue'
   import JudgePanel from './components/JudgePanel.vue'
@@ -213,8 +221,12 @@
   }
 
   const { settings, saveFailed: settingsSaveFailed } = useContestRankSettings()
-  // 格付けのコメント表示ルールは、この画面が開いている間だけ有効化する (閉じれば失効)
-  const { error: commentFilterError } = useContestRankCommentFilter(settings)
+  // 格付けのコメント表示ルールは、ON にしている間だけ有効化する (閉じれば失効)
+  const {
+    enabled: commentFilterEnabled,
+    rules: commentFilterRules,
+    error: commentFilterError,
+  } = useContestRankCommentFilter(settings)
   const {
     users,
     status,
@@ -234,6 +246,8 @@
     resetAnswers,
     resetRanks,
     setAnswer,
+    hasPendingAnswerReset,
+    retryAnswerReset,
   } = useContestRank(settings)
 
   const members = computed(() => groupByRank(users.value, settings.value))
@@ -254,7 +268,15 @@
     reload,
     renameRankTags,
   })
-  const migrationActions = useRankMigrationActions({ settings, busy, reload, migrate, judge })
+  const migrationActions = useRankMigrationActions({
+    settings,
+    busy,
+    reload,
+    migrate,
+    judge,
+    hasPendingAnswerReset,
+    retryAnswerReset,
+  })
   const resetActions = useRankResetActions({ settings, busy, reload, resetAnswers, resetRanks })
   const { addRankByName, reorderRanks, setAnswerable, applyPresetById, renameRankByName, removeRankByName } =
     definitionActions

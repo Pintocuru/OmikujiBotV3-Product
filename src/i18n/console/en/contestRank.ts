@@ -249,6 +249,18 @@ export const contestRank = {
     changedNote: "The targets changed while you were confirming. This resets everyone's answers.",
     confirm: 'Judge',
   },
+  commentFilter: {
+    label: 'Comment rules',
+    on: 'ON: active until you turn it off or close this screen',
+    off: 'OFF: comments are shown as they are',
+    hide: 'Hidden ranks: {names}',
+    rename: 'Renamed ranks: {names}',
+  },
+  retryAnswerReset: {
+    title: 'Previous answers remain',
+    text: 'No judging this time. Only the answers from the previous judging are cleared, and ranks stay the same. Press the correct number again afterwards.',
+    confirm: 'Clear answers',
+  },
   confirmReset: {
     confirm: 'Reset',
     ranksTitle: 'Reset ranks?',

@@ -5,7 +5,8 @@
 // この画面が開いている間だけ、ここで組み立てたルールを API で有効化する。
 // 画面を閉じれば失効するので、格付け以外の配信では発動しない。
 import type { CommentFilterRuleType } from '@/types/api'
-import { contestRankPresets } from '../presets/contestRankPresets'
+import { contestRank as en } from '@product/i18n/console/en/contestRank'
+import { contestRank as ja } from '@product/i18n/console/ja/contestRank'
 import type { ContestRankSettings } from './contestRank'
 
 /** ルールの所有者キー (同じ所有者の登録は上書き、空で解除) */
@@ -19,7 +20,7 @@ export const ZAKOSHI_NAME_TAG_KEY = 'zakoshiName'
  * - 映す価値なし → コメントを消す
  * - 三流 → 表示名を zakoshiName タグの値に差し替える (無ければ元の名前)
  *
- * ランク名はプリセット定義から引く。タグ値はプリセットを適用した言語で保存されるため、
+ * ランク名はプリセットの辞書からキー (third / worthless) で引く。タグ値はプリセットを適用した言語で保存されるため、
  * ja / en 両方の名前でルールを作る (表示言語と適用言語が違っても効く)。
  * ランク一覧にその名前が無い構成 (名前変更など) では、そのルールを作らない。
  */
@@ -29,19 +30,15 @@ export const buildContestRankCommentFilterRules = (
   if (settings.rule !== 'kakuzuke') return []
   const rankNames = new Set(settings.ranks.map((rank) => rank.name))
   const rules: CommentFilterRuleType[] = []
-  for (const locale of ['ja', 'en']) {
-    const preset = contestRankPresets(locale).find((candidate) => candidate.rule === 'kakuzuke')
-    if (!preset) continue
-    // プリセットの並び: 参加・一流・普通・二流・三流・映す価値なし
-    const third = preset.ranks[4]?.name
-    const worthless = preset.ranks[5]?.name
-    if (worthless && rankNames.has(worthless)) {
+  for (const { presets } of [ja, en]) {
+    const { third, worthless } = presets.kakuzukeCheck.ranks
+    if (rankNames.has(worthless)) {
       rules.push({
         when: { tagKey: settings.rankKey, equals: worthless },
         action: { type: 'hide' },
       })
     }
-    if (third && rankNames.has(third)) {
+    if (rankNames.has(third)) {
       rules.push({
         when: { tagKey: settings.rankKey, equals: third },
         action: { type: 'renameFromTag', tagKey: ZAKOSHI_NAME_TAG_KEY },

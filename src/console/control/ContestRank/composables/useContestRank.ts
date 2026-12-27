@@ -89,21 +89,30 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     return applyMigration(moves, cause)
   }
 
+  /** 前回の判定で消し残した回答だけを消す (移行はしない) */
+  const retryAnswerReset = async () => {
+    const pending = pendingAnswerReset.value
+    if (!pending) return true
+    judging.value = true
+    try {
+      await reload()
+      const succeeded = await apply(judgeAnswerResetUpdates(pending.entries, users.value, pending.key))
+      if (succeeded) pendingAnswerReset.value = null
+      return succeeded
+    } finally {
+      judging.value = false
+    }
+  }
+
   /**
    * 判定による移行をして、回答をリセットする。移行に失敗したら、回答は残す
    * 回答リセットに失敗したら、次回の判定では移行をやり直さず、回答の消去だけを再試行する(二重降格防止)
    * 消すのは判定開始時点で記録した回答のうち今も同じ値のものだけ。判定中に届いた回答は残す
    */
   const judge = async (moves: readonly PlannedMove[], cause: string) => {
+    if (pendingAnswerReset.value) return retryAnswerReset()
     judging.value = true
     try {
-      const pending = pendingAnswerReset.value
-      if (pending) {
-        await reload()
-        const succeeded = await apply(judgeAnswerResetUpdates(pending.entries, users.value, pending.key))
-        if (succeeded) pendingAnswerReset.value = null
-        return succeeded
-      }
       const { answerKey, rankKey } = settings.value
       const answers = users.value
         .map((user) => ({ userId: user.userId, value: tagValueOf(user, answerKey) ?? '' }))
@@ -244,6 +253,8 @@ export function useContestRank(settings: Ref<ContestRankSettings>) {
     busy: computed(() => busy.value || judging.value),
     history,
     judge,
+    hasPendingAnswerReset: computed(() => pendingAnswerReset.value !== null),
+    retryAnswerReset,
     undoCount,
     migrate,
     undoMigration,
