@@ -4,7 +4,7 @@
   <CampFesta v-if="isServerConnected" class="fixed inset-0" />
 
   <!-- 問題文と選択肢 -->
-  <div class="fixed bottom-4 left-1/2 w-[70vw] max-w-3xl translate-x-1/2">
+  <div class="fixed top-4 left-1/2 w-[70vw] max-w-3xl -translate-x-1/2">
     <QuizChoice />
   </div>
 </template>
