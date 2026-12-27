@@ -33,6 +33,15 @@
       <button
         type="button"
         class="btn btn-sm btn-ghost btn-square text-base-content/75"
+        :title="t('contestRank.quiz.guide')"
+        :aria-label="t('contestRank.quiz.guide')"
+        @click="guideOpen = true"
+      >
+        <Sparkles class="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-ghost btn-square text-base-content/75"
         :disabled="store.busy.value"
         :title="t('contestRank.quiz.pasteImport')"
         :aria-label="t('contestRank.quiz.pasteImport')"
@@ -148,13 +157,37 @@
       </div>
       <form method="dialog" class="modal-backdrop" @click="pasteOpen = false"><button>close</button></form>
     </dialog>
+    <dialog class="modal" :open="guideOpen">
+      <div class="modal-box flex max-w-2xl flex-col gap-3">
+        <h3 class="text-base font-bold">{{ t('contestRank.quiz.guideTitle') }}</h3>
+        <ol class="flex flex-col gap-1 text-sm">
+          <li>{{ t('contestRank.quiz.guideStep1') }}</li>
+          <li>{{ t('contestRank.quiz.guideStep2') }}</li>
+          <li>{{ t('contestRank.quiz.guideStep3') }}</li>
+        </ol>
+        <div class="flex items-center gap-2">
+          <span class="mr-auto text-sm font-bold">{{ t('contestRank.quiz.guidePromptLabel') }}</span>
+          <button type="button" class="btn btn-sm btn-ghost" @click="copyPrompt">
+            <Copy class="h-4 w-4" />{{ copied ? t('contestRank.quiz.guideCopied') : t('contestRank.quiz.guideCopy') }}
+          </button>
+        </div>
+        <textarea readonly class="textarea textarea-bordered h-48 w-full font-mono text-xs" :value="guidePrompt" />
+        <p class="text-xs opacity-70">{{ t('contestRank.quiz.guideNote') }}</p>
+        <div class="modal-action">
+          <button type="button" class="btn btn-sm" @click="guideOpen = false">
+            {{ t('contestRank.common.cancel') }}
+          </button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop" @click="guideOpen = false"><button>close</button></form>
+    </dialog>
   </section>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed, ref } from 'vue'
-  import { BookOpen, ClipboardPaste, Download, EllipsisVertical, ListChecks, Pencil, Plus, Trash2 } from '@lucide/vue'
+  import { BookOpen, ClipboardPaste, Copy, Download, EllipsisVertical, ListChecks, Pencil, Plus, Sparkles, Trash2 } from '@lucide/vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import { QUIZ_SET_NAME_MAX_LENGTH, type QuizProblemSet } from '@product/types/api'
   import type { useQuizProblemSets } from '../composables/useQuizProblemSets'
@@ -170,6 +203,28 @@
   }>()
 
   const store = props.store
+  const guideOpen = ref(false)
+  const copied = ref(false)
+  const guidePrompt = [
+    '配信で使うクイズの問題セットをJSONで作ってください。',
+    'テーマ: 一般常識、20問、4択。正解は備考(note)に「正解: 番号. 答え」の形で入れてください。',
+    '出力は次の形式のJSONだけにしてください。説明文は不要です。',
+    '{',
+    '  "name": "セット名",',
+    '  "problems": [',
+    '    { "question": "問題文", "choices": ["選択肢1", "選択肢2", "選択肢3", "選択肢4"], "note": "正解: 1. 選択肢1" }',
+    '  ]',
+    '}',
+  ].join('\n')
+  const copyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(guidePrompt)
+      copied.value = true
+      setTimeout(() => (copied.value = false), 2000)
+    } catch {
+      copied.value = false
+    }
+  }
   const pasteOpen = ref(false)
   const pasteText = ref('')
   const pastePlaceholder =

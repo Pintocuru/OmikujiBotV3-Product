@@ -119,12 +119,12 @@ describe('貼り付け用の最小形式', () => {
 })
 
 describe('問題セットのプリセット', () => {
-  it('2セット・各20問・4択・正解の備考つき', () => {
-    expect(quizProblemSetPresets).toHaveLength(2)
+  it('3セット・各20問・正解の備考つき（嗜好クイズは2択、他は4択）', () => {
+    expect(quizProblemSetPresets).toHaveLength(3)
     for (const preset of quizProblemSetPresets) {
       expect(preset.problems).toHaveLength(20)
       for (const problem of preset.problems) {
-        expect(problem.choices).toHaveLength(4)
+        expect(problem.choices).toHaveLength(preset.id === 'streamerPreference20' ? 2 : 4)
         expect(problem.note).toContain('正解')
       }
     }

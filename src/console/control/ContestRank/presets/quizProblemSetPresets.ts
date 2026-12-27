@@ -4,6 +4,32 @@ import type { QuizProblemSet } from '@product/types/api'
 
 export const quizProblemSetPresets: QuizProblemSet[] = [
   {
+    id: 'streamerPreference20',
+    name: "配信者の嗜好クイズ20問",
+    problems: [
+      { id: 'streamerPreference01', question: "いま配信者が食べたいスイーツはどっち？", choices: ["ショートケーキ", "プリン"], note: "正解：" },
+      { id: 'streamerPreference02', question: "朝ごはんはどっち派？", choices: ["ごはん", "パン"], note: "正解：" },
+      { id: 'streamerPreference03', question: "コーヒーはどう飲む？", choices: ["ブラックのまま", "ミルクを入れる"], note: "正解：　※選択肢は配信者の飲み方に合わせて差し替え可" },
+      { id: 'streamerPreference04', question: "ラーメンはどっちが好き？", choices: ["こってり", "あっさり"], note: "正解：" },
+      { id: 'streamerPreference05', question: "目玉焼きにかけるのはどっち？", choices: ["醤油", "ソース"], note: "正解：　※塩派の場合は選択肢を差し替え" },
+      { id: 'streamerPreference06', question: "おにぎりの具、選ぶならどっち？", choices: ["鮭", "ツナマヨ"], note: "正解：" },
+      { id: 'streamerPreference07', question: "きのこの山とたけのこの里、どっち派？", choices: ["きのこの山", "たけのこの里"], note: "正解：" },
+      { id: 'streamerPreference08', question: "映画館のポップコーンはどっち？", choices: ["塩味", "キャラメル味"], note: "正解：" },
+      { id: 'streamerPreference09', question: "休みの日にしたいのはどっち？", choices: ["家でゴロゴロ", "外に出かける"], note: "正解：" },
+      { id: 'streamerPreference10', question: "旅行するならどっち？", choices: ["温泉でのんびり", "街を食べ歩き"], note: "正解：" },
+      { id: 'streamerPreference11', question: "映画を観るならどっち？", choices: ["アクション", "コメディ"], note: "正解：　※ジャンルは配信者の好みに合わせて差し替え可" },
+      { id: 'streamerPreference12', question: "ゲームで選ぶキャラはどっち？", choices: ["攻撃力が高い", "動きが速い"], note: "正解：" },
+      { id: 'streamerPreference13', question: "夏と冬、好きなのはどっち？", choices: ["夏", "冬"], note: "正解：" },
+      { id: 'streamerPreference14', question: "犬と猫、飼うならどっち？", choices: ["犬", "猫"], note: "正解：" },
+      { id: 'streamerPreference15', question: "部屋の明るさはどっちが落ち着く？", choices: ["明るい", "薄暗い"], note: "正解：" },
+      { id: 'streamerPreference16', question: "買い物でつい買ってしまうのはどっち？", choices: ["食べ物", "ガジェット・雑貨"], note: "正解：" },
+      { id: 'streamerPreference17', question: "配信前に必ずするのはどっち？", choices: ["飲み物を用意する", "トイレに行く"], note: "正解：　※両方やる場合は「先にやるほう」を正解にする" },
+      { id: 'streamerPreference18', question: "コメントでより嬉しいのはどっち？", choices: ["初見さんの挨拶", "常連さんのツッコミ"], note: "正解：" },
+      { id: 'streamerPreference19', question: "宝くじで100万円当たったらどっち？", choices: ["貯金する", "欲しかったものを買う"], note: "正解：" },
+      { id: 'streamerPreference20', question: "明日の朝、目覚ましはどっち？", choices: ["1回で起きる", "スヌーズを何度も押す"], note: "正解：" },
+    ],
+  },
+  {
     id: 'preset-general',
     name: "一般常識クイズ",
     problems: [
