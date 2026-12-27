@@ -16,6 +16,8 @@ export type ContestRankPreset = {
   name: string
   rule: ContestRule
   ranks: readonly RankDefinition[]
+  /** 開始移行の移行元・移行先(ranks の位置)。格付け: 参加 → 一流、勝ち残り: 参加 → 予選 */
+  start: { fromIndex: number; toIndex: number }
 }
 
 type Text = typeof ja.presets
@@ -29,6 +31,7 @@ export const contestRankPresets = (locale = 'ja'): readonly ContestRankPreset[] 
       id: 'kakuzukeCheck',
       name: kakuzukeCheck.name,
       rule: 'kakuzuke',
+      start: { fromIndex: 0, toIndex: 1 },
       ranks: [
         { name: kakuzukeCheck.ranks.entry, answerable: false },
         { name: kakuzukeCheck.ranks.first, answerable: true },
@@ -42,6 +45,7 @@ export const contestRankPresets = (locale = 'ja'): readonly ContestRankPreset[] 
       id: 'ultraQuiz',
       name: ultraQuiz.name,
       rule: 'survival',
+      start: { fromIndex: 1, toIndex: 2 },
       ranks: [
         { name: ultraQuiz.ranks.out, answerable: false },
         { name: ultraQuiz.ranks.entry, answerable: false },
@@ -59,6 +63,27 @@ export const DEFAULT_PRESET_ID = 'kakuzukeCheck'
 
 export const findPreset = (id: string, locale = 'ja'): ContestRankPreset | undefined =>
   contestRankPresets(locale).find((preset) => preset.id === id)
+
+export type ContestStart = { from: string; to: string; steps: number }
+
+/**
+ * 開始移行(格付け: 参加 → 一流、勝ち残り: 参加 → 予選)。ランク名はプリセット定義から引く。
+ * 今のルールに対応するプリセットの移行元・移行先に相当するランクがこの順で並んでいるときだけ返す。
+ * プリセットを適用した言語と今の表示言語が違っても拾えるよう、両言語の名前で探す
+ */
+export const contestStart = (settings: ContestRankSettings): ContestStart | null => {
+  if (!settings.rule) return null
+  for (const locale of ['ja', 'en']) {
+    const preset = contestRankPresets(locale).find((candidate) => candidate.rule === settings.rule)
+    if (!preset) continue
+    const from = preset.ranks[preset.start.fromIndex]
+    const to = preset.ranks[preset.start.toIndex]
+    const fromIndex = settings.ranks.findIndex((rank) => rank.name === from.name)
+    const toIndex = settings.ranks.findIndex((rank) => rank.name === to.name)
+    if (fromIndex >= 0 && toIndex > fromIndex) return { from: from.name, to: to.name, steps: toIndex - fromIndex }
+  }
+  return null
+}
 
 /** プリセットのランク一覧で、今のランク一覧を置き換える(Key は変えない) */
 export const applyPreset = (settings: ContestRankSettings, preset: ContestRankPreset): ContestRankSettings => ({

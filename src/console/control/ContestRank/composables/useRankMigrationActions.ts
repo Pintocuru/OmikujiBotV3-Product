@@ -14,6 +14,7 @@ import {
   type PlannedMove,
 } from '../scripts/contestRank'
 import { planJudge, type JudgeKind } from '../scripts/judge'
+import { contestStart } from '../presets/contestRankPresets'
 import type { UserListItemType } from '@/types/api'
 
 type UseRankMigrationActionsOptions = {
@@ -38,7 +39,7 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
           .filter((rank) => options.sourceRanks.has(rank.name) && !rank.answerable)
           .map((rank) => rank.name)
 
-  const runMigration = async (options: MigrationOptions) => {
+  const runMigration = async (options: MigrationOptions, cause = t('contestRank.cause.manual')) => {
     if (busy.value) return
     let plan = planMigration(await reload(), settings.value, options)
     let confirmedSignature: string | null = null
@@ -92,7 +93,17 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
       confirmedSignature = signature
       plan = planMigration(await reload(), settings.value, options)
     }
-    await migrate(plan.moves, t('contestRank.cause.manual'))
+    await migrate(plan.moves, cause)
+  }
+
+  /** 開始: 「参加」の人を開始先のランクへ。通常の移行として確認・戻す・履歴に乗せる */
+  const runStartMigration = async () => {
+    const start = contestStart(settings.value)
+    if (busy.value || !start) return
+    await runMigration(
+      { direction: 'right', steps: start.steps, sourceRanks: new Set([start.from]), answerConditions: new Set() },
+      t('contestRank.cause.start', { from: start.from, to: start.to })
+    )
   }
 
   const runJudge = async (kind: JudgeKind, correct: AnswerValue) => {
@@ -133,5 +144,5 @@ export function useRankMigrationActions({ settings, busy, reload, migrate, judge
     await judge(plan.moves, cause)
   }
 
-  return { runMigration, runJudge }
+  return { runMigration, runJudge, runStartMigration }
 }

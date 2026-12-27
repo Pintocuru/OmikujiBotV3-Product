@@ -74,6 +74,7 @@ export const contestRank = {
     manual: 'Manual',
     judge: 'Judge (correct: {correct})',
     revival: 'Revival (correct: {correct})',
+    start: 'Start ({from} → {to})',
   },
   undo: {
     button: 'Undo',
@@ -87,6 +88,8 @@ export const contestRank = {
     ruleSurvival: 'Survival (wrong: eliminated)',
     question: 'Correct answer',
     revival: 'Revival answer',
+    start: 'Start',
+    startButton: 'Move {from} to {to} ({count})',
     hint: 'No answer counts as wrong. Answers are reset automatically after judging.',
   },
   member: {

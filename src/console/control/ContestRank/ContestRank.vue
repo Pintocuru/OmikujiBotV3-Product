@@ -17,21 +17,23 @@
         t('contestRank.common.operationFailed', { message: actionError })
       }}</ErrorAlert>
 
-      <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く -->
-      <div role="tablist" class="tabs tabs-box w-fit">
-        <button
-          v-for="item in TABS"
-          :key="item.id"
-          type="button"
-          role="tab"
-          class="tab gap-2"
-          :class="{ 'tab-active': tab === item.id }"
-          :aria-selected="tab === item.id"
-          @click="tab = item.id"
-        >
-          <component :is="item.icon" class="h-4 w-4" />
-          {{ t(`contestRank.tabs.${item.id}`) }}
-        </button>
+      <!-- タブ: 回答を見ながら移動するため、回答と移動は同じタブに置く。スクロール時は上部に固定する -->
+      <div class="sticky top-0 z-20 -mx-4 bg-base-100 px-4 py-2">
+        <div role="tablist" class="tabs tabs-box w-fit">
+          <button
+            v-for="item in TABS"
+            :key="item.id"
+            type="button"
+            role="tab"
+            class="tab gap-2"
+            :class="{ 'tab-active': tab === item.id }"
+            :aria-selected="tab === item.id"
+            @click="tab = item.id"
+          >
+            <component :is="item.icon" class="h-4 w-4" />
+            {{ t(`contestRank.tabs.${item.id}`) }}
+          </button>
+        </div>
       </div>
 
       <!-- ランク -->
@@ -78,8 +80,10 @@
           :rule="settings.rule"
           :undoCount="undoCount"
           :busy="busy"
+          :start="startButton"
           @update:rule="settings = { ...settings, rule: $event }"
           @judge="runJudge"
+          @start="runStartMigration"
           @undo="undoMigration"
         />
         <!-- 判定ルールがないときだけ、手動の移行を開いておく -->
@@ -142,7 +146,7 @@
   import { countAnswered, groupByRank, resetRankUpdates } from './scripts/contestRank'
   import { useContestRank } from './composables/useContestRank'
   import { useContestRankSettings } from './composables/useContestRankSettings'
-  import { contestRankPresets } from './presets/contestRankPresets'
+  import { contestRankPresets, contestStart } from './presets/contestRankPresets'
   import { useRankDefinitionActions } from './composables/useRankDefinitionActions'
   import { useRankMigrationActions } from './composables/useRankMigrationActions'
   import { useRankResetActions } from './composables/useRankResetActions'
@@ -231,6 +235,11 @@
   const rankedUsers = computed(() => [...counts.value.values()].reduce((sum, count) => sum + count, 0))
   const resettableUsers = computed(() => resetRankUpdates(users.value, settings.value.rankKey).length)
   const answeredCount = computed(() => countAnswered(users.value, settings.value.answerKey))
+  // 開始ボタン(格付け: 参加 → 一流、勝ち残り: 参加 → 予選)。対象ランクが無い構成では出さない
+  const startButton = computed(() => {
+    const start = contestStart(settings.value)
+    return start ? { from: start.from, to: start.to, count: counts.value.get(start.from) ?? 0 } : null
+  })
 
   const definitionActions = useRankDefinitionActions({
     settings,
@@ -258,6 +267,6 @@
     selectedUserId.value = user.userId
     memberDialog.value?.open()
   }
-  const { runMigration, runJudge } = migrationActions
+  const { runMigration, runJudge, runStartMigration } = migrationActions
   const { confirmResetRanks, confirmResetAnswers } = resetActions
 </script>

@@ -74,6 +74,7 @@ export const contestRank = {
     manual: '手動',
     judge: '判定(正解{correct})',
     revival: '敗者復活(正解{correct})',
+    start: '開始({from}→{to})',
   },
   undo: {
     button: '戻す',
@@ -87,6 +88,8 @@ export const contestRank = {
     ruleSurvival: '勝ち残り(不正解は敗退)',
     question: '正解の番号',
     revival: '敗者復活の正解',
+    start: '開始',
+    startButton: '「{from}」を「{to}」へ移す({count}人)',
     hint: '無回答は不正解です。実行すると、回答は自動でリセットされます',
   },
   member: {
