@@ -1,19 +1,19 @@
 <!-- products/src/ui/user/QuizChoice/components/standard/Standard.vue -->
-<!-- 標準: 従来の QuizChoiceBoard と同じ見た目(枠+丸記号)。カラー未設定なら従来色のまま -->
+<!-- 標準: 枠+丸記号 -->
 <template>
-  <div v-if="data.question" class="quiz-choice" :style="colorVars">
+  <div v-if="data.question" class="quiz-choice" :class="rootClass" :style="colorVars">
     <div class="quiz-board">
       <p class="quiz-question">{{ data.question }}</p>
-      <ol v-if="choices.length" class="quiz-list">
+      <ol v-if="items.length" class="quiz-list">
         <li
-          v-for="(choice, index) in choices"
-          :key="index"
+          v-for="item in items"
+          :key="item.mark"
           class="quiz-item"
-          :class="{ 'is-highlight': data.highlight === index + 1 }"
-          :aria-current="data.highlight === index + 1 ? 'true' : undefined"
+          :class="{ 'is-highlight': item.highlight }"
+          :aria-current="item.highlight ? 'true' : undefined"
         >
-          <span class="quiz-mark">{{ MARKS[index] }}</span>
-          <span class="quiz-text">{{ choice }}</span>
+          <span class="quiz-mark">{{ item.mark }}</span>
+          <span class="quiz-text">{{ item.text }}</span>
         </li>
       </ol>
     </div>
@@ -21,17 +21,11 @@
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
-  import type { QuizChoiceData, QuizChoiceType } from '@product/types/ui'
-  import { useQuizChoiceColorVars } from '../../useQuizChoiceColorVars'
+  import type { QuizChoiceComponentProps } from '../../QuizChoiceRegistry'
+  import { useQuizChoiceView } from '../../useQuizChoiceView'
 
-  const MARKS = ['A', 'B', 'C', 'D'] as const
-
-  const props = defineProps<{ data: QuizChoiceData; settings: QuizChoiceType }>()
-
-  const choices = computed(() => props.data.choices.slice(0, MARKS.length))
-
-  const colorVars = useQuizChoiceColorVars(() => props.settings)
+  const props = defineProps<QuizChoiceComponentProps>()
+  const { items, rootClass, colorVars } = useQuizChoiceView(props)
 </script>
 
 <style scoped>
@@ -40,21 +34,8 @@
     width: 100%;
   }
 
-  .quiz-board {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    border: 3px solid var(--qc-accent, #8fb4ff);
-    border-radius: 1.25rem;
-    background: var(--qc-bg, #14214a);
-    color: var(--qc-text, #fff);
-  }
-
   .quiz-question {
     margin: 0;
-    padding: 0.25rem 0.5rem;
-    font-size: clamp(1.25rem, 6cqi, 2.5rem);
     font-weight: 800;
     line-height: 1.35;
     text-align: center;
@@ -62,23 +43,63 @@
     overflow-wrap: anywhere;
   }
 
-  .quiz-list {
-    display: grid;
-    gap: 0.5rem;
+  ol {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .quiz-item,
+  .quiz-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .quiz-item {
+    transition: opacity 0.3s;
+  }
+
+  .has-highlight .quiz-item:not(.is-highlight) {
+    opacity: 0.6;
+  }
+
+  .quiz-question {
+    font-size: clamp(1.25rem, 6cqi, 2.5rem);
+  }
+
+  .is-long .quiz-question {
+    font-size: clamp(1.062rem, 4.5cqi, 1.875rem);
+  }
+
+  .quiz-board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 3px solid var(--qc-accent);
+    border-radius: 1.25rem;
+    background: var(--qc-bg);
+    color: var(--qc-text);
+  }
+
+  .quiz-question {
+    padding: 0.25rem 0.5rem;
+    color: var(--qc-name);
+  }
+
+  .quiz-list {
+    display: grid;
+    gap: 0.5rem;
   }
 
   .quiz-item {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    min-width: 0;
     padding: 0.5rem 0.75rem;
-    border: 2px solid var(--qc-border, #4a66b0);
+    border: 2px solid var(--qc-border);
     border-radius: 999px;
-    background: var(--qc-item, #22336b);
+    background: var(--qc-item);
     font-size: clamp(1rem, 4.5cqi, 1.875rem);
     font-weight: 700;
   }
@@ -90,48 +111,47 @@
     width: 1.8em;
     height: 1.8em;
     border-radius: 50%;
-    background: var(--qc-text, #fff);
-    color: var(--qc-bg, #14214a);
+    background: var(--qc-text);
+    color: var(--qc-bg);
     font-weight: 900;
   }
 
-  .quiz-text {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
   .quiz-item.is-highlight {
-    border-color: var(--qc-text, #fff);
-    background: var(--qc-accent, #ffd23f);
-    color: var(--qc-bg, #14214a);
+    border-color: var(--qc-text);
+    background: var(--qc-accent);
+    color: var(--qc-bg);
     animation: quiz-glow 1.2s ease-in-out infinite alternate;
   }
 
   .is-highlight .quiz-mark {
-    background: var(--qc-bg, #14214a);
-    color: var(--qc-accent, #ffd23f);
-  }
-
-  /* 横幅に余裕があるときは 2 列 */
-  @container (min-width: 36rem) {
-    .quiz-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    background: var(--qc-bg);
+    color: var(--qc-accent);
   }
 
   @keyframes quiz-glow {
     from {
-      box-shadow: 0 0 4px var(--qc-accent, #ffd23f);
+      box-shadow: 0 0 4px var(--qc-accent);
     }
     to {
-      box-shadow: 0 0 18px 4px var(--qc-accent, #ffd23f);
+      box-shadow: 0 0 18px 4px var(--qc-accent);
+    }
+  }
+
+  /* 横幅に余裕があるときは 2 列。3 択の最後は 2 列ぶん使う */
+  @container (min-width: 36rem) {
+    .quiz-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quiz-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .quiz-item.is-highlight {
       animation: none;
-      box-shadow: 0 0 12px var(--qc-accent, #ffd23f);
+      transition: none;
     }
   }
 </style>

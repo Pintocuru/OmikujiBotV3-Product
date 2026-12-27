@@ -11,7 +11,8 @@ import type { CharacterColorType } from '@/types/OmikujiData'
 
 // QuizChoice のコンポーネントセット(表示バリエーション)
 export const quizChoiceComponentSets = {
-  standard: ['standard', 'card', 'row', 'tv'],
+  standard: ['standard', 'row'],
+  motif: ['rpg', 'blackboard', 'dpad', 'flip'],
 } as const
 
 export type QuizChoiceComponentSets = typeof quizChoiceComponentSets
@@ -30,10 +31,21 @@ export const QuizChoiceSchema = z.object({
 })
 export type QuizChoiceType = z.infer<typeof QuizChoiceSchema>
 
-/** color 未設定のときにエディターで表示する初期値(従来の QuizChoiceBoard の配色) */
+/** color 未設定のときの配色。表示もエディターの初期値もここから作る */
 export const QUIZ_CHOICE_DEFAULT_COLOR: CharacterColorType = {
   name: '#ffffff',
   text: '#ffffff',
   background: '#14214a',
   accent: '#ffd23f',
 }
+
+// 固有の見た目を持つバリエーションの既定配色
+const VARIANT_COLORS: Partial<Record<string, CharacterColorType>> = {
+  rpg: { name: '#ffffff', text: '#ffffff', background: '#000000', accent: '#ffd23f' },
+  blackboard: { name: '#f4f4ee', text: '#f4f4ee', background: '#24503c', accent: '#ffd23f' },
+  dpad: { name: '#ffffff', text: '#ffffff', background: '#2b2b38', accent: '#ffd23f' },
+  flip: { name: '#222222', text: '#222222', background: '#ffffff', accent: '#ffd23f' },
+}
+
+export const getQuizChoiceDefaultColor = (component: string): CharacterColorType =>
+  VARIANT_COLORS[component] ?? QUIZ_CHOICE_DEFAULT_COLOR

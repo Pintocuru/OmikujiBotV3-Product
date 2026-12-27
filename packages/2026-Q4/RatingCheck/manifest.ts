@@ -7,6 +7,7 @@ export const manifest = defineManifest({
   layouts: [ratingCheckLayout],
   games: [userTagRegisterGame],
   componentSets: {
+    quizChoice: ['standard'],
     campFesta: ['season'],
   },
 })

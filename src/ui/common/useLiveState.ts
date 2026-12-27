@@ -12,6 +12,8 @@ export const LIVE_STATE_POLL_INTERVAL_MS = 1000
 
 export type UseLiveStateOptions = {
   intervalMs?: number
+  /** 受け取り済みの値がサーバーから消えた(再起動した)ときに呼ぶ */
+  onReset?: () => void
 }
 
 export function useLiveState<S extends z.ZodType>(
@@ -33,6 +35,7 @@ export function useLiveState<S extends z.ZodType>(
       const result = await liveStateApi.load(key, lastRev)
       if (stopped) return
       if (result.changed) {
+        if (lastRev && result.rev === 0) options.onReset?.()
         lastRev = result.rev
         const parsed = schema.safeParse(result.value)
         if (parsed.success) value.value = parsed.data

@@ -1,35 +1,29 @@
 <!-- products/src/ui/user/QuizChoice/components/standard/Row.vue -->
-<!-- 横並び: 選択肢を横一列に並べる(画面下部の細いスペース向け)。収まらないときは折り返す -->
+<!-- 横並び: 画面下部の細いスペース向け。収まらないときは折り返す -->
 <template>
-  <div v-if="data.question" class="quiz-choice" :style="colorVars">
+  <div v-if="data.question" class="quiz-choice" :class="rootClass" :style="colorVars">
     <p class="quiz-question">{{ data.question }}</p>
-    <ol v-if="choices.length" class="quiz-row">
+    <ol v-if="items.length" class="quiz-row">
       <li
-        v-for="(choice, index) in choices"
-        :key="index"
-        class="quiz-chip"
-        :class="{ 'is-highlight': data.highlight === index + 1 }"
-        :aria-current="data.highlight === index + 1 ? 'true' : undefined"
+        v-for="item in items"
+        :key="item.mark"
+        class="quiz-item"
+        :class="{ 'is-highlight': item.highlight }"
+        :aria-current="item.highlight ? 'true' : undefined"
       >
-        <span class="quiz-mark">{{ MARKS[index] }}</span>
-        <span class="quiz-text">{{ choice }}</span>
+        <span class="quiz-mark">{{ item.mark }}</span>
+        <span class="quiz-text">{{ item.text }}</span>
       </li>
     </ol>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
-  import type { QuizChoiceData, QuizChoiceType } from '@product/types/ui'
-  import { useQuizChoiceColorVars } from '../../useQuizChoiceColorVars'
+  import type { QuizChoiceComponentProps } from '../../QuizChoiceRegistry'
+  import { useQuizChoiceView } from '../../useQuizChoiceView'
 
-  const MARKS = ['A', 'B', 'C', 'D'] as const
-
-  const props = defineProps<{ data: QuizChoiceData; settings: QuizChoiceType }>()
-
-  const choices = computed(() => props.data.choices.slice(0, MARKS.length))
-
-  const colorVars = useQuizChoiceColorVars(() => props.settings)
+  const props = defineProps<QuizChoiceComponentProps>()
+  const { items, rootClass, colorVars } = useQuizChoiceView(props)
 </script>
 
 <style scoped>
@@ -39,15 +33,48 @@
   }
 
   .quiz-question {
-    margin: 0 0 0.5rem;
-    text-align: center;
-    color: var(--qc-name, #fff);
-    font-size: clamp(1.125rem, 5cqi, 2rem);
+    margin: 0;
     font-weight: 800;
     line-height: 1.35;
-    text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+    text-align: center;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .quiz-item,
+  .quiz-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .quiz-item {
+    transition: opacity 0.3s;
+  }
+
+  .has-highlight .quiz-item:not(.is-highlight) {
+    opacity: 0.6;
+  }
+
+  .quiz-question {
+    font-size: clamp(1.125rem, 5cqi, 2rem);
+  }
+
+  .is-long .quiz-question {
+    font-size: clamp(0.956rem, 3.75cqi, 1.5rem);
+  }
+
+  .quiz-question {
+    margin-bottom: 0.5rem;
+    color: var(--qc-name);
+    text-shadow:
+      0 0 4px var(--qc-bg),
+      0 1px 6px rgb(0 0 0 / 60%);
   }
 
   .quiz-row {
@@ -55,22 +82,18 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
-  .quiz-chip {
+  .quiz-item {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-width: 0;
     max-width: 100%;
-    padding: 0.35rem 0.75rem 0.35rem 0.4rem;
-    border: 2px solid var(--qc-border, #4a66b0);
+    padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+    border: 2px solid var(--qc-border);
     border-radius: 999px;
-    background: var(--qc-item, #22336b);
-    color: var(--qc-text, #fff);
+    background: var(--qc-item);
+    color: var(--qc-text);
     font-size: clamp(0.95rem, 3.5cqi, 1.375rem);
     font-weight: 700;
   }
@@ -82,25 +105,27 @@
     width: 1.6em;
     height: 1.6em;
     border-radius: 50%;
-    background: var(--qc-text, #fff);
-    color: var(--qc-bg, #14214a);
+    background: var(--qc-text);
+    color: var(--qc-bg);
     font-weight: 900;
   }
 
-  .quiz-text {
-    min-width: 0;
-    overflow-wrap: anywhere;
+  .quiz-item.is-highlight {
+    border-color: var(--qc-accent);
+    background: var(--qc-accent);
+    color: var(--qc-bg);
+    box-shadow: 0 0 10px 2px var(--qc-accent);
   }
 
-  .quiz-chip.is-highlight {
-    border-color: var(--qc-accent, #ffd23f);
-    background: var(--qc-accent, #ffd23f);
-    color: var(--qc-bg, #14214a);
-    box-shadow: 0 0 10px 2px var(--qc-accent, #ffd23f);
+  .is-highlight .quiz-mark {
+    background: var(--qc-bg);
+    color: var(--qc-accent);
   }
 
-  .quiz-chip.is-highlight .quiz-mark {
-    background: var(--qc-bg, #14214a);
-    color: var(--qc-accent, #ffd23f);
+  @media (prefers-reduced-motion: reduce) {
+    .quiz-item {
+      animation: none;
+      transition: none;
+    }
   }
 </style>

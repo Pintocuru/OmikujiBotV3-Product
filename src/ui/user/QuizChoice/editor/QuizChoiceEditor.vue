@@ -13,7 +13,7 @@
   <!-- カラー設定 -->
   <SettingItem labelKey="uiSettings.common.color.label">
     <ColorPicker
-      :modelValue="quizChoice.color ?? QUIZ_CHOICE_DEFAULT_COLOR"
+      :modelValue="quizChoice.color ?? getQuizChoiceDefaultColor(quizChoice.component)"
       @update:modelValue="(val) => update('color', val)"
     />
   </SettingItem>
@@ -24,7 +24,7 @@
   import { useI18n } from 'vue-i18n'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { QUIZ_CHOICE_DEFAULT_COLOR, QuizChoiceSchema, type QuizChoiceType } from '@product/types/ui'
+  import { getQuizChoiceDefaultColor, QuizChoiceSchema, type QuizChoiceType } from '@product/types/ui'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'

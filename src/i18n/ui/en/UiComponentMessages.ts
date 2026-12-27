@@ -224,14 +224,20 @@ export const uiComponentMessages = {
       standard: {
         label: 'Standard (frame + round marks)',
       },
-      card: {
-        label: 'Cards',
-      },
       row: {
         label: 'Row (single line)',
       },
-      tv: {
-        label: 'TV quiz (large question + square marks)',
+      rpg: {
+        label: 'RPG command window',
+      },
+      blackboard: {
+        label: 'Blackboard',
+      },
+      dpad: {
+        label: 'D-pad layout',
+      },
+      flip: {
+        label: 'Flip cards',
       },
     },
   },

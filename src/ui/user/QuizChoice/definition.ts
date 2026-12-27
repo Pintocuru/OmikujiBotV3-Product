@@ -2,6 +2,7 @@
 import { defineUi } from '@/register/define/defineUi'
 import { QuizChoiceSlotKeys } from '@product/types/generator/scripts/BotMessageSlotMap'
 import { registerStandardQuizChoiceComponents } from '@product/ui/user/QuizChoice/components/standard/register'
+import { registerMotifQuizChoiceComponents } from '@product/ui/user/QuizChoice/components/motif/register'
 
 export const quizChoiceUi = defineUi({
   kind: 'quizChoice',
@@ -17,6 +18,9 @@ export const quizChoiceUi = defineUi({
     postSlots: ['question', 'choice1', 'choice2', 'choice3', 'choice4'],
     postSeparator: '\n',
   },
-  // 表示バリエーション(components/standard の standard / card / row / tv)
-  registerComponents: (select) => registerStandardQuizChoiceComponents(select),
+  // 表示バリエーション(components/standard と components/motif)
+  registerComponents: (select) => {
+    registerStandardQuizChoiceComponents(select)
+    registerMotifQuizChoiceComponents(select)
+  },
 })

@@ -224,14 +224,20 @@ export const uiComponentMessages = {
       standard: {
         label: '標準(枠+丸記号)',
       },
-      card: {
-        label: 'カード型(選択肢をカードで並べる)',
-      },
       row: {
         label: '横並び(1行で並べる)',
       },
-      tv: {
-        label: 'テレビクイズ風(大きな問題文+四角い記号)',
+      rpg: {
+        label: 'RPGコマンド窓',
+      },
+      blackboard: {
+        label: '黒板',
+      },
+      dpad: {
+        label: '十字ボタン配置',
+      },
+      flip: {
+        label: 'フリップ札',
       },
     },
   },

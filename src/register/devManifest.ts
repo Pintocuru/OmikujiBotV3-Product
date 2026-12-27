@@ -127,7 +127,7 @@ export const devManifest = defineManifest({
     labelMaker: ['standard'],
     campFesta: ['standard', 'season'],
     promptCard: ['standard', 'season', 'slot'],
-    quizChoice: ['standard'],
+    quizChoice: ['standard', 'motif'],
     lifeHourglass: ['standard'],
     liveClock: ['standard'],
     amidakujiUi: ['standard'],

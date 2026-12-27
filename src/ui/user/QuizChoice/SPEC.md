@@ -6,7 +6,7 @@
 - 配置: Product `src/ui/user/QuizChoice/`(ゲーム進行を持たないため、リスナー参加系表示の `src/ui/user/` に置く)
 - 表示部品: 表示バリエーションごとのコンポーネント(`components/`。`data: QuizChoiceData` だけで描画する。他の機能からも使える)
 - 配信画面: `QuizChoice.vue`(slots と Console 共有ステートを優先順位に従って `QuizChoiceSelector` に渡す)
-- 登録: `devManifest` の `sesupinTest` とエディター。専用レイアウト・配布パッケージでは未使用
+- 登録: `devManifest` の `sesupinTest` とエディター。`ratingCheck` レイアウト(`RatingCheck` パッケージ。`standard` セットのみ同梱)
 
 ## 表示
 
@@ -20,19 +20,18 @@
 UI 設定 `ui.settings.quizChoice`(`QuizChoiceSchema`)で選ぶ。設定が無い場合は従来どおりの表示。
 
 - `component`: 表示バリエーション。既定は `standard`
-  - `standard`: 標準(枠+丸記号。従来の QuizChoiceBoard と同じ)
-  - `card`: カード型(選択肢をカード状に並べる)
-  - `row`: 横並び(選択肢を横一列に。画面下部配置向け)
-  - `tv`: テレビクイズ風(大きな問題文+四角い A〜D ラベル)
-  - バリエーションは `components/standard/register.ts` で登録し、`devManifest` の `componentSets.quizChoice` と同期する
-- `color`: 配色 4 色(`name`=問題文 / `text`=選択肢 / `background`=背景 / `accent`=強調)。ColorPicker で選ぶ
-  - 未設定のときは、全バリエーションが従来の配色(紺背景 #14214a など)で表示される
-  - どのバリエーションでも効く(付け方はバリエーションごとに工夫。選択肢の背景・枠は text / background から派生)
+  - `standard` セット: `standard`(枠+丸記号) / `row`(横並び。画面下部向け)
+  - `motif` セット: `rpg`(コマンド窓) / `blackboard`(黒板) / `dpad`(十字ボタン配置) / `flip`(フリップ札)
+  - `components/<set>/register.ts` で登録し、`devManifest` の `componentSets.quizChoice` と同期する
+- `color`: 配色 4 色(`name`=問題文 / `text`=選択肢 / `background`=背景 / `accent`=強調)
+  - 未設定ならバリエーションごとの既定色(`getQuizChoiceDefaultColor`)
+  - 黒板の木枠、フリップの赤線、十字ボタンの 4 色は固定
 
 全バリエーション共通の条件:
 
 - `question` が空なら非表示(空・切断・Console 非公開も同様)
-- `highlight` による強調が効く
+- `highlight` があるときは、その選択肢を強調し、他を薄くする
+- 問題文が 40 文字を超えると文字を小さくする
 - slots・postSlots の仕様は変更しない
 
 ## slots
@@ -51,16 +50,16 @@ UI 設定 `ui.settings.quizChoice`(`QuizChoiceSchema`)で選ぶ。設定が無�
 
 ### 表示優先順位 (固定)
 
-| 状況 | 表示 |
-| --- | --- |
-| Console 共有ステートをまだ一度も受け取っていない | slots の投稿を表示 |
-| Console から公開中 | Console の公開内容を表示 |
-| Console から強調を変更 | Console の公開内容を維持して強調を更新 |
-| Console から非公開 (`question` 空) | 表示しない。slots の過去投稿を復活させない |
+| 状況                                             | 表示                                       |
+| ------------------------------------------------ | ------------------------------------------ |
+| Console 共有ステートをまだ一度も受け取っていない | slots の投稿を表示                         |
+| Console から公開中                               | Console の公開内容を表示                   |
+| Console から強調を変更                           | Console の公開内容を維持して強調を更新     |
+| Console から非公開 (`question` 空)               | 表示しない。slots の過去投稿を復活させない |
 
 - Console の非公開はデータ欠落と区別し、明示的な非公開状態として扱う。
 - Console が公開・非公開を操作したあと、slots の再読み込みや再受信で表示が逆戻りしない。
-- 共有ステートはサーバーのメモリ上にあり、サーバーを再起動すると消える(その後は再び slots を利用できる)。
+- 共有ステートはサーバーのメモリ上にあり、サーバーを再起動すると消える。OBS 側はそれを検知して非表示にし、次の投稿から slots を使う。
 
 ## 非目標
 
