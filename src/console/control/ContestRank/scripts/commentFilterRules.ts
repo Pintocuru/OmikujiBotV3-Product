@@ -16,8 +16,9 @@ export const ZAKOSHI_NAME_TAG_KEY = 'zakoshiName'
 
 /**
  * 格付けルールのときだけ、コメント表示ルールを返す。
- * - 映す価値なし → コメントを消す
+ * - 一流 → 表示名に「様」、普通 →「さん」、二流 →「ちゃん」を付ける
  * - 三流 → 表示名を zakoshiName タグの値に差し替える (無ければ元の名前)
+ * - 映す価値なし → コメントを消す
  *
  * ランク名はプリセット定義から引く。タグ値はプリセットを適用した言語で保存されるため、
  * ja / en 両方の名前でルールを作る (表示言語と適用言語が違っても効く)。
@@ -33,6 +34,16 @@ export const buildContestRankCommentFilterRules = (
     const preset = contestRankPresets(locale).find((candidate) => candidate.rule === 'kakuzuke')
     if (!preset) continue
     // プリセットの並び: 参加・一流・普通・二流・三流・映す価値なし
+    const suffixes = ['様', 'さん', 'ちゃん']
+    suffixes.forEach((suffix, index) => {
+      const rank = preset.ranks[index + 1]?.name
+      if (rank && rankNames.has(rank)) {
+        rules.push({
+          when: { tagKey: settings.rankKey, equals: rank },
+          action: { type: 'appendNameSuffix', suffix },
+        })
+      }
+    })
     const third = preset.ranks[4]?.name
     const worthless = preset.ranks[5]?.name
     if (worthless && rankNames.has(worthless)) {

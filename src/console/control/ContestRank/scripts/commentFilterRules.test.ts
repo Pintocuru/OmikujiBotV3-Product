@@ -13,8 +13,20 @@ const kakuzukeSettings = (overrides: Partial<ContestRankSettings> = {}): Contest
 })
 
 describe('buildContestRankCommentFilterRules', () => {
-  it('格付けでは映す価値なし→hide、三流→zakoshiName差し替えを作る', () => {
+  it('格付けでは敬称・映す価値なし→hide、三流→zakoshiName差し替えを作る', () => {
     const rules = buildContestRankCommentFilterRules(kakuzukeSettings())
+    expect(rules).toContainEqual({
+      when: { tagKey: 'contestRank', equals: '一流' },
+      action: { type: 'appendNameSuffix', suffix: '様' },
+    })
+    expect(rules).toContainEqual({
+      when: { tagKey: 'contestRank', equals: '普通' },
+      action: { type: 'appendNameSuffix', suffix: 'さん' },
+    })
+    expect(rules).toContainEqual({
+      when: { tagKey: 'contestRank', equals: '二流' },
+      action: { type: 'appendNameSuffix', suffix: 'ちゃん' },
+    })
     expect(rules).toContainEqual({
       when: { tagKey: 'contestRank', equals: '映す価値なし' },
       action: { type: 'hide' },
