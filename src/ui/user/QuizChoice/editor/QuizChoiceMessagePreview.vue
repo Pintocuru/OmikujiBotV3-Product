@@ -8,9 +8,11 @@
     <template #hud>
       <div class="flex gap-1">
         <button class="btn btn-xs btn-neutral" type="button" @click="toggleHighlight">
+          <component :is="previewData.highlight === 2 ? EyeOff : Eye" class="size-4" />
           ハイライト {{ previewData.highlight === 2 ? 'OFF' : 'ON' }}
         </button>
         <button class="btn btn-xs btn-neutral" type="button" @click="randomizeQuestion">
+          <Shuffle class="size-4" />
           問題をランダム変更
         </button>
       </div>
@@ -20,6 +22,7 @@
 
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
+  import { Eye, EyeOff, Shuffle } from '@lucide/vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
