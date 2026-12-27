@@ -25,6 +25,7 @@ import { labelMakerUi } from '@product/ui/user/LabelMaker/definition'
 import { campFestaUi } from '@product/ui/user/CampFesta/definition'
 import { promptCardUi } from '@product/ui/bot/PromptCard/definition'
 import { santaHandsLayout } from '@product/layout/2026-Q4/santaHands.layout'
+import { ratingCheckLayout } from '@product/layout/2026-Q4/ratingCheck.layout'
 import { lifeHourglassRuntime } from '@product/ui/counter/LifeHourglass/definition'
 import { liveClockUi } from '@product/ui/bot/LiveClock/definition'
 import { liverBingoRuntime } from '@product/ui/game/LiverBingo/definition'
@@ -106,6 +107,7 @@ export const devManifest = defineManifest({
     withLayoutCategory(eternalDoorLayout, '2026-Q4'),
     withLayoutCategory(sesupinSpikiLayout, '2026-Q4'),
     withLayoutCategory(santaHandsLayout, '2026-Q4'),
+    withLayoutCategory(ratingCheckLayout, '2026-Q4'),
     withLayoutCategory(greedyChocolateLayout, 'common'),
     withLayoutCategory(cookieCounterProductLayout, 'common'),
     withLayoutCategory(userBoardProductLayout, 'common'),
