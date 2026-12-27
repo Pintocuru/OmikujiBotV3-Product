@@ -49,7 +49,7 @@
     return {
       question: t('uiSettings.quizChoice.sample.question'),
       choices: [1, 2, 3, 4].map((n) => t(`uiSettings.quizChoice.sample.choice${n}`)),
-      highlight: 2,
+      highlight: null,
     }
   })
 
@@ -96,6 +96,6 @@
 
   const randomizeQuestion = () => {
     const question = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)]
-    previewData.value = { ...question, highlight: 2 }
+    previewData.value = { ...question, highlight: null }
   }
 </script>
