@@ -3,6 +3,56 @@
 export const uiSettingsQuizChoice = {
   uiSettings: {
     quizChoice: {
+      preview: {
+        choiceCount: 'Choices',
+        highlightOn: 'Highlight ON',
+        highlightOff: 'Highlight OFF',
+        randomize: 'Random question',
+        questions: {
+          q1: {
+            question: 'Which would you pick as a stream snack?',
+            choice1: 'Rice ball',
+            choice2: 'Potato chips',
+            choice3: 'Gummies',
+            choice4: 'Chocolate',
+          },
+          q2: {
+            question: 'What is your favorite kind of stream?',
+            choice1: 'Gaming',
+            choice2: 'Chatting',
+            choice3: 'Singing',
+            choice4: 'Special event',
+          },
+          q3: {
+            question: 'How would you spend a day off?',
+            choice1: 'Go out',
+            choice2: 'Relax at home',
+            choice3: 'Take a trip',
+            choice4: 'Enjoy a hobby',
+          },
+          q4: {
+            question: 'What is your favorite drink?',
+            choice1: 'Coffee',
+            choice2: 'Soda',
+            choice3: 'Tea',
+            choice4: 'Water',
+          },
+          q5: {
+            question: 'What is your favorite season?',
+            choice1: 'Spring',
+            choice2: 'Summer',
+            choice3: 'Autumn',
+            choice4: 'Winter',
+          },
+          q6: {
+            question: 'What do you have with you while watching a stream?',
+            choice1: 'A favorite drink',
+            choice2: 'Sweets',
+            choice3: 'A light meal',
+            choice4: 'Nothing special',
+          },
+        },
+      },
       sample: {
         question: 'What is the highest mountain in Japan?',
         choice1: 'Mount Kita',

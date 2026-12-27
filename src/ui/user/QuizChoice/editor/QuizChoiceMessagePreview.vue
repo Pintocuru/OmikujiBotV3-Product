@@ -7,7 +7,7 @@
 
     <template #hud>
       <div class="flex flex-wrap gap-1">
-        <span class="self-center text-xs">選択肢数</span>
+        <span class="self-center text-xs">{{ t('uiSettings.quizChoice.preview.choiceCount') }}</span>
         <button
           v-for="count in [2, 3, 4]"
           :key="count"
@@ -20,11 +20,17 @@
         </button>
         <button class="btn btn-xs btn-neutral" type="button" @click="toggleHighlight">
           <component :is="previewData.highlight === 2 ? EyeOff : Eye" class="size-4" />
-          ハイライト {{ previewData.highlight === 2 ? 'OFF' : 'ON' }}
+          {{
+            t(
+              previewData.highlight === 2
+                ? 'uiSettings.quizChoice.preview.highlightOff'
+                : 'uiSettings.quizChoice.preview.highlightOn'
+            )
+          }}
         </button>
         <button class="btn btn-xs btn-neutral" type="button" @click="randomizeQuestion">
           <Shuffle class="size-4" />
-          問題をランダム変更
+          {{ t('uiSettings.quizChoice.preview.randomize') }}
         </button>
       </div>
     </template>
@@ -92,35 +98,15 @@
   }
 
   // QuizChoice に正解の概念はない。B は動作確認用のハイライト対象として固定する
-  const sampleQuestions: Omit<QuizChoiceData, 'highlight'>[] = [
-    {
-      question: '配信中に食べるなら、どれが好き？',
-      choices: ['おにぎり', 'ポテトチップス', 'グミ', 'チョコレート'],
-    },
-    {
-      question: '一番好きな配信スタイルは？',
-      choices: ['ゲーム配信', '雑談配信', '歌枠', '企画配信'],
-    },
-    {
-      question: '休日に過ごすなら？',
-      choices: ['外へ出かける', '家でのんびりする', '旅行に行く', '趣味に没頭する'],
-    },
-    {
-      question: '好きな飲み物は？',
-      choices: ['コーヒー', '炭酸飲料', 'お茶', '水'],
-    },
-    {
-      question: '好きな季節は？',
-      choices: ['春', '夏', '秋', '冬'],
-    },
-    {
-      question: '配信のお供にするなら？',
-      choices: ['お気に入りの飲み物', 'お菓子', '軽食', '特に用意しない'],
-    },
-  ]
+  const sampleQuestionIds = [1, 2, 3, 4, 5, 6]
 
   const randomizeQuestion = () => {
-    const question = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)]
+    const id = sampleQuestionIds[Math.floor(Math.random() * sampleQuestionIds.length)]
+    const key = `uiSettings.quizChoice.preview.questions.q${id}`
+    const question = {
+      question: t(`${key}.question`),
+      choices: [1, 2, 3, 4].map((n) => t(`${key}.choice${n}`)),
+    }
     sourceChoices.value = question.choices
     previewData.value = {
       ...question,
