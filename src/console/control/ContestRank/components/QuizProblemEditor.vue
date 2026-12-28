@@ -73,7 +73,7 @@
           >
           <button
             type="button"
-            class="btn btn-sm"
+            class="btn btn-sm btn-secondary"
             :disabled="!selected.question.trim()"
             :title="t('contestRank.quiz.loadHint')"
             @click="emit('load', selected)"
