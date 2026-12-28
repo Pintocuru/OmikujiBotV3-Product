@@ -141,6 +141,7 @@ export const contestRank = {
     choiceCount: 'Choices: {count}',
     addProblem: 'Add question',
     add: 'Add',
+    loadDblClickHint: 'Double-click to load as the current question',
     loadHint: 'Load as the current question (the stream display does not change)',
     load: 'Load',
     deleteProblem: 'Delete question',

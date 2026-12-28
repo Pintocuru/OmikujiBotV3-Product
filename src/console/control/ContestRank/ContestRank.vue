@@ -276,6 +276,10 @@
     judge,
     hasPendingAnswerReset,
     retryAnswerReset,
+    // 判定で移動したら問題は不要になるので、自動で非公開にする
+    onJudgeDone: async () => {
+      if (quizPublish.published.value) await quizPublish.unpublish()
+    },
   })
   const resetActions = useRankResetActions({ settings, busy, reload, resetAnswers, resetRanks })
   const { addRankByName, reorderRanks, setAnswerable, applyPresetById, renameRankByName, removeRankByName } =

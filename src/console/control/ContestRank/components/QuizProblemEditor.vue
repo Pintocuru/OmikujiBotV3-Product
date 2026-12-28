@@ -40,7 +40,9 @@
               type="button"
               class="flex min-w-0 flex-1 cursor-pointer items-center gap-1 py-1 text-left text-sm"
               :aria-current="problem.id === store.selectedProblemId.value"
+              :title="t('contestRank.quiz.loadDblClickHint')"
               @click="store.selectedProblemId.value = problem.id"
+              @dblclick="loadProblem(problem)"
             >
               <span class="font-bold tabular-nums">{{ index + 1 }}</span>
               <span class="min-w-0 flex-1 truncate">{{ problem.question.trim() || t('contestRank.quiz.blank') }}</span>
@@ -145,6 +147,12 @@
   const selected = computed(() => store.draft.value?.problems[selectedIndex.value] ?? null)
   const valid = computed(() => QuizProblemSetSchema.safeParse(store.draft.value).success)
 
+  /** ダブルクリックで「回答・移動」へ読み込む(読み込みボタンと同じ経路。空の問題は読み込まない) */
+  const loadProblem = (problem: QuizProblem) => {
+    if (!problem.question.trim()) return
+    store.selectedProblemId.value = problem.id
+    emit('load', problem)
+  }
   const selectAt = (index: number) => {
     const problem = store.draft.value?.problems[index]
     if (problem) store.selectedProblemId.value = problem.id
