@@ -8,7 +8,7 @@ const PROJECT: PackageProject = {
     'リスナーを格付けする配信企画を、そのまま実行できるセット。問題表示・回答集計・ランク移動をコンソールで管理できます',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['格付けチェック', 'クイズ'],
-  boothId: '',
+  boothId: '9551156',
   licenseLabel: '利用規約に準拠',
 }
 
