@@ -140,6 +140,7 @@ export const contestRank = {
     choiceCount: '{count}択',
     addProblem: '問題を追加',
     add: '追加',
+    loadDblClickHint: 'ダブルクリックで現在の問題として読み込む',
     loadHint: '現在の問題として読み込む(配信画面は変わりません)',
     load: '読み込む',
     deleteProblem: '問題を削除',

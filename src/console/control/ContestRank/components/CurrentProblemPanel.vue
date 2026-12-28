@@ -31,22 +31,18 @@
     <p v-else class="truncate text-sm">{{ publish.published.value?.question }}</p>
 
     <div class="flex flex-wrap items-center gap-2">
-      <button
-        v-if="problem"
-        type="button"
-        class="btn btn-sm btn-primary"
-        :disabled="!publish.ready.value || publish.busy.value || !problem.question.trim()"
-        @click="publish.publish(problem)"
-      >
-        <Eye class="h-4 w-4" />{{ t('contestRank.currentProblem.publish') }}
-      </button>
+      <!-- 公開・非公開のトグル。公開中(未反映でない)なら非公開へ、それ以外は公開(反映)へ -->
       <button
         type="button"
         class="btn btn-sm"
-        :disabled="!publish.ready.value || publish.busy.value || !publish.published.value"
-        @click="publish.unpublish()"
+        :class="isLive ? '' : 'btn-primary'"
+        :aria-pressed="isLive"
+        :disabled="toggleDisabled"
+        @click="togglePublish"
       >
-        <EyeOff class="h-4 w-4" />{{ t('contestRank.currentProblem.unpublish') }}
+        <EyeOff v-if="isLive" class="h-4 w-4" />
+        <Eye v-else class="h-4 w-4" />
+        {{ isLive ? t('contestRank.currentProblem.unpublish') : t('contestRank.currentProblem.publish') }}
       </button>
       <template v-if="publish.published.value">
         <span class="ml-2 flex items-center gap-1 text-sm opacity-70"
@@ -91,4 +87,17 @@
     const next = toQuizChoiceData(props.problem)
     return JSON.stringify([next.question, next.choices]) !== JSON.stringify([published.question, published.choices])
   })
+
+  /** 公開中で、編集中の内容も公開内容と一致している */
+  const isLive = computed(() => Boolean(props.publish.published.value) && !unsent.value)
+  const toggleDisabled = computed(
+    () =>
+      !props.publish.ready.value ||
+      props.publish.busy.value ||
+      (!isLive.value && !props.problem?.question.trim())
+  )
+  const togglePublish = () => {
+    if (isLive.value) void props.publish.unpublish()
+    else if (props.problem) void props.publish.publish(props.problem)
+  }
 </script>

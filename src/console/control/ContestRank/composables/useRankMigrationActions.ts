@@ -25,6 +25,8 @@ type UseRankMigrationActionsOptions = {
   judge: (moves: readonly PlannedMove[], cause: string) => Promise<boolean>
   hasPendingAnswerReset: ComputedRef<boolean>
   retryAnswerReset: () => Promise<boolean>
+  /** 判定の移行が完了したあとに呼ばれる(問題の自動非公開など) */
+  onJudgeDone?: () => void | Promise<void>
 }
 
 export function useRankMigrationActions({
@@ -35,6 +37,7 @@ export function useRankMigrationActions({
   judge,
   hasPendingAnswerReset,
   retryAnswerReset,
+  onJudgeDone,
 }: UseRankMigrationActionsOptions) {
   const { t } = useI18n()
   const separator = () => t('contestRank.common.listSeparator')
@@ -162,7 +165,7 @@ export function useRankMigrationActions({
       if (planSignature(plan) === signature) break
       changed = true
     }
-    await judge(plan.moves, cause)
+    if (await judge(plan.moves, cause)) await onJudgeDone?.()
   }
 
   return { runMigration, runJudge, runStartMigration }
