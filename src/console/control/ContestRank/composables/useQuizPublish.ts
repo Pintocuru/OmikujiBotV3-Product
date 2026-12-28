@@ -81,12 +81,15 @@ export function useQuizPublish() {
       if (!inFlight) applyFromValue(result.value, result.rev)
     } catch (e) {
       error.value = errorMessageOf(e)
-    } finally {
-      ready.value = true
-      schedulePoll()
     }
+    ready.value = true
+    // 起動時に公開中が残っていたら自動で非公開にする。
+    // 回答集計はローカル状態で前回分が残らないため、問題だけ復元されると幽霊表示になる。
+    // ここ（起動直後の restore）だけに限定し、ポーリングでは他 Console の公開を消さない。
+    // 失敗時は send が error を立て、公開中表示のまま残る（無言で失敗しない）。
+    if (published.value) await unpublish()
+    schedulePoll()
   }
-  void restore()
 
   onScopeDispose(() => {
     stopped = true
@@ -125,6 +128,8 @@ export function useQuizPublish() {
     if (!data) return
     return send({ ...data, highlight: data.highlight === number ? null : number })
   }
+
+  void restore()
 
   return { published, ready, busy, error, publish, unpublish, highlight }
 }
