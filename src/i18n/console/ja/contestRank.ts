@@ -289,7 +289,7 @@ export const contestRank = {
     answersNote: '対象: {count} 人。「戻す」では取り消せません',
   },
   gameLog: {
-    label: 'コンテストランク',
+    label: 'ランク&クイズ',
     scoreLabel: 'ランクの順番',
     itemLabel: 'リセット前のランク',
   },

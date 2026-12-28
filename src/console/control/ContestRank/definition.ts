@@ -5,7 +5,7 @@ export const contestRankView = defineConsoleView({
   key: 'contestRank',
   loader: () => import('./ContestRank.vue'),
   meta: {
-    label: 'コンテストランク',
+    label: 'ランク&クイズ',
     labelKey: 'consoleViews.contestRank.label',
     icon: 'Trophy',
     category: 'control',

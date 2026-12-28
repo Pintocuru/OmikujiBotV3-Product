@@ -74,7 +74,7 @@ export const consoleViews = {
       tooManyPrizes: '当たりの合計数が参加者数を超えています',
     },
   },
-  contestRank: { label: 'コンテストランク' },
+  contestRank: { label: 'ランク&クイズ' },
   wordAlchemy: { label: '言葉の錬金術' },
   tagRogue: { label: 'TagRogue' },
   rollPlay: { label: 'ロールプレイ' },

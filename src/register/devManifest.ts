@@ -143,9 +143,9 @@ export const devConsoleViews: readonly ConsoleViewDefinition[] = [
   bingoConsoleView,
   amidakujiView,
   deadAirView,
-  contestRankView,
-  oshikuraChainView,
-  wordAlchemyView,
+  contestRankView, // ランク&クイズ
+  oshikuraChainView, // おしくらチェイン
+  wordAlchemyView, // wordAlchemy
   tagRogueView,
   rollPlayView,
   reactionRescueView,
