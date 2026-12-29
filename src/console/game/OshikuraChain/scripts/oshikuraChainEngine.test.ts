@@ -179,6 +179,23 @@ describe('巨大アイコン', () => {
     expect(result.state.nextGiantAt).toBe(240)
   })
 
+  it('外周のマスにかからない位置に降る', () => {
+    // 外周より内側は、右下の 2×2 (左上が 8, 4) だけが空くように塞ぐ。外周は丸ごと空いている
+    const { cols, rows } = DEFAULT_GRID
+    const blockers = [
+      ...[2, 4].flatMap((row) => [2, 4, 6, 8].filter((col) => col !== 8 || row !== 4).map((col) => [col, row])),
+      [7, 3],
+      [9, 3],
+      [7, 5],
+    ]
+    const icons = blockers.map(([col, row], i) => icon(i + 1, col, row))
+    const state = stateWith({ elapsed: 120, icons, hero: { col: 0, row: 0, cooldown: 0 }, nextId: icons.length + 1 })
+    const result = run(state, 120.05, { dx: 0, dy: 0 }, [
+      { atSeconds: 120, userId: 'u', userName: 'u', profileImage: '' },
+    ])
+    expect(result.state.icons.at(-1)).toMatchObject({ col: cols - 3, row: rows - 3 })
+  })
+
   it('120 秒前は巨大化しない', () => {
     const state = stateWith({ elapsed: 118.9, timeLeft: 1200 })
     const result = run(state, 119.2, { dx: 0, dy: 0 }, [

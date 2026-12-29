@@ -457,6 +457,10 @@ const pickFreeCell = (
   return free.length ? free[Math.floor(rng() * free.length)] : null
 }
 
+/** 巨大アイコンの出現マス。外周にかかると回り込めず自在に動かせないので、外周を避ける */
+const pickGiantCell = (s: GameState, rng: Rng, size: number): Cell | null =>
+  pickFreeCell(s, rng, size, (col, row) => col > 0 && row > 0 && col + size < s.grid.cols && row + size < s.grid.rows)
+
 /**
  * ことばの種類を乱数 1 回で決める (危険 → ボーナスの順に確率を割り当てる)。
  * 通常は経過で確率が 0 になる形、ボスラッシュはスタイル別の専用確率を渡す
@@ -693,7 +697,7 @@ const spawnOne = (
   const canSpawn = s.icons.length < config.maxIcons
   const isGiantDue = request.atSeconds >= s.nextGiantAt
   const giantTraits = isGiantDue ? getGiantIconTraits(request.userId) : null
-  const giantCell = canSpawn ? (giantTraits ? pickFreeCell(s, rng, footprintOf(giantTraits.baseSize)) : null) : null
+  const giantCell = canSpawn && giantTraits ? pickGiantCell(s, rng, footprintOf(giantTraits.baseSize)) : null
   // 巨大化できる空きがなければ通常サイズで出す。巨大化の権利は次のユーザーへ持ち越す
   const isBoss = giantCell !== null
   const traits = isBoss ? giantTraits! : getParticipantIconTraits(request.userId)

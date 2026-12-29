@@ -20,7 +20,7 @@ export const MAX_STEPS_PER_ADVANCE = 6000
 export const MAX_FRAME_SECONDS = 0.25
 
 /** 巨大化するユーザーの出現間隔 (秒) */
-export const GIANT_INTERVAL_SECONDS = 120
+export const GIANT_INTERVAL_SECONDS = 60
 /** 巨大アイコンを押し出したときの獲得秒数の倍率 (通常アイコン比。連鎖数は増やさない) */
 export const GIANT_SCORE_MULTIPLIER = 5
 
