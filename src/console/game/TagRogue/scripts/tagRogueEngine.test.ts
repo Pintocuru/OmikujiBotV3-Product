@@ -1,31 +1,25 @@
 // products/src/console/game/TagRogue/scripts/tagRogueEngine.test.ts
 import { describe, expect, it } from 'vitest'
-import { SIZE, TagRogue, createMap, multiplier } from './tagRogueEngine'
+import { findRecipe, normalize, pickWords, TagRogue } from './tagRogueEngine'
+
+const card = (text: string, id = 1) => ({ id, text, x: 0, y: 0, angle: 0, placed: true })
 
 describe('TagRogue', () => {
-  it('床はすべてつながっている', () => {
-    for (let n = 0; n < 50; n++) {
-      const floor = createMap(Math.random)
-      const cells = floor.flat()
-      const all = cells.filter(Boolean).length
-      const start = cells.indexOf(true)
-      const seen = new Set([start])
-      for (const i of seen) for (const j of [i - 1, i + 1, i - SIZE, i + SIZE]) if (cells[j]) seen.add(j)
-      expect(seen.size).toBe(all)
-    }
+  it('濁点を区別せず、ひらがなだけを拾う', () => {
+    expect(normalize('ぱん')).toBe('はん')
+    expect(pickWords('お弁当 すいか')).toEqual(['すいか'])
   })
-  it('次の属性にだけ 2 倍', () => {
-    expect([multiplier(0, 1), multiplier(1, 0), multiplier(3, 0), multiplier(0, 2)]).toEqual([2, 1, 2, 1])
+  it('使ったカードだけを返す', () => {
+    const found = findRecipe([card('はん'), card('ねこ', 2)], [])
+    expect(found?.recipe.word).toBe('ぱん')
+    expect(found?.used.map((c) => c.id)).toEqual([1])
   })
-  it('1つの出口の鍵穴を2つ開けると降りる', () => {
+  it('弾くとワードは消え、耐久値が減る', () => {
     const game = new TagRogue()
-    const exit = game.exits[0]
-    exit.keys.forEach((value, kind) => game.tags[kind][value]++)
-    const dx = game.floor[exit.y][exit.x - 1] ? 1 : -1
-    game.hero = { x: exit.x - dx, y: exit.y }
-    game.floor[exit.y][game.hero.x] = true
-    game.enemies = []
-    game.move(dx, 0)
-    expect(game.floorNumber).toBe(2)
+    game.weapon = { name: 'けん', durability: 2 }
+    game.spawn('ねこ')
+    game.repel(game.words[0].id)
+    expect(game.words).toHaveLength(0)
+    expect(game.weapon?.durability).toBe(1)
   })
 })

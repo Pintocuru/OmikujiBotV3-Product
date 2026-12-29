@@ -1,186 +1,203 @@
 // products/src/console/game/TagRogue/scripts/tagRogueEngine.ts
-// 骨組み: 地形・敵・戦闘・鍵穴 (描画と入力は TagRogue.vue)。敵のタグはダミー (誕生月×日)
+export const SIZE = 30
+export const MAX_GAUGE = 100
+export const LAST_FLOOR = 10
+export const TIME_LIMIT = 600
 
-export const SIZE = 60
-export const LAST_FLOOR = 15
-export const MAX_GAUGE = 1000
-const MAX_ENEMIES = 30
-const SPAWN_SECONDS = 5
-export const ELEMENTS = ['水', '火', '風', '土'] as const
-export const TAG_SIZES = [12, 31] as const
-
+export type Mode = 'endurance' | 'capture'
 export type Pos = { x: number; y: number }
-export type Enemy = Pos & { id: number; element: number; hp: number; tags: [number, number] }
-export type Exit = Pos & { keys: [number, number]; open: [boolean, boolean] }
+export type Word = Pos & { id: number; text: string }
+export type Card = { id: number; text: string; x: number; y: number; angle: number; placed: boolean }
+export type User = Pos & { name: string; following: boolean }
+export type Recipe = { word: string; kind: string; heal?: number; weapon?: boolean }
 
-type Rng = () => number
-const int = (rng: Rng, n: number) => Math.floor(rng() * n)
-const same = (a: Pos, b: Pos) => a.x === b.x && a.y === b.y
-const distance = (a: Pos, b: Pos) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
+const recipes = (words: string, kind: string, extra: Partial<Recipe> = {}): Recipe[] =>
+  words.split(' ').map((word) => ({ word, kind, ...extra }))
 
-/** 属性は、次の番号の弱点を突ける (水→火→風→土→水) */
-export const multiplier = (attacker: number, target: number) => ((attacker + 1) % 4 === target ? 2 : 1)
+export const RECIPES: Recipe[] = [
+  ...recipes('けん かたな なた', '刃物', { weapon: true }),
+  ...recipes('つち ばっと', '鈍器', { weapon: true }),
+  ...recipes('やり ぼう', '長物', { weapon: true }),
+  ...recipes('いし だーつ', '投げ物', { weapon: true }),
+  ...recipes('ぱん おにぎり にく', '食料', { heal: 30 }),
+  ...recipes('みず おちゃ', '飲み物', { heal: 20 }),
+  ...recipes('くすり ほうたい', '薬', { heal: 40 }),
+]
 
-/** 4×4 の区画に部屋を 1 つずつ作り、右と下の区画へ通路をつなぐ (全部屋がつながる) */
-export const createMap = (rng: Rng) => {
-  const floor = Array.from({ length: SIZE }, () => Array<boolean>(SIZE).fill(false))
-  const sector = SIZE / 4
-  const centers: Pos[] = []
-  for (let i = 0; i < 16; i++) {
-    const w = 5 + int(rng, 7)
-    const h = 5 + int(rng, 7)
-    const left = (i % 4) * sector + 1 + int(rng, sector - w - 1)
-    const top = Math.floor(i / 4) * sector + 1 + int(rng, sector - h - 1)
-    for (let y = top; y < top + h; y++) floor[y].fill(true, left, left + w)
-    centers.push({ x: left + (w >> 1), y: top + (h >> 1) })
+const NATURAL = 'ぱん ねこ いし くも やま うみ かたな そら なた つくえ にく すいか'.split(' ')
+const SMALL = 'ぁぃぅぇぉっゃゅょゎ'
+const BIG = 'あいうえおつやゆよわ'
+
+export const normalize = (text: string) =>
+  [...text.normalize('NFD').replace(/[\u3099\u309aー]/g, '')]
+    .map((c) => BIG[SMALL.indexOf(c)] ?? c)
+    .join('')
+
+/** ひらがなだけの語を取り出す (漢字まじりは変換せず弾く) */
+export const pickWords = (comment: string) =>
+  comment.split(/[\s、。！？!?,.]+/).filter((w) => /^[ぁ-んー]{2,10}$/.test(w))
+
+/** 置いたカードで作れる、いちばん長いレシピ */
+export const findRecipe = (cards: readonly Card[], made: readonly string[]) => {
+  for (const recipe of [...RECIPES].sort((a, b) => b.word.length - a.word.length)) {
+    if (made.includes(recipe.word)) continue
+    const need = [...normalize(recipe.word)]
+    const used: Card[] = []
+    for (const card of cards) {
+      let hit = false
+      for (const c of normalize(card.text)) {
+        const i = need.indexOf(c)
+        if (i < 0) continue
+        need.splice(i, 1)
+        hit = true
+      }
+      if (hit) used.push(card)
+    }
+    if (need.length) continue
+    const length = normalize(recipe.word).length
+    const ratio = length / used.reduce((n, card) => n + normalize(card.text).length, 0)
+    const durability = Math.round(length * (ratio >= 0.8 ? 1.5 : ratio >= 0.5 ? 1.2 : 1))
+    return { recipe, used, durability }
   }
-  const connect = (a: Pos, b: Pos) => {
-    for (let x = Math.min(a.x, b.x); x <= Math.max(a.x, b.x); x++) floor[a.y][x] = true
-    for (let y = Math.min(a.y, b.y); y <= Math.max(a.y, b.y); y++) floor[y][b.x] = true
-  }
-  centers.forEach((center, i) => {
-    if (i % 4 < 3) connect(center, centers[i + 1])
-    if (i < 12) connect(center, centers[i + 4])
-  })
-  return floor
+  return null
 }
 
+const rand = (n: number) => Math.floor(Math.random() * n)
+const distance = (a: Pos, b: Pos) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
+
 export class TagRogue {
-  floorNumber = 1
-  floor: boolean[][] = []
-  hero: Pos = { x: 0, y: 0 }
-  element = 0
-  gauge = MAX_GAUGE
+  floor = 1
   elapsed = 0
-  status: 'playing' | 'over' | 'clear' = 'playing'
-  message = 'WASD で移動、体当たりで攻撃'
-  enemies: Enemy[] = []
-  exits: Exit[] = []
-  /** 持っているタグ。[種類][値] = 個数 */
-  tags: number[][] = TAG_SIZES.map((n) => Array<number>(n).fill(0))
-  private library: [number, number][]
-  private nextId = 0
-  private enemyWait = 0
+  gauge = MAX_GAUGE
+  status: 'playing' | 'clear' | 'over' = 'playing'
+  hero: Pos = { x: 15, y: 15 }
+  exit: Pos = { x: 0, y: 0 }
+  words: Word[] = []
+  users: User[] = []
+  trail: Pos[] = []
+  cards: Card[] = []
+  /** 返事を待っているワードの id (先頭がダイアログに出る) */
+  queue: number[] = []
+  weapon: { name: string; durability: number } | null = null
+  made: string[] = []
+  message = 'WASDで移動'
+  private nextId = 1
+  private moveWait = 0
   private spawnWait = 0
 
-  constructor(private rng: Rng = Math.random) {
-    this.library = Array.from({ length: MAX_ENEMIES }, () => [int(rng, 12), int(rng, 31)])
-    this.element = int(rng, 4)
-    this.buildFloor()
+  constructor(public mode: Mode = 'capture', public names = ['あお', 'みどり', 'こはく']) {
+    this.setup()
   }
 
-  private buildFloor() {
-    this.floor = createMap(this.rng)
-    this.enemies = []
-    this.exits = []
-    this.hero = this.freeCell(0)
-    for (let i = 0; i < 3; i++) {
-      const cell = this.freeCell(15)
-      this.exits.push({ ...cell, keys: [int(this.rng, 12), int(this.rng, 31)], open: [false, false] })
-    }
-    this.library.forEach((tags) => this.spawn(tags))
-    this.gauge = MAX_GAUGE // 調合 (回復) が未実装の間は、階を降りると全回復
+  private freeCell(): Pos {
+    let p: Pos
+    do p = { x: rand(SIZE), y: rand(SIZE) }
+    while (distance(p, this.hero) < 4)
+    return p
   }
 
-  private enemyAt(pos: Pos) {
-    return this.enemies.find((e) => same(e, pos))
+  private setup() {
+    this.words = []
+    this.queue = []
+    this.trail = []
+    this.exit = this.freeCell()
+    this.users = Array.from({ length: Math.min(this.floor, 10) }, (_, i) => ({
+      ...this.freeCell(),
+      name: this.names[i % this.names.length],
+      following: false,
+    }))
   }
 
-  private freeCell(minDistance: number): Pos {
-    for (;;) {
-      const pos = { x: int(this.rng, SIZE), y: int(this.rng, SIZE) }
-      if (!this.floor[pos.y][pos.x] || distance(pos, this.hero) < minDistance) continue
-      if (!this.enemyAt(pos) && !this.exits.some((e) => same(e, pos))) return pos
-    }
-  }
-
-  private spawn(tags: [number, number]) {
-    const hp = 17 + this.floorNumber * 3
-    this.enemies.push({ ...this.freeCell(8), id: this.nextId++, element: int(this.rng, 4), hp, tags })
+  spawn(text: string) {
+    if (this.status !== 'playing' || this.words.length >= 4 + this.floor) return
+    this.words.push({ ...this.freeCell(), id: this.nextId++, text })
   }
 
   move(dx: number, dy: number) {
     if (this.status !== 'playing') return
-    const next = { x: this.hero.x + dx, y: this.hero.y + dy }
-    if (!this.floor[next.y]?.[next.x]) return
-    const enemy = this.enemyAt(next)
-    if (enemy) return this.attack(enemy)
-    const exit = this.exits.find((e) => same(e, next))
-    if (exit) {
-      // 通路を塞がないよう、出口のマスは通り抜けられる。階を降りたときはここで終わる
-      const before = this.floorNumber
-      this.unlock(exit)
-      if (before !== this.floorNumber || this.status !== 'playing') return
+    const x = this.hero.x + dx
+    const y = this.hero.y + dy
+    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return
+    this.trail = [{ ...this.hero }, ...this.trail].slice(0, 10)
+    this.hero = { x, y }
+    for (const user of this.users) if (distance(user, this.hero) === 0) user.following = true
+    this.users.filter((u) => u.following).forEach((u, i) => Object.assign(u, this.trail[i] ?? this.hero))
+    this.contact()
+    if (distance(this.hero, this.exit) === 0 && this.users.every((u) => u.following)) {
+      if (this.mode === 'capture' && this.floor >= LAST_FLOOR) this.status = 'clear'
+      else {
+        this.floor++
+        this.setup()
+      }
     }
-    this.hero = next
-    this.spend(1)
   }
 
-  private attack(enemy: Enemy) {
-    enemy.hp -= 10 * multiplier(this.element, enemy.element)
-    if (enemy.hp > 0) return
-    this.enemies = this.enemies.filter((e) => e !== enemy)
-    enemy.tags.forEach((value, kind) => this.tags[kind][value]++)
-    this.element = enemy.element
-    this.message = `${enemy.tags[0] + 1}月と${enemy.tags[1] + 1}日のタグを入手`
-  }
-
-  private unlock(exit: Exit) {
-    exit.keys.forEach((value, kind) => {
-      if (exit.open[kind] || !this.tags[kind][value]) return
-      this.tags[kind][value]--
-      exit.open[kind] = true
-    })
-    const done = exit.open.every(Boolean) || this.exits.every((e) => e.open.some(Boolean))
-    this.message = `鍵穴は ${exit.keys[0] + 1}月 と ${exit.keys[1] + 1}日`
-    if (!done) return
-    if (this.floorNumber === LAST_FLOOR) {
-      this.status = 'clear'
-      return
+  private contact() {
+    // 連れがいると接触範囲が広がる
+    const range = this.users.some((u) => u.following) ? 1 : 0
+    for (const word of [...this.words]) {
+      if (distance(word, this.hero) > range || this.queue.includes(word.id)) continue
+      if (this.weapon) this.queue.push(word.id)
+      else this.take(word.id)
     }
-    this.floorNumber++
-    this.buildFloor()
-    this.message = `${this.floorNumber}階に降りた`
   }
 
-  private spend(amount: number) {
-    this.gauge = Math.max(0, this.gauge - amount)
-    if (this.gauge === 0) this.status = 'over'
+  take(id: number) {
+    const word = this.words.find((w) => w.id === id)
+    if (!word) return
+    this.cards.push({ id, text: word.text, x: rand(75), y: rand(80), angle: rand(61) - 30, placed: false })
+    this.remove(id)
+  }
+
+  repel(id: number) {
+    if (!this.weapon) return
+    this.remove(id)
+    if (--this.weapon.durability > 0) return
+    this.message = `${this.weapon.name}が壊れた`
+    this.weapon = null
+    for (const waiting of [...this.queue]) this.take(waiting)
+  }
+
+  private remove(id: number) {
+    this.words = this.words.filter((w) => w.id !== id)
+    this.queue = this.queue.filter((q) => q !== id)
+  }
+
+  /** 調合を確定する。レシピにないときは、置いたカードがすべて消える */
+  craft() {
+    const placed = this.cards.filter((c) => c.placed)
+    if (!placed.length || this.status !== 'playing') return
+    const found = findRecipe(placed, this.made)
+    const used = found?.used ?? placed
+    this.cards = this.cards.filter((c) => !used.includes(c))
+    this.cards.forEach((c) => (c.placed = false))
+    if (!found) return void (this.message = '調合に失敗した')
+    const { recipe, durability } = found
+    this.made.push(recipe.word)
+    this.message = `${recipe.word}（${recipe.kind}）ができた`
+    if (recipe.weapon) this.weapon = { name: recipe.word, durability }
+    if (recipe.heal) this.gauge = Math.min(MAX_GAUGE, this.gauge + recipe.heal)
   }
 
   tick(seconds: number) {
     if (this.status !== 'playing') return
     this.elapsed += seconds
-    this.spawnWait += seconds
-    if (this.spawnWait >= SPAWN_SECONDS) {
+    this.gauge = Math.max(0, this.gauge - seconds * (0.4 + this.cards.length * 0.1))
+    if (this.gauge <= 0) return void (this.status = 'over')
+    if (this.mode === 'endurance' && this.elapsed >= TIME_LIMIT) return void (this.status = 'clear')
+    if ((this.spawnWait += seconds) >= 3) {
       this.spawnWait = 0
-      if (this.enemies.length < MAX_ENEMIES) this.spawn(this.library[int(this.rng, this.library.length)])
+      this.spawn(NATURAL[rand(NATURAL.length)])
     }
-    this.enemyWait += seconds
-    if (this.enemyWait < 0.6) return
-    this.enemyWait = 0
-    for (const enemy of this.enemies) {
-      const gap = distance(enemy, this.hero)
-      if (gap === 1) {
-        this.spend(8 * multiplier(enemy.element, this.element))
-        continue
-      }
-      const steps = [
-        { x: 1, y: 0 },
-        { x: -1, y: 0 },
-        { x: 0, y: 1 },
-        { x: 0, y: -1 },
-      ]
-        .map((d) => ({ x: enemy.x + d.x, y: enemy.y + d.y }))
-        .filter((p) => this.floor[p.y]?.[p.x] && !this.enemyAt(p) && !this.exits.some((e) => same(e, p)))
-      // 6 マス以内なら追いかけ、遠ければときどきうろつく
-      const step =
-        gap <= 6
-          ? steps.find((p) => distance(p, this.hero) < gap)
-          : this.rng() < 0.3
-            ? steps[int(this.rng, steps.length)]
-            : undefined
-      if (step) Object.assign(enemy, step)
+    if ((this.moveWait += seconds) < 0.6) return
+    this.moveWait = 0
+    for (const word of this.words) {
+      if (this.queue.includes(word.id)) continue
+      const dx = Math.sign(this.hero.x - word.x)
+      const dy = Math.sign(this.hero.y - word.y)
+      if (dx && (!dy || Math.random() < 0.5)) word.x += dx
+      else word.y += dy
     }
+    this.contact()
   }
 }
