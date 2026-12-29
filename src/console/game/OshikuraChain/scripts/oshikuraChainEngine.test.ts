@@ -11,6 +11,7 @@ import {
   type ParticipantIcon,
   type SpawnRequest,
   type Word,
+  DEFAULT_GRID,
 } from './oshikuraChainEngine'
 import type { HeroInput } from '../../common/heroInput'
 import { getGiantIconTraits, getParticipantIconTraits } from './participantIconTraits'
@@ -108,13 +109,21 @@ describe('獲得秒数', () => {
     expect(scoresOf(result.events)).toMatchObject([{ source: 'word', seconds: 1, chain: 1 }])
   })
 
-  // 仕様: 巨大アイコンは左上が盤外に出た時点で得点になる (完全に盤外へ出るまで待つと連鎖が途切れるため)
   it('巨大アイコンは 5 倍 (連鎖数は増やさない)', () => {
     const giant = { ...icon(1, 0, 3), traits: getGiantIconTraits('u1') }
     const state = stateWith({ icons: [giant], hero: { col: 2, row: 3, cooldown: 0 }, nextId: 2 })
     const result = run(state, 0.5, { dx: -1, dy: 0 })
     expect(scoresOf(result.events)).toMatchObject([{ source: 'icon', seconds: 25, applied: 25, chain: 1 }])
     expect(result.state.contributions['u1'].seconds).toBe(25)
+  })
+
+  // 仕様: 巨大アイコンは、一部でも盤外に出た時点で得点になる
+  it('右へ押すと、左上が盤内でも得点になる', () => {
+    const giant = { ...icon(1, DEFAULT_GRID.cols - 2, 3), traits: getGiantIconTraits('u1') }
+    const state = stateWith({ icons: [giant], hero: { col: DEFAULT_GRID.cols - 3, row: 3, cooldown: 0 }, nextId: 2 })
+    const result = run(state, 0.05, { dx: 1, dy: 0 })
+    expect(scoresOf(result.events)).toHaveLength(1)
+    expect(result.state.icons).toHaveLength(0)
   })
 
   it('耐久では maxSeconds で頭打ちになる (貢献度は全額数える)', () => {
@@ -137,6 +146,15 @@ describe('倍率', () => {
     expect(multiplierOf(0, 0, config)).toBe(1)
     expect(multiplierOf(300, 0, config)).toBe(2)
     expect(multiplierOf(100000, 0, config)).toBe(5)
+  })
+
+  it('爆発の加熱で基準が負でも、ギフトは金額ぶんだけ冷やす', () => {
+    const state = stateWith({ elapsed: 10, multiplierResetAt: -170, timeLeft: 1200 })
+    const before = multiplierOf(10.05, -170, config)
+    const result = run(state, 10.05, { dx: 0, dy: 0 }, [
+      { atSeconds: 10, userId: 'g', userName: 'g', profileImage: '', giftPrice: 100 },
+    ])
+    expect(multiplierOf(10, result.state.multiplierResetAt, config)).toBeCloseTo(before - 0.1, 1)
   })
 
   it('初見コメントで 1 に戻る', () => {

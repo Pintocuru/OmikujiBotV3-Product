@@ -8,7 +8,7 @@ import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { createMockUserPool, type MockUserPool } from '@/common/MockUser'
 import { pickAutoWord } from '../scripts/autoWords'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
-import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
+import { GetOmikenComments, unsubscribeOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { autoWordCountAt, collectAutoSpawns } from '../scripts/autoComment'
@@ -45,7 +45,8 @@ import {
   buildContributionLogs,
   buildSurvivalLog,
   buildTimeAttackLog,
-  OSHIKURA_CHAIN_GAME_LOG_DISPLAY,
+  buildGameLogDisplay,
+  type GameLogDisplayTexts,
   type RecordTexts,
 } from '../scripts/oshikuraChainRecord'
 import { createRng, type Rng } from '../../common/rng'
@@ -120,6 +121,10 @@ export function useOshikuraChain() {
   let lowTimeBannerUntil = 0
   let bossRushBannerUntil = 0
   const heldCodes: string[] = []
+  /** 設定の保存を待っている間の、二重スタートを防ぐ */
+  let starting = false
+  /** 保存を待つ間に画面が変わったら、開始を取りやめる */
+  let startToken = 0
   let frameId = 0
   let countdownTimer: ReturnType<typeof setInterval> | null = null
 
@@ -244,8 +249,11 @@ export function useOshikuraChain() {
   }
 
   const start = async () => {
-    if (phase.value === 'running' || phase.value === 'countdown') return
-    const config = await configStore.commit()
+    if (starting || phase.value === 'running' || phase.value === 'countdown') return
+    starting = true
+    const token = ++startToken
+    const config = await configStore.commit().finally(() => (starting = false))
+    if (token !== startToken) return
     stopDriver()
     activeConfig.value = config
     rng = createRng((Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0)
@@ -325,6 +333,7 @@ export function useOshikuraChain() {
 
   const toMenu = () => {
     if (phase.value === 'running') return
+    startToken++
     phase.value = 'idle'
     state.value = null
     showMenu.value = true
@@ -332,7 +341,9 @@ export function useOshikuraChain() {
 
   /** 上部バーのクリック。ゲーム中は何もしない (ゲームは止めない) */
   const toggleMenu = () => {
-    if (phase.value === 'idle') showMenu.value = !showMenu.value
+    if (phase.value !== 'idle') return
+    startToken++
+    showMenu.value = !showMenu.value
   }
 
   // ---- 記録 ----
@@ -351,6 +362,22 @@ export function useOshikuraChain() {
     contributionItem: (seconds, spawned) => t('oshikuraChain.record.contributionItem', { seconds, count: spawned }),
   })
 
+  /** GameLog の表示名と見出し (記録した時点のゲーム内言語) */
+  const gameLogDisplayTexts = (): GameLogDisplayTexts => {
+    const d = (key: string) => t(`oshikuraChain.record.display.${key}`)
+    return {
+      gameName: t('oshikuraChain.label'),
+      contribution: d('contribution'),
+      contributionScore: d('contributionScore'),
+      contributionItem: d('breakdown'),
+      survival: d('survival'),
+      survivalScore: d('survivalScore'),
+      timeAttack: d('timeAttack'),
+      timeAttackScore: d('timeAttackScore'),
+      timeStyle: d('timeStyle'),
+    }
+  }
+
   /**
    * 結果をゲームログに記録する (同じ内容を何度送っても、サーバーが二重に保存しない。失敗したら再試行できる)
    * - 耐久: ユーザーごとの貢献度 (実コメントのときだけ。オートの架空ユーザーは、ランキングに混ぜない) と、配信者の生存時間
@@ -364,6 +391,7 @@ export function useOshikuraChain() {
     if (finished.gameMode === 'timeAttack' && !finished.cleared) return
     const id = runId
     const texts = recordTexts()
+    const display = buildGameLogDisplay(gameLogDisplayTexts())
     recordStatus.value = 'saving'
     recordError.value = ''
     try {
@@ -371,7 +399,7 @@ export function useOshikuraChain() {
         await gameStateApi.appendGameLogs(
           TIME_ATTACK_EVENT_KEY,
           [buildTimeAttackLog(finished, id, config, recordedAt, texts)],
-          OSHIKURA_CHAIN_GAME_LOG_DISPLAY.timeAttack
+          display.timeAttack
         )
       } else {
         if (config.commentSource === 'live') {
@@ -381,14 +409,14 @@ export function useOshikuraChain() {
             await gameStateApi.appendGameLogs(
               CONTRIBUTION_EVENT_KEY,
               contributionLogs.slice(i, i + MAX_GAME_LOGS_PER_APPEND),
-              OSHIKURA_CHAIN_GAME_LOG_DISPLAY.contribution
+              display.contribution
             )
           }
         }
         await gameStateApi.appendGameLogs(
           SURVIVAL_EVENT_KEY,
           [buildSurvivalLog(finished, id, config, recordedAt, texts)],
-          OSHIKURA_CHAIN_GAME_LOG_DISPLAY.survival
+          display.survival
         )
       }
       if (id === runId) recordStatus.value = 'saved'
@@ -427,7 +455,7 @@ export function useOshikuraChain() {
         profileImage: omiken.profileImage,
         isFirst: omiken.meta.tc === 1, // その人の最初のコメント (初見さん)。倍率リセットの判定に使う
         comment: omiken.comment, // 文字数に応じて、「ことば」が降ってくる
-        giftPrice: omiken.giftPrice ?? undefined, // ギフトなら、邪魔者ではなく障害物になる
+        giftPrice: omiken.giftPrice ?? undefined, // ギフトなら、ことばの保護と倍率の冷却も起きる
       })
     }
   }
@@ -470,8 +498,10 @@ export function useOshikuraChain() {
     window.addEventListener('blur', clearKeys)
   })
   onBeforeUnmount(() => {
+    startToken++
     stopDriver()
     stopCountdown()
+    unsubscribeOmikenComments()
     window.removeEventListener('keydown', onKeydown)
     window.removeEventListener('keyup', onKeyup)
     window.removeEventListener('blur', clearKeys)

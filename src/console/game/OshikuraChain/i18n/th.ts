@@ -111,6 +111,16 @@ export const oshikuraChain = {
     toMenu: 'กลับเมนู',
   },
   record: {
+    display: {
+      contribution: 'การมีส่วนร่วม',
+      contributionScore: 'วินาทีที่ได้',
+      breakdown: 'รายละเอียด',
+      survival: 'เวลาเอาชีวิตรอด',
+      survivalScore: 'วินาทีที่รอด',
+      timeAttack: 'ไทม์แอทแทค',
+      timeAttackScore: 'วินาทีที่เคลียร์',
+      timeStyle: 'เวลา / สไตล์',
+    },
     saving: 'กำลังบันทึกผล…',
     saved: 'บันทึกผลลง GameLog แล้ว',
     error: 'บันทึกผลไม่ได้: {message}',

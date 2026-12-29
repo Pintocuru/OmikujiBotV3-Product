@@ -104,6 +104,10 @@ export class OshikuraChainStage implements EffectHost {
   private readonly popups: PopupView[] = []
   private readonly grid: GridSize
   private heroImage: HTMLImageElement | null = null
+  /** 表示中のゲームの設定 (スタートのたびに新しくなるので、次のゲームの判定に使う) */
+  private shownConfig: OshikuraChainConfig | null = null
+  /** 終了してから描画を進めた秒 (ゲーム内の時計は止まるので、残りの演出はこれで進める) */
+  private overSeconds = 0
   private heroX = NaN
   private heroY = NaN
   private disposed = false
@@ -304,9 +308,18 @@ export class OshikuraChainStage implements EffectHost {
     const events = this.source.drainEvents()
     const state = this.source.getState()
     const config = this.source.getConfig()
-    const clock = this.source.getClock()
     // 背景の星は、ゲーム前・メニュー中も、ゆっくり流す (連鎖が増えるほど速くなる)
     this.starField.update(dt, state && config ? state.chain : 0)
+
+    // 次のゲームが始まったら、前のゲームの表示を持ち越さない
+    if (config !== this.shownConfig) {
+      this.shownConfig = config
+      this.clearViews()
+      this.clearWords()
+      this.clearGhosts()
+      this.clearPopups()
+      this.heroX = NaN
+    }
 
     if (!state || !config) {
       // ゲーム前・メニュー中: 盤面を空にする
@@ -318,6 +331,9 @@ export class OshikuraChainStage implements EffectHost {
       this.heroX = NaN
       return
     }
+
+    this.overSeconds = state.over ? this.overSeconds + dt : 0
+    const clock = this.source.getClock() + this.overSeconds
 
     this.applyEvents(events, state, clock)
     this.syncParticipantIcons(state, clock)

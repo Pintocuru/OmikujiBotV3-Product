@@ -23,12 +23,30 @@ export const formatGain = (seconds: number): string => {
   return value >= 10 ? String(Math.round(value)) : String(Math.round(value * 10) / 10)
 }
 
+export interface GameLogDisplayTexts {
+  gameName: string
+  contribution: string
+  contributionScore: string
+  contributionItem: string
+  survival: string
+  survivalScore: string
+  timeAttack: string
+  timeAttackScore: string
+  /** 生存時間・クリアタイムの item の見出し */
+  timeStyle: string
+}
+
 /** console の GameLog での表示名と見出し (eventKey ごと。記録のたびに渡すと、最新のもので上書きされる) */
-export const OSHIKURA_CHAIN_GAME_LOG_DISPLAY = {
-  contribution: { label: 'おしくらチェイン 貢献度', scoreLabel: '貢献秒数', itemLabel: '内訳' },
-  survival: { label: 'おしくらチェイン 生存時間', scoreLabel: '生存秒数', itemLabel: '時間 / スタイル' },
-  timeAttack: { label: 'おしくらチェイン タイムアタック', scoreLabel: 'クリア秒数', itemLabel: '時間 / スタイル' },
-} as const satisfies Record<string, GameDisplayType>
+export const buildGameLogDisplay = (t: GameLogDisplayTexts) =>
+  ({
+    contribution: {
+      label: `${t.gameName} ${t.contribution}`,
+      scoreLabel: t.contributionScore,
+      itemLabel: t.contributionItem,
+    },
+    survival: { label: `${t.gameName} ${t.survival}`, scoreLabel: t.survivalScore, itemLabel: t.timeStyle },
+    timeAttack: { label: `${t.gameName} ${t.timeAttack}`, scoreLabel: t.timeAttackScore, itemLabel: t.timeStyle },
+  }) satisfies Record<string, GameDisplayType>
 
 /**
  * 記録 (GameLog の userName・item) に入れる文言。言語ごとに差し替えられるよう、呼び出し側 (i18n) から渡す
@@ -73,12 +91,8 @@ export const buildContributionLogs = (
       createdAt,
     }))
 
-/**
- * タイムアタックのクリアタイムのログ (1 件。クリアしたときだけ記録する)。プレイヤー (配信者) の記録なので、固定の ID で残す
- * - score: クリアまでの秒 (小数第1位まで)。小さいほど良い記録
- * - item: 表示用 (例: '12:34 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
- */
-export const buildTimeAttackLog = (
+/** プレイヤー (配信者) の時間の記録 (1 件)。ユーザーリストにいないので、固定の ID で残す */
+const buildPlayerTimeLog = (
   state: GameState,
   runId: string,
   config: OshikuraChainConfig,
@@ -97,24 +111,15 @@ export const buildTimeAttackLog = (
 }
 
 /**
- * ゲーム全体の生存時間のログ (1 件)。プレイヤー (配信者) は、ユーザーリストにいないので固定の ID で残す
- * - score: 生存秒 (小数第1位まで)。自己ベストが、そのまま最長記録になる
- * - item: 表示用 (例: '12:34 / 炎上')。配信スタイルの違う記録が同じランキングで混ざらないよう、呼び名を添える
+ * タイムアタックのクリアタイムのログ (クリアしたときだけ記録する)
+ * - score: クリアまでの秒 (小数第1位まで)。小さいほど良い記録
+ * - item: 表示用 (例: '12:34 / 炎上')。配信スタイルの違う記録が混ざらないよう、呼び名を添える
  */
-export const buildSurvivalLog = (
-  state: GameState,
-  runId: string,
-  config: OshikuraChainConfig,
-  createdAt: number = Date.now(),
-  texts: RecordTexts = JA_RECORD_TEXTS
-): GameLogType => {
-  const seconds = state.endedAt ?? state.elapsed
-  return {
-    id: `${runId}:${PLAYER_USER_ID}`,
-    userId: PLAYER_USER_ID,
-    userName: texts.playerName,
-    score: Math.round(seconds * 10) / 10,
-    item: `${formatClock(seconds)} / ${formatDifficultyLabel(config, texts.difficulty)}`,
-    createdAt,
-  }
-}
+export const buildTimeAttackLog = buildPlayerTimeLog
+
+/**
+ * ゲーム全体の生存時間のログ
+ * - score: 生存秒 (小数第1位まで)。自己ベストが、そのまま最長記録になる
+ * - item: タイムアタックと同じ形式
+ */
+export const buildSurvivalLog = buildPlayerTimeLog

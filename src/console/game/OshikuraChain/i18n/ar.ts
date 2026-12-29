@@ -112,6 +112,16 @@ export const oshikuraChain = {
     toMenu: 'إلى القائمة',
   },
   record: {
+    display: {
+      contribution: 'المساهمة',
+      contributionScore: 'ثواني المساهمة',
+      breakdown: 'التفاصيل',
+      survival: 'مدة البقاء',
+      survivalScore: 'ثواني البقاء',
+      timeAttack: 'تحدي الوقت',
+      timeAttackScore: 'ثواني الإنجاز',
+      timeStyle: 'الوقت / النمط',
+    },
     saving: 'جارٍ تسجيل النتيجة…',
     saved: 'تم تسجيل النتيجة في GameLog',
     error: 'تعذر تسجيل النتيجة: {message}',

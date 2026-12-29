@@ -114,6 +114,16 @@ export const oshikuraChain = {
     toMenu: 'Ke menu',
   },
   record: {
+    display: {
+      contribution: 'Kontribusi',
+      contributionScore: 'Detik diperoleh',
+      breakdown: 'Rincian',
+      survival: 'Waktu bertahan',
+      survivalScore: 'Detik bertahan',
+      timeAttack: 'Time attack',
+      timeAttackScore: 'Detik selesai',
+      timeStyle: 'Waktu / Gaya',
+    },
     saving: 'Mencatat hasil…',
     saved: 'Hasil dicatat ke GameLog',
     error: 'Gagal mencatat hasil: {message}',

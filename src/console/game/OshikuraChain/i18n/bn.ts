@@ -113,6 +113,16 @@ export const oshikuraChain = {
     toMenu: 'মেনুতে ফিরুন',
   },
   record: {
+    display: {
+      contribution: 'অবদান',
+      contributionScore: 'অবদানের সেকেন্ড',
+      breakdown: 'বিবরণ',
+      survival: 'টিকে থাকার সময়',
+      survivalScore: 'টিকে থাকার সেকেন্ড',
+      timeAttack: 'টাইম অ্যাটাক',
+      timeAttackScore: 'শেষ করার সেকেন্ড',
+      timeStyle: 'সময় / স্টাইল',
+    },
     saving: 'ফলাফল রেকর্ড করা হচ্ছে…',
     saved: 'ফলাফল GameLog-এ রেকর্ড হয়েছে',
     error: 'ফলাফল রেকর্ড করা যায়নি: {message}',

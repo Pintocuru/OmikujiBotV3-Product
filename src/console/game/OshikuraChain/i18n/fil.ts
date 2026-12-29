@@ -119,6 +119,16 @@ export const oshikuraChain = {
     toMenu: 'Sa menu',
   },
   record: {
+    display: {
+      contribution: 'Ambag',
+      contributionScore: 'Segundong naiambag',
+      breakdown: 'Detalye',
+      survival: 'Tagal ng pagtagal',
+      survivalScore: 'Segundong tumagal',
+      timeAttack: 'Time attack',
+      timeAttackScore: 'Segundo bago matapos',
+      timeStyle: 'Oras / Estilo',
+    },
     saving: 'Inire-record ang resulta…',
     saved: 'Na-record ang resulta sa GameLog',
     error: 'Hindi na-record ang resulta: {message}',

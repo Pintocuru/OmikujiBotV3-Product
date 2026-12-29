@@ -653,7 +653,8 @@ const spawnOne = (
   if (request.giftPrice !== undefined && request.giftPrice > 0) {
     const price = request.giftPrice
     const protectSeconds = giftProtectSecondsOf(price)
-    const coolAmount = giftCoolAmountOf(price)
+    // タイムアタックは倍率がないので、冷却しない (通知にも出さない)
+    const coolAmount = config.gameMode === 'timeAttack' ? 0 : giftCoolAmountOf(price)
 
     // 1. 盤面上にあるすべてのワードを保護する (効果終了後も爆発しない)
     for (const w of s.words) {
@@ -664,11 +665,12 @@ const spawnOne = (
     s.wordProtectUntil = s.elapsed + currentProtectLeft + protectSeconds
 
     // 3. 倍率を 金額/1000 だけ引き下げる (冷却効果)
-    if (coolAmount > 0 && config.multiplierRisePerMinute > 0 && config.gameMode !== 'timeAttack') {
+    if (coolAmount > 0 && config.multiplierRisePerMinute > 0) {
       const currentMultiplier = multiplierOf(s.elapsed, s.multiplierResetAt, config)
       const targetMultiplier = Math.max(1, currentMultiplier - coolAmount)
       const targetElapsedOffset = ((targetMultiplier - 1) / config.multiplierRisePerMinute) * 60
-      s.multiplierResetAt = Math.max(0, s.elapsed - targetElapsedOffset)
+      // 爆発の加熱で、基準の時刻は負にもなる (0 で切ると、冷えすぎる)
+      s.multiplierResetAt = s.elapsed - targetElapsedOffset
       s.multiplierLevel = multiplierLevelOf(targetMultiplier)
     }
 
@@ -800,7 +802,8 @@ const deathEvent = (
  * (col, row) にいるアイコン・ことばを、(dx, dy) の向きへ 1 マス押す。押した先にいるものも、連鎖して押す。
  * 押した結果、盤面の外へ出るものは得点になる (押された順に、連鎖数が増える)。重なっているものは、一緒に動かす。
  * 位置は即座に変わるが、動き出す時刻 (movedAt) は、押された順に PUSH_WAVE_DELAY_SECONDS ずつ遅らせる (見た目のウェーブ)
- * 戻り値: 得点した数 (0 なら、盤面の外へ出たものはなかった)。障害物に阻まれて押せないときは null
+ * 2×2 のアイコンは、一部でも盤面の外へ出た時点で得点になる
+ * 戻り値: 得点した数 (0 なら、盤面の外へ出たものはなかった)
  */
 const pushChain = (
   s: GameState,
@@ -811,7 +814,7 @@ const pushChain = (
   dy: number,
   removed: Set<number>,
   events: OshikuraChainEvent[]
-): number | null => {
+): number => {
   const sizes = new Map<number, number>()
   const footprintById = (b: Body) => {
     if (isWord(b)) return 1
@@ -990,17 +993,15 @@ const stepOnce = (
     const row = hero.row + input.dy
     if (col >= 0 && row >= 0 && col < s.grid.cols && row < s.grid.rows) {
       const scored = pushChain(s, config, col, row, input.dx, input.dy, removed, events)
-      if (scored !== null) {
-        hero.col = col
-        hero.row = row
-        if (scored > 0) {
-          // 得点したあとは、次に動けるまで少しかかる (得点のリズム)
-          hero.cooldown = HERO_PUSH_INTERVAL_SECONDS
-        } else {
-          // 得点しない動きは、連鎖を切る。止まっているだけでは切れない
-          hero.cooldown = HERO_MOVE_INTERVAL_SECONDS
-          breakChain(s, events)
-        }
+      hero.col = col
+      hero.row = row
+      if (scored > 0) {
+        // 得点したあとは、次に動けるまで少しかかる (得点のリズム)
+        hero.cooldown = HERO_PUSH_INTERVAL_SECONDS
+      } else {
+        // 得点しない動きは、連鎖を切る。止まっているだけでは切れない
+        hero.cooldown = HERO_MOVE_INTERVAL_SECONDS
+        breakChain(s, events)
       }
     }
   }

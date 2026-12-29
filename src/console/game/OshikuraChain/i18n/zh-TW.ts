@@ -111,6 +111,16 @@ export const oshikuraChain = {
     toMenu: '回選單',
   },
   record: {
+    display: {
+      contribution: '貢獻度',
+      contributionScore: '貢獻秒數',
+      breakdown: '明細',
+      survival: '生存時間',
+      survivalScore: '生存秒數',
+      timeAttack: '計時挑戰',
+      timeAttackScore: '通關秒數',
+      timeStyle: '時間 / 風格',
+    },
     saving: '正在記錄結果…',
     saved: '結果已記錄到 GameLog',
     error: '無法記錄結果：{message}',

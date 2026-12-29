@@ -121,6 +121,16 @@ export const oshikuraChain = {
     toMenu: 'Torna al menu',
   },
   record: {
+    display: {
+      contribution: 'Contributo',
+      contributionScore: 'Secondi ottenuti',
+      breakdown: 'Dettagli',
+      survival: 'Tempo di sopravvivenza',
+      survivalScore: 'Secondi di sopravvivenza',
+      timeAttack: 'Attacco a tempo',
+      timeAttackScore: 'Secondi per completare',
+      timeStyle: 'Tempo / Stile',
+    },
     saving: 'Registrazione del risultato…',
     saved: 'Risultato registrato in GameLog',
     error: 'Impossibile registrare il risultato: {message}',

@@ -119,6 +119,16 @@ export const oshikuraChain = {
     toMenu: 'مینو پر جائیں',
   },
   record: {
+    display: {
+      contribution: 'حصہ',
+      contributionScore: 'حصے کے سیکنڈ',
+      breakdown: 'تفصیل',
+      survival: 'بقا کا وقت',
+      survivalScore: 'بقا کے سیکنڈ',
+      timeAttack: 'ٹائم اٹیک',
+      timeAttackScore: 'مکمل کرنے کے سیکنڈ',
+      timeStyle: 'وقت / انداز',
+    },
     saving: 'نتیجہ ریکارڈ ہو رہا ہے…',
     saved: 'نتیجہ GameLog میں ریکارڈ ہو گیا',
     error: 'نتیجہ ریکارڈ نہیں ہو سکا: {message}',

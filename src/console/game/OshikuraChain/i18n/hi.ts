@@ -113,6 +113,16 @@ export const oshikuraChain = {
     toMenu: 'मेनू पर लौटें',
   },
   record: {
+    display: {
+      contribution: 'योगदान',
+      contributionScore: 'योगदान के सेकंड',
+      breakdown: 'विवरण',
+      survival: 'टिके रहने का समय',
+      survivalScore: 'टिके रहने के सेकंड',
+      timeAttack: 'टाइम अटैक',
+      timeAttackScore: 'पूरा करने के सेकंड',
+      timeStyle: 'समय / शैली',
+    },
     saving: 'परिणाम दर्ज हो रहा है…',
     saved: 'परिणाम GameLog में दर्ज हुआ',
     error: 'परिणाम दर्ज नहीं हो सका: {message}',

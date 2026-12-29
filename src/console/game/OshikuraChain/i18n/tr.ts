@@ -114,6 +114,16 @@ export const oshikuraChain = {
     toMenu: 'Menüye Dön',
   },
   record: {
+    display: {
+      contribution: 'Katkı',
+      contributionScore: 'Kazandırılan saniye',
+      breakdown: 'Ayrıntı',
+      survival: 'Hayatta kalma süresi',
+      survivalScore: 'Hayatta kalınan saniye',
+      timeAttack: 'Zamana karşı',
+      timeAttackScore: 'Bitirme süresi (sn)',
+      timeStyle: 'Süre / Tarz',
+    },
     saving: 'Sonuç kaydediliyor…',
     saved: 'Sonuç GameLog kaydına işlendi',
     error: 'Sonuç kaydedilemedi: {message}',

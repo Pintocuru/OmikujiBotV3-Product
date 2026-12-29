@@ -112,6 +112,16 @@ export const oshikuraChain = {
     toMenu: '메뉴로',
   },
   record: {
+    display: {
+      contribution: '기여도',
+      contributionScore: '기여 초',
+      breakdown: '내역',
+      survival: '생존 시간',
+      survivalScore: '생존 초',
+      timeAttack: '타임 어택',
+      timeAttackScore: '클리어 초',
+      timeStyle: '시간 / 스타일',
+    },
     saving: '결과 기록 중…',
     saved: '결과를 GameLog에 기록했어요',
     error: '결과를 기록하지 못했어요: {message}',

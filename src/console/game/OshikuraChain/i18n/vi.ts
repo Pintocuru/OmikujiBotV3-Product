@@ -114,6 +114,16 @@ export const oshikuraChain = {
     toMenu: 'Về menu',
   },
   record: {
+    display: {
+      contribution: 'Đóng góp',
+      contributionScore: 'Số giây đóng góp',
+      breakdown: 'Chi tiết',
+      survival: 'Thời gian sống sót',
+      survivalScore: 'Số giây sống sót',
+      timeAttack: 'Đua thời gian',
+      timeAttackScore: 'Số giây hoàn thành',
+      timeStyle: 'Thời gian / Phong cách',
+    },
     saving: 'Đang ghi kết quả…',
     saved: 'Đã ghi kết quả vào GameLog',
     error: 'Không thể ghi kết quả: {message}',
