@@ -13,7 +13,7 @@ const settings: ContestRankSettings = {
     { name: '脱落', answerable: false },
   ],
 }
-const user = (ans?: string, rank = '回答可') => ({
+const user = (ans?: string, rank = '回答可'): { tags: Record<string, string> } => ({
   tags: ans === undefined ? { rank } : { rank, ans },
 })
 
