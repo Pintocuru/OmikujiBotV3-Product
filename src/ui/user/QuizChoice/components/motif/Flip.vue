@@ -13,12 +13,14 @@
       >
         <span class="quiz-mark">{{ item.mark }}</span>
         <span class="quiz-text">{{ item.text }}</span>
+        <AnswerCount v-if="item.count !== undefined" class="quiz-answer-count" :count="item.count" />
       </li>
     </ol>
   </div>
 </template>
 
 <script setup lang="ts">
+  import AnswerCount from '../AnswerCount.vue'
   import type { QuizChoiceComponentProps } from '../../QuizChoiceRegistry'
   import { useQuizChoiceView } from '../../useQuizChoiceView'
 
@@ -135,6 +137,15 @@
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
     }
+  }
+
+  .quiz-answer-count {
+    margin-top: auto;
+    min-width: 4em;
+    padding: 0.1em 0.6em;
+    border-top: 3px solid #d9483b;
+    background: var(--qc-text);
+    color: var(--qc-bg);
   }
 
   @media (prefers-reduced-motion: reduce) {

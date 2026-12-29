@@ -17,6 +17,19 @@
       @update:modelValue="(val) => update('color', val)"
     />
   </SettingItem>
+
+  <!-- 回答人数 -->
+  <SettingItem
+    labelKey="uiSettings.quizChoice.showAnswerCount.label"
+    descriptionKey="uiSettings.quizChoice.showAnswerCount.description"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="quizChoice.showAnswerCount"
+      @change="(e) => update('showAnswerCount', (e.target as HTMLInputElement).checked)"
+    />
+  </SettingItem>
 </template>
 
 <script setup lang="ts">

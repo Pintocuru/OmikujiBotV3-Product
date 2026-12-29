@@ -12,5 +12,9 @@ export const QuizChoiceStateSchema = z.object({
     choices: z.array(z.string()).max(4),
     highlight: z.number().int().min(1).max(4).nullable(),
   }),
+  /** 選択肢ごとの回答人数。回答できるランクの人だけ */
+  counts: z.array(z.number().int().min(0)).max(4).optional(),
+  /** counts を送った時刻(ミリ秒)。古い人数を表示しないために使う */
+  sentAt: z.number().optional(),
 })
 export type QuizChoiceStateType = z.infer<typeof QuizChoiceStateSchema>

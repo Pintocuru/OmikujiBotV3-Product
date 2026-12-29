@@ -2,7 +2,7 @@
 <template>
   <HudPreview>
     <div class="w-full" :style="resolveFontFamilyStyle(omikujiData.ui.fontFamily)">
-      <QuizChoiceSelector editorPreview :data="previewData" :settings="settings" />
+      <QuizChoiceSelector editorPreview :data="previewData" :settings="settings" :counts="sampleCounts" />
     </div>
 
     <template #hud>
@@ -54,6 +54,8 @@
   const props = defineProps<{ slots?: BotMessageSlotsType }>()
 
   const { t } = useI18n()
+  /** 見た目の確認用。3 桁も含める */
+  const sampleCounts = [12, 128, 0, 5]
   const { data: omikujiData } = storeToRefs(useOmikujiStore())
 
   // エディターの設定(バリエーション・カラー)をプレビューに反映する。未設定なら既定値

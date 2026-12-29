@@ -45,7 +45,7 @@ UI 設定 `ui.settings.quizChoice`(`QuizChoiceSchema`)で選ぶ。設定が無�
 
 ## Console からの公開
 
-- 共有ステート(キー `quizChoice`、`{ v: 1, data }`)。書くのは Console(ContestRank)だけ。
+- 共有ステート(キー `quizChoice`、`{ v: 1, data, counts?, sentAt? }`)。書くのは Console(ContestRank)だけ。
 - `data.question` が空なら非公開。
 
 ### 表示優先順位 (固定)
@@ -61,6 +61,17 @@ UI 設定 `ui.settings.quizChoice`(`QuizChoiceSchema`)で選ぶ。設定が無�
 - Console が公開・非公開を操作したあと、slots の再読み込みや再受信で表示が逆戻りしない。
 - 共有ステートはサーバーのメモリ上にあり、サーバーを再起動すると消える。OBS 側はそれを検知して非表示にし、次の投稿から slots を使う。
 
+## 回答人数
+
+- 集計するのは Console(ContestRank)。QuizChoice は受け取った数を表示するだけ
+- 数えるのは、名簿にいて回答できるランクの人の、回答タグ(Console の `answerKey`)が 1〜4 のもの
+- Console は公開中、約3秒ごとに名簿を読み直して送る(Web Worker で刻むので、隠れていても送る)
+- 15秒以上送り直しがなければ、問題は残して人数だけ消す
+- slots の投稿だけで表示しているときは、人数を出さない
+- 0 人も表示する(配置が動かないようにするため)
+- 設定 `showAnswerCount`(既定 ON)で非表示にできる
+- 判定を実行すると回答がリセットされるため、人数は 0 になる
+
 ## 非目標
 
-問題管理、回答集計。
+問題管理。回答の集計(Console が行う)。

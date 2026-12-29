@@ -13,15 +13,18 @@ import {
 import type { QuizProblem } from '@product/types/api'
 import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 import { toQuizChoiceData } from '../scripts/quizProblemSet'
+import { startHeartbeat } from '../scripts/heartbeat'
 
 const POLL_MS = 1500
+/** 回答人数を読み直して送る間隔。QuizChoice 側の期限より十分に短くする */
+export const COUNT_SEND_MS = 3000
 
 function applyServerData(data: QuizChoiceData | null | undefined): QuizChoiceData | null {
   if (!data) return null
   return data.question ? data : null
 }
 
-export function useQuizPublish() {
+export function useQuizPublish(loadCounts?: () => Promise<number[]>) {
   const { t } = useI18n()
   /** サーバー上の公開内容。null は非公開。ローカル想定値ではない */
   const published = ref<QuizChoiceData | null>(null)
@@ -91,7 +94,44 @@ export function useQuizPublish() {
     schedulePoll()
   }
 
+  /** 公開する値。人数を読めないときは人数を付けない */
+  const stateOf = async (data: QuizChoiceData): Promise<QuizChoiceStateType> => {
+    if (!data.question || !loadCounts) return { v: 1, data }
+    try {
+      return { v: 1, data, counts: await loadCounts(), sentAt: Date.now() }
+    } catch {
+      return { v: 1, data }
+    }
+  }
+
+  /** 実行中の人数の送り直し。操作はこれを待ってから保存し、rev の衝突を避ける */
+  let refreshing: Promise<void> | null = null
+
+  const sendCounts = async () => {
+    const data = published.value
+    if (!data) return
+    const state = await stateOf(data)
+    // 読んでいる間に操作が始まった・内容が変わったときは送らない
+    if (stopped || inFlight || published.value !== data || !state.counts) return
+    try {
+      const saved = await liveStateApi.save(QUIZ_CHOICE_STATE_KEY, state, lastRev)
+      lastRev = saved.rev
+    } catch (e) {
+      // 通信エラーは次の回で送り直す
+      if (e instanceof LiveStateConflictError) applyFromValue(e.conflict.value, e.conflict.rev)
+    }
+  }
+
+  // 隠れたウィンドウでも止まらないように、Web Worker で刻む
+  const stopHeartbeat = loadCounts
+    ? startHeartbeat(() => {
+        if (stopped || inFlight || refreshing || !published.value) return
+        refreshing = sendCounts().finally(() => (refreshing = null))
+      }, COUNT_SEND_MS)
+    : undefined
+
   onScopeDispose(() => {
+    stopHeartbeat?.()
     stopped = true
     if (pollTimer) clearTimeout(pollTimer)
     pollTimer = null
@@ -102,8 +142,9 @@ export function useQuizPublish() {
     busy.value = true
     inFlight = true
     error.value = ''
-    const state: QuizChoiceStateType = { v: 1, data }
     try {
+      await refreshing
+      const state = await stateOf(data)
       const saved = await liveStateApi.save(QUIZ_CHOICE_STATE_KEY, state, lastRev)
       lastRev = saved.rev
       published.value = applyServerData(data)

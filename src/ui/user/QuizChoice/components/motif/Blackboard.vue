@@ -15,6 +15,7 @@
           <span class="quiz-answer">
             <span class="quiz-mark">{{ item.mark }}</span>
             <span class="quiz-text">{{ item.text }}</span>
+            <AnswerCount v-if="item.count !== undefined" class="quiz-answer-count" :count="item.count" />
           </span>
         </li>
       </ol>
@@ -23,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+  import AnswerCount from '../AnswerCount.vue'
   import type { QuizChoiceComponentProps } from '../../QuizChoiceRegistry'
   import { useQuizChoiceView } from '../../useQuizChoiceView'
 
@@ -142,6 +144,13 @@
     .quiz-item:last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
+  }
+
+  .quiz-answer-count {
+    align-self: center;
+    padding: 0 0.3em;
+    border-bottom: 2px dashed currentColor;
+    color: var(--qc-text);
   }
 
   @media (prefers-reduced-motion: reduce) {

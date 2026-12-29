@@ -16,6 +16,8 @@ export type QuizChoiceComponentProps = {
   settings: QuizChoiceType
   /** 表示データ(question が空なら全体を非表示) */
   data: QuizChoiceData
+  /** 選択肢ごとの回答人数。表示しないときは undefined */
+  counts?: number[]
 }
 
 export type QuizChoiceComponentDefinition = UiComponentDefinition

@@ -3,6 +3,10 @@
 export const uiSettingsQuizChoice = {
   uiSettings: {
     quizChoice: {
+      showAnswerCount: {
+        label: 'Show answer counts',
+        description: 'Shows how many listeners picked each choice while the Console is publishing the question',
+      },
       preview: {
         choiceCount: 'Choices',
         highlightOn: 'Highlight ON',

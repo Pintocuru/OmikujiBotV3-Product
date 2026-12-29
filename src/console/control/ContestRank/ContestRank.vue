@@ -175,6 +175,8 @@
   import QuizSetPanel from './components/QuizSetPanel.vue'
   import { useQuizProblemSets } from './composables/useQuizProblemSets'
   import { useQuizPublish } from './composables/useQuizPublish'
+  import { countAnswers } from './scripts/answerCounts'
+  import { userStatsApi } from '@/manager/services/userStatsApi'
   import type { QuizProblem } from '@product/types/api'
   import type { UserListItemType } from '@/types/api'
 
@@ -195,7 +197,8 @@
 
   // --- 問題セット ---
   const quiz = useQuizProblemSets()
-  const quizPublish = useQuizPublish()
+  // settings は下で宣言する。呼ばれるのは公開の操作後なので参照できる
+  const quizPublish = useQuizPublish(async () => countAnswers((await userStatsApi.loadUsers()).users, settings.value))
   const loadProblem = async (problem: QuizProblem) => {
     const confirmed =
       !quiz.currentEdited.value ||

@@ -3,6 +3,10 @@
 export const uiSettingsQuizChoice = {
   uiSettings: {
     quizChoice: {
+      showAnswerCount: {
+        label: '回答人数を表示',
+        description: 'Console から公開中の問題に、選択肢ごとの回答人数を表示します',
+      },
       preview: {
         choiceCount: '選択肢数',
         highlightOn: 'ハイライト ON',

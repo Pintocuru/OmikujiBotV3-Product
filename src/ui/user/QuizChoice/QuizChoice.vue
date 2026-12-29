@@ -2,17 +2,18 @@
 <!-- 配信画面: Console 共有ステートを slots より優先。Console が一度でも状態を出した後は slots に戻さない -->
 <template>
   <div :style="resolveFontFamilyStyle(appStore.data.ui.fontFamily)">
-    <QuizChoiceSelector :data="data" :settings="settings" />
+    <QuizChoiceSelector :data="data" :settings="settings" :counts="counts" />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed, watch } from 'vue'
+  import { computed, onScopeDispose, ref, watch } from 'vue'
   import { useAppStore } from '@/generator/stores/useAppStore'
   import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import QuizChoiceSelector from './QuizChoiceSelector.vue'
   import { findQuizChoiceData } from './quizChoiceData'
   import { createQuizChoiceSource } from './quizChoiceSource'
+  import { liveCounts } from './liveCounts'
   import { useLiveState } from '@product/ui/common/useLiveState'
   import { QuizChoiceSchema, type QuizChoiceType } from '@product/types/ui'
   import { QUIZ_CHOICE_STATE_KEY, QuizChoiceStateSchema } from '@product/types/ui'
@@ -40,5 +41,13 @@
       if (state != null) source.applyConsole(state.data)
     },
     { immediate: true }
+  )
+
+  // 人数の期限切れを判定するための現在時刻
+  const now = ref(Date.now())
+  const clock = setInterval(() => (now.value = Date.now()), 1000)
+  onScopeDispose(() => clearInterval(clock))
+  const counts = computed(() =>
+    liveCounts(consoleState.value, data.value, Math.max(now.value, consoleState.value?.sentAt ?? 0))
   )
 </script>

@@ -28,6 +28,7 @@ export type QuizChoiceComponent = QuizChoiceComponentOf<QuizChoiceComponentSet>
 export const QuizChoiceSchema = z.object({
   component: z.string().min(1).default('standard').catch('standard'),
   color: normalizedObject(CharacterColorSchema, 'ui.QuizChoice.color').optional(),
+  showAnswerCount: z.boolean().default(true).catch(true),
 })
 export type QuizChoiceType = z.infer<typeof QuizChoiceSchema>
 

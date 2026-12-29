@@ -17,6 +17,7 @@ export function useQuizChoiceView(props: QuizChoiceComponentProps) {
       mark: MARKS[index],
       text,
       highlight: props.data.highlight === index + 1,
+      count: props.counts?.[index],
     }))
   )
 
