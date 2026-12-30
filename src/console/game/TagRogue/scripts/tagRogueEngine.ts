@@ -120,6 +120,7 @@ export class TagRogue {
   words: Word[] = [];
   icons: Icon[] = [];
   followers: Icon[] = [];
+  rescuedTotal = 0;
   trail: Pos[] = [];
   cards: Card[] = [];
   /** 武器があるときに「もらって」と迫ってくる札 */
@@ -229,6 +230,7 @@ export class TagRogue {
     for (const icon of this.icons.filter((i) => same(i, next))) {
       this.icons = this.icons.filter((i) => i !== icon);
       this.followers.push(icon);
+      this.rescuedTotal++;
       this.events.push("bonusStable");
       this.log(`${icon.userName}を救出した！`);
     }
