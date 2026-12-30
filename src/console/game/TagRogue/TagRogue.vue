@@ -102,6 +102,12 @@
               : "ゲームオーバー"
         }}
       </p>
+      <div v-if="game.status !== 'playing'" class="max-w-md text-center text-xs">
+        <p>到達階層：{{ game.floor }}階　救出人数：{{ game.followers.length }}人</p>
+        <p>生存時間：{{ Math.floor(game.elapsed) }}秒</p>
+        <p>作成レシピ：{{ game.made.length ? game.made.join("、") : "なし" }}</p>
+        <p>レシピ図鑑：{{ discoveredRecipes.length }}種</p>
+      </div>
       <button class="btn btn-sm" @click="aiSettingsOpen = true">AI設定</button>
       <button class="btn btn-warning" @click="start('capture')">
         攻略で開始
