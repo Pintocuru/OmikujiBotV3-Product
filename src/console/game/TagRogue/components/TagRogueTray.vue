@@ -5,7 +5,7 @@
     <div class="rounded bg-black/75 p-2">
       <p class="font-bold">客（この階 {{ game.floorServed }}/{{ CUSTOMERS_PER_FLOOR }}）</p>
       <p v-for="c in game.customers" :key="c.id">
-        {{ c.userName }}：{{ c.leaveIn !== undefined ? '満足' : c.order ? `${c.order.word}が食べたそうだ` : 'お腹が空いていそうだ' }}
+        {{ c.userName }}：{{ c.leaveIn !== undefined ? '満足' : (game.customerHint(c) ?? '近づくと注文のヒントが見える') }}
       </p>
     </div>
     <div v-if="game.dishes.length" class="rounded bg-black/75 p-2">
