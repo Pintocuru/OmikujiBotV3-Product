@@ -55,6 +55,36 @@ describe("TagRogue", () => {
     game.cards.push({ id: 3, text: "ねこ" });
     expect(game.craft([2, 3], chars(2))).toBeNull();
   });
+  it("注文ヒントは近づいてから4段階で開示され、離れると隠れる", () => {
+    const game = openRoom();
+    const order = {
+      word: "シュクメルリ",
+      reading: "しゆくめるり",
+      genre: "煮込み料理",
+      region: "ジョージア",
+      description: "鶏肉をニンニクと牛乳で煮込んだ料理",
+    };
+    const customer = {
+      id: 1,
+      userId: "a",
+      userName: "a",
+      profileImage: "",
+      genre: order.genre,
+      order,
+      x: 2,
+      y: 1,
+    };
+    game.customers = [customer];
+    expect(game.customerHint(customer)).toContain("ジョージア");
+    game.tick(5);
+    expect(game.customerHint(customer)).toContain("鶏肉");
+    game.tick(7);
+    expect(game.customerHint(customer)).toContain("し");
+    game.tick(8);
+    expect(game.customerHint(customer)).toContain("シュクメルリ");
+    game.hero = { x: 10, y: 10 };
+    expect(game.customerHint(customer)).toBeNull();
+  });
   it("食材が上限に達すると埋没する", () => {
     const game = openRoom();
     game.cards = Array.from({ length: BURIED_CARD_COUNT - 1 }, (_, id) => ({ id, text: "あ" }));
@@ -78,7 +108,7 @@ describe("TagRogue", () => {
     expect(game.maxGauge).toBe(102);
     game.dishes = [pan()];
     expect(game.serve(0)).toBe(false);
-    game.customers = [{ id: 1, userId: "a", userName: "a", profileImage: "", genre: "洋風", order: null, x: 2, y: 1 }];
+    game.customers = [{ id: 1, userId: "a", userName: "a", profileImage: "", genre: "洋風", order: null, x: 2, y: 1, hintStartedAt: 0 }];
     expect(game.serve(0)).toBe(true);
     expect([game.served, game.utensils]).toEqual([1, ["knife"]]);
   });
