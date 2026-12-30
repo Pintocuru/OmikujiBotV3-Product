@@ -112,7 +112,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { nanoid } from "nanoid";
+import { gameConfigApi } from "@/manager/services/gameConfigApi";
+import { gameStateApi } from "@/manager/services/gameStateApi";
 import { createOmikenHistory } from "@/common/OmikenHistory";
 import { POST_SETTINGS } from "@/sdk/PostSettings";
 import {
@@ -136,6 +139,7 @@ import WordAlchemyAiSettings from "../WordAlchemy/components/WordAlchemyAiSettin
 import { useAiSettings } from "../WordAlchemy/composables/useAiSettings";
 import { findRecipe } from "./scripts/tagRogueEngine";
 import { askTagRogueAi } from "./scripts/tagRogueAi";
+import type { AiCraftResult } from "./scripts/tagRogueEngine";
 import { createFieldDrawer } from "./render/drawField";
 import {
   HEAVY_CARD_COUNT,
@@ -153,6 +157,8 @@ const aiSettingsOpen = ref(false);
 const aiSettings = useAiSettings();
 const canvas = ref<HTMLCanvasElement>();
 const speakers = new Map<string, Speaker>();
+const discoveredRecipes = ref<string[]>([]);
+const resultSaved = ref(false);
 const audio = new OshikuraChainAudio();
 const draw = createFieldDrawer();
 const held: string[] = [];
@@ -173,6 +179,7 @@ const exitDistance = computed(() => {
 const heavy = computed(() => game.value.cards.length >= HEAVY_CARD_COUNT);
 
 const start = (mode: Mode) => {
+  resultSaved.value = false;
   resumeAudio();
   clearInterval(timer);
   game.value = new TagRogue(
@@ -199,7 +206,7 @@ const openBag = () => {
 };
 const craft = async (pot: number[], picked: { cardId: number; char: string }[]) => {
   const selected = picked.map((tile) => tile.char).join("");
-  let aiResult = null;
+  let aiResult: AiCraftResult | null = null;
   if (!findRecipe(selected, game.value.made) && aiSettings.configured.value) {
     const materials = game.value.cards
       .filter((card) => pot.includes(card.id))
