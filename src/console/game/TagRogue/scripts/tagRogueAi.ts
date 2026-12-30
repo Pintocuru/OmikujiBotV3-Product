@@ -1,13 +1,8 @@
 import { aiApi } from "@/manager/services/aiApi";
-import type { RecipeKind } from "./tagRogueEngine";
-
-export type TagRogueAiResult =
-  | { judgement: "normal"; word: string; kind: RecipeKind }
-  | { judgement: "iffy" }
-  | { judgement: "bad" };
+import type { AiCraftResult, RecipeKind } from "./tagRogueEngine";
 
 /** WordAlchemy と同じ配信者設定を使い、調合結果だけを判定する。通信失敗時は null。 */
-export const askTagRogueAi = async (materials: readonly string[], selected: string): Promise<TagRogueAiResult | null> => {
+export const askTagRogueAi = async (materials: readonly string[], selected: string): Promise<AiCraftResult | null> => {
   const prompt = [
     "あなたは日本語の言葉を使うゲームの調合判定AIです。",
     `素材カード:${JSON.stringify(materials)}`,
