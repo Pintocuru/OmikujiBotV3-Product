@@ -65,7 +65,7 @@ export type SoundEvent =
 
 /**
  * 語彙データ (recipes.json)。武器350語・回復239語・補助(ヒント)109語。
- * reading の重複は除去済み。補助の効果は未実装 (SPEC 8.3)。
+ * reading の重複は除去済み。補助 (hint) は所持カードから作れる候補を表示する。
  */
 export const RECIPES: Recipe[] = recipeData.items.flatMap((item) =>
   item.words.map((w) => ({
