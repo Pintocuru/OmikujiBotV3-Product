@@ -8,8 +8,15 @@ export const recipeKey = (recipe: Recipe) => recipe.kind + ':' + [...recipe.read
 
 export function useTagRogueCodex() {
   const discoveredRecipes = ref<Recipe[]>([])
+  // 読み込みが終わる前・失敗した後に保存すると、既存の図鑑を今回の分だけで上書きしてしまう
+  let loaded = false
+  let pending: Recipe[] = []
 
   const saveDiscoveredRecipes = async (made: readonly Recipe[]) => {
+    if (!loaded) {
+      pending = [...pending, ...made]
+      return
+    }
     const recipes = new Map(discoveredRecipes.value.map((recipe) => [recipeKey(recipe), recipe]))
     made.forEach((recipe) => recipes.set(recipeKey(recipe), recipe))
     const next = [...recipes.values()]
@@ -25,7 +32,7 @@ export function useTagRogueCodex() {
   onMounted(() => {
     void gameConfigApi
       .loadConfig('tagRogueCodex')
-      .then((raw) => {
+      .then(async (raw) => {
         const recipes = raw?.recipes
         if (Array.isArray(recipes)) {
           discoveredRecipes.value = recipes.filter(
@@ -36,6 +43,12 @@ export function useTagRogueCodex() {
               typeof (value as Record<string, unknown>).reading === 'string' &&
               ['weapon', 'recovery', 'hint'].includes(String((value as Record<string, unknown>).kind))
           )
+        }
+        loaded = true
+        if (pending.length) {
+          const queued = pending
+          pending = []
+          await saveDiscoveredRecipes(queued)
         }
       })
       .catch((error) => console.error('[TagRogue] レシピ図鑑の読み込みに失敗しました:', error))

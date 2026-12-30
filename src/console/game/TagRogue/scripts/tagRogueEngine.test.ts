@@ -46,7 +46,7 @@ describe("TagRogue", () => {
   it("ことばは道をたどって追ってくる", () => {
     const game = openRoom();
     game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
-    game.tick(2.5, true);
+    game.tick(2.5);
     expect(game.words[0].x).toBe(4);
   });
   it("使った札だけが消える", () => {
@@ -94,7 +94,7 @@ describe("TagRogue", () => {
   it("持ち物を開いていてもワードが移動する", () => {
     const game = openRoom();
     game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
-    game.tick(2.5, true);
+    game.tick(2.5);
     expect(game.words[0].x).toBe(4);
   });
   it("並び順は問わず、漢字の札は出ない", () => {
@@ -178,6 +178,50 @@ describe("TagRogue", () => {
     game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }]);
     expect(game.craftPenalty).toBe(9);
     expect(game.cards).toHaveLength(0);
+  });
+  it("連れがいると接触範囲が広がる", () => {
+    const alone = openRoom();
+    alone.words = [{ id: 99, text: "ねこ", x: 3, y: 1 }];
+    alone.move(1, 0);
+    expect(alone.cards).toHaveLength(0);
+    const withFollower = openRoom();
+    withFollower.words = [{ id: 99, text: "ねこ", x: 3, y: 1 }];
+    withFollower.followers = [
+      { id: 1, userId: "a", userName: "a", profileImage: "", x: 1, y: 1 },
+    ];
+    expect(withFollower.contactRange).toBeGreaterThan(alone.contactRange);
+    withFollower.move(1, 0);
+    expect(withFollower.cards.map((c) => c.text)).toEqual(["ねこ"]);
+  });
+  it("AIが作成済みの名前を返しても素材は消えずペナルティもない", () => {
+    const game = new TagRogue();
+    game.made = ["パン"];
+    game.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "そら" },
+    ];
+    game.craft(
+      [1, 2, 3],
+      [
+        { cardId: 1, char: "は" },
+        { cardId: 1, char: "ん" },
+      ],
+      { judgement: "normal", word: "パン", kind: "recovery" },
+    );
+    expect(game.cards).toHaveLength(3);
+    expect(game.craftPenalty).toBe(0);
+    expect(game.made).toEqual(["パン"]);
+  });
+  it("ヒント候補は札が変わるまで再計算しない", () => {
+    const game = new TagRogue();
+    game.hintLevel = 1;
+    game.hintRemaining = 60;
+    game.cards = [{ id: 1, text: "かたな" }];
+    const first = game.hintSuggestions;
+    expect(game.hintSuggestions).toBe(first);
+    game.cards = [{ id: 2, text: "ほん" }];
+    expect(game.hintSuggestions).not.toBe(first);
   });
   it("回復量は文字数で決まる", () => {
     const pan = findRecipe("ぱん", [])!;
