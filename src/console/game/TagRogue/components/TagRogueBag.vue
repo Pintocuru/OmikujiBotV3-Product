@@ -251,16 +251,18 @@ const placeOf = (card: Card) => {
   const id = card.id;
   if (sorted.value) {
     const index = looseCards.value.indexOf(card);
+    const rows = Math.ceil(looseCards.value.length / 6);
+    const rowStep = rows > 1 ? Math.min(13, 70 / (rows - 1)) : 0;
     return {
       left: `${3 + (index % 6) * 16}%`,
-      top: `${16 + Math.floor(index / 6) * 13}%`,
+      top: `${12 + Math.floor(index / 6) * rowStep}%`,
       rotate: "0deg",
     };
   }
   if (!positions.value[id]) {
     positions.value = {
       ...positions.value,
-      [id]: { left: 4 + Math.random() * 84, top: 8 + Math.random() * 82 },
+      [id]: { left: 4 + Math.random() * 72, top: 8 + Math.random() * 70 },
     };
   }
   if (rotations.value[id] === undefined) {
