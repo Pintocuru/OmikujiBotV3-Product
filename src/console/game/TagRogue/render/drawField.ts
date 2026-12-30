@@ -82,14 +82,13 @@ export const createFieldDrawer = () => {
           images.get(c.profileImage),
         );
         ctx.restore();
-        ctx.font = "bold 14px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#fde68a";
-        ctx.fillText(
-          c.leaveIn !== undefined ? "満足！" : (game.customerHint(c) ?? "…"),
-          CELL_PX / 2,
-          0,
-        );
+        const hint = c.leaveIn !== undefined ? "満足！" : game.customerHint(c);
+        if (hint) {
+          ctx.font = "bold 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fde68a";
+          ctx.fillText(hint, CELL_PX / 2, 0);
+        }
       });
     for (const word of game.words)
       at(smooth(word.id, word), () => {
