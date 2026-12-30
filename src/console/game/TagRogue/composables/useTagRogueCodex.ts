@@ -37,7 +37,7 @@ export function useTagRogueCodex() {
           const keys = new Set(
             recipes.map((value) => {
               const reading = (value as Partial<Recipe> | null)?.reading
-              return typeof reading === 'string' ? recipeKey({ word: '', reading }) : ''
+              return typeof reading === 'string' ? recipeKey({ reading }) : ''
             })
           )
           discoveredRecipes.value = RECIPES.filter((recipe) => keys.has(recipeKey(recipe)))
