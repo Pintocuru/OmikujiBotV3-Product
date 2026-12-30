@@ -36,6 +36,10 @@ export type Word = Pos & { id: number; text: string };
 export type Icon = Pos & Speaker & { id: number };
 export type Card = { id: number; text: string };
 export type RecipeKind = "weapon" | "recovery" | "hint";
+export type AiCraftResult =
+  | { judgement: "normal"; word: string; kind: RecipeKind }
+  | { judgement: "iffy" }
+  | { judgement: "bad" };
 export type Recipe = {
   /** 完成品の表記 (漢字・カタカナ) */
   word: string;
@@ -312,23 +316,44 @@ export class TagRogue {
   craft(
     potIds: readonly number[],
     picked: readonly { cardId: number; char: string }[],
+    aiResult: AiCraftResult | null = null,
   ) {
     if (
       this.status !== "playing" ||
       potIds.length !== POT_SIZE ||
       !picked.length ||
       this.craftPenalty > 0
-    )
+    ) return;
+    const selected = picked.map((p) => p.char).join("");
+    const knownRecipe = findRecipe(selected, this.made);
+    if (!knownRecipe && aiResult?.judgement === "bad") {
+      this.message = "調合に失敗した";
+      this.log("調合に失敗した");
       return;
-    const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
+    }
+    if (!knownRecipe && aiResult?.judgement === "iffy") {
+      const used = picked.map((p) => p.cardId);
+      this.cards = this.cards.filter((card) => !used.includes(card.id));
+      const recovery = Math.round((10 + [...selected].length * 5) * 0.25);
+      this.gauge = Math.min(MAX_GAUGE, this.gauge + recovery);
+      this.message = `微妙な調合（ゲージ＋${recovery}）`;
+      this.log("微妙な調合。少し回復した");
+      this.events.push("heatUp");
+      return;
+    }
+    const recipe: Recipe | null = knownRecipe ?? (
+      aiResult?.judgement === "normal" && !this.made.includes(aiResult.word)
+        ? { word: aiResult.word, reading: selected, kind: aiResult.kind }
+        : null
+    );
     const used = recipe ? picked.map((p) => p.cardId) : [...potIds];
     const potCharCount = this.cards
       .filter((card) => potIds.includes(card.id))
       .reduce((sum, card) => sum + [...card.text].length, 0);
     const materials = this.cards
-      .filter((c) => used.includes(c.id))
-      .reduce((n, c) => n + [...normalize(c.text)].length, 0);
-    this.cards = this.cards.filter((c) => !used.includes(c.id));
+      .filter((card) => used.includes(card.id))
+      .reduce((sum, card) => sum + [...normalize(card.text)].length, 0);
+    this.cards = this.cards.filter((card) => !used.includes(card.id));
     if (!recipe) {
       this.craftPenalty = potCharCount * 3;
       this.message = `調合に失敗した（${this.craftPenalty}秒）`;
@@ -337,6 +362,7 @@ export class TagRogue {
     }
     this.made.push(recipe.word);
     this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
+    this.log(`${recipe.word}を調合した`);
     this.events.push("heatUp");
     if (recipe.kind === "recovery")
       this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
@@ -356,7 +382,6 @@ export class TagRogue {
       };
     }
   }
-
   /** 手持ちカードの文字だけで作れる、未発見レシピ候補 */
   get hintSuggestions(): Recipe[] {
     if (this.hintRemaining <= 0 || this.hintLevel <= 0) return [];
