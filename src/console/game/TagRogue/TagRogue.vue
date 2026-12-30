@@ -21,6 +21,7 @@
       :hint-suggestions="game.hintSuggestions"
       @close="bag = false"
       @craft="craft"
+      @craft-hint="craftHint"
     />
 
     <TagRogueQueueDialog :game="game" @answer="(accept) => game.answer(accept)" />
@@ -72,7 +73,7 @@
   import { createFieldDrawer } from './render/drawField'
   import { saveTagRogueResult } from './scripts/saveTagRogueResult'
   import { askTagRogueAi } from './scripts/tagRogueAi'
-  import { findRecipe, TagRogue, type AiCraftResult, type Mode } from './scripts/tagRogueEngine'
+  import { findRecipe, TagRogue, type AiCraftResult, type Mode, type Recipe } from './scripts/tagRogueEngine'
 
   // private を持つクラスなので、ref の展開型ではなく Ref<TagRogue> として扱う
   const game = ref(new TagRogue()) as Ref<TagRogue>
@@ -142,6 +143,15 @@
       bag.value = false
     } finally {
       crafting.value = false
+    }
+  }
+
+  // ヒントクリックで自動作成。素材は通常どおり消費される
+  const craftHint = (recipe: Recipe) => {
+    if (crafting.value) return
+    if (game.value.craftHint(recipe)) {
+      void saveDiscoveredRecipes(game.value.madeRecipes)
+      bag.value = false
     }
   }
 

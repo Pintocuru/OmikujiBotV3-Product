@@ -15,7 +15,10 @@ export const SLOW = 2;
 export const HERO_INTERVAL = HERO_MOVE_INTERVAL_SECONDS * SLOW;
 export const MAX_GAUGE = 100;
 export const LAST_FLOOR = 10;
-export const TIME_LIMIT = 600;
+/** 耐久モードの制限時間 (秒)。20分 */
+export const TIME_LIMIT = 1200;
+/** 残りこの秒数からカウントダウンを表示する */
+export const COUNTDOWN_SECONDS = 30;
 /** 調合に入れられる札の枚数 */
 export const POT_MIN = 2;
 export const POT_MAX = 5;
@@ -23,8 +26,10 @@ export const POT_MAX = 5;
 export const CARD_SPEED_REDUCTION_PER_CARD = 0.02;
 /** 所持カードによる移動速度の下限。0.6 = 基準速度の60% */
 export const MIN_CARD_SPEED_RATIO = 0.6;
-/** この枚数以上を「重い」と表示する */
-export const HEAVY_CARD_COUNT = 10;
+/** 所持札がこの枚数まではノーリスク (速度低下もゲージ減少の増加も効かない) */
+export const NO_RISK_CARD_COUNT = 50;
+/** この枚数以上を「重い」と表示する (ノーリスクを超えたら) */
+export const HEAVY_CARD_COUNT = NO_RISK_CARD_COUNT + 1;
 /** 所持札に上限はないが、この枚数までは動ける。超えると完全停止する */
 export const MAX_MOVABLE_CARDS = 100;
 /** 停止中であることをログで繰り返す間隔 (秒)。ログは3行で流れて消えるため */
@@ -222,13 +227,25 @@ export class TagRogue {
     return this.cards.length > MAX_MOVABLE_CARDS;
   }
 
-  /** 所持カード数に応じたプレイヤーの移動間隔 */
+  /** ノーリスクの50枚を超えた分。速度低下とゲージ減少の増加はこの分だけに効く */
+  get riskCardCount() {
+    return Math.max(0, this.cards.length - NO_RISK_CARD_COUNT);
+  }
+
+  /** 所持カード数に応じたプレイヤーの移動間隔 (50枚までは低下しない) */
   get heroMoveInterval() {
     const ratio = Math.max(
       MIN_CARD_SPEED_RATIO,
-      1 - this.cards.length * CARD_SPEED_REDUCTION_PER_CARD,
+      1 - this.riskCardCount * CARD_SPEED_REDUCTION_PER_CARD,
     );
     return HERO_INTERVAL / ratio;
+  }
+
+  /** 耐久モードの残り秒数。攻略モードでは null */
+  get remainingSeconds(): number | null {
+    return this.mode === "endurance"
+      ? Math.max(0, TIME_LIMIT - this.elapsed)
+      : null;
   }
 
   private log(message: string) {
@@ -488,7 +505,62 @@ export class TagRogue {
     return this.mode === "endurance" || this.floor < 5 ? 1 : 0;
   }
 
-  /** 手持ちカードの文字だけで作れる、未発見レシピ候補 (札が変わった時だけ再計算) */
+  /**
+   * レシピの読みを、手持ち札2〜5枚でまかなう組み合わせを探す。
+   * 見つかれば入れ物に入れる札と、使う文字を返す (自動作成とヒント候補の判定に使う)。
+   */
+  private coverFor(recipe: Recipe) {
+    if (this.cards.length < POT_MIN) return null;
+    const remaining = [...normalize(recipe.reading)];
+    const chosen: Card[] = [];
+    const picked: { cardId: number; char: string }[] = [];
+    while (remaining.length && chosen.length < POT_MAX) {
+      // 残りの文字を一番多くまかなえる札を選ぶ (同点なら短い札)
+      let best: Card | null = null;
+      let bestChars: string[] = [];
+      for (const card of this.cards) {
+        if (chosen.includes(card)) continue;
+        const pool = [...remaining];
+        const chars: string[] = [];
+        for (const char of card.text) {
+          const index = pool.indexOf(normalize(char));
+          if (index < 0) continue;
+          pool.splice(index, 1);
+          chars.push(char);
+        }
+        if (
+          chars.length > bestChars.length ||
+          (chars.length === bestChars.length &&
+            best &&
+            card.text.length < best.text.length)
+        ) {
+          best = card;
+          bestChars = chars;
+        }
+      }
+      if (!best || !bestChars.length) return null;
+      chosen.push(best);
+      for (const char of bestChars) {
+        remaining.splice(remaining.indexOf(normalize(char)), 1);
+        picked.push({ cardId: best.id, char });
+      }
+    }
+    if (remaining.length) return null;
+    // 調合は2枚以上。1枚でまかなえたら、使わない札を1枚添える (消費されない)
+    const pot = chosen.map((card) => card.id);
+    if (pot.length < POT_MIN) {
+      const filler = this.cards.find((card) => !pot.includes(card.id));
+      if (!filler) return null;
+      pot.push(filler.id);
+    }
+    return { pot, picked };
+  }
+
+  /**
+   * ヒント候補。常にゲージを増やす回復アイテムのみ表示する
+   * (序盤はワードを倒すメリットがなく、アイテムは抱えるほど有利なため)。
+   * クリックで自動作成できるよう、2〜5枚でまかなえるものだけを出す。
+   */
   get hintSuggestions(): Recipe[] {
     const limit = this.hintLimit;
     if (limit <= 0) return [];
@@ -500,17 +572,31 @@ export class TagRogue {
     if (this.hintCache?.key === key) return this.hintCache.recipes;
     const available = [...normalize(this.cards.map((card) => card.text).join(""))];
     const recipes = RECIPES.filter((recipe) => {
-      if (this.made.includes(recipe.word)) return false;
-      const remaining = [...available];
+      if (recipe.kind !== "recovery" || this.made.includes(recipe.word))
+        return false;
+      const pool = [...available];
       for (const char of normalize(recipe.reading)) {
-        const index = remaining.indexOf(char);
+        const index = pool.indexOf(char);
         if (index < 0) return false;
-        remaining.splice(index, 1);
+        pool.splice(index, 1);
       }
-      return true;
+      return !!this.coverFor(recipe);
     }).slice(0, limit);
     this.hintCache = { key, recipes };
     return recipes;
+  }
+
+  /**
+   * ヒントをクリックして自動作成する。素材は通常どおり消費し、ボーナス計算も通常どおり。
+   * ヒントが見えていないとき (攻略5階以降でアイテムなし等) は作れない。
+   */
+  craftHint(recipe: Recipe): boolean {
+    if (this.craftPenalty > 0) return false;
+    if (!this.hintSuggestions.some((r) => r.word === recipe.word)) return false;
+    const cover = this.coverFor(recipe);
+    if (!cover) return false;
+    this.craft(cover.pot, cover.picked);
+    return this.made.includes(recipe.word);
   }
 
   /** 持ち物を開いていても、ことばは動き続ける */
@@ -521,7 +607,7 @@ export class TagRogue {
     this.hintRemaining = Math.max(0, this.hintRemaining - seconds);
     this.gauge = Math.max(
       0,
-      this.gauge - (seconds * (0.4 + this.cards.length * 0.1)) / SLOW,
+      this.gauge - (seconds * (0.4 + this.riskCardCount * 0.1)) / SLOW,
     );
     if (this.gauge <= 0) {
       this.status = "over";

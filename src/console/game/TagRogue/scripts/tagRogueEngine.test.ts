@@ -82,11 +82,17 @@ describe("TagRogue", () => {
     expect(game.queue).toHaveLength(0);
     expect(game.cards.map((card) => card.text)).toEqual(["いぬ", "そら"]);
   });
-  it("耐久モードは制限時間でクリアする", () => {
+  it("耐久モードは制限時間20分でクリアし、残り30秒からカウントダウンする", () => {
     const game = new TagRogue("endurance");
-    game.gauge = 1000;
+    game.gauge = 100000;
+    expect(game.remainingSeconds).toBe(1200);
     game.tick(600);
+    expect(game.status).toBe("playing");
+    game.elapsed = 1200 - 30;
+    expect(game.remainingSeconds).toBe(30);
+    game.tick(30);
     expect(game.status).toBe("clear");
+    expect(new TagRogue("capture").remainingSeconds).toBeNull();
   });
   it("ゲージが0になるとゲームオーバーになる", () => {
     const game = new TagRogue();
@@ -122,12 +128,22 @@ describe("TagRogue", () => {
       expect([...r.reading].length).toBeLessThanOrEqual(10);
     }
   });
-  it("所持カード数に応じて移動速度が低下する", () => {
+  it("所持札50枚まではノーリスクで、51枚から速度低下とゲージ減少が効く", () => {
     const game = new TagRogue();
-    for (const [count, ratio] of [[5, 0.9], [10, 0.8], [15, 0.7], [20, 0.6]] as const) {
+    for (const [count, ratio] of [[50, 1], [55, 0.9], [60, 0.8], [65, 0.7], [70, 0.6]] as const) {
       game.cards = Array.from({ length: count }, (_, id) => ({ id, text: "あ" }));
       expect(game.heroMoveInterval / HERO_INTERVAL).toBeCloseTo(1 / ratio);
     }
+    // ゲージ減少: 50枚までは基礎分のみ、超えた分だけ増える
+    const drain = (count: number) => {
+      const g = new TagRogue();
+      g.cards = Array.from({ length: count }, (_, id) => ({ id, text: "あ" }));
+      g.gauge = 100;
+      g.tick(1);
+      return 100 - g.gauge;
+    };
+    expect(drain(0)).toBeCloseTo(drain(50));
+    expect(drain(60)).toBeGreaterThan(drain(50));
   });
   it("所持札100枚ちょうどは動けて、101枚で完全停止する", () => {
     const game = openRoom();
@@ -168,15 +184,16 @@ describe("TagRogue", () => {
     expect(game.cards).toHaveLength(3);
     expect(game.craftPenalty).toBe(0);
   });
-  it("ヒントは最初から1件見え、アイテムで60秒間全部見える", () => {
+  it("ヒントは最初から回復だけ1件見え、アイテムで60秒間全部見える", () => {
     const game = new TagRogue();
     game.cards = [
       { id: 1, text: "ほん" },
-      { id: 2, text: "ねこ" },
-      { id: 3, text: "そら" },
+      { id: 2, text: "はん" },
+      { id: 3, text: "かたな" },
     ];
     expect(game.hintLimit).toBe(1);
     expect(game.hintSuggestions).toHaveLength(1);
+    expect(game.hintSuggestions[0].kind).toBe("recovery");
     game.craft([1, 2, 3], [
       { cardId: 1, char: "ほ" },
       { cardId: 1, char: "ん" },
@@ -184,15 +201,49 @@ describe("TagRogue", () => {
     expect(game.hintRemaining).toBe(60);
     expect(game.hintLimit).toBe(Number.POSITIVE_INFINITY);
     game.cards = [
-      { id: 4, text: "かたな" },
-      { id: 5, text: "けん" },
-      { id: 6, text: "ほん" },
+      { id: 4, text: "はん" },
+      { id: 5, text: "すし" },
+      { id: 6, text: "そば" },
+      { id: 7, text: "かたな" },
     ];
     expect(game.hintSuggestions.length).toBeGreaterThan(1);
+    expect(game.hintSuggestions.every((r) => r.kind === "recovery")).toBe(true);
+  });
+  it("ヒントクリックで自動作成でき、素材は通常どおり消費される", () => {
+    const game = new TagRogue();
+    game.gauge = 50;
+    game.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "そら" },
+    ];
+    const [suggestion] = game.hintSuggestions;
+    expect(suggestion.word).toBe("パン");
+    expect(game.craftHint(suggestion)).toBe(true);
+    expect(game.made).toEqual(["パン"]);
+    expect(game.gauge).toBe(70);
+    // 使った札だけ消え、添えた札は残る
+    expect(game.cards.map((c) => c.text)).toEqual(["ねこ", "そら"]);
+    // 攻略5階でヒントが見えていないときは自動作成できない
+    const deep = new TagRogue("capture");
+    deep.floor = 5;
+    deep.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+    ];
+    const pan = findRecipe("ぱん", [])!;
+    expect(deep.craftHint(pan)).toBe(false);
+    expect(deep.cards).toHaveLength(2);
+    // ヒントアイテム使用中は5階でも自動作成できる
+    deep.hintRemaining = 60;
+    expect(deep.craftHint(deep.hintSuggestions[0])).toBe(true);
   });
   it("攻略モード5階から常時ヒントは消え、耐久モードはずっと1件見える", () => {
     const capture = new TagRogue("capture");
-    capture.cards = [{ id: 1, text: "かたな" }];
+    capture.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+    ];
     capture.floor = 4;
     expect(capture.hintSuggestions).toHaveLength(1);
     capture.floor = 5;
@@ -201,7 +252,10 @@ describe("TagRogue", () => {
     capture.hintRemaining = 60;
     expect(capture.hintSuggestions.length).toBeGreaterThan(0);
     const endurance = new TagRogue("endurance");
-    endurance.cards = [{ id: 1, text: "かたな" }];
+    endurance.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+    ];
     endurance.floor = 9;
     expect(endurance.hintLimit).toBe(1);
     expect(endurance.hintSuggestions).toHaveLength(1);
@@ -254,10 +308,16 @@ describe("TagRogue", () => {
   it("ヒント候補は札が変わるまで再計算しない", () => {
     const game = new TagRogue();
     game.hintRemaining = 60;
-    game.cards = [{ id: 1, text: "かたな" }];
+    game.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+    ];
     const first = game.hintSuggestions;
     expect(game.hintSuggestions).toBe(first);
-    game.cards = [{ id: 2, text: "ほん" }];
+    game.cards = [
+      { id: 3, text: "すし" },
+      { id: 4, text: "ねこ" },
+    ];
     expect(game.hintSuggestions).not.toBe(first);
   });
   it("回復量は文字数で決まる", () => {

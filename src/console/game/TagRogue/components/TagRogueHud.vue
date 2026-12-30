@@ -4,6 +4,7 @@
   <div class="pointer-events-none absolute inset-x-2 top-1 flex items-center gap-3 drop-shadow-[0_1px_2px_black]">
     <span>{{ game.floor }}階</span>
     <span>{{ Math.floor(game.elapsed) }}秒</span>
+    <span v-if="countdown !== null" class="font-bold text-red-400">残り {{ countdown }}秒</span>
     <progress
       class="progress w-40"
       :class="heavy ? 'progress-error' : 'progress-warning'"
@@ -32,13 +33,19 @@
   <p class="pointer-events-none absolute bottom-16 inset-x-0 text-center text-xs drop-shadow-[0_1px_2px_black]">
     {{ game.message }}　出口 {{ direction }}（{{ exitDistance }}マス）
   </p>
+  <p
+    v-if="countdown !== null"
+    class="pointer-events-none absolute inset-x-0 top-16 text-center text-6xl font-black text-red-400 drop-shadow-[0_2px_4px_black]"
+  >
+    {{ countdown }}
+  </p>
   <div v-if="heavy" class="pointer-events-none absolute inset-0 border-10 border-red-600/40" />
 
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { HEAVY_CARD_COUNT, MAX_GAUGE, type TagRogue } from '../scripts/tagRogueEngine'
+  import { COUNTDOWN_SECONDS, HEAVY_CARD_COUNT, MAX_GAUGE, type TagRogue } from '../scripts/tagRogueEngine'
 
   const props = defineProps<{ game: TagRogue }>()
 
@@ -52,4 +59,11 @@
     return Math.abs(exit.x - hero.x) + Math.abs(exit.y - hero.y)
   })
   const heavy = computed(() => props.game.cards.length >= HEAVY_CARD_COUNT)
+  // 耐久モードの残り30秒からカウントダウンを表示する
+  const countdown = computed(() => {
+    const remaining = props.game.remainingSeconds
+    return remaining !== null && remaining <= COUNTDOWN_SECONDS && props.game.status === 'playing'
+      ? Math.ceil(remaining)
+      : null
+  })
 </script>

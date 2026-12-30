@@ -11,9 +11,17 @@
       class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg"
     >
       <p class="font-bold">
-        ヒント<template v-if="hintRemaining > 0"> {{ Math.ceil(hintRemaining) }}秒</template>
+        ヒント（クリックで自動作成）<template v-if="hintRemaining > 0"> {{ Math.ceil(hintRemaining) }}秒</template>
       </p>
-      <p v-for="recipe in hintSuggestions" :key="recipe.word">{{ recipe.word }}（{{ recipe.reading }}）</p>
+      <button
+        v-for="recipe in hintSuggestions"
+        :key="recipe.word"
+        class="pointer-events-auto block w-full rounded px-1 text-left hover:bg-indigo-800 disabled:opacity-50"
+        :disabled="craftPenalty > 0 || crafting"
+        @click="emit('craftHint', recipe)"
+      >
+        {{ recipe.word }}（{{ recipe.reading }}）
+      </button>
       <p v-if="hintSuggestions.length === 0">作れるものはまだない</p>
     </div>
     <button
@@ -123,6 +131,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: [];
   craft: [pot: number[], picked: { cardId: number; char: string }[]];
+  craftHint: [recipe: Recipe];
 }>();
 
 type Tile = { key: string; cardId: number; char: string };
