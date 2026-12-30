@@ -234,6 +234,7 @@ const craft = async (pot: number[], picked: { cardId: number; char: string }[]) 
     aiResult = await askTagRogueAi(materials, selected);
   }
   game.value.craft(pot, picked, aiResult);
+  void saveDiscoveredRecipes();
   bag.value = false;
 };
 
