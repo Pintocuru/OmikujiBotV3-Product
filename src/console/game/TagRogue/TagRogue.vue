@@ -145,7 +145,7 @@ import WordAlchemyAiSettings from "../WordAlchemy/components/WordAlchemyAiSettin
 import { useAiSettings } from "../WordAlchemy/composables/useAiSettings";
 import { findRecipe } from "./scripts/tagRogueEngine";
 import { askTagRogueAi } from "./scripts/tagRogueAi";
-import type { AiCraftResult } from "./scripts/tagRogueEngine";
+import type { AiCraftResult, Recipe } from "./scripts/tagRogueEngine";
 import { createFieldDrawer } from "./render/drawField";
 import {
   HEAVY_CARD_COUNT,
@@ -163,7 +163,8 @@ const aiSettingsOpen = ref(false);
 const aiSettings = useAiSettings();
 const canvas = ref<HTMLCanvasElement>();
 const speakers = new Map<string, Speaker>();
-const discoveredRecipes = ref<string[]>([]);
+const discoveredRecipes = ref<Recipe[]>([]);
+const codexOpen = ref(false);
 const resultSaved = ref(false);
 const audio = new OshikuraChainAudio();
 const draw = createFieldDrawer();
@@ -248,8 +249,11 @@ const saveResult = async () => {
   }
 };
 
+const recipeKey = (recipe: Recipe) => recipe.kind + ':' + [...recipe.reading].sort().join('');
 const saveDiscoveredRecipes = async () => {
-  const next = [...new Set([...discoveredRecipes.value, ...game.value.made])];
+  const recipes = new Map(discoveredRecipes.value.map((recipe) => [recipeKey(recipe), recipe]));
+  game.value.madeRecipes.forEach((recipe) => recipes.set(recipeKey(recipe), recipe));
+  const next = [...recipes.values()];
   if (next.length === discoveredRecipes.value.length) return;
   discoveredRecipes.value = next;
   try {
@@ -326,7 +330,14 @@ onMounted(() => {
   void aiSettings.load();
   void gameConfigApi.loadConfig("tagRogueCodex").then((raw) => {
     const recipes = raw?.recipes;
-    if (Array.isArray(recipes)) discoveredRecipes.value = recipes.filter((word): word is string => typeof word === "string");
+    if (Array.isArray(recipes)) {
+      discoveredRecipes.value = recipes.filter((value): value is Recipe =>
+        typeof value === "object" && value !== null &&
+        typeof (value as Record<string, unknown>).word === "string" &&
+        typeof (value as Record<string, unknown>).reading === "string" &&
+        ["weapon", "recovery", "hint"].includes(String((value as Record<string, unknown>).kind)),
+      );
+    }
   }).catch((error) => console.error("[TagRogue] レシピ図鑑の読み込みに失敗しました:", error));
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
