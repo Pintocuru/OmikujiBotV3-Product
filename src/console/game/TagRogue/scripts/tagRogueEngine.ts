@@ -159,8 +159,8 @@ export class TagRogue {
   logs: string[] = ["洞窟に入った"];
   /** 調合失敗後、再調合できるまでの残り秒数 */
   craftPenalty = 0;
+  /** ヒントアイテムの残り秒数。効いている間は作れるものが全部見える */
   hintRemaining = 0;
-  hintLevel = 0;
   private nextId = 1;
   private spawnWait = 0;
   /** 出現した既製品ワードとチャットワードの累計 (半々に保つため) */
@@ -420,9 +420,8 @@ export class TagRogue {
     if (recipe.kind === "recovery")
       this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
     if (recipe.kind === "hint") {
-      this.hintLevel = Math.min(4, this.hintLevel + 1);
       this.hintRemaining = 60;
-      this.log(`ヒントが強化された（候補${Math.min(12, this.hintLevel * 3)}件）`);
+      this.log("ヒントで作れるものが全部見える（60秒）");
     }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
@@ -434,17 +433,27 @@ export class TagRogue {
   }
   private hintCache: { key: string; recipes: Recipe[] } | null = null;
 
+  /**
+   * ヒントの表示上限。
+   * アイテムが効いている間は全部。普段は攻略モード1〜4階と耐久モードで1件だけ見え、
+   * 攻略モード5階からは消える。
+   */
+  get hintLimit(): number {
+    if (this.hintRemaining > 0) return Number.POSITIVE_INFINITY;
+    return this.mode === "endurance" || this.floor < 5 ? 1 : 0;
+  }
+
   /** 手持ちカードの文字だけで作れる、未発見レシピ候補 (札が変わった時だけ再計算) */
   get hintSuggestions(): Recipe[] {
-    if (this.hintRemaining <= 0 || this.hintLevel <= 0) return [];
+    const limit = this.hintLimit;
+    if (limit <= 0) return [];
     const key = [
-      this.hintLevel,
+      limit,
       this.made.join(","),
       this.cards.map((card) => `${card.id}:${card.text}`).join(","),
     ].join("|");
     if (this.hintCache?.key === key) return this.hintCache.recipes;
     const available = [...normalize(this.cards.map((card) => card.text).join(""))];
-    const limit = Math.min(12, this.hintLevel * 3);
     const recipes = RECIPES.filter((recipe) => {
       if (this.made.includes(recipe.word)) return false;
       const remaining = [...available];
@@ -465,7 +474,6 @@ export class TagRogue {
     this.elapsed += seconds;
     this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
     this.hintRemaining = Math.max(0, this.hintRemaining - seconds);
-    if (this.hintRemaining === 0) this.hintLevel = 0;
     this.gauge = Math.max(
       0,
       this.gauge - (seconds * (0.4 + this.cards.length * 0.1)) / SLOW,

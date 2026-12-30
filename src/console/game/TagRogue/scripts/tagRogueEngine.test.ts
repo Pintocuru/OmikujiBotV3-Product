@@ -143,32 +143,43 @@ describe("TagRogue", () => {
     expect(game.cards).toHaveLength(3);
     expect(game.craftPenalty).toBe(0);
   });
-  it("ヒントは60秒間有効で、複数回の調合で候補数が増える", () => {
+  it("ヒントは最初から1件見え、アイテムで60秒間全部見える", () => {
     const game = new TagRogue();
     game.cards = [
       { id: 1, text: "ほん" },
       { id: 2, text: "ねこ" },
       { id: 3, text: "そら" },
     ];
+    expect(game.hintLimit).toBe(1);
+    expect(game.hintSuggestions).toHaveLength(1);
     game.craft([1, 2, 3], [
       { cardId: 1, char: "ほ" },
       { cardId: 1, char: "ん" },
     ]);
-    expect(game.hintLevel).toBe(1);
     expect(game.hintRemaining).toBe(60);
-    expect(game.hintSuggestions.length).toBeLessThanOrEqual(3);
+    expect(game.hintLimit).toBe(Number.POSITIVE_INFINITY);
     game.cards = [
-      { id: 4, text: "てがみ" },
-      { id: 5, text: "あ" },
-      { id: 6, text: "い" },
+      { id: 4, text: "かたな" },
+      { id: 5, text: "けん" },
+      { id: 6, text: "ほん" },
     ];
-    game.craft([4, 5, 6], [
-      { cardId: 4, char: "て" },
-      { cardId: 4, char: "が" },
-      { cardId: 4, char: "み" },
-    ]);
-    expect(game.hintLevel).toBe(2);
-    expect(game.hintSuggestions.length).toBeLessThanOrEqual(6);
+    expect(game.hintSuggestions.length).toBeGreaterThan(1);
+  });
+  it("攻略モード5階から常時ヒントは消え、耐久モードはずっと1件見える", () => {
+    const capture = new TagRogue("capture");
+    capture.cards = [{ id: 1, text: "かたな" }];
+    capture.floor = 4;
+    expect(capture.hintSuggestions).toHaveLength(1);
+    capture.floor = 5;
+    expect(capture.hintLimit).toBe(0);
+    expect(capture.hintSuggestions).toEqual([]);
+    capture.hintRemaining = 60;
+    expect(capture.hintSuggestions.length).toBeGreaterThan(0);
+    const endurance = new TagRogue("endurance");
+    endurance.cards = [{ id: 1, text: "かたな" }];
+    endurance.floor = 9;
+    expect(endurance.hintLimit).toBe(1);
+    expect(endurance.hintSuggestions).toHaveLength(1);
   });
   it("レシピ不一致時は素材文字数×3秒の調合ペナルティ", () => {
     const game = new TagRogue();
@@ -217,7 +228,6 @@ describe("TagRogue", () => {
   });
   it("ヒント候補は札が変わるまで再計算しない", () => {
     const game = new TagRogue();
-    game.hintLevel = 1;
     game.hintRemaining = 60;
     game.cards = [{ id: 1, text: "かたな" }];
     const first = game.hintSuggestions;
