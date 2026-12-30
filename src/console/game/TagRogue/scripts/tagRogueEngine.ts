@@ -363,16 +363,14 @@ export class TagRogue {
     const cell = this.freeCell();
     if (!cell || !this.speakers.length) return;
     const speaker = this.speakers[rand(this.speakers.length)];
-    const rest = RECIPES.filter(
-      (r) =>
-        !this.made.includes(recipeKey(r)) &&
-        !this.customers.some((c) => c.order === r),
+    const rest = this.craftableRecipes().filter(
+      (recipe) => !this.customers.some((customer) => customer.order === recipe),
     );
-    const genres = [...new Set(rest.map((r) => r.genre))];
+    const genres = [...new Set(rest.map((recipe) => recipe.genre))];
     const genre = genres[rand(genres.length)] ?? "";
-    const liked = rest.filter((r) => r.genre === genre);
+    const liked = rest.filter((recipe) => recipe.genre === genre);
     // 浅い階は短い読みの料理を選ぶ (仮)
-    const easy = liked.filter((r) => [...r.reading].length <= 3 + this.floor);
+    const easy = liked.filter((recipe) => [...recipe.reading].length <= 3 + this.floor);
     const pool = easy.length ? easy : liked;
     const order = pool[rand(pool.length)] ?? null;
     this.customers.push({
@@ -538,6 +536,7 @@ export class TagRogue {
       this.log(`食材「${word.text}」を手に入れた！`);
       if (this.cards.length >= BURIED_CARD_COUNT) this.gameOver("buried");
     }
+    this.refreshCustomerOrders();
   }
 
   private gameOver(reason: "hunger" | "buried") {
