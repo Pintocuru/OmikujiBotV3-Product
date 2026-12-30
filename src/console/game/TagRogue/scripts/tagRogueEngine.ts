@@ -126,8 +126,8 @@ export type Customer = Pos & Speaker & {
   genre: string;
   /** 食べたそうな料理 (ヒント。ほかの料理を出してもよい) */
   order: Recipe | null;
-  /** 注文が出されたゲーム内時刻。4段階ヒントの進行に使う */
-  orderedAt: number;
+  /** プレイヤーが注文客に初めて近づいた時刻。4段階ヒントの進行に使う */
+  hintStartedAt?: number;
   /** 満足して消えるまでの秒数。undefined なら料理を待っている */
   leaveIn?: number;
 };
@@ -310,7 +310,8 @@ export class TagRogue {
     ) return null;
 
     const order = customer.order;
-    const age = Math.max(0, this.elapsed - customer.orderedAt);
+    customer.hintStartedAt ??= this.elapsed;
+    const age = Math.max(0, this.elapsed - customer.hintStartedAt);
     if (age >= 20) return `「${order.word}」が食べたい！`;
     if (age >= 12) return `「${[...order.reading][0]}」から始まる${[...order.reading].length}文字の料理`;
     if (age >= 5) return order.description || `${order.genre}の料理。詳しい説明はまだ登録されていない`;
@@ -380,13 +381,9 @@ export class TagRogue {
       id: this.nextId++,
       genre,
       order,
-      orderedAt: this.elapsed,
     });
-    this.log(
-      order
-        ? `${speaker.userName}が現れた。${order.word}が食べたそうだ`
-        : `${speaker.userName}が現れた`,
-    );
+    // 注文名は段階ヒントの最終段階までログにも出さない
+    this.log(`${speaker.userName}が現れた`);
   }
 
   /** 客は適当に歩く */
