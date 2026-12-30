@@ -205,7 +205,6 @@ export class TagRogue {
     )
       return;
     this.words.push({ ...cell, id: this.nextId++, text });
-    this.events.push("land");
   }
 
   /** コメント1件: アイコン1個と、ことば */
@@ -225,6 +224,7 @@ export class TagRogue {
       this.icons = this.icons.filter((i) => i !== icon);
       this.followers.push(icon);
       this.events.push("bonusStable");
+      this.log(`${icon.userName}を救出した！`);
     }
     this.followers.forEach((f, i) =>
       Object.assign(f, this.trail[i] ?? this.hero),
@@ -282,7 +282,11 @@ export class TagRogue {
   answer(accept: boolean) {
     const card = this.queue.shift();
     if (!card) return;
-    if (accept || !this.weapon) return void this.cards.push(card);
+    if (accept || !this.weapon) {
+      this.cards.push(card);
+      this.log(`${card.text}を受け取った`);
+      return;
+    }
     this.events.push("wordBlast");
     if (--this.weapon.durability > 0) return;
     this.message = `${this.weapon.name}が壊れた`;
@@ -299,6 +303,7 @@ export class TagRogue {
     this.floor++;
     this.events.push("heatUp");
     this.setup();
+    this.log(`${this.floor}階に進んだ`);
   }
 
   /** 調合を確定する。1文字でも使った札は消える。レシピにないときは、入れた札がすべて消える */
@@ -336,7 +341,7 @@ export class TagRogue {
     }
   }
 
-  /** frozen: 持ち物を開いている間は、ことばは止まり、ゲージだけ減る */
+  /** 持ち物を開いていても、ことばは動き続ける */
   tick(seconds: number, _frozen = false) {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
