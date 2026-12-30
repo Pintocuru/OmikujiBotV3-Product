@@ -17,7 +17,8 @@
       <span>{{ game.floor }}階</span>
       <span>{{ Math.floor(game.elapsed) }}秒</span>
       <progress
-        class="progress progress-warning w-40"
+        class="progress w-40"
+        :class="heavy ? 'progress-error' : 'progress-warning'"
         :value="game.gauge"
         :max="MAX_GAUGE"
       />
@@ -26,11 +27,21 @@
         >{{ game.weapon.name }} {{ game.weapon.durability }}</span
       >
     </div>
-    <p
-      class="pointer-events-none absolute inset-x-0 bottom-1 text-center drop-shadow-[0_1px_2px_black]"
+    <div
+      class="pointer-events-none absolute inset-x-2 bottom-2 mx-auto max-w-xl rounded bg-black/75 px-3 py-2 text-xs shadow-lg"
+      :class="heavy ? 'ring-2 ring-red-500' : 'ring-1 ring-white/20'"
     >
-      {{ game.message }}　出口 {{ direction }}　(画面クリックで持ち物)
+      <p v-for="(line, index) in game.logs" :key="index" class="leading-5">
+        {{ line }}
+      </p>
+    </div>
+    <p class="pointer-events-none absolute bottom-16 inset-x-0 text-center text-xs drop-shadow-[0_1px_2px_black]">
+      {{ game.message }}　出口 {{ direction }}（{{ exitDistance }}マス）
     </p>
+    <div
+      v-if="heavy"
+      class="pointer-events-none absolute inset-0 border-[10px] border-red-600/40"
+    />
 
     <TagRogueBag
       v-if="bag && phase === 'playing'"
@@ -48,9 +59,9 @@
         {{ game.queue.length - 1 }}）
       </p>
       <div class="mt-2 flex gap-2">
-        <button class="btn btn-sm" @click="game.answer(true)">もらう</button>
+        <button class="btn btn-sm" @click="game.answer(true)">もらう（Z）</button>
         <button class="btn btn-sm btn-error" @click="game.answer(false)">
-          弾く
+          弾く（X）
         </button>
       </div>
     </div>
@@ -106,7 +117,7 @@ import {
 import TagRogueBag from "./components/TagRogueBag.vue";
 import { createFieldDrawer } from "./render/drawField";
 import {
-  HERO_INTERVAL,
+  HEAVY_CARD_COUNT,
   MAX_GAUGE,
   TagRogue,
   type Mode,
@@ -132,6 +143,11 @@ const direction = computed(() => {
   const v = exit.y < hero.y ? "上" : exit.y > hero.y ? "下" : "";
   return (exit.x < hero.x ? "左" : exit.x > hero.x ? "右" : "") + v;
 });
+const exitDistance = computed(() => {
+  const { exit, hero } = game.value;
+  return Math.abs(exit.x - hero.x) + Math.abs(exit.y - hero.y);
+});
+const heavy = computed(() => game.value.cards.length >= HEAVY_CARD_COUNT);
 
 const start = (mode: Mode) => {
   resumeAudio();
@@ -192,7 +208,7 @@ const loop = (now: number) => {
     const { dx, dy } = resolveInput(held);
     if (!bag.value && (dx || dy) && wait <= 0) {
       game.value.move(dx, dy);
-      wait = HERO_INTERVAL;
+      wait = game.value.heroMoveInterval;
     }
     game.value.tick(seconds, bag.value);
     game.value.events.splice(0).forEach((key) => audio.play(key));
@@ -203,6 +219,12 @@ const loop = (now: number) => {
 };
 
 const onKeyDown = (e: KeyboardEvent) => {
+  if (phase.value !== "playing") return;
+  if (game.value.queue.length && (e.code === "KeyZ" || e.code === "KeyX")) {
+    e.preventDefault();
+    game.value.answer(e.code === "KeyZ");
+    return;
+  }
   if (!isMoveKey(e.code)) return;
   e.preventDefault();
   if (!held.includes(e.code)) held.push(e.code);
