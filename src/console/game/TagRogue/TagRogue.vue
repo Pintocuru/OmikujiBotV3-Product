@@ -106,8 +106,6 @@
       </button>
       <button class="btn" @click="start('endurance')">耐久で開始</button>
     </div>
-  </div>
-
     <WordAlchemyAiSettings
       v-if="aiSettingsOpen"
       :settings="aiSettings.settings.value"
