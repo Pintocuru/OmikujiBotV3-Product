@@ -4,6 +4,7 @@ import { createCave, SIZE } from "./cave";
 import {
   findRecipe,
   healAmount,
+  HERO_INTERVAL,
   pickWords,
   RECIPES,
   TagRogue,
@@ -122,7 +123,7 @@ describe("TagRogue", () => {
     const game = new TagRogue();
     for (const [count, ratio] of [[5, 0.9], [10, 0.8], [15, 0.7], [20, 0.6]] as const) {
       game.cards = Array.from({ length: count }, (_, id) => ({ id, text: "あ" }));
-      expect(game.heroMoveInterval / (0.14 * 2)).toBeCloseTo(1 / ratio);
+      expect(game.heroMoveInterval / HERO_INTERVAL).toBeCloseTo(1 / ratio);
     }
   });
   it("AIの微妙判定は通常回復量の25%を回復する", () => {
@@ -154,6 +155,18 @@ describe("TagRogue", () => {
     expect(game.hintLevel).toBe(1);
     expect(game.hintRemaining).toBe(60);
     expect(game.hintSuggestions.length).toBeLessThanOrEqual(3);
+    game.cards = [
+      { id: 4, text: "てがみ" },
+      { id: 5, text: "あ" },
+      { id: 6, text: "い" },
+    ];
+    game.craft([4, 5, 6], [
+      { cardId: 4, char: "て" },
+      { cardId: 4, char: "が" },
+      { cardId: 4, char: "み" },
+    ]);
+    expect(game.hintLevel).toBe(2);
+    expect(game.hintSuggestions.length).toBeLessThanOrEqual(6);
   });
   it("レシピ不一致時は素材文字数×3秒の調合ペナルティ", () => {
     const game = new TagRogue();
