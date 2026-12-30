@@ -1,7 +1,13 @@
 // products/src/console/game/TagRogue/scripts/tagRogueEngine.test.ts
 import { describe, expect, it } from "vitest";
 import { createCave, SIZE } from "./cave";
-import { findRecipe, pickWords, TagRogue } from "./tagRogueEngine";
+import {
+  findRecipe,
+  healAmount,
+  pickWords,
+  RECIPES,
+  TagRogue,
+} from "./tagRogueEngine";
 
 const openRoom = () => {
   const game = new TagRogue();
@@ -56,13 +62,38 @@ describe("TagRogue", () => {
         { cardId: 1, char: "ん" },
       ],
     );
-    expect(game.made).toEqual(["ぱん"]);
+    expect(game.made).toEqual(["パン"]);
     expect(game.cards.map((c) => c.id)).toEqual([2, 3]);
   });
   it("並び順は問わず、漢字の札は出ない", () => {
-    expect(findRecipe("んは", [])?.word).toBe("ぱん");
+    expect(findRecipe("んは", [])?.word).toBe("パン");
     expect(
       pickWords("お弁当 すいか").every((w) => /^[ぁ-んー]+$/.test(w)),
     ).toBe(true);
+  });
+  it("語彙は武器・回復・補助の3種で、読みが重複しない", () => {
+    expect(new Set(RECIPES.map((r) => r.kind))).toEqual(
+      new Set(["weapon", "recovery", "hint"]),
+    );
+    expect(RECIPES.filter((r) => r.kind === "weapon")).toHaveLength(350);
+    expect(RECIPES.filter((r) => r.kind === "recovery")).toHaveLength(239);
+    expect(RECIPES.filter((r) => r.kind === "hint")).toHaveLength(109);
+    expect(new Set(RECIPES.map((r) => r.reading)).size).toBe(RECIPES.length);
+  });
+  it("読みはひらがなのみで2〜10文字", () => {
+    for (const r of RECIPES) {
+      expect(r.reading).toMatch(/^[ぁ-ん]+$/);
+      expect([...r.reading].length).toBeGreaterThanOrEqual(2);
+      expect([...r.reading].length).toBeLessThanOrEqual(10);
+    }
+  });
+  it("回復量は文字数で決まる", () => {
+    const pan = findRecipe("ぱん", [])!;
+    expect(pan.kind).toBe("recovery");
+    expect(healAmount(pan)).toBe(20);
+    const longer = RECIPES.find(
+      (r) => r.kind === "recovery" && [...r.reading].length === 6,
+    )!;
+    expect(healAmount(longer)).toBe(40);
   });
 });
