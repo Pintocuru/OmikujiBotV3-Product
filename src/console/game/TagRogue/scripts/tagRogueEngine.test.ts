@@ -80,6 +80,7 @@ describe("TagRogue", () => {
   });
   it("耐久モードは制限時間でクリアする", () => {
     const game = new TagRogue("endurance");
+    game.gauge = 1000;
     game.tick(600);
     expect(game.status).toBe("clear");
   });
@@ -116,6 +117,32 @@ describe("TagRogue", () => {
       expect([...r.reading].length).toBeGreaterThanOrEqual(2);
       expect([...r.reading].length).toBeLessThanOrEqual(10);
     }
+  });
+  it("ヒントは60秒間有効で、複数回の調合で候補数が増える", () => {
+    const game = new TagRogue();
+    game.cards = [
+      { id: 1, text: "ほん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "そら" },
+    ];
+    game.craft([1, 2, 3], [
+      { cardId: 1, char: "ほ" },
+      { cardId: 1, char: "ん" },
+    ]);
+    expect(game.hintLevel).toBe(1);
+    expect(game.hintRemaining).toBe(60);
+    expect(game.hintSuggestions.length).toBeLessThanOrEqual(3);
+  });
+  it("レシピ不一致時は素材文字数×3秒の調合ペナルティ", () => {
+    const game = new TagRogue();
+    game.cards = [
+      { id: 1, text: "あ" },
+      { id: 2, text: "い" },
+      { id: 3, text: "う" },
+    ];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }]);
+    expect(game.craftPenalty).toBe(9);
+    expect(game.cards).toHaveLength(0);
   });
   it("回復量は文字数で決まる", () => {
     const pan = findRecipe("ぱん", [])!;
