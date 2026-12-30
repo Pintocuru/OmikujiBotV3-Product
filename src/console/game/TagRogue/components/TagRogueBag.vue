@@ -92,14 +92,15 @@
     </template>
 
     <div v-else class="flex h-full flex-col items-center justify-center gap-6">
-      <p>文字を1つずつ下の枠へドラッグして、ことばを作る</p>
+      <p>文字を1つずつ下の枠へドラッグ、またはクリックして、ことばを作る</p>
       <div class="flex max-w-[80%] flex-wrap justify-center gap-2">
         <span
           v-for="tile in restTiles"
           :key="tile.key"
-          class="grid size-11 cursor-grab touch-none place-items-center rounded bg-[#e8eef7] text-xl text-black"
+          class="grid size-11 cursor-pointer touch-none place-items-center rounded bg-[#e8eef7] text-xl text-black"
           :class="{ invisible: draggingTileKey === tile.key }"
           @pointerdown="grabTile(tile, $event)"
+          @click="clickTile(tile)"
         >
           {{ tile.char }}
         </span>
@@ -173,11 +174,12 @@ const ghost = ref<{ text: string; style: Record<string, string> } | null>(null);
 const draggingCardId = ref<number | null>(null);
 const draggingTileKey = ref<string | null>(null);
 const root = ref<HTMLElement>();
+/** ドラッグ直後に発生する click を通常クリックとして扱わない */
+let suppressNextTileClick = false;
 /** ドラッグ直後のクリックでダイアログを閉じないための旗 */
 let suppressClose = false;
 const armSuppressClose = () => {
   suppressClose = true;
-  // クリックが来なかった場合に、次の本物のクリックまで潰さない
   setTimeout(() => (suppressClose = false), 0);
 };
 const closeOnClick = () => {
@@ -222,7 +224,13 @@ const looseCards = computed(() => {
 });
 const confirmDish = (finish: boolean) => {
   const dish = { pot: [...pot.value], picked: picked.value.map(({ cardId, char }) => ({ cardId, char })) };
-  if (finish) return emit("craftDishes", [...dishes.value, dish]);
+  if (finish) {
+    const result = [...dishes.value, dish];
+    reset();
+    dishes.value = [];
+    emit("craftDishes", result);
+    return;
+  }
   dishes.value = [...dishes.value, dish];
   mixing.value = false;
   picked.value = [];
@@ -242,10 +250,8 @@ const restTiles = computed(() =>
 
 /** 角を持って回した角度 (未操作の札は id から決まる初期角度) */
 const rotations = ref<Record<number, number>>({});
-
 /** ドラッグでずらした札の位置 (コンテナに対する%) */
 const positions = ref<Record<number, { left: number; top: number }>>({});
-
 /** 札の初期配置はランダム。初回描画時に確定し、再描画で位置が変わらないよう保持する */
 const placeOf = (card: Card) => {
   const id = card.id;
@@ -314,6 +320,13 @@ const reset = () => {
   picked.value = [];
   pot.value = [];
 };
+const clickTile = (tile: Tile) => {
+  if (suppressNextTileClick) {
+    suppressNextTileClick = false;
+    return;
+  }
+  if (!picked.value.some((p) => p.key === tile.key)) picked.value.push(tile);
+};
 
 let stop = () => {};
 const grab = (
@@ -322,14 +335,20 @@ const grab = (
   drop: () => void,
   miss?: (e: PointerEvent) => void,
 ) => {
-  const move = (e: PointerEvent) =>
-    (ghost.value = {
+  let moved = false;
+  const move = (e: PointerEvent) => {
+    if (e.clientX !== down.clientX || e.clientY !== down.clientY) moved = true;
+    ghost.value = {
       text,
       style: { left: `${e.clientX - 16}px`, top: `${e.clientY - 16}px` },
-    });
+    };
+  };
   const up = (e: PointerEvent) => {
     stop();
-    // ドラッグ終了直後のクリックでダイアログが閉じないようにする
+    if (moved) {
+      suppressNextTileClick = true;
+      setTimeout(() => (suppressNextTileClick = false), 0);
+    }
     armSuppressClose();
     const target = document.elementFromPoint(e.clientX, e.clientY);
     if (target?.closest(`[data-drop="${mixing.value ? "word" : "pot"}"]`))
