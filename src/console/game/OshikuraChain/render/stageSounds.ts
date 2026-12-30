@@ -9,6 +9,7 @@ export type SoundKey =
   | 'bossLand'
   | 'explosion'
   | 'remove'
+  | 'collect'
   | 'wordBlast'
   | 'bigChain'
   | 'heatUp'
@@ -29,6 +30,8 @@ export const SOUND_SOURCES: Record<SoundKey, { sound: SoundFileKey; volume?: num
   explosion: { sound: 'explosion' },
   /** 主人公が取り除いた (アイコン・ことばが、画面の外へ出た) */
   remove: { sound: 'explosion', volume: 0.6 },
+  /** ワードを仲間にした */
+  collect: { sound: 'collect' },
   /** ことばの爆発 */
   wordBlast: { sound: 'explosion' },
   /** 大連鎖の祝い (連鎖が BIG_CHAIN_MIN 以上で終わったとき) */
