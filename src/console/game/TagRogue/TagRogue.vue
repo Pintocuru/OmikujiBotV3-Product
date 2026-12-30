@@ -217,6 +217,49 @@ const craft = async (pot: number[], picked: { cardId: number; char: string }[]) 
   bag.value = false;
 };
 
+const saveResult = async () => {
+  if (resultSaved.value || game.value.status === "playing") return;
+  resultSaved.value = true;
+  const result = {
+    floor: game.value.floor,
+    rescued: game.value.followers.length,
+    recipes: [...game.value.made],
+    elapsed: Math.floor(game.value.elapsed),
+    cleared: game.value.status === "clear",
+  };
+  try {
+    await gameStateApi.appendGameLog("tagRogue", {
+      id: "tagrogue-" + nanoid(12),
+      userId: "tagrogue",
+      userName: "TagRogue",
+      score: result.floor,
+      item: JSON.stringify(result),
+      flag: result.cleared,
+      createdAt: Date.now(),
+    }, undefined, { label: "TagRogue", scoreLabel: "到達階層", itemLabel: "プレイ結果", flagLabel: "クリア" });
+  } catch (error) {
+    console.error("[TagRogue] リザルト保存に失敗しました:", error);
+  }
+};
+
+const saveDiscoveredRecipes = async () => {
+  const next = [...new Set([...discoveredRecipes.value, ...game.value.made])];
+  if (next.length === discoveredRecipes.value.length) return;
+  discoveredRecipes.value = next;
+  try {
+    await gameConfigApi.saveConfig("tagRogueCodex", { dataVersion: 1, recipes: next });
+  } catch (error) {
+    console.error("[TagRogue] レシピ図鑑の保存に失敗しました:", error);
+  }
+};
+
+watch(() => game.value.status, (status) => {
+  if (status !== "playing") {
+    void saveResult();
+    void saveDiscoveredRecipes();
+  }
+});
+
 const history = createOmikenHistory();
 const onComments = (
   omikens: OmikenCommentType[],
