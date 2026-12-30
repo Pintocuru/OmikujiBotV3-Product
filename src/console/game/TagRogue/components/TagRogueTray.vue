@@ -12,7 +12,7 @@
       <p class="font-bold">料理 {{ game.dishes.length }}/{{ game.dishCapacity }}</p>
       <div v-for="(dish, i) in game.dishes" :key="dish.reading" class="mt-1 flex items-center gap-1">
         <span class="mr-auto">{{ dish.word }}</span>
-        <button class="btn btn-xs pointer-events-auto" @click="game.eatDish(i)">食べる</button>
+        <button v-if="!game.nearCustomer" class="btn btn-xs pointer-events-auto" @click="game.eatDish(i)">食べる</button>
         <button class="btn btn-xs btn-warning pointer-events-auto" :disabled="!game.nearCustomer" @click="game.serve(i)">
           出す
         </button>
