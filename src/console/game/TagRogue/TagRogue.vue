@@ -13,7 +13,9 @@
     <TagRogueTray v-if="phase === 'playing'" :game="game" />
 
     <TagRogueBag
-      v-if="bag && phase === 'playing'"
+      v-if="phase === 'playing'"
+      v-show="bag"
+      :key="game"
       :cards="game.cards"
       :utensils="game.utensils"
       :pot-level="game.potLevel"
