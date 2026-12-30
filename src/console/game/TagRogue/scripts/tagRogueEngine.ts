@@ -8,6 +8,7 @@ import { createCave, SIZE } from "./cave";
 import weaponData from "../data/weapon.json";
 import recoveryData from "../data/recovery.json";
 import hintData from "../data/hint.json";
+import dailyData from "../data/daily.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
 export const SLOW = 2;
@@ -15,7 +16,9 @@ export const HERO_INTERVAL = HERO_MOVE_INTERVAL_SECONDS * SLOW;
 export const MAX_GAUGE = 100;
 export const LAST_FLOOR = 10;
 export const TIME_LIMIT = 600;
-export const POT_SIZE = 3;
+/** 調合に入れられる札の枚数 */
+export const POT_MIN = 2;
+export const POT_MAX = 5;
 /** 所持カード1枚あたりの移動速度低下率。0.02 = 1枚につき2% */
 export const CARD_SPEED_REDUCTION_PER_CARD = 0.02;
 /** 所持カードによる移動速度の下限。0.6 = 基準速度の60% */
@@ -86,10 +89,25 @@ export const RECIPES: Recipe[] = [weaponData, recoveryData, hintData].flatMap(
 export const healAmount = (recipe: Recipe) =>
   10 + [...recipe.reading].length * 5;
 
-const NATURAL =
-  "ぱん ねこ いし くも やま うみ かたな そら なた つくえ にく すいか".split(
-    " ",
-  );
+/**
+ * 既製品ワード。レシピ語彙の読みと日常語 (data/daily.json、約120語) を混ぜる。
+ * 日常語もJSON形式なのは、生成AIに言葉を増やさせるため。
+ */
+export const PRESET_WORDS: string[] = [
+  ...new Set([
+    ...RECIPES.map((r) => r.reading),
+    ...dailyData.words.map((w) => w.reading),
+  ]),
+];
+
+/** 武器の耐久値倍率。使った文字数が多いほど段階的に上がる (仮数値) */
+export const durabilityMultiplier = (usedChars: number) =>
+  usedChars >= 6 ? 1.8
+  : usedChars === 5 ? 1.65
+  : usedChars === 4 ? 1.5
+  : usedChars === 3 ? 1.35
+  : usedChars === 2 ? 1.2
+  : 1;
 const SMALL = "ぁぃぅぇぉっゃゅょゎ";
 const BIG = "あいうえおつやゆよわ";
 
@@ -145,6 +163,9 @@ export class TagRogue {
   hintLevel = 0;
   private nextId = 1;
   private spawnWait = 0;
+  /** 出現した既製品ワードとチャットワードの累計 (半々に保つため) */
+  spawnedPreset = 0;
+  spawnedChat = 0;
   private moveWait = 0;
 
   constructor(
@@ -211,15 +232,23 @@ export class TagRogue {
     if (cell) this.icons.push({ ...speaker, ...cell, id: this.nextId++ });
   }
 
-  spawnWord(text: string) {
+  spawnWord(text: string, preset = false) {
     const cell = this.freeCell();
     if (
       this.status !== "playing" ||
       this.words.length >= 4 + this.floor ||
       !cell
     )
-      return;
+      return false;
     this.words.push({ ...cell, id: this.nextId++, text });
+    if (preset) this.spawnedPreset++;
+    else this.spawnedChat++;
+    return true;
+  }
+
+  /** 既製品ワードを1つ降らせる */
+  private spawnPreset() {
+    return this.spawnWord(PRESET_WORDS[rand(PRESET_WORDS.length)], true);
   }
 
   /** コメント1件: アイコン1個と、ことば */
@@ -335,7 +364,8 @@ export class TagRogue {
   ) {
     if (
       this.status !== "playing" ||
-      potIds.length !== POT_SIZE ||
+      potIds.length < POT_MIN ||
+      potIds.length > POT_MAX ||
       !picked.length ||
       this.craftPenalty > 0
     ) return;
@@ -375,9 +405,6 @@ export class TagRogue {
     const potCharCount = this.cards
       .filter((card) => potIds.includes(card.id))
       .reduce((sum, card) => sum + [...card.text].length, 0);
-    const materials = this.cards
-      .filter((card) => used.includes(card.id))
-      .reduce((sum, card) => sum + [...normalize(card.text)].length, 0);
     this.cards = this.cards.filter((card) => !used.includes(card.id));
     if (!recipe) {
       this.craftPenalty = potCharCount * 3;
@@ -399,12 +426,9 @@ export class TagRogue {
     }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
-      const ratio = length / materials;
       this.weapon = {
         name: recipe.word,
-        durability: Math.round(
-          length * (ratio >= 0.8 ? 1.5 : ratio >= 0.5 ? 1.2 : 1),
-        ),
+        durability: Math.round(length * durabilityMultiplier(picked.length)),
       };
     }
   }
@@ -454,9 +478,13 @@ export class TagRogue {
       this.status = "clear";
       return void this.events.push("timeAttackClear");
     }
-    if ((this.spawnWait += seconds) >= 3 * SLOW) {
+    // 既製品とチャットワードを半々に保つ。チャットが先行したら既製品を早めに補い、
+    // コメントが無くても6秒ごとに既製品が降る
+    this.spawnWait += seconds;
+    const behind = this.spawnedChat > this.spawnedPreset;
+    if (this.spawnWait >= (behind ? 0.5 * SLOW : 3 * SLOW)) {
       this.spawnWait = 0;
-      this.spawnWord(NATURAL[rand(NATURAL.length)]);
+      this.spawnPreset();
     }
     if ((this.moveWait += seconds) < 0.6 * SLOW * WORD_MOVE_INTERVAL_MULTIPLIER) return;
     this.moveWait = 0;

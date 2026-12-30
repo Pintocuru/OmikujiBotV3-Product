@@ -1,0 +1,485 @@
+{
+  "id": "daily",
+  "words": [
+    {
+      "word": "鶏肉",
+      "reading": "とりにく"
+    },
+    {
+      "word": "こんにちは",
+      "reading": "こんにちは"
+    },
+    {
+      "word": "おはよう",
+      "reading": "おはよう"
+    },
+    {
+      "word": "ありがとう",
+      "reading": "ありがとう"
+    },
+    {
+      "word": "さようなら",
+      "reading": "さようなら"
+    },
+    {
+      "word": "おやすみ",
+      "reading": "おやすみ"
+    },
+    {
+      "word": "いただきます",
+      "reading": "いただきます"
+    },
+    {
+      "word": "ごちそうさま",
+      "reading": "ごちそうさま"
+    },
+    {
+      "word": "猫",
+      "reading": "ねこ"
+    },
+    {
+      "word": "犬",
+      "reading": "いぬ"
+    },
+    {
+      "word": "鳥",
+      "reading": "とり"
+    },
+    {
+      "word": "魚",
+      "reading": "さかな"
+    },
+    {
+      "word": "兎",
+      "reading": "うさぎ"
+    },
+    {
+      "word": "熊",
+      "reading": "くま"
+    },
+    {
+      "word": "狐",
+      "reading": "きつね"
+    },
+    {
+      "word": "狸",
+      "reading": "たぬき"
+    },
+    {
+      "word": "蛙",
+      "reading": "かえる"
+    },
+    {
+      "word": "亀",
+      "reading": "かめ"
+    },
+    {
+      "word": "馬",
+      "reading": "うま"
+    },
+    {
+      "word": "牛",
+      "reading": "うし"
+    },
+    {
+      "word": "豚",
+      "reading": "ぶた"
+    },
+    {
+      "word": "羊",
+      "reading": "ひつじ"
+    },
+    {
+      "word": "山羊",
+      "reading": "やぎ"
+    },
+    {
+      "word": "鹿",
+      "reading": "しか"
+    },
+    {
+      "word": "象",
+      "reading": "ぞう"
+    },
+    {
+      "word": "猿",
+      "reading": "さる"
+    },
+    {
+      "word": "鼠",
+      "reading": "ねずみ"
+    },
+    {
+      "word": "林檎",
+      "reading": "りんご"
+    },
+    {
+      "word": "蜜柑",
+      "reading": "みかん"
+    },
+    {
+      "word": "西瓜",
+      "reading": "すいか"
+    },
+    {
+      "word": "苺",
+      "reading": "いちご"
+    },
+    {
+      "word": "桃",
+      "reading": "もも"
+    },
+    {
+      "word": "梨",
+      "reading": "なし"
+    },
+    {
+      "word": "葡萄",
+      "reading": "ぶどう"
+    },
+    {
+      "word": "檸檬",
+      "reading": "れもん"
+    },
+    {
+      "word": "玉葱",
+      "reading": "たまねぎ"
+    },
+    {
+      "word": "人参",
+      "reading": "にんじん"
+    },
+    {
+      "word": "南瓜",
+      "reading": "かぼちや"
+    },
+    {
+      "word": "茄子",
+      "reading": "なす"
+    },
+    {
+      "word": "胡瓜",
+      "reading": "きゆうり"
+    },
+    {
+      "word": "大根",
+      "reading": "だいこん"
+    },
+    {
+      "word": "白菜",
+      "reading": "はくさい"
+    },
+    {
+      "word": "キャベツ",
+      "reading": "きやべつ"
+    },
+    {
+      "word": "じゃがいも",
+      "reading": "じやがいも"
+    },
+    {
+      "word": "さつまいも",
+      "reading": "さつまいも"
+    },
+    {
+      "word": "とうもろこし",
+      "reading": "とうもろこし"
+    },
+    {
+      "word": "卵",
+      "reading": "たまご"
+    },
+    {
+      "word": "牛乳",
+      "reading": "ぎゆうにゆう"
+    },
+    {
+      "word": "御飯",
+      "reading": "ごはん"
+    },
+    {
+      "word": "味噌汁",
+      "reading": "みそしる"
+    },
+    {
+      "word": "納豆",
+      "reading": "なつとう"
+    },
+    {
+      "word": "豆腐",
+      "reading": "とうふ"
+    },
+    {
+      "word": "醤油",
+      "reading": "しようにゆ"
+    },
+    {
+      "word": "塩",
+      "reading": "しお"
+    },
+    {
+      "word": "砂糖",
+      "reading": "さとう"
+    },
+    {
+      "word": "胡椒",
+      "reading": "こしよう"
+    },
+    {
+      "word": "山",
+      "reading": "やま"
+    },
+    {
+      "word": "川",
+      "reading": "かわ"
+    },
+    {
+      "word": "海",
+      "reading": "うみ"
+    },
+    {
+      "word": "空",
+      "reading": "そら"
+    },
+    {
+      "word": "雲",
+      "reading": "くも"
+    },
+    {
+      "word": "雨",
+      "reading": "あめ"
+    },
+    {
+      "word": "雪",
+      "reading": "ゆき"
+    },
+    {
+      "word": "風",
+      "reading": "かぜ"
+    },
+    {
+      "word": "星",
+      "reading": "ほし"
+    },
+    {
+      "word": "月",
+      "reading": "つき"
+    },
+    {
+      "word": "太陽",
+      "reading": "たいよう"
+    },
+    {
+      "word": "森",
+      "reading": "もり"
+    },
+    {
+      "word": "林",
+      "reading": "はやし"
+    },
+    {
+      "word": "花",
+      "reading": "はな"
+    },
+    {
+      "word": "草",
+      "reading": "くさ"
+    },
+    {
+      "word": "石",
+      "reading": "いし"
+    },
+    {
+      "word": "砂",
+      "reading": "すな"
+    },
+    {
+      "word": "島",
+      "reading": "しま"
+    },
+    {
+      "word": "湖",
+      "reading": "みずうみ"
+    },
+    {
+      "word": "滝",
+      "reading": "たき"
+    },
+    {
+      "word": "家",
+      "reading": "いえ"
+    },
+    {
+      "word": "部屋",
+      "reading": "へや"
+    },
+    {
+      "word": "窓",
+      "reading": "まど"
+    },
+    {
+      "word": "扉",
+      "reading": "とびら"
+    },
+    {
+      "word": "机",
+      "reading": "つくえ"
+    },
+    {
+      "word": "椅子",
+      "reading": "いす"
+    },
+    {
+      "word": "布団",
+      "reading": "ふとん"
+    },
+    {
+      "word": "枕",
+      "reading": "まくら"
+    },
+    {
+      "word": "時計",
+      "reading": "とけい"
+    },
+    {
+      "word": "鏡",
+      "reading": "かがみ"
+    },
+    {
+      "word": "傘",
+      "reading": "かさ"
+    },
+    {
+      "word": "鞄",
+      "reading": "かばん"
+    },
+    {
+      "word": "靴",
+      "reading": "くつ"
+    },
+    {
+      "word": "帽子",
+      "reading": "ぼうし"
+    },
+    {
+      "word": "眼鏡",
+      "reading": "めがね"
+    },
+    {
+      "word": "鍵",
+      "reading": "かぎ"
+    },
+    {
+      "word": "財布",
+      "reading": "さいふ"
+    },
+    {
+      "word": "電車",
+      "reading": "でんしや"
+    },
+    {
+      "word": "車",
+      "reading": "くるま"
+    },
+    {
+      "word": "自転車",
+      "reading": "じてんしや"
+    },
+    {
+      "word": "船",
+      "reading": "ふね"
+    },
+    {
+      "word": "飛行機",
+      "reading": "ひこうき"
+    },
+    {
+      "word": "道",
+      "reading": "みち"
+    },
+    {
+      "word": "橋",
+      "reading": "はし"
+    },
+    {
+      "word": "駅",
+      "reading": "えき"
+    },
+    {
+      "word": "店",
+      "reading": "みせ"
+    },
+    {
+      "word": "学校",
+      "reading": "がつこう"
+    },
+    {
+      "word": "病院",
+      "reading": "びよういん"
+    },
+    {
+      "word": "公園",
+      "reading": "こうえん"
+    },
+    {
+      "word": "図書館",
+      "reading": "としよかん"
+    },
+    {
+      "word": "映画",
+      "reading": "えいが"
+    },
+    {
+      "word": "音楽",
+      "reading": "おんがく"
+    },
+    {
+      "word": "歌",
+      "reading": "うた"
+    },
+    {
+      "word": "写真",
+      "reading": "しやしん"
+    },
+    {
+      "word": "手紙",
+      "reading": "てがみ"
+    },
+    {
+      "word": "電話",
+      "reading": "でんわ"
+    },
+    {
+      "word": "朝",
+      "reading": "あさ"
+    },
+    {
+      "word": "昼",
+      "reading": "ひる"
+    },
+    {
+      "word": "夜",
+      "reading": "よる"
+    },
+    {
+      "word": "今日",
+      "reading": "きよう"
+    },
+    {
+      "word": "明日",
+      "reading": "あした"
+    },
+    {
+      "word": "昨日",
+      "reading": "きのう"
+    },
+    {
+      "word": "夢",
+      "reading": "ゆめ"
+    },
+    {
+      "word": "心",
+      "reading": "こころ"
+    }
+  ]
+}

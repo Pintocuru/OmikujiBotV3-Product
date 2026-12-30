@@ -1,9 +1,10 @@
 <!-- products/src/console/game/TagRogue/components/TagRogueBag.vue -->
-<!-- 持ち物: 札を3枚入れ物へ放り込み、次に文字を1つずつドラッグして並べる (調合) -->
+<!-- 持ち物: 札を2〜5枚入れ物へ放り込み、次に文字を1つずつドラッグして並べる (調合) -->
 <template>
   <div
+    ref="root"
     class="absolute inset-0 z-10 bg-black/80 text-[#e8eef7]"
-    @click.self="emit('close')"
+    @click.self="closeOnClick"
   >
     <button
       class="btn btn-sm absolute right-2 top-2 z-20"
@@ -14,7 +15,7 @@
 
     <template v-if="!mixing">
       <p class="pointer-events-none absolute inset-x-0 top-2 text-center">
-        札を{{ POT_SIZE }}枚、入れ物へドラッグ
+        札を{{ POT_MIN }}〜{{ POT_MAX }}枚、入れ物へドラッグ
       </p>
       <div
         data-drop="pot"
@@ -29,7 +30,7 @@
           {{ card.text }}
         </span>
         <button
-          v-if="pot.length === POT_SIZE"
+          v-if="pot.length >= POT_MIN"
           class="btn btn-sm btn-warning"
           @click="mixing = true"
         >
@@ -41,16 +42,9 @@
         :key="card.id"
         class="absolute cursor-grab touch-none rounded bg-[#e8eef7] px-3 py-2 text-black shadow"
         :style="placeOf(card.id)"
-        @pointerdown="grab(card.text, $event, () => toggle(card.id))"
+        @pointerdown="grabCard(card, $event)"
       >
         {{ card.text }}
-        <span
-          class="absolute -right-2 -top-2 grid size-4 cursor-alias touch-none place-items-center rounded-full bg-warning text-[10px] text-black"
-          title="角を持って回転"
-          @pointerdown.stop="rotateCard(card.id, $event)"
-        >
-          ↻
-        </span>
       </div>
     </template>
 
@@ -104,7 +98,7 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from "vue";
-import { POT_SIZE, type Card } from "../scripts/tagRogueEngine";
+import { POT_MAX, POT_MIN, type Card } from "../scripts/tagRogueEngine";
 
 const props = defineProps<{
   cards: Card[];
@@ -121,6 +115,18 @@ const pot = ref<number[]>([]);
 const mixing = ref(false);
 const picked = ref<Tile[]>([]);
 const ghost = ref<{ text: string; style: Record<string, string> } | null>(null);
+const root = ref<HTMLElement>();
+/** ドラッグ直後のクリックでダイアログを閉じないための旗 */
+let suppressClose = false;
+const armSuppressClose = () => {
+  suppressClose = true;
+  // クリックが来なかった場合に、次の本物のクリックまで潰さない
+  setTimeout(() => (suppressClose = false), 0);
+};
+const closeOnClick = () => {
+  if (suppressClose) return void (suppressClose = false);
+  emit("close");
+};
 
 const potCards = computed(() =>
   props.cards.filter((c) => pot.value.includes(c.id)),
@@ -143,16 +149,19 @@ const restTiles = computed(() =>
 /** 角を持って回した角度 (未操作の札は id から決まる初期角度) */
 const rotations = ref<Record<number, number>>({});
 
-/** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる) */
+/** ドラッグでずらした札の位置 (コンテナに対する%) */
+const positions = ref<Record<number, { left: number; top: number }>>({});
+
+/** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる。ずらしたらその位置) */
 const placeOf = (id: number) => ({
-  left: `${(id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
-  top: `${12 + ((id * 29) % 74)}%`,
+  left: `${positions.value[id]?.left ?? (id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
+  top: `${positions.value[id]?.top ?? 12 + ((id * 29) % 74)}%`,
   rotate: `${rotations.value[id] ?? ((id * 37) % 61) - 30}deg`,
 });
 
-/** カードの角を持って回転させる */
+/** カードの縁を持って回転させる (おまけ機能。アイコンは出さない) */
 const rotateCard = (id: number, down: PointerEvent) => {
-  const cardEl = (down.currentTarget as HTMLElement).parentElement;
+  const cardEl = down.currentTarget as HTMLElement;
   if (!cardEl) return;
   const rect = cardEl.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
@@ -166,7 +175,10 @@ const rotateCard = (id: number, down: PointerEvent) => {
       ...rotations.value,
       [id]: startRotation + angleOf(e) - startAngle,
     });
-  const up = () => stop();
+  const up = () => {
+    armSuppressClose();
+    stop();
+  };
   stop = () => {
     ghost.value = null;
     window.removeEventListener("pointermove", move);
@@ -178,7 +190,7 @@ const rotateCard = (id: number, down: PointerEvent) => {
 
 const toggle = (id: number) => {
   if (pot.value.includes(id)) pot.value = pot.value.filter((p) => p !== id);
-  else if (pot.value.length < POT_SIZE) pot.value.push(id);
+  else if (pot.value.length < POT_MAX) pot.value.push(id);
 };
 const reset = () => {
   mixing.value = false;
@@ -187,7 +199,12 @@ const reset = () => {
 };
 
 let stop = () => {};
-const grab = (text: string, down: PointerEvent, drop: () => void) => {
+const grab = (
+  text: string,
+  down: PointerEvent,
+  drop: () => void,
+  miss?: (e: PointerEvent) => void,
+) => {
   const move = (e: PointerEvent) =>
     (ghost.value = {
       text,
@@ -195,9 +212,12 @@ const grab = (text: string, down: PointerEvent, drop: () => void) => {
     });
   const up = (e: PointerEvent) => {
     stop();
+    // ドラッグ終了直後のクリックでダイアログが閉じないようにする
+    armSuppressClose();
     const target = document.elementFromPoint(e.clientX, e.clientY);
     if (target?.closest(`[data-drop="${mixing.value ? "word" : "pot"}"]`))
       drop();
+    else miss?.(e);
   };
   stop = () => {
     ghost.value = null;
@@ -207,6 +227,39 @@ const grab = (text: string, down: PointerEvent, drop: () => void) => {
   move(down);
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
+};
+/**
+ * 札をつかむ。縁 (8px以内) を持ったら回転、それ以外はドラッグ。
+ * 入れ物の外で離したら、その位置へずらすだけ (ダイアログは閉じない)。
+ */
+const grabCard = (card: Card, down: PointerEvent) => {
+  const rect = (down.currentTarget as HTMLElement).getBoundingClientRect();
+  const edge = 8;
+  const nearEdge =
+    down.clientX - rect.left < edge ||
+    rect.right - down.clientX < edge ||
+    down.clientY - rect.top < edge ||
+    rect.bottom - down.clientY < edge;
+  if (nearEdge) {
+    armSuppressClose();
+    return rotateCard(card.id, down);
+  }
+  grab(
+    card.text,
+    down,
+    () => toggle(card.id),
+    (e) => {
+      const box = root.value?.getBoundingClientRect();
+      if (!box) return;
+      positions.value = {
+        ...positions.value,
+        [card.id]: {
+          left: Math.min(92, Math.max(0, ((e.clientX - box.left) / box.width) * 100)),
+          top: Math.min(92, Math.max(0, ((e.clientY - box.top) / box.height) * 100)),
+        },
+      };
+    },
+  );
 };
 onUnmounted(() => stop());
 </script>

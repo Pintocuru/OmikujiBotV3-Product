@@ -2,10 +2,12 @@
 import { describe, expect, it } from "vitest";
 import { createCave, SIZE } from "./cave";
 import {
+  durabilityMultiplier,
   findRecipe,
   healAmount,
   HERO_INTERVAL,
   pickWords,
+  PRESET_WORDS,
   RECIPES,
   TagRogue,
 } from "./tagRogueEngine";
@@ -231,5 +233,64 @@ describe("TagRogue", () => {
       (r) => r.kind === "recovery" && [...r.reading].length === 6,
     )!;
     expect(healAmount(longer)).toBe(40);
+  });
+  it("既製品ワードはレシピ語彙と日常語を含む", () => {
+    expect(PRESET_WORDS).toContain("とりにく");
+    expect(PRESET_WORDS).toContain("こんにちは");
+    expect(PRESET_WORDS).toContain("かたな");
+    expect(new Set(PRESET_WORDS).size).toBe(PRESET_WORDS.length);
+  });
+  it("チャットワードが先行したら既製品ワードで補う", () => {
+    const game = new TagRogue();
+    game.spawnWord("ねこ");
+    game.spawnWord("いぬ");
+    expect(game.spawnedChat).toBe(2);
+    game.tick(1.1);
+    expect(game.spawnedPreset).toBe(1);
+    game.tick(1.1);
+    expect(game.spawnedPreset).toBe(2);
+  });
+  it("調合は2〜5枚で可能で、範囲外は受け付けない", () => {
+    const two = new TagRogue();
+    two.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
+    two.craft([1, 2], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(two.made).toEqual(["パン"]);
+    const five = new TagRogue();
+    five.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "そら" },
+      { id: 4, text: "うみ" },
+      { id: 5, text: "やま" },
+    ];
+    five.craft([1, 2, 3, 4, 5], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(five.made).toEqual(["パン"]);
+    const one = new TagRogue();
+    one.cards = [{ id: 1, text: "はん" }];
+    one.craft([1], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(one.made).toEqual([]);
+    expect(one.cards).toHaveLength(1);
+    const six = new TagRogue();
+    six.cards = Array.from({ length: 6 }, (_, i) => ({ id: i + 1, text: "はん" }));
+    six.craft([1, 2, 3, 4, 5, 6], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(six.made).toEqual([]);
+    expect(six.cards).toHaveLength(6);
+  });
+  it("耐久値倍率は使った文字数で段階的に上がる", () => {
+    expect(durabilityMultiplier(1)).toBe(1);
+    expect(durabilityMultiplier(2)).toBe(1.2);
+    expect(durabilityMultiplier(3)).toBe(1.35);
+    expect(durabilityMultiplier(4)).toBe(1.5);
+    expect(durabilityMultiplier(5)).toBe(1.65);
+    expect(durabilityMultiplier(6)).toBe(1.8);
+    expect(durabilityMultiplier(10)).toBe(1.8);
+    const game = new TagRogue();
+    game.cards = [{ id: 1, text: "かたな" }, { id: 2, text: "ねこ" }];
+    game.craft([1, 2], [
+      { cardId: 1, char: "か" },
+      { cardId: 1, char: "た" },
+      { cardId: 1, char: "な" },
+    ]);
+    expect(game.weapon?.durability).toBe(Math.round(3 * 1.35));
   });
 });
