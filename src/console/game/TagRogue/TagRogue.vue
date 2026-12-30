@@ -19,9 +19,13 @@
       :hint-limit="game.hintLimit"
       :hint-charges="game.hintCharges"
       :hint-suggestions="game.hintSuggestions"
+      :utensils="game.utensils"
+      :pot-level="game.potLevel"
+      :knife-cooldown="game.knifeCooldown"
       @close="bag = false"
-      @craft="craft"
+      @craft-dishes="craftDishes"
       @craft-hint="craftHint"
+      @cut-letter="(char) => game.cutLetter(char)"
     />
 
     <TagRogueQueueDialog :game="game" @answer="(accept) => game.answer(accept)" />
@@ -133,20 +137,27 @@
     bag.value = true
     held.length = 0
   }
-  const craft = async (pot: number[], picked: { cardId: number; char: string }[]) => {
+  // 鍋で複数品をまとめて調理する。AI判定は品ごとに順番に行う
+  const craftDishes = async (
+    dishes: { pot: number[]; picked: { cardId: number; char: string }[] }[]
+  ) => {
     if (crafting.value) return
     crafting.value = true
     const target = game.value
     try {
-      const selected = picked.map((tile) => tile.char).join('')
-      let aiResult: AiCraftResult | null = null
-      if (!findRecipe(selected, target.made) && aiSettings.configured.value) {
-        const materials = target.cards.filter((card) => pot.includes(card.id)).map((card) => card.text)
-        aiResult = await askTagRogueAi(materials, selected)
+      const withAi: typeof dishes & { aiResult?: AiCraftResult | null }[] = []
+      for (const dish of dishes) {
+        const selected = dish.picked.map((tile) => tile.char).join('')
+        let aiResult: AiCraftResult | null = null
+        if (!findRecipe(selected, target.made) && aiSettings.configured.value) {
+          const materials = target.cards.filter((card) => dish.pot.includes(card.id)).map((card) => card.text)
+          aiResult = await askTagRogueAi(materials, selected)
+        }
+        withAi.push({ ...dish, aiResult })
       }
-      // 判定待ちの間に再開始していたら、前の調合を新しいゲームへ適用しない
+      // 判定待ちの間に再開始していたら、前の調理を新しいゲームへ適用しない
       if (game.value !== target) return
-      target.craft(pot, picked, aiResult)
+      target.craftDishes(withAi)
       void saveDiscoveredRecipes(target.madeRecipes)
       bag.value = false
     } finally {

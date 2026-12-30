@@ -11,7 +11,7 @@
       class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg"
     >
       <p class="font-bold">
-        ヒント（クリックで自動作成）<template v-if="hintCharges > 0"> 残り{{ hintCharges }}回</template>
+        レシピ（クリックで自動調理）<template v-if="hintCharges > 0"> 残り{{ hintCharges }}回</template>
       </p>
       <button
         v-for="recipe in hintSuggestions"
@@ -31,9 +31,44 @@
       閉じる
     </button>
 
+    <div v-if="!mixing" class="absolute left-2 top-2 z-20 flex max-w-[70%] flex-wrap items-center gap-1 text-xs">
+      <template v-if="utensils.includes('kanaFilter')">
+        <button
+          v-for="row in KANA_ROWS"
+          :key="row.label"
+          class="btn btn-xs"
+          :class="{ 'btn-warning': filterRow === row.label }"
+          @click="filterRow = filterRow === row.label ? null : row.label"
+        >
+          {{ row.label }}
+        </button>
+      </template>
+      <button
+        v-if="utensils.includes('sortButton')"
+        class="btn btn-xs"
+        :class="{ 'btn-warning': sorted }"
+        @click="sorted = !sorted"
+      >
+        文字数が少ない順
+      </button>
+      <template v-if="utensils.includes('knife')">
+        <span class="rounded bg-black/60 px-1">包丁で下ごしらえ{{ knifeCooldown > 0 ? `（あと${Math.ceil(knifeCooldown)}秒）` : "" }}</span>
+        <button
+          v-for="char in knifeChars"
+          :key="char"
+          class="btn btn-xs"
+          :disabled="knifeCooldown > 0"
+          @click="emit('cutLetter', char)"
+        >
+          {{ char }}
+        </button>
+      </template>
+      <span v-if="dishes.length" class="rounded bg-warning px-1 text-black">{{ dishes.length }}品を鍋に入れた</span>
+    </div>
+
     <template v-if="!mixing">
       <p class="pointer-events-none absolute inset-x-0 top-2 text-center">
-        札を{{ POT_MIN }}〜{{ POT_MAX }}枚、入れ物へドラッグ
+        食材を{{ POT_MIN }}〜{{ POT_MAX }}枚、鍋へドラッグ（同時{{ potLevel }}品まで）
       </p>
       <div
         data-drop="pot"
@@ -52,7 +87,14 @@
           class="btn btn-sm btn-warning"
           @click="mixing = true"
         >
-          調合する
+          調理する
+        </button>
+        <button
+          v-if="dishes.length"
+          class="btn btn-sm btn-success"
+          @click="emit('craftDishes', dishes)"
+        >
+          {{ dishes.length }}品をまとめて調理
         </button>
       </div>
       <div
@@ -60,7 +102,7 @@
         :key="card.id"
         class="absolute cursor-grab touch-none rounded bg-[#e8eef7] px-3 py-2 text-black shadow"
         :class="{ invisible: draggingCardId === card.id }"
-        :style="placeOf(card.id)"
+        :style="placeOf(card)"
         @pointerdown="grabCard(card, $event)"
       >
         {{ card.text }}
@@ -69,7 +111,7 @@
 
     <div v-else class="flex h-full flex-col items-center justify-center gap-6">
       <p>文字を1つずつ下の枠へドラッグして、ことばを作る</p>
-      <p v-if="craftPenalty > 0" class="text-error">あと{{ Math.ceil(craftPenalty) }}秒、調合できません</p>
+      <p v-if="craftPenalty > 0" class="text-error">あと{{ Math.ceil(craftPenalty) }}秒、調理できません</p>
       <div class="flex max-w-[80%] flex-wrap justify-center gap-2">
         <span
           v-for="tile in restTiles"
@@ -98,11 +140,19 @@
         <button
           class="btn btn-warning btn-sm"
           :disabled="!picked.length || craftPenalty > 0 || crafting"
-          @click="emit('craft', [...pot], [...picked])"
+          @click="confirmDish(true)"
         >
-          {{ crafting ? "判定中…" : "確定" }}
+          {{ crafting ? "判定中…" : dishes.length ? "まとめて調理" : "確定" }}
         </button>
-        <button class="btn btn-sm" @click="reset">札を選び直す</button>
+        <button
+          v-if="dishes.length + 1 < potLevel"
+          class="btn btn-sm"
+          :disabled="!picked.length || craftPenalty > 0 || crafting"
+          @click="confirmDish(false)"
+        >
+          この品を鍋に入れて次へ
+        </button>
+        <button class="btn btn-sm" @click="reset">食材を選び直す</button>
       </div>
     </div>
 
@@ -118,7 +168,7 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from "vue";
-import { POT_MAX, POT_MIN, type Card, type Recipe } from "../scripts/tagRogueEngine";
+import { normalize, POT_MAX, POT_MIN, type Card, type Recipe, type UtensilId } from "../scripts/tagRogueEngine";
 
 const props = defineProps<{
   cards: Card[];
@@ -127,11 +177,16 @@ const props = defineProps<{
   hintLimit: number;
   hintCharges: number;
   hintSuggestions: Recipe[];
+  utensils: UtensilId[];
+  potLevel: number;
+  knifeCooldown: number;
 }>();
 const emit = defineEmits<{
   close: [];
   craft: [pot: number[], picked: { cardId: number; char: string }[]];
   craftHint: [recipe: Recipe];
+  craftDishes: [dishes: { pot: number[]; picked: { cardId: number; char: string }[] }[]];
+  cutLetter: [char: string];
 }>();
 
 type Tile = { key: string; cardId: number; char: string };
@@ -155,12 +210,49 @@ const closeOnClick = () => {
   emit("close");
 };
 
+/** 鍋で同時に作る品。確定した品の食材は予約され、次へ進める */
+const dishes = ref<{ pot: number[]; picked: { cardId: number; char: string }[] }[]>([]);
+const reservedIds = computed(() => dishes.value.flatMap((d) => d.pot));
+const KANA_ROWS = [
+  { label: "あ", chars: "あいうえお" },
+  { label: "か", chars: "かきくけこ" },
+  { label: "さ", chars: "さしすせそ" },
+  { label: "た", chars: "たちつてと" },
+  { label: "な", chars: "なにぬねの" },
+  { label: "は", chars: "はひふへほ" },
+  { label: "ま", chars: "まみむめも" },
+  { label: "や", chars: "やゆよ" },
+  { label: "ら", chars: "らりるれろ" },
+  { label: "わ", chars: "わをん" },
+];
+const filterRow = ref<string | null>(null);
+const sorted = ref(false);
+const knifeChars = computed(() =>
+  [...new Set(props.cards.flatMap((c) => [...normalize(c.text)]))].sort(),
+);
 const potCards = computed(() =>
   props.cards.filter((c) => pot.value.includes(c.id)),
 );
-const looseCards = computed(() =>
-  props.cards.filter((c) => !pot.value.includes(c.id)),
-);
+const looseCards = computed(() => {
+  const row = KANA_ROWS.find((r) => r.label === filterRow.value);
+  const cards = props.cards.filter(
+    (c) =>
+      !pot.value.includes(c.id) &&
+      !reservedIds.value.includes(c.id) &&
+      (!row || [...normalize(c.text)].some((char) => row.chars.includes(char))),
+  );
+  return sorted.value
+    ? [...cards].sort((a, b) => a.text.length - b.text.length || a.text.localeCompare(b.text))
+    : cards;
+});
+const confirmDish = (finish: boolean) => {
+  const dish = { pot: [...pot.value], picked: picked.value.map(({ cardId, char }) => ({ cardId, char })) };
+  if (finish) return emit("craftDishes", [...dishes.value, dish]);
+  dishes.value = [...dishes.value, dish];
+  mixing.value = false;
+  picked.value = [];
+  pot.value = [];
+};
 const restTiles = computed(() =>
   potCards.value
     .flatMap((card) =>
@@ -180,11 +272,22 @@ const rotations = ref<Record<number, number>>({});
 const positions = ref<Record<number, { left: number; top: number }>>({});
 
 /** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる。ずらしたらその位置) */
-const placeOf = (id: number) => ({
-  left: `${positions.value[id]?.left ?? (id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
-  top: `${positions.value[id]?.top ?? 12 + ((id * 29) % 74)}%`,
-  rotate: `${rotations.value[id] ?? ((id * 37) % 61) - 30}deg`,
-});
+const placeOf = (card: Card) => {
+  const id = card.id;
+  if (sorted.value) {
+    const index = looseCards.value.indexOf(card);
+    return {
+      left: `${3 + (index % 6) * 16}%`,
+      top: `${16 + Math.floor(index / 6) * 13}%`,
+      rotate: "0deg",
+    };
+  }
+  return {
+    left: `${positions.value[id]?.left ?? (id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
+    top: `${positions.value[id]?.top ?? 12 + ((id * 29) % 74)}%`,
+    rotate: `${rotations.value[id] ?? ((id * 37) % 61) - 30}deg`,
+  };
+};
 
 /** カードの縁を持って回転させる (おまけ機能。アイコンは出さない) */
 const rotateCard = (id: number, down: PointerEvent) => {

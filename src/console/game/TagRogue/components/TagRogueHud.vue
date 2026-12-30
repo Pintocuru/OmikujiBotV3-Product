@@ -11,13 +11,20 @@
       :value="game.gauge"
       :max="MAX_GAUGE"
     />
-    <span>札 {{ game.cards.length }}<span v-if="game.overloaded" class="font-bold text-red-400">　重すぎて動けない！</span></span>
+    <span>食材 {{ game.cards.length }}<span v-if="game.overloaded" class="font-bold text-red-400">　重すぎて動けない！</span></span>
   </div>
   <div
     v-if="game.heldItems.length"
     class="pointer-events-none absolute left-2 top-12 z-10 max-w-48 rounded bg-black/75 p-2 text-xs shadow-lg ring-1 ring-white/20"
   >
     <p class="font-bold">アイテム</p>
+    <button
+      v-if="game.bento.length"
+      class="btn btn-xs btn-warning pointer-events-auto mb-1"
+      @click="game.eatBento()"
+    >
+      弁当を食べる（{{ game.bento.length }}）
+    </button>
     <p v-for="item in game.heldItems" :key="item.name">
       {{ item.name }}<span class="opacity-75">（{{ item.detail }}）</span>
     </p>
@@ -45,7 +52,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { COUNTDOWN_SECONDS, HEAVY_CARD_COUNT, MAX_GAUGE, type TagRogue } from '../scripts/tagRogueEngine'
+  import { COUNTDOWN_SECONDS, MAX_GAUGE, type TagRogue } from '../scripts/tagRogueEngine'
 
   const props = defineProps<{ game: TagRogue }>()
 
@@ -58,7 +65,7 @@
     const { exit, hero } = props.game
     return Math.abs(exit.x - hero.x) + Math.abs(exit.y - hero.y)
   })
-  const heavy = computed(() => props.game.cards.length >= HEAVY_CARD_COUNT)
+  const heavy = computed(() => props.game.heavyCards)
   // 耐久モードの残り30秒からカウントダウンを表示する
   const countdown = computed(() => {
     const remaining = props.game.remainingSeconds
