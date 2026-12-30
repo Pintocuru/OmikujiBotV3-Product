@@ -118,6 +118,28 @@ describe("TagRogue", () => {
       expect([...r.reading].length).toBeLessThanOrEqual(10);
     }
   });
+  it("所持カード数に応じて移動速度が低下する", () => {
+    const game = new TagRogue();
+    for (const [count, ratio] of [[5, 0.9], [10, 0.8], [15, 0.7], [20, 0.6]] as const) {
+      game.cards = Array.from({ length: count }, (_, id) => ({ id, text: "あ" }));
+      expect(game.heroMoveInterval / (0.14 * 2)).toBeCloseTo(1 / ratio);
+    }
+  });
+  it("AIの微妙判定は通常回復量の25%を回復する", () => {
+    const game = new TagRogue();
+    game.gauge = 50;
+    game.cards = [{ id: 1, text: "あ" }, { id: 2, text: "い" }, { id: 3, text: "う" }];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }], { judgement: "iffy" });
+    expect(game.gauge).toBe(54);
+    expect(game.cards.map((card) => card.id)).toEqual([2, 3]);
+  });
+  it("AIのダメ判定では素材を消費しない", () => {
+    const game = new TagRogue();
+    game.cards = [{ id: 1, text: "あ" }, { id: 2, text: "い" }, { id: 3, text: "う" }];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }], { judgement: "bad" });
+    expect(game.cards).toHaveLength(3);
+    expect(game.craftPenalty).toBe(0);
+  });
   it("ヒントは60秒間有効で、複数回の調合で候補数が増える", () => {
     const game = new TagRogue();
     game.cards = [
