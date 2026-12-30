@@ -169,14 +169,14 @@ describe('倍率', () => {
 })
 
 describe('巨大アイコン', () => {
-  it('120 秒経過後の最初の出現が巨大化し、次の権利は 240 秒になる', () => {
-    const state = stateWith({ elapsed: 120.9, timeLeft: 1200 })
-    const result = run(state, 121.2, { dx: 0, dy: 0 }, [
-      { atSeconds: 121, userId: 'u1', userName: 'u1', profileImage: '' },
+  it('60 秒経過後の最初の出現が巨大化し、次の権利は 120 秒になる', () => {
+    const state = stateWith({ elapsed: 60.9, timeLeft: 1200 })
+    const result = run(state, 61.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 61, userId: 'u1', userName: 'u1', profileImage: '' },
     ])
     expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: true }))
     expect(result.state.icons[0].traits.kind).toBe('boss')
-    expect(result.state.nextGiantAt).toBe(240)
+    expect(result.state.nextGiantAt).toBe(120)
   })
 
   it('外周のマスにかからない位置に降る', () => {
@@ -196,13 +196,13 @@ describe('巨大アイコン', () => {
     expect(result.state.icons.at(-1)).toMatchObject({ col: cols - 3, row: rows - 3 })
   })
 
-  it('120 秒前は巨大化しない', () => {
-    const state = stateWith({ elapsed: 118.9, timeLeft: 1200 })
-    const result = run(state, 119.2, { dx: 0, dy: 0 }, [
-      { atSeconds: 119, userId: 'u1', userName: 'u1', profileImage: '' },
+  it('60 秒前は巨大化しない', () => {
+    const state = stateWith({ elapsed: 58.9, timeLeft: 1200 })
+    const result = run(state, 59.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 59, userId: 'u1', userName: 'u1', profileImage: '' },
     ])
     expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: false }))
-    expect(result.state.nextGiantAt).toBe(120)
+    expect(result.state.nextGiantAt).toBe(60)
   })
 
   it('2x2 の空きがないときは通常サイズで出て、権利が持ち越される', () => {
@@ -210,13 +210,13 @@ describe('巨大アイコン', () => {
     // 市松模様に置くと、どの 2x2 にも必ずアイコンが入る (主人公は (2,1))
     small.icons = [icon(1, 0, 0), icon(2, 2, 0), icon(3, 1, 1), icon(4, 3, 1), icon(5, 0, 2), icon(6, 2, 2)]
     small.nextId = 7
-    small.elapsed = 120.9
+    small.elapsed = 60.9
     small.timeLeft = 1200
-    const result = run(small, 121.2, { dx: 0, dy: 0 }, [
-      { atSeconds: 121, userId: 'u9', userName: 'u9', profileImage: '' },
+    const result = run(small, 61.2, { dx: 0, dy: 0 }, [
+      { atSeconds: 61, userId: 'u9', userName: 'u9', profileImage: '' },
     ])
     expect(result.events).toContainEqual(expect.objectContaining({ type: 'iconSpawn', isBoss: false }))
-    expect(result.state.nextGiantAt).toBe(120)
+    expect(result.state.nextGiantAt).toBe(60)
   })
 })
 
