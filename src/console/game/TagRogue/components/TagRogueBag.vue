@@ -6,6 +6,16 @@
     class="absolute inset-0 z-10 bg-black/80 text-[#e8eef7]"
     @click.self="closeOnClick"
   >
+    <div
+      v-if="hintLimit > 0"
+      class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg"
+    >
+      <p class="font-bold">
+        ヒント<template v-if="hintRemaining > 0"> {{ Math.ceil(hintRemaining) }}秒</template>
+      </p>
+      <p v-for="recipe in hintSuggestions" :key="recipe.word">{{ recipe.word }}（{{ recipe.reading }}）</p>
+      <p v-if="hintSuggestions.length === 0">作れるものはまだない</p>
+    </div>
     <button
       class="btn btn-sm absolute right-2 top-2 z-20"
       @click="emit('close')"
@@ -41,6 +51,7 @@
         v-for="card in looseCards"
         :key="card.id"
         class="absolute cursor-grab touch-none rounded bg-[#e8eef7] px-3 py-2 text-black shadow"
+        :class="{ invisible: draggingCardId === card.id }"
         :style="placeOf(card.id)"
         @pointerdown="grabCard(card, $event)"
       >
@@ -56,7 +67,8 @@
           v-for="tile in restTiles"
           :key="tile.key"
           class="grid size-11 cursor-grab touch-none place-items-center rounded bg-[#e8eef7] text-xl text-black"
-          @pointerdown="grab(tile.char, $event, () => picked.push(tile))"
+          :class="{ invisible: draggingTileKey === tile.key }"
+          @pointerdown="grabTile(tile, $event)"
         >
           {{ tile.char }}
         </span>
@@ -98,12 +110,15 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from "vue";
-import { POT_MAX, POT_MIN, type Card } from "../scripts/tagRogueEngine";
+import { POT_MAX, POT_MIN, type Card, type Recipe } from "../scripts/tagRogueEngine";
 
 const props = defineProps<{
   cards: Card[];
   craftPenalty: number;
   crafting?: boolean;
+  hintLimit: number;
+  hintRemaining: number;
+  hintSuggestions: Recipe[];
 }>();
 const emit = defineEmits<{
   close: [];
@@ -115,6 +130,9 @@ const pot = ref<number[]>([]);
 const mixing = ref(false);
 const picked = ref<Tile[]>([]);
 const ghost = ref<{ text: string; style: Record<string, string> } | null>(null);
+/** ドラッグ中の札・文字。元の位置の表示を消して二重に見えないようにする */
+const draggingCardId = ref<number | null>(null);
+const draggingTileKey = ref<string | null>(null);
 const root = ref<HTMLElement>();
 /** ドラッグ直後のクリックでダイアログを閉じないための旗 */
 let suppressClose = false;
@@ -221,12 +239,18 @@ const grab = (
   };
   stop = () => {
     ghost.value = null;
+    draggingCardId.value = null;
+    draggingTileKey.value = null;
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", up);
   };
   move(down);
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
+};
+const grabTile = (tile: Tile, down: PointerEvent) => {
+  draggingTileKey.value = tile.key;
+  grab(tile.char, down, () => picked.value.push(tile));
 };
 /**
  * 札をつかむ。縁 (8px以内) を持ったら回転、それ以外はドラッグ。
@@ -244,6 +268,7 @@ const grabCard = (card: Card, down: PointerEvent) => {
     armSuppressClose();
     return rotateCard(card.id, down);
   }
+  draggingCardId.value = card.id;
   grab(
     card.text,
     down,

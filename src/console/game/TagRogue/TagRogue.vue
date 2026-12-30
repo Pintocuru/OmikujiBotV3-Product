@@ -16,6 +16,9 @@
       :cards="game.cards"
       :craft-penalty="game.craftPenalty"
       :crafting="crafting"
+      :hint-limit="game.hintLimit"
+      :hint-remaining="game.hintRemaining"
+      :hint-suggestions="game.hintSuggestions"
       @close="bag = false"
       @craft="craft"
     />

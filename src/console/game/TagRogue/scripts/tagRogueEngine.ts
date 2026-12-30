@@ -31,6 +31,12 @@ export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
 export const WORD_CONTACT_RANGE = 0.75;
 /** 連れ1人あたりの接触範囲の広がり (グリッド単位) */
 export const FOLLOWER_CONTACT_RANGE_PER = 0.25;
+/** 盤面に出るワードの上限。アイテムが多いと作りやすいので従来 (4+階数) の2倍 */
+export const wordLimit = (floor: number) => (4 + floor) * 2;
+/** 出口にこの距離まで近づくと、未救出をログで知らせる */
+export const EXIT_LOG_RANGE = 3;
+/** 未救出ログを繰り返す間隔 (秒)。ログは3行で流れて消えるため */
+export const EXIT_LOG_INTERVAL = 5;
 
 export type Mode = "endurance" | "capture";
 export type Pos = { x: number; y: number };
@@ -167,6 +173,7 @@ export class TagRogue {
   spawnedPreset = 0;
   spawnedChat = 0;
   private moveWait = 0;
+  private exitLogWait = 0;
 
   constructor(
     public mode: Mode = "capture",
@@ -181,6 +188,28 @@ export class TagRogue {
 
   get goal() {
     return Math.min(this.floor, 10);
+  }
+
+  /** 左欄に出す所持アイテム。即時回復は消費されるので含めない */
+  get heldItems(): { name: string; detail: string }[] {
+    const items: { name: string; detail: string }[] = [];
+    if (this.weapon)
+      items.push({ name: this.weapon.name, detail: `耐久 ${this.weapon.durability}` });
+    if (this.hintRemaining > 0)
+      items.push({ name: "ヒント", detail: `残り ${Math.ceil(this.hintRemaining)}秒` });
+    return items;
+  }
+
+  /** まだ連れていない救出対象の名前 */
+  get unrescuedNames(): string[] {
+    return this.icons.map((icon) => icon.userName);
+  }
+
+  /** 出口付近で、未救出がいることをログで知らせる */
+  private logUnrescued() {
+    if (this.followers.length >= this.goal) return;
+    for (const name of this.unrescuedNames)
+      this.log(`${name}がまだ救出されていない！`);
   }
 
   /** 所持カード数に応じたプレイヤーの移動間隔 */
@@ -236,7 +265,7 @@ export class TagRogue {
     const cell = this.freeCell();
     if (
       this.status !== "playing" ||
-      this.words.length >= 4 + this.floor ||
+      this.words.length >= wordLimit(this.floor) ||
       !cell
     )
       return false;
@@ -275,8 +304,13 @@ export class TagRogue {
       Object.assign(f, this.trail[i] ?? this.hero),
     );
     this.contact();
-    if (same(this.hero, this.exit) && this.followers.length >= this.goal)
-      this.descend();
+    if (same(this.hero, this.exit)) {
+      if (this.followers.length >= this.goal) this.descend();
+      else {
+        this.logUnrescued();
+        this.exitLogWait = EXIT_LOG_INTERVAL;
+      }
+    }
   }
 
   /** 連れている人数に応じて広がる接触範囲 */
@@ -485,6 +519,16 @@ export class TagRogue {
     if (this.mode === "endurance" && this.elapsed >= TIME_LIMIT) {
       this.status = "clear";
       return void this.events.push("timeAttackClear");
+    }
+    // 出口に近づいたら未救出をログで知らせ、近くにいる間は繰り返す
+    this.exitLogWait -= seconds;
+    if (
+      distance(this.hero, this.exit) <= EXIT_LOG_RANGE &&
+      this.followers.length < this.goal &&
+      this.exitLogWait <= 0
+    ) {
+      this.logUnrescued();
+      this.exitLogWait = EXIT_LOG_INTERVAL;
     }
     // 既製品とチャットワードを半々に保つ。チャットが先行したら既製品を早めに補い、
     // コメントが無くても6秒ごとに既製品が降る

@@ -1,5 +1,5 @@
 <!-- products/src/console/game/TagRogue/components/TagRogueHud.vue -->
-<!-- 上部の状態表示・ログ・出口の案内・ヒント -->
+<!-- 上部の状態表示・左欄の所持アイテム・ログ・出口の案内。ヒントは調合時に出す -->
 <template>
   <div class="pointer-events-none absolute inset-x-2 top-1 flex items-center gap-3 drop-shadow-[0_1px_2px_black]">
     <span>{{ game.floor }}階</span>
@@ -11,7 +11,15 @@
       :max="MAX_GAUGE"
     />
     <span>札 {{ game.cards.length }}</span>
-    <span v-if="game.weapon">{{ game.weapon.name }} {{ game.weapon.durability }}</span>
+  </div>
+  <div
+    v-if="game.heldItems.length"
+    class="pointer-events-none absolute left-2 top-12 z-10 max-w-48 rounded bg-black/75 p-2 text-xs shadow-lg ring-1 ring-white/20"
+  >
+    <p class="font-bold">アイテム</p>
+    <p v-for="item in game.heldItems" :key="item.name">
+      {{ item.name }}<span class="opacity-75">（{{ item.detail }}）</span>
+    </p>
   </div>
   <div
     class="pointer-events-none absolute inset-x-2 bottom-2 mx-auto max-w-xl rounded bg-black/75 px-3 py-2 text-xs shadow-lg"
@@ -26,16 +34,6 @@
   </p>
   <div v-if="heavy" class="pointer-events-none absolute inset-0 border-10 border-red-600/40" />
 
-  <div
-    v-if="game.hintLimit > 0"
-    class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg"
-  >
-    <p class="font-bold">
-      ヒント<template v-if="game.hintRemaining > 0"> {{ Math.ceil(game.hintRemaining) }}秒</template>
-    </p>
-    <p v-for="recipe in game.hintSuggestions" :key="recipe.word">{{ recipe.word }}（{{ recipe.reading }}）</p>
-    <p v-if="game.hintSuggestions.length === 0">作れるものはまだない</p>
-  </div>
 </template>
 
 <script setup lang="ts">

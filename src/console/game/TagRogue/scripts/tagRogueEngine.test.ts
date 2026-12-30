@@ -10,6 +10,7 @@ import {
   PRESET_WORDS,
   RECIPES,
   TagRogue,
+  wordLimit,
 } from "./tagRogueEngine";
 
 const openRoom = () => {
@@ -285,6 +286,55 @@ describe("TagRogue", () => {
     six.craft([1, 2, 3, 4, 5, 6], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
     expect(six.made).toEqual([]);
     expect(six.cards).toHaveLength(6);
+  });
+  it("ワードの出現上限は従来の2倍", () => {
+    expect(wordLimit(1)).toBe(10);
+    expect(wordLimit(10)).toBe(28);
+    const game = new TagRogue();
+    game.floor = 1;
+    let spawned = 0;
+    for (let i = 0; i < 30; i++) if (game.spawnWord("ねこ", true)) spawned++;
+    expect(spawned).toBe(wordLimit(1));
+  });
+  it("出口に近づくと未救出がログに出て、繰り返される", () => {
+    const game = openRoom();
+    game.exit = { x: 4, y: 1 };
+    game.words = [];
+    game.icons = [
+      { id: 1, userId: "a", userName: "あお", profileImage: "", x: 5, y: 1 },
+    ];
+    game.tick(0.1);
+    expect(game.logs).toContain("あおがまだ救出されていない！");
+    const count = game.logs.filter((l) => l.includes("まだ救出")).length;
+    game.tick(0.1);
+    expect(game.logs.filter((l) => l.includes("まだ救出"))).toHaveLength(count);
+    game.tick(5.1);
+    expect(
+      game.logs.filter((l) => l.includes("まだ救出")).length,
+    ).toBeGreaterThanOrEqual(count);
+    expect(game.logs.at(-1)).toBe("あおがまだ救出されていない！");
+  });
+  it("出口に入っても未救出なら進まずログに出る", () => {
+    const game = openRoom();
+    game.exit = { x: 2, y: 1 };
+    game.words = [];
+    game.icons = [
+      { id: 1, userId: "a", userName: "あお", profileImage: "", x: 5, y: 1 },
+    ];
+    game.move(1, 0);
+    expect(game.floor).toBe(1);
+    expect(game.logs).toContain("あおがまだ救出されていない！");
+  });
+  it("所持アイテムは即時回復以外が左欄用に並ぶ", () => {
+    const game = new TagRogue();
+    expect(game.heldItems).toEqual([]);
+    game.weapon = { name: "刀", durability: 3 };
+    game.hintRemaining = 42;
+    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "ヒント"]);
+    game.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
+    game.gauge = 50;
+    game.craft([1, 2], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "ヒント"]);
   });
   it("耐久値倍率は使った文字数で段階的に上がる", () => {
     expect(durabilityMultiplier(1)).toBe(1);
