@@ -1,0 +1,171 @@
+<!-- products/src/console/game/TagRogue/components/TagRogueBag.vue -->
+<!-- 持ち物: 札を3枚入れ物へ放り込み、次に文字を1つずつドラッグして並べる (調合) -->
+<template>
+  <div
+    class="absolute inset-0 z-10 bg-black/80 text-[#e8eef7]"
+    @click.self="emit('close')"
+  >
+    <button
+      class="btn btn-sm absolute right-2 top-2 z-20"
+      @click="emit('close')"
+    >
+      閉じる
+    </button>
+
+    <template v-if="!mixing">
+      <p class="pointer-events-none absolute inset-x-0 top-2 text-center">
+        札を{{ POT_SIZE }}枚、入れ物へドラッグ
+      </p>
+      <div
+        data-drop="pot"
+        class="absolute inset-x-[30%] inset-y-[28%] flex flex-col items-center justify-center gap-1 rounded-b-full border-4 border-warning"
+      >
+        <span
+          v-for="card in potCards"
+          :key="card.id"
+          class="cursor-pointer rounded bg-warning px-2 text-black"
+          @click="toggle(card.id)"
+        >
+          {{ card.text }}
+        </span>
+        <button
+          v-if="pot.length === POT_SIZE"
+          class="btn btn-sm btn-warning"
+          @click="mixing = true"
+        >
+          調合する
+        </button>
+      </div>
+      <div
+        v-for="card in looseCards"
+        :key="card.id"
+        class="absolute cursor-grab touch-none rounded bg-[#e8eef7] px-3 py-2 text-black shadow"
+        :style="placeOf(card.id)"
+        @pointerdown="grab(card.text, $event, () => toggle(card.id))"
+      >
+        {{ card.text }}
+      </div>
+    </template>
+
+    <div v-else class="flex h-full flex-col items-center justify-center gap-6">
+      <p>文字を1つずつ下の枠へドラッグして、ことばを作る</p>
+      <div class="flex max-w-[80%] flex-wrap justify-center gap-2">
+        <span
+          v-for="tile in restTiles"
+          :key="tile.key"
+          class="grid size-11 cursor-grab touch-none place-items-center rounded bg-[#e8eef7] text-xl text-black"
+          @pointerdown="grab(tile.char, $event, () => picked.push(tile))"
+        >
+          {{ tile.char }}
+        </span>
+      </div>
+      <div
+        data-drop="word"
+        class="flex min-h-16 min-w-72 items-center justify-center gap-1 rounded border-4 border-dashed border-warning p-2"
+      >
+        <span
+          v-for="(tile, i) in picked"
+          :key="tile.key"
+          class="grid size-11 cursor-pointer place-items-center rounded bg-warning text-xl text-black"
+          @click="picked.splice(i, 1)"
+        >
+          {{ tile.char }}
+        </span>
+      </div>
+      <div class="flex gap-2">
+        <button
+          class="btn btn-warning btn-sm"
+          :disabled="!picked.length"
+          @click="emit('craft', [...pot], [...picked])"
+        >
+          確定
+        </button>
+        <button class="btn btn-sm" @click="reset">札を選び直す</button>
+      </div>
+    </div>
+
+    <span
+      v-if="ghost"
+      class="pointer-events-none fixed z-30 rounded bg-white px-3 py-2 text-black"
+      :style="ghost.style"
+    >
+      {{ ghost.text }}
+    </span>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onUnmounted, ref } from "vue";
+import { POT_SIZE, type Card } from "../scripts/tagRogueEngine";
+
+const props = defineProps<{ cards: Card[] }>();
+const emit = defineEmits<{
+  close: [];
+  craft: [pot: number[], picked: { cardId: number; char: string }[]];
+}>();
+
+type Tile = { key: string; cardId: number; char: string };
+const pot = ref<number[]>([]);
+const mixing = ref(false);
+const picked = ref<Tile[]>([]);
+const ghost = ref<{ text: string; style: Record<string, string> } | null>(null);
+
+const potCards = computed(() =>
+  props.cards.filter((c) => pot.value.includes(c.id)),
+);
+const looseCards = computed(() =>
+  props.cards.filter((c) => !pot.value.includes(c.id)),
+);
+const restTiles = computed(() =>
+  potCards.value
+    .flatMap((card) =>
+      [...card.text].map((char, i) => ({
+        key: `${card.id}-${i}`,
+        cardId: card.id,
+        char,
+      })),
+    )
+    .filter((tile) => !picked.value.some((p) => p.key === tile.key)),
+);
+
+/** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる) */
+const placeOf = (id: number) => ({
+  left: `${(id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
+  top: `${12 + ((id * 29) % 74)}%`,
+  rotate: `${((id * 37) % 61) - 30}deg`,
+});
+
+const toggle = (id: number) => {
+  if (pot.value.includes(id)) pot.value = pot.value.filter((p) => p !== id);
+  else if (pot.value.length < POT_SIZE) pot.value.push(id);
+};
+const reset = () => {
+  mixing.value = false;
+  picked.value = [];
+  pot.value = [];
+};
+
+let stop = () => {};
+const grab = (text: string, down: PointerEvent, drop: () => void) => {
+  const move = (e: PointerEvent) =>
+    (ghost.value = {
+      text,
+      style: { left: `${e.clientX - 16}px`, top: `${e.clientY - 16}px` },
+    });
+  const up = (e: PointerEvent) => {
+    stop();
+    const target = document.elementFromPoint(e.clientX, e.clientY);
+    if (target?.closest(`[data-drop="${mixing.value ? "word" : "pot"}"]`))
+      drop();
+  };
+  stop = () => {
+    ghost.value = null;
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
+  };
+  move(down);
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+};
+onUnmounted(() => stop());
+</script>

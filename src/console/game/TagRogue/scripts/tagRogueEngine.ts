@@ -1,203 +1,328 @@
 // products/src/console/game/TagRogue/scripts/tagRogueEngine.ts
-export const SIZE = 30
-export const MAX_GAUGE = 100
-export const LAST_FLOOR = 10
-export const TIME_LIMIT = 600
+import { splitWords } from "../../OshikuraChain/scripts/wordSplit";
+import {
+  HERO_MOVE_INTERVAL_SECONDS,
+  WORD_MAX_PER_COMMENT,
+} from "../../OshikuraChain/scripts/oshikuraChainConstants";
+import { createCave, SIZE } from "./cave";
 
-export type Mode = 'endurance' | 'capture'
-export type Pos = { x: number; y: number }
-export type Word = Pos & { id: number; text: string }
-export type Card = { id: number; text: string; x: number; y: number; angle: number; placed: boolean }
-export type User = Pos & { name: string; following: boolean }
-export type Recipe = { word: string; kind: string; heal?: number; weapon?: boolean }
+/** 全体の遅さ。2 = 速さ半分。試遊で調整する */
+export const SLOW = 2;
+export const HERO_INTERVAL = HERO_MOVE_INTERVAL_SECONDS * SLOW;
+export const MAX_GAUGE = 100;
+export const LAST_FLOOR = 10;
+export const TIME_LIMIT = 600;
+export const POT_SIZE = 3;
 
-const recipes = (words: string, kind: string, extra: Partial<Recipe> = {}): Recipe[] =>
-  words.split(' ').map((word) => ({ word, kind, ...extra }))
+export type Mode = "endurance" | "capture";
+export type Pos = { x: number; y: number };
+export type Speaker = {
+  userId: string;
+  userName: string;
+  profileImage: string;
+};
+export type Word = Pos & { id: number; text: string };
+export type Icon = Pos & Speaker & { id: number };
+export type Card = { id: number; text: string };
+export type Recipe = {
+  word: string;
+  kind: string;
+  heal?: number;
+  weapon?: boolean;
+};
+export type SoundEvent =
+  | "land"
+  | "remove"
+  | "wordBlast"
+  | "heatUp"
+  | "gameOver"
+  | "timeAttackClear"
+  | "bonusStable";
+
+const recipes = (
+  words: string,
+  kind: string,
+  extra: Partial<Recipe> = {},
+): Recipe[] => words.split(" ").map((word) => ({ word, kind, ...extra }));
 
 export const RECIPES: Recipe[] = [
-  ...recipes('けん かたな なた', '刃物', { weapon: true }),
-  ...recipes('つち ばっと', '鈍器', { weapon: true }),
-  ...recipes('やり ぼう', '長物', { weapon: true }),
-  ...recipes('いし だーつ', '投げ物', { weapon: true }),
-  ...recipes('ぱん おにぎり にく', '食料', { heal: 30 }),
-  ...recipes('みず おちゃ', '飲み物', { heal: 20 }),
-  ...recipes('くすり ほうたい', '薬', { heal: 40 }),
-]
+  ...recipes("けん かたな なた", "刃物", { weapon: true }),
+  ...recipes("つち ばっと", "鈍器", { weapon: true }),
+  ...recipes("やり ぼう", "長物", { weapon: true }),
+  ...recipes("いし だーつ", "投げ物", { weapon: true }),
+  ...recipes("ぱん おにぎり にく", "食料", { heal: 30 }),
+  ...recipes("みず おちゃ", "飲み物", { heal: 20 }),
+  ...recipes("くすり ほうたい", "薬", { heal: 40 }),
+];
 
-const NATURAL = 'ぱん ねこ いし くも やま うみ かたな そら なた つくえ にく すいか'.split(' ')
-const SMALL = 'ぁぃぅぇぉっゃゅょゎ'
-const BIG = 'あいうえおつやゆよわ'
+const NATURAL =
+  "ぱん ねこ いし くも やま うみ かたな そら なた つくえ にく すいか".split(
+    " ",
+  );
+const SMALL = "ぁぃぅぇぉっゃゅょゎ";
+const BIG = "あいうえおつやゆよわ";
 
 export const normalize = (text: string) =>
-  [...text.normalize('NFD').replace(/[\u3099\u309aー]/g, '')]
+  [...text.normalize("NFD").replace(/[\u3099\u309aー]/g, "")]
     .map((c) => BIG[SMALL.indexOf(c)] ?? c)
-    .join('')
+    .join("");
 
-/** ひらがなだけの語を取り出す (漢字まじりは変換せず弾く) */
+/** おしくらチェインと同じ分け方をしたうえで、ひらがなの札だけを残す */
 export const pickWords = (comment: string) =>
-  comment.split(/[\s、。！？!?,.]+/).filter((w) => /^[ぁ-んー]{2,10}$/.test(w))
+  splitWords(comment, "ja")
+    .filter((w) => /^[ぁ-んー]+$/.test(w))
+    .slice(0, WORD_MAX_PER_COMMENT);
 
-/** 置いたカードで作れる、いちばん長いレシピ */
-export const findRecipe = (cards: readonly Card[], made: readonly string[]) => {
-  for (const recipe of [...RECIPES].sort((a, b) => b.word.length - a.word.length)) {
-    if (made.includes(recipe.word)) continue
-    const need = [...normalize(recipe.word)]
-    const used: Card[] = []
-    for (const card of cards) {
-      let hit = false
-      for (const c of normalize(card.text)) {
-        const i = need.indexOf(c)
-        if (i < 0) continue
-        need.splice(i, 1)
-        hit = true
-      }
-      if (hit) used.push(card)
-    }
-    if (need.length) continue
-    const length = normalize(recipe.word).length
-    const ratio = length / used.reduce((n, card) => n + normalize(card.text).length, 0)
-    const durability = Math.round(length * (ratio >= 0.8 ? 1.5 : ratio >= 0.5 ? 1.2 : 1))
-    return { recipe, used, durability }
-  }
-  return null
-}
+const sorted = (text: string) => [...normalize(text)].sort().join("");
 
-const rand = (n: number) => Math.floor(Math.random() * n)
-const distance = (a: Pos, b: Pos) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
+/** 並べた文字がレシピと合うか (順番・濁点・小書きは区別しない) */
+export const findRecipe = (text: string, made: readonly string[]) =>
+  RECIPES.find(
+    (r) => !made.includes(r.word) && sorted(r.word) === sorted(text),
+  ) ?? null;
+
+const rand = (n: number) => Math.floor(Math.random() * n);
+const distance = (a: Pos, b: Pos) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+const same = (a: Pos, b: Pos) => a.x === b.x && a.y === b.y;
 
 export class TagRogue {
-  floor = 1
-  elapsed = 0
-  gauge = MAX_GAUGE
-  status: 'playing' | 'clear' | 'over' = 'playing'
-  hero: Pos = { x: 15, y: 15 }
-  exit: Pos = { x: 0, y: 0 }
-  words: Word[] = []
-  users: User[] = []
-  trail: Pos[] = []
-  cards: Card[] = []
-  /** 返事を待っているワードの id (先頭がダイアログに出る) */
-  queue: number[] = []
-  weapon: { name: string; durability: number } | null = null
-  made: string[] = []
-  message = 'WASDで移動'
-  private nextId = 1
-  private moveWait = 0
-  private spawnWait = 0
+  floor = 1;
+  elapsed = 0;
+  gauge = MAX_GAUGE;
+  status: "playing" | "clear" | "over" = "playing";
+  map: boolean[][] = [];
+  hero: Pos = { x: 20, y: 20 };
+  exit: Pos = { x: 20, y: 20 };
+  words: Word[] = [];
+  icons: Icon[] = [];
+  followers: Icon[] = [];
+  trail: Pos[] = [];
+  cards: Card[] = [];
+  /** 武器があるときに「もらって」と迫ってくる札 */
+  queue: Card[] = [];
+  weapon: { name: string; durability: number } | null = null;
+  made: string[] = [];
+  events: SoundEvent[] = [];
+  message = "WASDで移動。ことばに触れると取れる";
+  private nextId = 1;
+  private spawnWait = 0;
+  private moveWait = 0;
 
-  constructor(public mode: Mode = 'capture', public names = ['あお', 'みどり', 'こはく']) {
-    this.setup()
+  constructor(
+    public mode: Mode = "capture",
+    public speakers: Speaker[] = ["あお", "みどり", "こはく"].map((n) => ({
+      userId: n,
+      userName: n,
+      profileImage: "",
+    })),
+  ) {
+    this.setup();
   }
 
-  private freeCell(): Pos {
-    let p: Pos
-    do p = { x: rand(SIZE), y: rand(SIZE) }
-    while (distance(p, this.hero) < 4)
-    return p
+  get goal() {
+    return Math.min(this.floor, 10);
+  }
+
+  isFloor(p: Pos) {
+    return !!this.map[p.y]?.[p.x];
+  }
+
+  private freeCell(): Pos | null {
+    const free: Pos[] = [];
+    this.map.forEach((row, y) =>
+      row.forEach((open, x) => {
+        const p = { x, y };
+        if (!open || distance(p, this.hero) < 3 || same(p, this.exit)) return;
+        if (![...this.words, ...this.icons].some((b) => same(b, p)))
+          free.push(p);
+      }),
+    );
+    return free.length ? free[rand(free.length)] : null;
   }
 
   private setup() {
-    this.words = []
-    this.queue = []
-    this.trail = []
-    this.exit = this.freeCell()
-    this.users = Array.from({ length: Math.min(this.floor, 10) }, (_, i) => ({
-      ...this.freeCell(),
-      name: this.names[i % this.names.length],
-      following: false,
-    }))
+    this.map = createCave();
+    this.hero = { x: 20, y: 20 };
+    this.exit = { ...this.hero };
+    this.words = [];
+    this.queue = [];
+    this.icons = [];
+    this.followers = [];
+    this.trail = [];
+    this.exit = this.freeCell()!;
+    for (let i = 0; i < this.goal; i++)
+      this.addIcon(this.speakers[i % this.speakers.length]);
   }
 
-  spawn(text: string) {
-    if (this.status !== 'playing' || this.words.length >= 4 + this.floor) return
-    this.words.push({ ...this.freeCell(), id: this.nextId++, text })
+  private addIcon(speaker: Speaker) {
+    const cell = this.freeCell();
+    if (cell) this.icons.push({ ...speaker, ...cell, id: this.nextId++ });
+  }
+
+  spawnWord(text: string) {
+    const cell = this.freeCell();
+    if (
+      this.status !== "playing" ||
+      this.words.length >= 4 + this.floor ||
+      !cell
+    )
+      return;
+    this.words.push({ ...cell, id: this.nextId++, text });
+    this.events.push("land");
+  }
+
+  /** コメント1件: アイコン1個と、ことば */
+  comment(speaker: Speaker, text: string) {
+    if (this.status !== "playing") return;
+    if (this.icons.length < 20) this.addIcon(speaker);
+    pickWords(text).forEach((w) => this.spawnWord(w));
   }
 
   move(dx: number, dy: number) {
-    if (this.status !== 'playing') return
-    const x = this.hero.x + dx
-    const y = this.hero.y + dy
-    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return
-    this.trail = [{ ...this.hero }, ...this.trail].slice(0, 10)
-    this.hero = { x, y }
-    for (const user of this.users) if (distance(user, this.hero) === 0) user.following = true
-    this.users.filter((u) => u.following).forEach((u, i) => Object.assign(u, this.trail[i] ?? this.hero))
-    this.contact()
-    if (distance(this.hero, this.exit) === 0 && this.users.every((u) => u.following)) {
-      if (this.mode === 'capture' && this.floor >= LAST_FLOOR) this.status = 'clear'
-      else {
-        this.floor++
-        this.setup()
-      }
+    if (this.status !== "playing" || (!dx && !dy)) return;
+    const next = { x: this.hero.x + dx, y: this.hero.y + dy };
+    if (!this.isFloor(next)) return;
+    this.trail = [{ ...this.hero }, ...this.trail].slice(0, 10);
+    this.hero = next;
+    for (const icon of this.icons.filter((i) => same(i, next))) {
+      this.icons = this.icons.filter((i) => i !== icon);
+      this.followers.push(icon);
+      this.events.push("bonusStable");
     }
+    this.followers.forEach((f, i) =>
+      Object.assign(f, this.trail[i] ?? this.hero),
+    );
+    this.contact();
+    if (same(this.hero, this.exit) && this.followers.length >= this.goal)
+      this.descend();
   }
 
+  /** 触れたことばを取る。連れがいると、範囲が広がる */
   private contact() {
-    // 連れがいると接触範囲が広がる
-    const range = this.users.some((u) => u.following) ? 1 : 0
-    for (const word of [...this.words]) {
-      if (distance(word, this.hero) > range || this.queue.includes(word.id)) continue
-      if (this.weapon) this.queue.push(word.id)
-      else this.take(word.id)
+    const range = this.followers.length ? 1 : 0;
+    for (const word of this.words.filter(
+      (w) => distance(w, this.hero) <= range,
+    )) {
+      this.words = this.words.filter((w) => w !== word);
+      const card = { id: word.id, text: word.text };
+      if (this.weapon) this.queue.push(card);
+      else this.cards.push(card);
+      this.events.push("remove");
     }
   }
 
-  take(id: number) {
-    const word = this.words.find((w) => w.id === id)
-    if (!word) return
-    this.cards.push({ id, text: word.text, x: rand(75), y: rand(80), angle: rand(61) - 30, placed: false })
-    this.remove(id)
-  }
-
-  repel(id: number) {
-    if (!this.weapon) return
-    this.remove(id)
-    if (--this.weapon.durability > 0) return
-    this.message = `${this.weapon.name}が壊れた`
-    this.weapon = null
-    for (const waiting of [...this.queue]) this.take(waiting)
-  }
-
-  private remove(id: number) {
-    this.words = this.words.filter((w) => w.id !== id)
-    this.queue = this.queue.filter((q) => q !== id)
-  }
-
-  /** 調合を確定する。レシピにないときは、置いたカードがすべて消える */
-  craft() {
-    const placed = this.cards.filter((c) => c.placed)
-    if (!placed.length || this.status !== 'playing') return
-    const found = findRecipe(placed, this.made)
-    const used = found?.used ?? placed
-    this.cards = this.cards.filter((c) => !used.includes(c))
-    this.cards.forEach((c) => (c.placed = false))
-    if (!found) return void (this.message = '調合に失敗した')
-    const { recipe, durability } = found
-    this.made.push(recipe.word)
-    this.message = `${recipe.word}（${recipe.kind}）ができた`
-    if (recipe.weapon) this.weapon = { name: recipe.word, durability }
-    if (recipe.heal) this.gauge = Math.min(MAX_GAUGE, this.gauge + recipe.heal)
-  }
-
-  tick(seconds: number) {
-    if (this.status !== 'playing') return
-    this.elapsed += seconds
-    this.gauge = Math.max(0, this.gauge - seconds * (0.4 + this.cards.length * 0.1))
-    if (this.gauge <= 0) return void (this.status = 'over')
-    if (this.mode === 'endurance' && this.elapsed >= TIME_LIMIT) return void (this.status = 'clear')
-    if ((this.spawnWait += seconds) >= 3) {
-      this.spawnWait = 0
-      this.spawn(NATURAL[rand(NATURAL.length)])
-    }
-    if ((this.moveWait += seconds) < 0.6) return
-    this.moveWait = 0
+  /** 洞窟の道をたどって、ことばが主人公へ1歩近づく */
+  private chase() {
+    const steps = new Map<string, number>([
+      [`${this.hero.x},${this.hero.y}`, 0],
+    ]);
+    const around = ({ x, y }: Pos) => [
+      { x: x + 1, y },
+      { x: x - 1, y },
+      { x, y: y + 1 },
+      { x, y: y - 1 },
+    ];
+    const open = [this.hero];
+    for (const cell of open)
+      for (const n of around(cell)) {
+        const key = `${n.x},${n.y}`;
+        if (!this.isFloor(n) || steps.has(key)) continue;
+        steps.set(key, steps.get(`${cell.x},${cell.y}`)! + 1);
+        open.push(n);
+      }
     for (const word of this.words) {
-      if (this.queue.includes(word.id)) continue
-      const dx = Math.sign(this.hero.x - word.x)
-      const dy = Math.sign(this.hero.y - word.y)
-      if (dx && (!dy || Math.random() < 0.5)) word.x += dx
-      else word.y += dy
+      const here = steps.get(`${word.x},${word.y}`);
+      if (here === undefined) continue;
+      const next = around(word).find(
+        (n) => (steps.get(`${n.x},${n.y}`) ?? here) < here,
+      );
+      if (next) Object.assign(word, next);
     }
-    this.contact()
+  }
+
+  /** 押し売りへの返事。弾くと札は消え、耐久値が減る */
+  answer(accept: boolean) {
+    const card = this.queue.shift();
+    if (!card) return;
+    if (accept || !this.weapon) return void this.cards.push(card);
+    this.events.push("wordBlast");
+    if (--this.weapon.durability > 0) return;
+    this.message = `${this.weapon.name}が壊れた`;
+    this.weapon = null;
+    this.cards.push(...this.queue.splice(0));
+  }
+
+  private descend() {
+    if (this.mode === "capture" && this.floor >= LAST_FLOOR) {
+      this.status = "clear";
+      this.events.push("timeAttackClear");
+      return;
+    }
+    this.floor++;
+    this.events.push("heatUp");
+    this.setup();
+  }
+
+  /** 調合を確定する。1文字でも使った札は消える。レシピにないときは、入れた札がすべて消える */
+  craft(
+    potIds: readonly number[],
+    picked: readonly { cardId: number; char: string }[],
+  ) {
+    if (
+      this.status !== "playing" ||
+      potIds.length !== POT_SIZE ||
+      !picked.length
+    )
+      return;
+    const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
+    const used = recipe ? picked.map((p) => p.cardId) : [...potIds];
+    const materials = this.cards
+      .filter((c) => used.includes(c.id))
+      .reduce((n, c) => n + [...normalize(c.text)].length, 0);
+    this.cards = this.cards.filter((c) => !used.includes(c.id));
+    if (!recipe) return void (this.message = "調合に失敗した");
+    this.made.push(recipe.word);
+    this.message = `${recipe.word}（${recipe.kind}）ができた`;
+    this.events.push("heatUp");
+    if (recipe.heal) this.gauge = Math.min(MAX_GAUGE, this.gauge + recipe.heal);
+    if (recipe.weapon) {
+      const length = normalize(recipe.word).length;
+      const ratio = length / materials;
+      this.weapon = {
+        name: recipe.word,
+        durability: Math.round(
+          length * (ratio >= 0.8 ? 1.5 : ratio >= 0.5 ? 1.2 : 1),
+        ),
+      };
+    }
+  }
+
+  /** frozen: 持ち物を開いている間は、ことばは止まり、ゲージだけ減る */
+  tick(seconds: number, frozen = false) {
+    if (this.status !== "playing") return;
+    this.elapsed += seconds;
+    this.gauge = Math.max(
+      0,
+      this.gauge - (seconds * (0.4 + this.cards.length * 0.1)) / SLOW,
+    );
+    if (this.gauge <= 0) {
+      this.status = "over";
+      return void this.events.push("gameOver");
+    }
+    if (this.mode === "endurance" && this.elapsed >= TIME_LIMIT) {
+      this.status = "clear";
+      return void this.events.push("timeAttackClear");
+    }
+    if (frozen) return;
+    if ((this.spawnWait += seconds) >= 3 * SLOW) {
+      this.spawnWait = 0;
+      this.spawnWord(NATURAL[rand(NATURAL.length)]);
+    }
+    if ((this.moveWait += seconds) < 0.6 * SLOW) return;
+    this.moveWait = 0;
+    this.chase();
+    this.contact();
   }
 }
+
+export { SIZE };
