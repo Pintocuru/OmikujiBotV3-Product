@@ -103,7 +103,7 @@
         }}
       </p>
       <div v-if="game.status !== 'playing'" class="max-w-md text-center text-xs">
-        <p>到達階層：{{ game.floor }}階　救出人数：{{ game.followers.length }}人</p>
+        <p>到達階層：{{ game.floor }}階　救出人数：{{ game.rescuedTotal }}人</p>
         <p>生存時間：{{ Math.floor(game.elapsed) }}秒</p>
         <p>作成レシピ：{{ game.made.length ? game.made.join("、") : "なし" }}</p>
         <p>レシピ図鑑：{{ discoveredRecipes.length }}種</p>
@@ -228,7 +228,7 @@ const saveResult = async () => {
   resultSaved.value = true;
   const result = {
     floor: game.value.floor,
-    rescued: game.value.followers.length,
+    rescued: game.value.rescuedTotal,
     recipes: [...game.value.made],
     elapsed: Math.floor(game.value.elapsed),
     cleared: game.value.status === "clear",
