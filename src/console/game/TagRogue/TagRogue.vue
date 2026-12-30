@@ -318,6 +318,10 @@ const onBlur = () => held.splice(0);
 
 onMounted(() => {
   void aiSettings.load();
+  void gameConfigApi.loadConfig("tagRogueCodex").then((raw) => {
+    const recipes = raw?.recipes;
+    if (Array.isArray(recipes)) discoveredRecipes.value = recipes.filter((word): word is string => typeof word === "string");
+  }).catch((error) => console.error("[TagRogue] レシピ図鑑の読み込みに失敗しました:", error));
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
   window.addEventListener("blur", onBlur);
