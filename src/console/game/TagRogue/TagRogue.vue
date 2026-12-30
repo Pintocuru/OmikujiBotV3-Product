@@ -134,6 +134,8 @@ import {
 import TagRogueBag from "./components/TagRogueBag.vue";
 import WordAlchemyAiSettings from "../WordAlchemy/components/WordAlchemyAiSettings.vue";
 import { useAiSettings } from "../WordAlchemy/composables/useAiSettings";
+import { findRecipe } from "./scripts/tagRogueEngine";
+import { askTagRogueAi } from "./scripts/tagRogueAi";
 import { createFieldDrawer } from "./render/drawField";
 import {
   HEAVY_CARD_COUNT,
@@ -195,8 +197,16 @@ const openBag = () => {
   bag.value = true;
   held.length = 0;
 };
-const craft = (pot: number[], picked: { cardId: number; char: string }[]) => {
-  game.value.craft(pot, picked);
+const craft = async (pot: number[], picked: { cardId: number; char: string }[]) => {
+  const selected = picked.map((tile) => tile.char).join("");
+  let aiResult = null;
+  if (!findRecipe(selected, game.value.made) && aiSettings.configured.value) {
+    const materials = game.value.cards
+      .filter((card) => pot.includes(card.id))
+      .map((card) => card.text);
+    aiResult = await askTagRogueAi(materials, selected);
+  }
+  game.value.craft(pot, picked, aiResult);
   bag.value = false;
 };
 
