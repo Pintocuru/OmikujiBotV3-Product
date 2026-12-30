@@ -135,14 +135,16 @@ export type Customer = Pos & Speaker & {
 /** 次の階へ進むのに料理を出す客の人数 (仮数値) */
 export const CUSTOMERS_PER_FLOOR = 3;
 /** 同時に現れる客の上限 (仮数値) */
-export const MAX_CUSTOMERS = 2;
+export const MAX_CUSTOMERS = 5;
 /** 最初の客と、次の客が現れるまでの秒数 (仮数値) */
-export const FIRST_CUSTOMER_SECONDS = 3;
-export const CUSTOMER_INTERVAL_SECONDS = 15;
+export const FIRST_CUSTOMER_SECONDS = 2;
+export const CUSTOMER_INTERVAL_SECONDS = 6;
 /** 満足してから消えるまでの秒数 (仮数値) */
 export const CUSTOMER_LEAVE_SECONDS = 3;
 /** 料理を出せる距離 (仮数値) */
-export const SERVE_RANGE = 2;
+/** 客に接触したと判定する距離 (マンハッタン距離)。 */
+export const CUSTOMER_CONTACT_RANGE = 1;
+export const SERVE_RANGE = CUSTOMER_CONTACT_RANGE;
 /** 弁当箱で増える料理の持ち数 */
 export const BENTO_CAPACITY = 3;
 /** 客に出した累計がこの数に達したらもらえる機能 (仮数値) */
@@ -306,7 +308,7 @@ export class TagRogue {
     if (
       customer.leaveIn !== undefined ||
       !customer.order ||
-      distance(customer, this.hero) > SERVE_RANGE
+      distance(customer, this.hero) > CUSTOMER_CONTACT_RANGE
     ) return null;
 
     const order = customer.order;
@@ -448,7 +450,12 @@ export class TagRogue {
     for (const customer of this.customers) {
       const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]]
         .map(([x, y]) => ({ x: customer.x + x, y: customer.y + y }))
-        .filter((p) => this.isFloor(p));
+        .filter(
+          (p) =>
+            this.isFloor(p) &&
+            !same(p, this.hero) &&
+            !this.customers.some((other) => other !== customer && same(other, p)),
+        );
       if (steps.length && Math.random() < 0.5)
         Object.assign(customer, steps[rand(steps.length)]);
     }
@@ -530,7 +537,9 @@ export class TagRogue {
       row.forEach((open, x) => {
         const p = { x, y };
         if (!open || distance(p, this.hero) < 3) return;
-        if (!this.words.some((b) => same(b, p))) free.push(p);
+        if (this.words.some((b) => same(b, p))) return;
+        if (this.customers.some((customer) => same(customer, p))) return;
+        free.push(p);
       }),
     );
     return free.length ? free[rand(free.length)] : null;
@@ -579,6 +588,8 @@ export class TagRogue {
     if (this.status !== "playing" || (!dx && !dy) || this.overloaded) return;
     const next = { x: this.hero.x + dx, y: this.hero.y + dy };
     if (!this.isFloor(next)) return;
+    // 客のいるマスには進めない。隣接した時点で接触扱いにする。
+    if (this.customers.some((customer) => customer.leaveIn === undefined && same(customer, next))) return;
     this.hero = next;
     this.contact();
   }
