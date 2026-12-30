@@ -554,11 +554,11 @@ describe("TagRogue", () => {
     expect(game.heldItems).toEqual([]);
     game.weapon = { name: "刀", durability: 3 };
     game.hintCharges = 2;
-    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "ヒント"]);
+    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "レシピ"]);
     game.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
     game.gauge = 50;
     game.craft([1, 2], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
-    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "ヒント"]);
+    expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "レシピ"]);
   });
   it("耐久値倍率は使った文字数で段階的に上がる", () => {
     expect(durabilityMultiplier(1)).toBe(1);
@@ -576,5 +576,70 @@ describe("TagRogue", () => {
       { cardId: 1, char: "な" },
     ]);
     expect(game.weapon?.durability).toBe(Math.round(3 * 1.35));
+  });
+  it("救出報酬で器具が増え、鍋で同時調理数が増える", () => {
+    const game = openRoom();
+    game.words = [];
+    game.icons = [{ id: 1, userId: "a", userName: "あお", profileImage: "", x: 2, y: 1 }];
+    game.move(1, 0);
+    expect(game.utensils).toEqual(["knife"]);
+    game.rescuedTotal = 3;
+    game.icons = [{ id: 2, userId: "b", userName: "みどり", profileImage: "", x: 3, y: 1 }];
+    game.move(1, 0);
+    expect(game.utensils).toContain("pot");
+    expect(game.potLevel).toBe(2);
+  });
+  it("包丁は全カードから文字を切り集めて素材にし、1分使えない", () => {
+    const game = new TagRogue();
+    game.utensils = ["knife"];
+    game.cards = [{ id: 1, text: "あか" }, { id: 2, text: "あお" }, { id: 3, text: "あ" }];
+    expect(game.cutLetter("あ")).toBe(true);
+    expect(game.cards.map((c) => c.text)).toEqual(["か", "お", "あああ"]);
+    expect(game.cutLetter("か")).toBe(false);
+    game.tick(61);
+    expect(game.knifeCooldown).toBe(0);
+  });
+  it("鍋があると複数品をまとめて調理できる", () => {
+    const game = new TagRogue();
+    game.utensils = ["pot"];
+    game.cards = [
+      { id: 1, text: "はん" }, { id: 2, text: "ねこ" },
+      { id: 3, text: "かたな" }, { id: 4, text: "いぬ" },
+    ];
+    const made = game.craftDishes([
+      { pot: [1, 2], picked: [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }] },
+      { pot: [3, 4], picked: [{ cardId: 3, char: "か" }, { cardId: 3, char: "た" }, { cardId: 3, char: "な" }] },
+    ]);
+    expect(made).toBe(2);
+    expect(game.made.length).toBe(2);
+  });
+  it("器具効果: 冷蔵庫・味見・フライパン・弁当箱・保存容器", () => {
+    const game = new TagRogue();
+    game.utensils = ["fridge", "tastingSpoon", "fryingPan", "bento"];
+    expect(game.noRiskCardCount).toBe(75);
+    expect(game.maxMovableCards).toBe(125);
+    game.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
+    game.gauge = 50;
+    game.craft([1, 2], [{ cardId: 1, char: "は" }, { cardId: 1, char: "ん" }]);
+    expect(game.gauge).toBe(50);
+    expect(game.bento.length).toBe(1);
+    expect(game.eatBento()).toBe(true);
+    expect(game.gauge).toBeGreaterThan(50);
+    game.cards = [{ id: 3, text: "あいう" }, { id: 4, text: "ねこ" }];
+    game.craft([3, 4], [{ cardId: 3, char: "あ" }]);
+    expect(game.craftPenalty).toBe(8);
+    const spoiled = new TagRogue();
+    spoiled.words = []; spoiled.icons = [];
+    spoiled.cards = [{ id: 1, text: "ねこ", acquiredAt: 0 }];
+    spoiled.elapsed = 301;
+    spoiled.tick(0.1);
+    expect(spoiled.cards).toEqual([]);
+    const kept = new TagRogue();
+    kept.utensils = ["storage"];
+    kept.words = []; kept.icons = [];
+    kept.cards = [{ id: 1, text: "ねこ", acquiredAt: 0 }];
+    kept.elapsed = 301;
+    kept.tick(0.1);
+    expect(kept.cards.length).toBe(1);
   });
 });

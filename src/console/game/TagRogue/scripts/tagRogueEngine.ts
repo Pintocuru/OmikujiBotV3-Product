@@ -58,6 +58,20 @@ export const wordLimit = (floor: number) => (4 + floor) * 2;
 /** 開始時・降りた直後に最初から置くワード数。出現上限の半分 (仮数値) */
 export const initialWordCount = (floor: number) =>
   Math.ceil(wordLimit(floor) / 2);
+/** 包丁のクールダウン (秒、仮数値) */
+export const KNIFE_COOLDOWN_SECONDS = 60;
+/** 冷蔵庫があるときのノーリスク枚数 (仮数値) */
+export const FRIDGE_NO_RISK_CARD_COUNT = 75;
+/** 冷蔵庫があるときに動ける上限枚数 (仮数値) */
+export const FRIDGE_MAX_MOVABLE_CARDS = 125;
+/** フライパンのボーナス倍率 (仮数値) */
+export const FRYING_PAN_MULTIPLIER = 1.2;
+/** 味見スプーンの失敗ペナルティ倍率 (仮数値) */
+export const TASTING_SPOON_PENALTY_RATIO = 0.5;
+/** 弁当箱に入る料理の数 (仮数値) */
+export const BENTO_CAPACITY = 3;
+/** 保存容器がないとき、食材カードが腐るまでの秒数 (仮数値) */
+export const SPOIL_SECONDS = 300;
 /** 出口にこの距離まで近づくと、未救出をログで知らせる */
 export const EXIT_LOG_RANGE = 3;
 /** 未救出ログを繰り返す間隔 (秒)。ログは3行で流れて消えるため */
@@ -79,7 +93,44 @@ export type Word = Pos & {
   wanderTarget?: Pos;
 };
 export type Icon = Pos & Speaker & { id: number };
-export type Card = { id: number; text: string };
+export type Card = { id: number; text: string; acquiredAt?: number };
+/** 調理器具。ワードからは作らず、救出の報酬でもらう */
+export type UtensilId =
+  | "knife"
+  | "kanaFilter"
+  | "sortButton"
+  | "pot"
+  | "fryingPan"
+  | "fridge"
+  | "tastingSpoon"
+  | "bento"
+  | "storage"
+  | "potLarge";
+export const UTENSIL_LABEL: Record<UtensilId, string> = {
+  knife: "包丁",
+  kanaFilter: "あかさたなフィルター",
+  sortButton: "ソートボタン",
+  pot: "鍋",
+  fryingPan: "フライパン",
+  fridge: "冷蔵庫",
+  tastingSpoon: "味見スプーン",
+  bento: "弁当箱",
+  storage: "保存容器",
+  potLarge: "大きな鍋",
+};
+/** 救出累計がこの人数に達したらもらえる器具 (仮数値) */
+export const UTENSIL_UNLOCKS: { id: UtensilId; rescued: number }[] = [
+  { id: "knife", rescued: 1 },
+  { id: "kanaFilter", rescued: 2 },
+  { id: "sortButton", rescued: 3 },
+  { id: "pot", rescued: 4 },
+  { id: "fryingPan", rescued: 6 },
+  { id: "fridge", rescued: 8 },
+  { id: "tastingSpoon", rescued: 10 },
+  { id: "bento", rescued: 12 },
+  { id: "storage", rescued: 15 },
+  { id: "potLarge", rescued: 20 },
+];
 export type RecipeKind = "weapon" | "recovery" | "hint";
 export type AiCraftResult =
   | { judgement: "normal"; word: string; kind: RecipeKind }
@@ -94,9 +145,9 @@ export type Recipe = {
 };
 
 export const RECIPE_KIND_LABEL: Record<RecipeKind, string> = {
-  weapon: "武器",
-  recovery: "回復",
-  hint: "補助",
+  weapon: "道具",
+  recovery: "料理",
+  hint: "レシピ",
 };
 export type SoundEvent =
   | "land"
@@ -192,13 +243,19 @@ export class TagRogue {
   made: string[] = [];
   madeRecipes: Recipe[] = [];
   events: SoundEvent[] = [];
-  message = "WASDで移動。ことばに触れると取れる";
+  message = "WASDで移動。食材に触れると取れる";
   /** 直近3件のプレイログ */
   logs: string[] = ["洞窟に入った"];
   /** 調合失敗後、再調合できるまでの残り秒数 */
   craftPenalty = 0;
   /** 全部表示のヒントで自動作成できる残り回数。秒数制だと時間内に大量に作ろうとするため回数制 */
   hintCharges = 0;
+  /** 救出報酬でもらった調理器具 */
+  utensils: UtensilId[] = [];
+  /** 包丁が使えるまでの残り秒数 */
+  knifeCooldown = 0;
+  /** 弁当箱に入っている料理 (即時回復せず持ち越す) */
+  bento: { name: string; heal: number }[] = [];
   private nextId = 1;
   private spawnWait = 0;
   /** 出現した既製品ワードとチャットワードの累計 (半々に保つため) */
@@ -223,14 +280,61 @@ export class TagRogue {
     return Math.min(this.floor, 10);
   }
 
+  hasUtensil(id: UtensilId) {
+    return this.utensils.includes(id);
+  }
+
+  /** 同時調理できる品数。最初1品、鍋で2品、大きな鍋で3品 */
+  get potLevel() {
+    return 1 + (this.hasUtensil("pot") ? 1 : 0) + (this.hasUtensil("potLarge") ? 1 : 0);
+  }
+
+  get noRiskCardCount() {
+    return this.hasUtensil("fridge") ? FRIDGE_NO_RISK_CARD_COUNT : NO_RISK_CARD_COUNT;
+  }
+
+  get maxMovableCards() {
+    return this.hasUtensil("fridge") ? FRIDGE_MAX_MOVABLE_CARDS : MAX_MOVABLE_CARDS;
+  }
+
+  /** 重い表示にするか (ノーリスクを超えたら) */
+  get heavyCards() {
+    return this.cards.length > this.noRiskCardCount;
+  }
+
   /** 左欄に出す所持アイテム。即時回復は消費されるので含めない */
   get heldItems(): { name: string; detail: string }[] {
     const items: { name: string; detail: string }[] = [];
     if (this.weapon)
       items.push({ name: this.weapon.name, detail: `耐久 ${this.weapon.durability}` });
+    for (const id of this.utensils)
+      items.push({
+        name: UTENSIL_LABEL[id],
+        detail:
+          id === "knife" && this.knifeCooldown > 0
+            ? `あと${Math.ceil(this.knifeCooldown)}秒`
+            : id === "pot" || id === "potLarge"
+              ? `同時${this.potLevel}品`
+              : "救出報酬",
+      });
+    if (this.bento.length)
+      items.push({
+        name: "弁当",
+        detail: this.bento.map((b) => b.name).join("、"),
+      });
     if (this.hintCharges > 0)
-      items.push({ name: "ヒント", detail: `残り ${this.hintCharges}回` });
+      items.push({ name: "レシピ", detail: `残り ${this.hintCharges}回` });
     return items;
+  }
+
+  /** 弁当を1つ食べる */
+  eatBento(): boolean {
+    const meal = this.bento.shift();
+    if (!meal || this.status !== "playing") return false;
+    this.gauge = Math.min(MAX_GAUGE, this.gauge + meal.heal);
+    this.log(`${meal.name}を食べた（ゲージ＋${meal.heal}）`);
+    this.events.push("heatUp");
+    return true;
   }
 
   /** まだ連れていない救出対象の名前 */
@@ -247,12 +351,12 @@ export class TagRogue {
 
   /** 所持札が100枚を超えて全く動けない状態か。調合して100枚以下に戻れば動ける */
   get overloaded() {
-    return this.cards.length > MAX_MOVABLE_CARDS;
+    return this.cards.length > this.maxMovableCards;
   }
 
   /** ノーリスクの50枚を超えた分。速度低下とゲージ減少の増加はこの分だけに効く */
   get riskCardCount() {
-    return Math.max(0, this.cards.length - NO_RISK_CARD_COUNT);
+    return Math.max(0, this.cards.length - this.noRiskCardCount);
   }
 
   /** 所持カード数に応じたプレイヤーの移動間隔 (50枚までは低下しない) */
@@ -354,6 +458,7 @@ export class TagRogue {
       this.rescuedTotal++;
       this.events.push("bonusStable");
       this.log(`${icon.userName}を救出した！`);
+      this.grantRescueReward(icon.userName);
     }
     this.followers.forEach((f, i) =>
       Object.assign(f, this.trail[i] ?? this.hero),
@@ -365,6 +470,20 @@ export class TagRogue {
         this.logUnrescued();
         this.exitLogWait = EXIT_LOG_INTERVAL;
       }
+    }
+  }
+
+  /** 救出報酬: 器具をもらう。器具を全部もらった後は、5人ごとにレシピ回数が増える */
+  private grantRescueReward(userName: string) {
+    const unlock = UTENSIL_UNLOCKS.find((u) => u.rescued === this.rescuedTotal);
+    if (unlock && !this.hasUtensil(unlock.id)) {
+      this.utensils.push(unlock.id);
+      this.log(`${userName}から${UTENSIL_LABEL[unlock.id]}をもらった！`);
+      return;
+    }
+    if (this.rescuedTotal > 20 && this.rescuedTotal % 5 === 0) {
+      this.hintCharges += HINT_CHARGES_PER_ITEM;
+      this.log(`${userName}からレシピを教えてもらった（残り${this.hintCharges}回）`);
     }
   }
 
@@ -380,11 +499,11 @@ export class TagRogue {
       (w) => distance(w, this.hero) <= range,
     )) {
       this.words = this.words.filter((w) => w !== word);
-      const card = { id: word.id, text: word.text };
+      const card = { id: word.id, text: word.text, acquiredAt: this.elapsed };
       if (this.weapon) this.queue.push(card);
       else this.cards.push(card);
       this.events.push("collect");
-      this.log(`${word.text}が仲間になった！`);
+      this.log(`食材「${word.text}」を手に入れた！`);
     }
   }
 
@@ -511,7 +630,7 @@ export class TagRogue {
     if (!card) return;
     if (accept || !this.weapon) {
       this.cards.push(card);
-      this.log(`${card.text}を受け取った`);
+      this.log(`食材「${card.text}」を受け取った`);
       return;
     }
     this.events.push("wordBlast");
@@ -559,17 +678,20 @@ export class TagRogue {
       return;
     }
     if (!knownRecipe && aiResult?.judgement === "bad") {
-      this.message = "調合に失敗した";
-      this.log("調合に失敗した");
+      this.message = "調理に失敗した";
+      this.log("調理に失敗した");
       return;
     }
     if (!knownRecipe && aiResult?.judgement === "iffy") {
       const used = picked.map((p) => p.cardId);
       this.cards = this.cards.filter((card) => !used.includes(card.id));
-      const recovery = Math.round((10 + [...selected].length * 5) * 0.25);
+      const recovery = Math.round(
+        (10 + [...selected].length * 5) * 0.25 *
+          (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
+      );
       this.gauge = Math.min(MAX_GAUGE, this.gauge + recovery);
-      this.message = `微妙な調合（ゲージ＋${recovery}）`;
-      this.log("微妙な調合。少し回復した");
+      this.message = `微妙な料理（ゲージ＋${recovery}）`;
+      this.log("微妙な料理。少し回復した");
       this.events.push("heatUp");
       return;
     }
@@ -584,32 +706,98 @@ export class TagRogue {
       .reduce((sum, card) => sum + [...card.text].length, 0);
     this.cards = this.cards.filter((card) => !used.includes(card.id));
     if (!recipe) {
-      this.craftPenalty = potCharCount * 3;
-      this.message = `調合に失敗した（${this.craftPenalty}秒）`;
-      this.log("調合に失敗した");
+      this.craftPenalty = Math.ceil(
+        potCharCount * 3 * (this.hasUtensil("tastingSpoon") ? TASTING_SPOON_PENALTY_RATIO : 1),
+      );
+      this.message = `調理に失敗した（${this.craftPenalty}秒）`;
+      this.log("調理に失敗した");
       return;
     }
     this.made.push(recipe.word);
     this.madeRecipes.push(recipe);
     this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
-    this.log(`${recipe.word}を調合した`);
+    this.log(`${recipe.word}を調理した`);
     this.events.push("heatUp");
-    if (recipe.kind === "recovery")
-      this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
+    if (recipe.kind === "recovery") {
+      const heal = Math.round(
+        healAmount(recipe) * (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
+      );
+      if (this.hasUtensil("bento") && this.bento.length < BENTO_CAPACITY) {
+        this.bento.push({ name: recipe.word, heal });
+        this.log(`${recipe.word}を弁当箱に入れた`);
+      } else this.gauge = Math.min(MAX_GAUGE, this.gauge + heal);
+    }
     if (recipe.kind === "hint") {
       this.hintCharges += HINT_CHARGES_PER_ITEM;
       this.log(
-        `ヒントで作れるものが全部見える（残り${this.hintCharges}回）`,
+        `レシピで作れるものが全部見える（残り${this.hintCharges}回）`,
       );
     }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
       this.weapon = {
         name: recipe.word,
-        durability: Math.round(length * durabilityMultiplier(picked.length)),
+        durability: Math.round(
+          length * durabilityMultiplier(picked.length) *
+            (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
+        ),
       };
     }
   }
+  /**
+   * 包丁の下ごしらえ。全カードから選んだ文字を切り集め、
+   * 個数に応じて「ああ」「あああ」のような素材にする。元のカードからはその文字が消える。
+   */
+  cutLetter(rawChar: string): boolean {
+    const char = normalize(rawChar);
+    if (
+      this.status !== "playing" ||
+      !this.hasUtensil("knife") ||
+      this.knifeCooldown > 0 ||
+      [...char].length !== 1
+    ) return false;
+    let count = 0;
+    const nextCards: Card[] = [];
+    for (const card of this.cards) {
+      const kept = [...card.text].filter((c) => {
+        if (normalize(c) !== char) return true;
+        count++;
+        return false;
+      });
+      if (kept.length) nextCards.push({ ...card, text: kept.join("") });
+    }
+    if (!count) return false;
+    this.cards = nextCards;
+    this.cards.push({
+      id: this.nextId++,
+      text: char.repeat(count),
+      acquiredAt: this.elapsed,
+    });
+    this.knifeCooldown = KNIFE_COOLDOWN_SECONDS;
+    this.log(`下ごしらえで「${char.repeat(count)}」を作った`);
+    this.events.push("collect");
+    return true;
+  }
+
+  /** 鍋で複数品をまとめて調理する。失敗したら残りは作らない (素材は残る) */
+  craftDishes(
+    dishes: readonly {
+      pot: readonly number[];
+      picked: readonly { cardId: number; char: string }[];
+      aiResult?: AiCraftResult | null;
+    }[],
+  ): number {
+    let madeCount = 0;
+    for (const dish of dishes.slice(0, this.potLevel)) {
+      if (this.craftPenalty > 0) break;
+      const before = this.made.length;
+      this.craft(dish.pot, dish.picked, dish.aiResult ?? null);
+      if (this.made.length > before) madeCount++;
+      else if (this.craftPenalty > 0) break;
+    }
+    return madeCount;
+  }
+
   private hintCache: { key: string; recipes: Recipe[] } | null = null;
 
   /**
@@ -725,6 +913,17 @@ export class TagRogue {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
     this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
+    this.knifeCooldown = Math.max(0, this.knifeCooldown - seconds);
+    // 保存容器がないと、古い食材は腐って消える
+    if (!this.hasUtensil("storage")) {
+      const spoiled = this.cards.filter(
+        (card) => this.elapsed - (card.acquiredAt ?? this.elapsed) >= SPOIL_SECONDS,
+      );
+      if (spoiled.length) {
+        this.cards = this.cards.filter((card) => !spoiled.includes(card));
+        this.log(`食材「${spoiled[0].text}」が腐ってしまった`);
+      }
+    }
     this.gauge = Math.max(
       0,
       this.gauge - (seconds * (0.4 + this.riskCardCount * 0.1)) / SLOW,
@@ -751,7 +950,7 @@ export class TagRogue {
     if (this.overloaded) {
       this.overloadLogWait -= seconds;
       if (this.overloadLogWait <= 0) {
-        this.log("重すぎて動けない！調合して札を減らそう");
+        this.log("重すぎて動けない！調理して食材を減らそう");
         this.overloadLogWait = OVERLOAD_LOG_INTERVAL;
       }
     } else this.overloadLogWait = 0;
