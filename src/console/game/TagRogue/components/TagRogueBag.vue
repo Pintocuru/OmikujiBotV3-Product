@@ -49,6 +49,7 @@
 
     <div v-else class="flex h-full flex-col items-center justify-center gap-6">
       <p>文字を1つずつ下の枠へドラッグして、ことばを作る</p>
+      <p v-if="craftDisabled" class="text-error">あと{{ Math.ceil(craftPenalty) }}秒、調合できません</p>
       <div class="flex max-w-[80%] flex-wrap justify-center gap-2">
         <span
           v-for="tile in restTiles"
@@ -75,7 +76,7 @@
       <div class="flex gap-2">
         <button
           class="btn btn-warning btn-sm"
-          :disabled="!picked.length"
+          :disabled="!picked.length || craftDisabled"
           @click="emit('craft', [...pot], [...picked])"
         >
           確定
@@ -98,7 +99,7 @@
 import { computed, onUnmounted, ref } from "vue";
 import { POT_SIZE, type Card } from "../scripts/tagRogueEngine";
 
-const props = defineProps<{ cards: Card[] }>();
+const props = defineProps<{ cards: Card[]; craftDisabled?: boolean; craftPenalty?: number }>();
 const emit = defineEmits<{
   close: [];
   craft: [pot: number[], picked: { cardId: number; char: string }[]];
