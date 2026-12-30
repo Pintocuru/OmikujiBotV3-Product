@@ -128,6 +128,8 @@ export class TagRogue {
   logs: string[] = ["洞窟に入った"];
   /** 調合失敗後、再調合できるまでの残り秒数 */
   craftPenalty = 0;
+  hintRemaining = 0;
+  hintLevel = 0;
   private nextId = 1;
   private spawnWait = 0;
   private moveWait = 0;
@@ -323,12 +325,25 @@ export class TagRogue {
       .filter((c) => used.includes(c.id))
       .reduce((n, c) => n + [...normalize(c.text)].length, 0);
     this.cards = this.cards.filter((c) => !used.includes(c.id));
-    if (!recipe) return void (this.message = "調合に失敗した");
+    if (!recipe) {
+      const totalChars = this.cards
+        .filter((card) => potIds.includes(card.id))
+        .reduce((sum, card) => sum + [...card.text].length, 0);
+      this.craftPenalty = totalChars * 3;
+      this.message = `調合に失敗した（${this.craftPenalty}秒）`;
+      this.log("調合に失敗した");
+      return;
+    }
     this.made.push(recipe.word);
     this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
     this.events.push("heatUp");
     if (recipe.kind === "recovery")
       this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
+    if (recipe.kind === "hint") {
+      this.hintLevel = Math.min(4, this.hintLevel + 1);
+      this.hintRemaining = 60;
+      this.log(`ヒントが強化された（候補${Math.min(12, this.hintLevel * 3)}件）`);
+    }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
       const ratio = length / materials;
@@ -341,11 +356,30 @@ export class TagRogue {
     }
   }
 
+  /** 手持ちカードの文字だけで作れる、未発見レシピ候補 */
+  get hintSuggestions(): Recipe[] {
+    if (this.hintRemaining <= 0 || this.hintLevel <= 0) return [];
+    const available = [...normalize(this.cards.map((card) => card.text).join(""))];
+    const limit = Math.min(12, this.hintLevel * 3);
+    return RECIPES.filter((recipe) => {
+      if (this.made.includes(recipe.word)) return false;
+      const remaining = [...available];
+      for (const char of normalize(recipe.reading)) {
+        const index = remaining.indexOf(char);
+        if (index < 0) return false;
+        remaining.splice(index, 1);
+      }
+      return true;
+    }).slice(0, limit);
+  }
+
   /** 持ち物を開いていても、ことばは動き続ける */
   tick(seconds: number, _frozen = false) {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
     this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
+    this.hintRemaining = Math.max(0, this.hintRemaining - seconds);
+    if (this.hintRemaining === 0) this.hintLevel = 0;
     this.gauge = Math.max(
       0,
       this.gauge - (seconds * (0.4 + this.cards.length * 0.1)) / SLOW,
@@ -362,6 +396,7 @@ export class TagRogue {
       this.spawnWait = 0;
       this.spawnWord(NATURAL[rand(NATURAL.length)]);
     }
+    if (this.craftPenalty > 0) return;
     if ((this.moveWait += seconds) < 0.6 * SLOW * WORD_MOVE_INTERVAL_MULTIPLIER) return;
     this.moveWait = 0;
     this.chase();
