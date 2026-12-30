@@ -32,6 +32,8 @@ export const NO_RISK_CARD_COUNT = 50;
 export const HEAVY_CARD_COUNT = NO_RISK_CARD_COUNT + 1;
 /** 所持札に上限はないが、この枚数までは動ける。超えると完全停止する */
 export const MAX_MOVABLE_CARDS = 100;
+/** ヒントアイテム1個で増える、全部表示のヒントで自動作成できる回数 (初回含む、仮数値) */
+export const HINT_CHARGES_PER_ITEM = 3;
 /** 停止中であることをログで繰り返す間隔 (秒)。ログは3行で流れて消えるため */
 export const OVERLOAD_LOG_INTERVAL = 5;
 /** ワードの移動間隔倍率。2 = 現状から50%遅くする */
@@ -53,6 +55,9 @@ export const WORD_CONTACT_RANGE = 0.75;
 export const FOLLOWER_CONTACT_RANGE_PER = 0.25;
 /** 盤面に出るワードの上限。アイテムが多いと作りやすいので従来 (4+階数) の2倍 */
 export const wordLimit = (floor: number) => (4 + floor) * 2;
+/** 開始時・降りた直後に最初から置くワード数。出現上限の半分 (仮数値) */
+export const initialWordCount = (floor: number) =>
+  Math.ceil(wordLimit(floor) / 2);
 /** 出口にこの距離まで近づくと、未救出をログで知らせる */
 export const EXIT_LOG_RANGE = 3;
 /** 未救出ログを繰り返す間隔 (秒)。ログは3行で流れて消えるため */
@@ -192,8 +197,8 @@ export class TagRogue {
   logs: string[] = ["洞窟に入った"];
   /** 調合失敗後、再調合できるまでの残り秒数 */
   craftPenalty = 0;
-  /** ヒントアイテムの残り秒数。効いている間は作れるものが全部見える */
-  hintRemaining = 0;
+  /** 全部表示のヒントで自動作成できる残り回数。秒数制だと時間内に大量に作ろうとするため回数制 */
+  hintCharges = 0;
   private nextId = 1;
   private spawnWait = 0;
   /** 出現した既製品ワードとチャットワードの累計 (半々に保つため) */
@@ -223,8 +228,8 @@ export class TagRogue {
     const items: { name: string; detail: string }[] = [];
     if (this.weapon)
       items.push({ name: this.weapon.name, detail: `耐久 ${this.weapon.durability}` });
-    if (this.hintRemaining > 0)
-      items.push({ name: "ヒント", detail: `残り ${Math.ceil(this.hintRemaining)}秒` });
+    if (this.hintCharges > 0)
+      items.push({ name: "ヒント", detail: `残り ${this.hintCharges}回` });
     return items;
   }
 
@@ -299,6 +304,10 @@ export class TagRogue {
     this.exit = this.freeCell()!;
     for (let i = 0; i < this.goal; i++)
       this.addIcon(this.speakers[i % this.speakers.length]);
+    // 開始時・降りた直後はワードがいないので、既製品ワードを最初から置く。
+    // spawnedPreset に数えるので、その後の補充で半々の比率に戻っていく
+    for (let i = 0; i < initialWordCount(this.floor); i++)
+      this.spawnPreset();
   }
 
   private addIcon(speaker: Speaker) {
@@ -588,8 +597,10 @@ export class TagRogue {
     if (recipe.kind === "recovery")
       this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
     if (recipe.kind === "hint") {
-      this.hintRemaining = 60;
-      this.log("ヒントで作れるものが全部見える（60秒）");
+      this.hintCharges += HINT_CHARGES_PER_ITEM;
+      this.log(
+        `ヒントで作れるものが全部見える（残り${this.hintCharges}回）`,
+      );
     }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
@@ -603,11 +614,11 @@ export class TagRogue {
 
   /**
    * ヒントの表示上限。
-   * アイテムが効いている間は全部。普段は攻略モード1〜4階と耐久モードで1件だけ見え、
+   * 回数が残っている間は全部。普段は攻略モード1〜4階と耐久モードで1件だけ見え、
    * 攻略モード5階からは消える。
    */
   get hintLimit(): number {
-    if (this.hintRemaining > 0) return Number.POSITIVE_INFINITY;
+    if (this.hintCharges > 0) return Number.POSITIVE_INFINITY;
     return this.mode === "endurance" || this.floor < 5 ? 1 : 0;
   }
 
@@ -701,8 +712,12 @@ export class TagRogue {
     if (!this.hintSuggestions.some((r) => r.word === recipe.word)) return false;
     const cover = this.coverFor(recipe);
     if (!cover) return false;
+    // 全部表示の回数は、自動作成を実行したときに1回消費する (見るだけでは減らない)
+    const useCharge = this.hintCharges > 0;
     this.craft(cover.pot, cover.picked);
-    return this.made.includes(recipe.word);
+    const made = this.made.includes(recipe.word);
+    if (made && useCharge) this.hintCharges--;
+    return made;
   }
 
   /** 持ち物を開いていても、ことばは動き続ける */
@@ -710,7 +725,6 @@ export class TagRogue {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
     this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
-    this.hintRemaining = Math.max(0, this.hintRemaining - seconds);
     this.gauge = Math.max(
       0,
       this.gauge - (seconds * (0.4 + this.riskCardCount * 0.1)) / SLOW,

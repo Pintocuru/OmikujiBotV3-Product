@@ -17,7 +17,7 @@
       :craft-penalty="game.craftPenalty"
       :crafting="crafting"
       :hint-limit="game.hintLimit"
-      :hint-remaining="game.hintRemaining"
+      :hint-charges="game.hintCharges"
       :hint-suggestions="game.hintSuggestions"
       @close="bag = false"
       @craft="craft"
@@ -29,6 +29,12 @@
     <p v-if="countdown" class="pointer-events-none absolute inset-0 grid place-items-center text-8xl font-black">
       {{ countdown }}
     </p>
+
+    <!-- 降りたことが分かるよう、短く暗転する -->
+    <div
+      class="pointer-events-none absolute inset-0 z-30 bg-black"
+      :style="{ opacity: fadeOpacity, transition: fadeTransition }"
+    />
 
     <TagRogueTitle
       v-if="phase === 'idle' || game.status !== 'playing'"
@@ -79,6 +85,8 @@
   const game = ref(new TagRogue()) as Ref<TagRogue>
   const phase = ref<'idle' | 'countdown' | 'playing'>('idle')
   const countdown = ref(0)
+  const fadeOpacity = ref(0)
+  const fadeTransition = ref('none')
   const bag = ref(false)
   const crafting = ref(false)
   const codexOpen = ref(false)
@@ -154,6 +162,20 @@
       bag.value = false
     }
   }
+
+  // 階が変わったら暗転して、降りたことが分かるようにする (操作は止めない)
+  watch(
+    () => game.value.floor,
+    (floor, previous) => {
+      if (floor <= previous) return
+      fadeTransition.value = 'none'
+      fadeOpacity.value = 1
+      requestAnimationFrame(() => {
+        fadeTransition.value = 'opacity 600ms ease-out'
+        fadeOpacity.value = 0
+      })
+    }
+  )
 
   // status は1ゲームにつき1回だけ playing から変わる
   watch(

@@ -6,6 +6,7 @@ import {
   findRecipe,
   healAmount,
   HERO_INTERVAL,
+  initialWordCount,
   pickWords,
   PRESET_WORDS,
   RECIPES,
@@ -285,7 +286,7 @@ describe("TagRogue", () => {
     expect(game.cards).toHaveLength(3);
     expect(game.craftPenalty).toBe(0);
   });
-  it("ヒントは最初から回復だけ1件見え、アイテムで60秒間全部見える", () => {
+  it("ヒントは最初から回復だけ1件見え、アイテムで3回分全部見える", () => {
     const game = new TagRogue();
     game.cards = [
       { id: 1, text: "ほん" },
@@ -299,7 +300,7 @@ describe("TagRogue", () => {
       { cardId: 1, char: "ほ" },
       { cardId: 1, char: "ん" },
     ]);
-    expect(game.hintRemaining).toBe(60);
+    expect(game.hintCharges).toBe(3);
     expect(game.hintLimit).toBe(Number.POSITIVE_INFINITY);
     game.cards = [
       { id: 4, text: "はん" },
@@ -336,8 +337,37 @@ describe("TagRogue", () => {
     expect(deep.craftHint(pan)).toBe(false);
     expect(deep.cards).toHaveLength(2);
     // ヒントアイテム使用中は5階でも自動作成できる
-    deep.hintRemaining = 60;
+    deep.hintCharges = 3;
     expect(deep.craftHint(deep.hintSuggestions[0])).toBe(true);
+  });
+  it("全部表示のヒントは自動作成の実行時に1回消費し、見るだけでは減らない", () => {
+    const game = new TagRogue();
+    game.floor = 5;
+    game.hintCharges = 1;
+    game.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "すし" },
+      { id: 4, text: "そら" },
+    ];
+    expect(game.hintSuggestions.length).toBeGreaterThan(1);
+    expect(game.hintCharges).toBe(1);
+    expect(game.craftHint(game.hintSuggestions[0])).toBe(true);
+    expect(game.hintCharges).toBe(0);
+    // 回数が尽きたら5階ではヒントが見えなくなる
+    expect(game.hintLimit).toBe(0);
+    expect(game.hintSuggestions).toEqual([]);
+  });
+  it("降りた直後も既製品ワードが最初から置かれる", () => {
+    const game = openRoom();
+    game.exit = { x: 2, y: 1 };
+    game.words = [];
+    game.followers = [
+      { id: 1, userId: "a", userName: "a", profileImage: "", x: 1, y: 1 },
+    ];
+    game.move(1, 0);
+    expect(game.floor).toBe(2);
+    expect(game.words).toHaveLength(initialWordCount(2));
   });
   it("攻略モード5階から常時ヒントは消え、耐久モードはずっと1件見える", () => {
     const capture = new TagRogue("capture");
@@ -350,7 +380,7 @@ describe("TagRogue", () => {
     capture.floor = 5;
     expect(capture.hintLimit).toBe(0);
     expect(capture.hintSuggestions).toEqual([]);
-    capture.hintRemaining = 60;
+    capture.hintCharges = 3;
     expect(capture.hintSuggestions.length).toBeGreaterThan(0);
     const endurance = new TagRogue("endurance");
     endurance.cards = [
@@ -408,7 +438,7 @@ describe("TagRogue", () => {
   });
   it("ヒント候補は札が変わるまで再計算しない", () => {
     const game = new TagRogue();
-    game.hintRemaining = 60;
+    game.hintCharges = 3;
     game.cards = [
       { id: 1, text: "はん" },
       { id: 2, text: "ねこ" },
@@ -436,8 +466,16 @@ describe("TagRogue", () => {
     expect(PRESET_WORDS).toContain("かたな");
     expect(new Set(PRESET_WORDS).size).toBe(PRESET_WORDS.length);
   });
+  it("開始時は既製品ワードが出現上限の半分だけ最初から置かれる", () => {
+    const game = new TagRogue();
+    expect(game.words).toHaveLength(initialWordCount(1));
+    expect(game.spawnedPreset).toBe(initialWordCount(1));
+    expect(game.spawnedChat).toBe(0);
+  });
   it("チャットワードが先行したら既製品ワードで補う", () => {
     const game = new TagRogue();
+    game.words = [];
+    game.spawnedPreset = 0;
     game.spawnWord("ねこ");
     game.spawnWord("いぬ");
     expect(game.spawnedChat).toBe(2);
@@ -479,7 +517,8 @@ describe("TagRogue", () => {
     game.floor = 1;
     let spawned = 0;
     for (let i = 0; i < 30; i++) if (game.spawnWord("ねこ", true)) spawned++;
-    expect(spawned).toBe(wordLimit(1));
+    // 初期設置分と合わせて出現上限まで
+    expect(spawned + initialWordCount(1)).toBe(wordLimit(1));
   });
   it("出口に近づくと未救出がログに出て、繰り返される", () => {
     const game = openRoom();
@@ -514,7 +553,7 @@ describe("TagRogue", () => {
     const game = new TagRogue();
     expect(game.heldItems).toEqual([]);
     game.weapon = { name: "刀", durability: 3 };
-    game.hintRemaining = 42;
+    game.hintCharges = 2;
     expect(game.heldItems.map((i) => i.name)).toEqual(["刀", "ヒント"]);
     game.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
     game.gauge = 50;
