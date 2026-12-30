@@ -14,6 +14,16 @@ export const MAX_GAUGE = 100;
 export const LAST_FLOOR = 10;
 export const TIME_LIMIT = 600;
 export const POT_SIZE = 3;
+/** 所持カード1枚あたりの移動速度低下率。0.02 = 1枚につき2% */
+export const CARD_SPEED_REDUCTION_PER_CARD = 0.02;
+/** 所持カードによる移動速度の下限。0.6 = 基準速度の60% */
+export const MIN_CARD_SPEED_RATIO = 0.6;
+/** この枚数以上を「重い」と表示する */
+export const HEAVY_CARD_COUNT = 10;
+/** ワードの移動間隔倍率。2 = 現状から50%遅くする */
+export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
+/** ワードの接触判定半径 (グリッド単位) */
+export const WORD_CONTACT_RANGE = 0.75;
 
 export type Mode = "endurance" | "capture";
 export type Pos = { x: number; y: number };
@@ -26,6 +36,10 @@ export type Word = Pos & { id: number; text: string };
 export type Icon = Pos & Speaker & { id: number };
 export type Card = { id: number; text: string };
 export type RecipeKind = "weapon" | "recovery" | "hint";
+export type AiCraftResult =
+  | { judgement: "normal"; word: string; kind: RecipeKind }
+  | { judgement: "iffy" }
+  | { judgement: "bad" };
 export type Recipe = {
   /** 完成品の表記 (漢字・カタカナ) */
   word: string;
@@ -42,6 +56,7 @@ export const RECIPE_KIND_LABEL: Record<RecipeKind, string> = {
 export type SoundEvent =
   | "land"
   | "remove"
+  | "collect"
   | "wordBlast"
   | "heatUp"
   | "gameOver"
@@ -50,7 +65,7 @@ export type SoundEvent =
 
 /**
  * 語彙データ (recipes.json)。武器350語・回復239語・補助(ヒント)109語。
- * reading の重複は除去済み。補助の効果は未実装 (SPEC 8.3)。
+ * reading の重複は除去済み。補助 (hint) は所持カードから作れる候補を表示する。
  */
 export const RECIPES: Recipe[] = recipeData.items.flatMap((item) =>
   item.words.map((w) => ({
@@ -105,14 +120,22 @@ export class TagRogue {
   words: Word[] = [];
   icons: Icon[] = [];
   followers: Icon[] = [];
+  rescuedTotal = 0;
   trail: Pos[] = [];
   cards: Card[] = [];
   /** 武器があるときに「もらって」と迫ってくる札 */
   queue: Card[] = [];
   weapon: { name: string; durability: number } | null = null;
   made: string[] = [];
+  madeRecipes: Recipe[] = [];
   events: SoundEvent[] = [];
   message = "WASDで移動。ことばに触れると取れる";
+  /** 直近3件のプレイログ */
+  logs: string[] = ["洞窟に入った"];
+  /** 調合失敗後、再調合できるまでの残り秒数 */
+  craftPenalty = 0;
+  hintRemaining = 0;
+  hintLevel = 0;
   private nextId = 1;
   private spawnWait = 0;
   private moveWait = 0;
@@ -130,6 +153,19 @@ export class TagRogue {
 
   get goal() {
     return Math.min(this.floor, 10);
+  }
+
+  /** 所持カード数に応じたプレイヤーの移動間隔 */
+  get heroMoveInterval() {
+    const ratio = Math.max(
+      MIN_CARD_SPEED_RATIO,
+      1 - this.cards.length * CARD_SPEED_REDUCTION_PER_CARD,
+    );
+    return HERO_INTERVAL / ratio;
+  }
+
+  private log(message: string) {
+    this.logs = [...this.logs, message].slice(-3);
   }
 
   isFloor(p: Pos) {
@@ -177,7 +213,6 @@ export class TagRogue {
     )
       return;
     this.words.push({ ...cell, id: this.nextId++, text });
-    this.events.push("land");
   }
 
   /** コメント1件: アイコン1個と、ことば */
@@ -196,7 +231,9 @@ export class TagRogue {
     for (const icon of this.icons.filter((i) => same(i, next))) {
       this.icons = this.icons.filter((i) => i !== icon);
       this.followers.push(icon);
+      this.rescuedTotal++;
       this.events.push("bonusStable");
+      this.log(`${icon.userName}を救出した！`);
     }
     this.followers.forEach((f, i) =>
       Object.assign(f, this.trail[i] ?? this.hero),
@@ -208,7 +245,7 @@ export class TagRogue {
 
   /** 触れたことばを取る。連れがいると、範囲が広がる */
   private contact() {
-    const range = this.followers.length ? 1 : 0;
+    const range = WORD_CONTACT_RANGE;
     for (const word of this.words.filter(
       (w) => distance(w, this.hero) <= range,
     )) {
@@ -216,7 +253,8 @@ export class TagRogue {
       const card = { id: word.id, text: word.text };
       if (this.weapon) this.queue.push(card);
       else this.cards.push(card);
-      this.events.push("remove");
+      this.events.push("collect");
+      this.log(`${word.text}が仲間になった！`);
     }
   }
 
@@ -253,7 +291,11 @@ export class TagRogue {
   answer(accept: boolean) {
     const card = this.queue.shift();
     if (!card) return;
-    if (accept || !this.weapon) return void this.cards.push(card);
+    if (accept || !this.weapon) {
+      this.cards.push(card);
+      this.log(`${card.text}を受け取った`);
+      return;
+    }
     this.events.push("wordBlast");
     if (--this.weapon.durability > 0) return;
     this.message = `${this.weapon.name}が壊れた`;
@@ -270,31 +312,69 @@ export class TagRogue {
     this.floor++;
     this.events.push("heatUp");
     this.setup();
+    this.log(`${this.floor}階に進んだ`);
   }
 
   /** 調合を確定する。1文字でも使った札は消える。レシピにないときは、入れた札がすべて消える */
   craft(
     potIds: readonly number[],
     picked: readonly { cardId: number; char: string }[],
+    aiResult: AiCraftResult | null = null,
   ) {
     if (
       this.status !== "playing" ||
       potIds.length !== POT_SIZE ||
-      !picked.length
-    )
+      !picked.length ||
+      this.craftPenalty > 0
+    ) return;
+    const selected = picked.map((p) => p.char).join("");
+    const knownRecipe = findRecipe(selected, this.made);
+    if (!knownRecipe && aiResult?.judgement === "bad") {
+      this.message = "調合に失敗した";
+      this.log("調合に失敗した");
       return;
-    const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
+    }
+    if (!knownRecipe && aiResult?.judgement === "iffy") {
+      const used = picked.map((p) => p.cardId);
+      this.cards = this.cards.filter((card) => !used.includes(card.id));
+      const recovery = Math.round((10 + [...selected].length * 5) * 0.25);
+      this.gauge = Math.min(MAX_GAUGE, this.gauge + recovery);
+      this.message = `微妙な調合（ゲージ＋${recovery}）`;
+      this.log("微妙な調合。少し回復した");
+      this.events.push("heatUp");
+      return;
+    }
+    const recipe: Recipe | null = knownRecipe ?? (
+      aiResult?.judgement === "normal" && !this.made.includes(aiResult.word)
+        ? { word: aiResult.word, reading: selected, kind: aiResult.kind }
+        : null
+    );
     const used = recipe ? picked.map((p) => p.cardId) : [...potIds];
+    const potCharCount = this.cards
+      .filter((card) => potIds.includes(card.id))
+      .reduce((sum, card) => sum + [...card.text].length, 0);
     const materials = this.cards
-      .filter((c) => used.includes(c.id))
-      .reduce((n, c) => n + [...normalize(c.text)].length, 0);
-    this.cards = this.cards.filter((c) => !used.includes(c.id));
-    if (!recipe) return void (this.message = "調合に失敗した");
+      .filter((card) => used.includes(card.id))
+      .reduce((sum, card) => sum + [...normalize(card.text)].length, 0);
+    this.cards = this.cards.filter((card) => !used.includes(card.id));
+    if (!recipe) {
+      this.craftPenalty = potCharCount * 3;
+      this.message = `調合に失敗した（${this.craftPenalty}秒）`;
+      this.log("調合に失敗した");
+      return;
+    }
     this.made.push(recipe.word);
+    this.madeRecipes.push(recipe);
     this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
+    this.log(`${recipe.word}を調合した`);
     this.events.push("heatUp");
     if (recipe.kind === "recovery")
       this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
+    if (recipe.kind === "hint") {
+      this.hintLevel = Math.min(4, this.hintLevel + 1);
+      this.hintRemaining = 60;
+      this.log(`ヒントが強化された（候補${Math.min(12, this.hintLevel * 3)}件）`);
+    }
     if (recipe.kind === "weapon") {
       const length = normalize(recipe.reading).length;
       const ratio = length / materials;
@@ -306,11 +386,30 @@ export class TagRogue {
       };
     }
   }
+  /** 手持ちカードの文字だけで作れる、未発見レシピ候補 */
+  get hintSuggestions(): Recipe[] {
+    if (this.hintRemaining <= 0 || this.hintLevel <= 0) return [];
+    const available = [...normalize(this.cards.map((card) => card.text).join(""))];
+    const limit = Math.min(12, this.hintLevel * 3);
+    return RECIPES.filter((recipe) => {
+      if (this.made.includes(recipe.word)) return false;
+      const remaining = [...available];
+      for (const char of normalize(recipe.reading)) {
+        const index = remaining.indexOf(char);
+        if (index < 0) return false;
+        remaining.splice(index, 1);
+      }
+      return true;
+    }).slice(0, limit);
+  }
 
-  /** frozen: 持ち物を開いている間は、ことばは止まり、ゲージだけ減る */
-  tick(seconds: number, frozen = false) {
+  /** 持ち物を開いていても、ことばは動き続ける */
+  tick(seconds: number, _frozen = false) {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
+    this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
+    this.hintRemaining = Math.max(0, this.hintRemaining - seconds);
+    if (this.hintRemaining === 0) this.hintLevel = 0;
     this.gauge = Math.max(
       0,
       this.gauge - (seconds * (0.4 + this.cards.length * 0.1)) / SLOW,
@@ -323,12 +422,11 @@ export class TagRogue {
       this.status = "clear";
       return void this.events.push("timeAttackClear");
     }
-    if (frozen) return;
     if ((this.spawnWait += seconds) >= 3 * SLOW) {
       this.spawnWait = 0;
       this.spawnWord(NATURAL[rand(NATURAL.length)]);
     }
-    if ((this.moveWait += seconds) < 0.6 * SLOW) return;
+    if ((this.moveWait += seconds) < 0.6 * SLOW * WORD_MOVE_INTERVAL_MULTIPLIER) return;
     this.moveWait = 0;
     this.chase();
     this.contact();

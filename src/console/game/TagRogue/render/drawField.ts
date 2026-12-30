@@ -81,6 +81,21 @@ export const createFieldDrawer = () => {
         CELL_PX / 2 + 6,
         CELL_PX - 6,
       );
+      const waiting = game.icons[0];
+      if (waiting) {
+        ctx.save();
+        ctx.translate(CELL_PX * 0.68, CELL_PX * 0.12);
+        ctx.scale(0.32, 0.32);
+        drawParticipantIcon(
+          ctx,
+          {
+            userName: waiting.userName,
+            traits: getParticipantIconTraits(waiting.userId),
+          } as Parameters<typeof drawParticipantIcon>[1],
+          images.get(waiting.profileImage),
+        );
+        ctx.restore();
+      }
     });
 
     const icon = (i: Icon) =>

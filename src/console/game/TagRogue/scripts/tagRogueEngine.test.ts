@@ -4,6 +4,7 @@ import { createCave, SIZE } from "./cave";
 import {
   findRecipe,
   healAmount,
+  HERO_INTERVAL,
   pickWords,
   RECIPES,
   TagRogue,
@@ -45,7 +46,7 @@ describe("TagRogue", () => {
   it("ことばは道をたどって追ってくる", () => {
     const game = openRoom();
     game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
-    game.tick(1.3);
+    game.tick(2.5, true);
     expect(game.words[0].x).toBe(4);
   });
   it("使った札だけが消える", () => {
@@ -64,6 +65,37 @@ describe("TagRogue", () => {
     );
     expect(game.made).toEqual(["パン"]);
     expect(game.cards.map((c) => c.id)).toEqual([2, 3]);
+  });
+  it("弾いて武器が壊れると、待ち札がすべてインベントリへ流れる", () => {
+    const game = new TagRogue();
+    game.weapon = { name: "剣", durability: 1 };
+    game.queue = [
+      { id: 1, text: "ねこ" },
+      { id: 2, text: "いぬ" },
+      { id: 3, text: "そら" },
+    ];
+    game.answer(false);
+    expect(game.weapon).toBeNull();
+    expect(game.queue).toHaveLength(0);
+    expect(game.cards.map((card) => card.text)).toEqual(["いぬ", "そら"]);
+  });
+  it("耐久モードは制限時間でクリアする", () => {
+    const game = new TagRogue("endurance");
+    game.gauge = 1000;
+    game.tick(600);
+    expect(game.status).toBe("clear");
+  });
+  it("ゲージが0になるとゲームオーバーになる", () => {
+    const game = new TagRogue();
+    game.gauge = 0.1;
+    game.tick(1);
+    expect(game.status).toBe("over");
+  });
+  it("持ち物を開いていてもワードが移動する", () => {
+    const game = openRoom();
+    game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
+    game.tick(2.5, true);
+    expect(game.words[0].x).toBe(4);
   });
   it("並び順は問わず、漢字の札は出ない", () => {
     expect(findRecipe("んは", [])?.word).toBe("パン");
@@ -86,6 +118,66 @@ describe("TagRogue", () => {
       expect([...r.reading].length).toBeGreaterThanOrEqual(2);
       expect([...r.reading].length).toBeLessThanOrEqual(10);
     }
+  });
+  it("所持カード数に応じて移動速度が低下する", () => {
+    const game = new TagRogue();
+    for (const [count, ratio] of [[5, 0.9], [10, 0.8], [15, 0.7], [20, 0.6]] as const) {
+      game.cards = Array.from({ length: count }, (_, id) => ({ id, text: "あ" }));
+      expect(game.heroMoveInterval / HERO_INTERVAL).toBeCloseTo(1 / ratio);
+    }
+  });
+  it("AIの微妙判定は通常回復量の25%を回復する", () => {
+    const game = new TagRogue();
+    game.gauge = 50;
+    game.cards = [{ id: 1, text: "あ" }, { id: 2, text: "い" }, { id: 3, text: "う" }];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }], { judgement: "iffy" });
+    expect(game.gauge).toBe(54);
+    expect(game.cards.map((card) => card.id)).toEqual([2, 3]);
+  });
+  it("AIのダメ判定では素材を消費しない", () => {
+    const game = new TagRogue();
+    game.cards = [{ id: 1, text: "あ" }, { id: 2, text: "い" }, { id: 3, text: "う" }];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }], { judgement: "bad" });
+    expect(game.cards).toHaveLength(3);
+    expect(game.craftPenalty).toBe(0);
+  });
+  it("ヒントは60秒間有効で、複数回の調合で候補数が増える", () => {
+    const game = new TagRogue();
+    game.cards = [
+      { id: 1, text: "ほん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "そら" },
+    ];
+    game.craft([1, 2, 3], [
+      { cardId: 1, char: "ほ" },
+      { cardId: 1, char: "ん" },
+    ]);
+    expect(game.hintLevel).toBe(1);
+    expect(game.hintRemaining).toBe(60);
+    expect(game.hintSuggestions.length).toBeLessThanOrEqual(3);
+    game.cards = [
+      { id: 4, text: "てがみ" },
+      { id: 5, text: "あ" },
+      { id: 6, text: "い" },
+    ];
+    game.craft([4, 5, 6], [
+      { cardId: 4, char: "て" },
+      { cardId: 4, char: "が" },
+      { cardId: 4, char: "み" },
+    ]);
+    expect(game.hintLevel).toBe(2);
+    expect(game.hintSuggestions.length).toBeLessThanOrEqual(6);
+  });
+  it("レシピ不一致時は素材文字数×3秒の調合ペナルティ", () => {
+    const game = new TagRogue();
+    game.cards = [
+      { id: 1, text: "あ" },
+      { id: 2, text: "い" },
+      { id: 3, text: "う" },
+    ];
+    game.craft([1, 2, 3], [{ cardId: 1, char: "あ" }]);
+    expect(game.craftPenalty).toBe(9);
+    expect(game.cards).toHaveLength(0);
   });
   it("回復量は文字数で決まる", () => {
     const pan = findRecipe("ぱん", [])!;
