@@ -86,7 +86,7 @@ export const createFieldDrawer = () => {
         ctx.textAlign = "center";
         ctx.fillStyle = "#fde68a";
         ctx.fillText(
-          c.leaveIn !== undefined ? "満足！" : (c.order?.word ?? "…"),
+          c.leaveIn !== undefined ? "満足！" : (game.customerHint(c) ?? "…"),
           CELL_PX / 2,
           0,
         );
