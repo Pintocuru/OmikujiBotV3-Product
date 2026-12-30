@@ -15,7 +15,7 @@
     <TagRogueBag
       v-if="phase === 'playing'"
       v-show="bag"
-      :key="game"
+      :key="gameKey"
       :cards="game.cards"
       :utensils="game.utensils"
       :pot-level="game.potLevel"
@@ -70,6 +70,7 @@
 
   // private を持つクラスなので、ref の展開型ではなく Ref<TagRogue> として扱う
   const game = ref(new TagRogue()) as Ref<TagRogue>
+  const gameKey = ref(0)
   const phase = ref<'idle' | 'countdown' | 'playing'>('idle')
   const countdown = ref(0)
   const fadeOpacity = ref(0)
@@ -100,6 +101,7 @@
     resumeAudio()
     clearInterval(timer)
     game.value = new TagRogue(mode, speakers.size ? [...speakers.values()] : undefined)
+    gameKey.value++
     bag.value = false
     held.length = 0
     phase.value = 'countdown'
