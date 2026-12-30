@@ -80,14 +80,6 @@
       {{ countdown }}
     </p>
 
-    <WordAlchemyAiSettings
-      v-if="aiSettingsOpen"
-      :settings="aiSettings.settings.value"
-      :busy="aiSettings.busy.value"
-      :error="aiSettings.error.value"
-      @close="aiSettingsOpen = false"
-      @save="aiSettings.save"
-    />
 
     <div
       v-if="phase === 'idle' || game.status !== 'playing'"
@@ -114,6 +106,16 @@
       </button>
       <button class="btn" @click="start('endurance')">耐久で開始</button>
     </div>
+  </div>
+
+    <WordAlchemyAiSettings
+      v-if="aiSettingsOpen"
+      :settings="aiSettings.settings.value"
+      :busy="aiSettings.busy.value"
+      :error="aiSettings.error.value"
+      @close="aiSettingsOpen = false"
+      @save="aiSettings.save"
+    />
   </div>
 </template>
 
