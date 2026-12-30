@@ -5,6 +5,7 @@ import {
   WORD_MAX_PER_COMMENT,
 } from "../../OshikuraChain/scripts/oshikuraChainConstants";
 import { createCave, SIZE } from "./cave";
+import recipeData from "./recipes.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
 export const SLOW = 2;
@@ -24,11 +25,19 @@ export type Speaker = {
 export type Word = Pos & { id: number; text: string };
 export type Icon = Pos & Speaker & { id: number };
 export type Card = { id: number; text: string };
+export type RecipeKind = "weapon" | "recovery" | "hint";
 export type Recipe = {
+  /** 完成品の表記 (漢字・カタカナ) */
   word: string;
-  kind: string;
-  heal?: number;
-  weapon?: boolean;
+  /** 調合に使う読み (ひらがな) */
+  reading: string;
+  kind: RecipeKind;
+};
+
+export const RECIPE_KIND_LABEL: Record<RecipeKind, string> = {
+  weapon: "武器",
+  recovery: "回復",
+  hint: "補助",
 };
 export type SoundEvent =
   | "land"
@@ -39,21 +48,21 @@ export type SoundEvent =
   | "timeAttackClear"
   | "bonusStable";
 
-const recipes = (
-  words: string,
-  kind: string,
-  extra: Partial<Recipe> = {},
-): Recipe[] => words.split(" ").map((word) => ({ word, kind, ...extra }));
+/**
+ * 語彙データ (recipes.json)。武器350語・回復239語・補助(ヒント)109語。
+ * reading の重複は除去済み。補助の効果は未実装 (SPEC 8.3)。
+ */
+export const RECIPES: Recipe[] = recipeData.items.flatMap((item) =>
+  item.words.map((w) => ({
+    word: w.word,
+    reading: w.reading,
+    kind: item.id as RecipeKind,
+  })),
+);
 
-export const RECIPES: Recipe[] = [
-  ...recipes("けん かたな なた", "刃物", { weapon: true }),
-  ...recipes("つち ばっと", "鈍器", { weapon: true }),
-  ...recipes("やり ぼう", "長物", { weapon: true }),
-  ...recipes("いし だーつ", "投げ物", { weapon: true }),
-  ...recipes("ぱん おにぎり にく", "食料", { heal: 30 }),
-  ...recipes("みず おちゃ", "飲み物", { heal: 20 }),
-  ...recipes("くすり ほうたい", "薬", { heal: 40 }),
-];
+/** 回復量は読みの文字数で決まる (仮数値。試遊で調整) */
+export const healAmount = (recipe: Recipe) =>
+  10 + [...recipe.reading].length * 5;
 
 const NATURAL =
   "ぱん ねこ いし くも やま うみ かたな そら なた つくえ にく すいか".split(
@@ -78,7 +87,7 @@ const sorted = (text: string) => [...normalize(text)].sort().join("");
 /** 並べた文字がレシピと合うか (順番・濁点・小書きは区別しない) */
 export const findRecipe = (text: string, made: readonly string[]) =>
   RECIPES.find(
-    (r) => !made.includes(r.word) && sorted(r.word) === sorted(text),
+    (r) => !made.includes(r.word) && sorted(r.reading) === sorted(text),
   ) ?? null;
 
 const rand = (n: number) => Math.floor(Math.random() * n);
@@ -282,11 +291,12 @@ export class TagRogue {
     this.cards = this.cards.filter((c) => !used.includes(c.id));
     if (!recipe) return void (this.message = "調合に失敗した");
     this.made.push(recipe.word);
-    this.message = `${recipe.word}（${recipe.kind}）ができた`;
+    this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
     this.events.push("heatUp");
-    if (recipe.heal) this.gauge = Math.min(MAX_GAUGE, this.gauge + recipe.heal);
-    if (recipe.weapon) {
-      const length = normalize(recipe.word).length;
+    if (recipe.kind === "recovery")
+      this.gauge = Math.min(MAX_GAUGE, this.gauge + healAmount(recipe));
+    if (recipe.kind === "weapon") {
+      const length = normalize(recipe.reading).length;
       const ratio = length / materials;
       this.weapon = {
         name: recipe.word,
