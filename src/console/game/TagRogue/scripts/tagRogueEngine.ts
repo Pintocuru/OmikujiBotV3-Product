@@ -5,7 +5,9 @@ import {
   WORD_MAX_PER_COMMENT,
 } from "../../OshikuraChain/scripts/oshikuraChainConstants";
 import { createCave, SIZE } from "./cave";
-import recipeData from "./recipes.json";
+import weaponData from "../data/weapon.json";
+import recoveryData from "../data/recovery.json";
+import hintData from "../data/hint.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
 export const SLOW = 2;
@@ -24,6 +26,8 @@ export const HEAVY_CARD_COUNT = 10;
 export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
 /** ワードの接触判定半径 (グリッド単位) */
 export const WORD_CONTACT_RANGE = 0.75;
+/** 連れ1人あたりの接触範囲の広がり (グリッド単位) */
+export const FOLLOWER_CONTACT_RANGE_PER = 0.25;
 
 export type Mode = "endurance" | "capture";
 export type Pos = { x: number; y: number };
@@ -64,15 +68,18 @@ export type SoundEvent =
   | "bonusStable";
 
 /**
- * 語彙データ (recipes.json)。武器350語・回復239語・補助(ヒント)109語。
- * reading の重複は除去済み。補助 (hint) は所持カードから作れる候補を表示する。
+ * 語彙データ (data/weapon.json・recovery.json・hint.json)。
+ * 武器350語・回復239語・補助(ヒント)109語。reading の重複は除去済み。
+ * JSON形式なのは、生成AIに1カテゴリだけ渡して言葉を増やさせるため。
+ * 補助 (hint) は所持カードから作れる候補を表示する。
  */
-export const RECIPES: Recipe[] = recipeData.items.flatMap((item) =>
-  item.words.map((w) => ({
-    word: w.word,
-    reading: w.reading,
-    kind: item.id as RecipeKind,
-  })),
+export const RECIPES: Recipe[] = [weaponData, recoveryData, hintData].flatMap(
+  (item) =>
+    item.words.map((w) => ({
+      word: w.word,
+      reading: w.reading,
+      kind: item.id as RecipeKind,
+    })),
 );
 
 /** 回復量は読みの文字数で決まる (仮数値。試遊で調整) */
@@ -243,9 +250,14 @@ export class TagRogue {
       this.descend();
   }
 
+  /** 連れている人数に応じて広がる接触範囲 */
+  get contactRange() {
+    return WORD_CONTACT_RANGE + this.followers.length * FOLLOWER_CONTACT_RANGE_PER;
+  }
+
   /** 触れたことばを取る。連れがいると、範囲が広がる */
   private contact() {
-    const range = WORD_CONTACT_RANGE;
+    const range = this.contactRange;
     for (const word of this.words.filter(
       (w) => distance(w, this.hero) <= range,
     )) {
@@ -329,6 +341,16 @@ export class TagRogue {
     ) return;
     const selected = picked.map((p) => p.char).join("");
     const knownRecipe = findRecipe(selected, this.made);
+    // AIが作成済みの名前を返したら、失敗扱いにせず素材をそのまま戻す
+    if (
+      !knownRecipe &&
+      aiResult?.judgement === "normal" &&
+      this.made.includes(aiResult.word)
+    ) {
+      this.message = `${aiResult.word}は、もう作った`;
+      this.log(`${aiResult.word}は、もう作った`);
+      return;
+    }
     if (!knownRecipe && aiResult?.judgement === "bad") {
       this.message = "調合に失敗した";
       this.log("調合に失敗した");
@@ -386,12 +408,20 @@ export class TagRogue {
       };
     }
   }
-  /** 手持ちカードの文字だけで作れる、未発見レシピ候補 */
+  private hintCache: { key: string; recipes: Recipe[] } | null = null;
+
+  /** 手持ちカードの文字だけで作れる、未発見レシピ候補 (札が変わった時だけ再計算) */
   get hintSuggestions(): Recipe[] {
     if (this.hintRemaining <= 0 || this.hintLevel <= 0) return [];
+    const key = [
+      this.hintLevel,
+      this.made.join(","),
+      this.cards.map((card) => `${card.id}:${card.text}`).join(","),
+    ].join("|");
+    if (this.hintCache?.key === key) return this.hintCache.recipes;
     const available = [...normalize(this.cards.map((card) => card.text).join(""))];
     const limit = Math.min(12, this.hintLevel * 3);
-    return RECIPES.filter((recipe) => {
+    const recipes = RECIPES.filter((recipe) => {
       if (this.made.includes(recipe.word)) return false;
       const remaining = [...available];
       for (const char of normalize(recipe.reading)) {
@@ -401,10 +431,12 @@ export class TagRogue {
       }
       return true;
     }).slice(0, limit);
+    this.hintCache = { key, recipes };
+    return recipes;
   }
 
   /** 持ち物を開いていても、ことばは動き続ける */
-  tick(seconds: number, _frozen = false) {
+  tick(seconds: number) {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
     this.craftPenalty = Math.max(0, this.craftPenalty - seconds);

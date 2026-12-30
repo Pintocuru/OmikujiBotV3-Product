@@ -15,6 +15,7 @@
       v-if="bag && phase === 'playing'"
       :cards="game.cards"
       :craft-penalty="game.craftPenalty"
+      :crafting="crafting"
       @close="bag = false"
       @craft="craft"
     />
@@ -75,6 +76,7 @@
   const phase = ref<'idle' | 'countdown' | 'playing'>('idle')
   const countdown = ref(0)
   const bag = ref(false)
+  const crafting = ref(false)
   const codexOpen = ref(false)
   const aiSettingsOpen = ref(false)
   const aiSettings = useAiSettings()
@@ -91,7 +93,8 @@
     if (phase.value === 'playing') game.value.comment(speaker, text)
   })
   const { held } = useTagRogueKeys(
-    () => phase.value === 'playing',
+    // ゲーム終了後はAI設定などへ w/a/s/d を入力できるよう、キー処理を止める
+    () => phase.value === 'playing' && game.value.status === 'playing',
     () => game.value.queue.length > 0,
     (accept) => game.value.answer(accept)
   )
@@ -119,15 +122,24 @@
     held.length = 0
   }
   const craft = async (pot: number[], picked: { cardId: number; char: string }[]) => {
-    const selected = picked.map((tile) => tile.char).join('')
-    let aiResult: AiCraftResult | null = null
-    if (!findRecipe(selected, game.value.made) && aiSettings.configured.value) {
-      const materials = game.value.cards.filter((card) => pot.includes(card.id)).map((card) => card.text)
-      aiResult = await askTagRogueAi(materials, selected)
+    if (crafting.value) return
+    crafting.value = true
+    const target = game.value
+    try {
+      const selected = picked.map((tile) => tile.char).join('')
+      let aiResult: AiCraftResult | null = null
+      if (!findRecipe(selected, target.made) && aiSettings.configured.value) {
+        const materials = target.cards.filter((card) => pot.includes(card.id)).map((card) => card.text)
+        aiResult = await askTagRogueAi(materials, selected)
+      }
+      // 判定待ちの間に再開始していたら、前の調合を新しいゲームへ適用しない
+      if (game.value !== target) return
+      target.craft(pot, picked, aiResult)
+      void saveDiscoveredRecipes(target.madeRecipes)
+      bag.value = false
+    } finally {
+      crafting.value = false
     }
-    game.value.craft(pot, picked, aiResult)
-    void saveDiscoveredRecipes(game.value.madeRecipes)
-    bag.value = false
   }
 
   // status は1ゲームにつき1回だけ playing から変わる
@@ -151,7 +163,7 @@
         game.value.move(dx, dy)
         wait = game.value.heroMoveInterval
       }
-      game.value.tick(seconds, bag.value)
+      game.value.tick(seconds)
       game.value.events.splice(0).forEach((key) => audio.play(key))
     }
     const ctx = canvas.value?.getContext('2d')

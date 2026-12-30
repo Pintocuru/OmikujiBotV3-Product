@@ -44,6 +44,13 @@
         @pointerdown="grab(card.text, $event, () => toggle(card.id))"
       >
         {{ card.text }}
+        <span
+          class="absolute -right-2 -top-2 grid size-4 cursor-alias touch-none place-items-center rounded-full bg-warning text-[10px] text-black"
+          title="角を持って回転"
+          @pointerdown.stop="rotateCard(card.id, $event)"
+        >
+          ↻
+        </span>
       </div>
     </template>
 
@@ -76,10 +83,10 @@
       <div class="flex gap-2">
         <button
           class="btn btn-warning btn-sm"
-          :disabled="!picked.length || craftPenalty > 0"
+          :disabled="!picked.length || craftPenalty > 0 || crafting"
           @click="emit('craft', [...pot], [...picked])"
         >
-          確定
+          {{ crafting ? "判定中…" : "確定" }}
         </button>
         <button class="btn btn-sm" @click="reset">札を選び直す</button>
       </div>
@@ -99,7 +106,11 @@
 import { computed, onUnmounted, ref } from "vue";
 import { POT_SIZE, type Card } from "../scripts/tagRogueEngine";
 
-const props = defineProps<{ cards: Card[]; craftPenalty: number }>();
+const props = defineProps<{
+  cards: Card[];
+  craftPenalty: number;
+  crafting?: boolean;
+}>();
 const emit = defineEmits<{
   close: [];
   craft: [pot: number[], picked: { cardId: number; char: string }[]];
@@ -129,12 +140,41 @@ const restTiles = computed(() =>
     .filter((tile) => !picked.value.some((p) => p.key === tile.key)),
 );
 
+/** 角を持って回した角度 (未操作の札は id から決まる初期角度) */
+const rotations = ref<Record<number, number>>({});
+
 /** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる) */
 const placeOf = (id: number) => ({
   left: `${(id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
   top: `${12 + ((id * 29) % 74)}%`,
-  rotate: `${((id * 37) % 61) - 30}deg`,
+  rotate: `${rotations.value[id] ?? ((id * 37) % 61) - 30}deg`,
 });
+
+/** カードの角を持って回転させる */
+const rotateCard = (id: number, down: PointerEvent) => {
+  const cardEl = (down.currentTarget as HTMLElement).parentElement;
+  if (!cardEl) return;
+  const rect = cardEl.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const angleOf = (e: PointerEvent) =>
+    (Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180) / Math.PI;
+  const startAngle = angleOf(down);
+  const startRotation = rotations.value[id] ?? ((id * 37) % 61) - 30;
+  const move = (e: PointerEvent) =>
+    (rotations.value = {
+      ...rotations.value,
+      [id]: startRotation + angleOf(e) - startAngle,
+    });
+  const up = () => stop();
+  stop = () => {
+    ghost.value = null;
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
+  };
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+};
 
 const toggle = (id: number) => {
   if (pot.value.includes(id)) pot.value = pot.value.filter((p) => p !== id);
