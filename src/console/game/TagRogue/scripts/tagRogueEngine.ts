@@ -127,6 +127,7 @@ export class TagRogue {
   queue: Card[] = [];
   weapon: { name: string; durability: number } | null = null;
   made: string[] = [];
+  madeRecipes: Recipe[] = [];
   events: SoundEvent[] = [];
   message = "WASDで移動。ことばに触れると取れる";
   /** 直近3件のプレイログ */
@@ -363,6 +364,7 @@ export class TagRogue {
       return;
     }
     this.made.push(recipe.word);
+    this.madeRecipes.push(recipe);
     this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
     this.log(`${recipe.word}を調合した`);
     this.events.push("heatUp");
