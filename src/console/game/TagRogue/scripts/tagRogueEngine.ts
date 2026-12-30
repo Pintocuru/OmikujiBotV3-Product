@@ -36,8 +36,15 @@ export const MAX_MOVABLE_CARDS = 100;
 export const OVERLOAD_LOG_INTERVAL = 5;
 /** ワードの移動間隔倍率。2 = 現状から50%遅くする */
 export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
-/** ワードが自機を見つけられる距離 (マンハッタン距離、仮数値)。壁で視線が切れると見つからない */
-export const WORD_SIGHT_RANGE = 6;
+/**
+ * ワードが自機を見つけられる距離 (マンハッタン距離、仮数値)。
+ * 洞窟生成に部屋/通路の区別はないので、周囲の開け具合で近似する:
+ * 広い部屋では見つかりやすく、通路では認識しづらい (視界が狭く、曲がり角で視線が切れる)。
+ */
+export const WORD_SIGHT_RANGE_WIDE = 7;
+export const WORD_SIGHT_RANGE_NARROW = 3;
+/** 5×5範囲の床マス数がこれ以上なら「広い部屋」とみなす (仮数値) */
+export const WIDE_ROOM_FLOOR_COUNT = 12;
 /** この距離以内は壁越しでも気づく (仮数値) */
 export const WORD_NEAR_RANGE = 2;
 /** ワードの接触判定半径 (グリッド単位) */
@@ -395,13 +402,27 @@ export class TagRogue {
     return true;
   }
 
-  /** ワードが自機を見つけているか。近距離は壁越しでも気づく */
+  /** 周囲5×5の床マス数。広い部屋ほど多く、通路では少ない */
+  private openness(p: Pos) {
+    let count = 0;
+    for (let y = p.y - 2; y <= p.y + 2; y++)
+      for (let x = p.x - 2; x <= p.x + 2; x++)
+        if (this.isFloor({ x, y })) count++;
+    return count;
+  }
+
+  /**
+   * ワードが自機を見つけているか。近距離は壁越しでも気づく。
+   * 視界は、ワードと自機の両方が広い部屋にいるときだけ広く、通路では狭い。
+   */
   private canSeeHero(word: Word) {
     const dist = distance(word, this.hero);
-    return (
-      dist <= WORD_NEAR_RANGE ||
-      (dist <= WORD_SIGHT_RANGE && this.hasLineOfSight(word, this.hero))
-    );
+    if (dist <= WORD_NEAR_RANGE) return true;
+    const wide =
+      this.openness(word) >= WIDE_ROOM_FLOOR_COUNT &&
+      this.openness(this.hero) >= WIDE_ROOM_FLOOR_COUNT;
+    const range = wide ? WORD_SIGHT_RANGE_WIDE : WORD_SIGHT_RANGE_NARROW;
+    return dist <= range && this.hasLineOfSight(word, this.hero);
   }
 
   private floorCellsCache: { map: boolean[][]; cells: Pos[] } | null = null;

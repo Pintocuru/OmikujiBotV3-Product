@@ -48,9 +48,9 @@ describe("TagRogue", () => {
   });
   it("ことばは道をたどって追ってくる", () => {
     const game = openRoom();
-    game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
+    game.words = [{ id: 99, text: "ねこ", x: 4, y: 1 }];
     game.tick(2.5);
-    expect(game.words[0].x).toBe(4);
+    expect(game.words[0].x).toBe(3);
   });
   it("使った札だけが消える", () => {
     const game = new TagRogue();
@@ -102,9 +102,34 @@ describe("TagRogue", () => {
   });
   it("持ち物を開いていてもワードが移動する", () => {
     const game = openRoom();
-    game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
+    game.words = [{ id: 99, text: "ねこ", x: 4, y: 1 }];
     game.tick(2.5);
-    expect(game.words[0].x).toBe(4);
+    expect(game.words[0].x).toBe(3);
+  });
+  it("広い部屋では遠くから見つかり、通路では認識しづらい", () => {
+    // 広い部屋: 距離6でも見つけて追ってくる
+    const room = new TagRogue();
+    room.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from({ length: SIZE }, (_, x) => x >= 1 && x <= 11 && y >= 1 && y <= 11),
+    );
+    room.hero = { x: 1, y: 5 };
+    room.exit = { x: 1, y: 5 };
+    room.icons = [];
+    room.words = [{ id: 99, text: "ねこ", x: 7, y: 5 }];
+    room.tick(2.5);
+    expect(room.words[0].x).toBe(6);
+    expect(room.words[0].lastSeen).toEqual({ x: 1, y: 5 });
+    // 通路: 視線が通っていても距離5では認識できない
+    const corridor = new TagRogue();
+    corridor.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from({ length: SIZE }, (_, x) => y === 1 && x >= 1 && x <= 10),
+    );
+    corridor.hero = { x: 1, y: 1 };
+    corridor.exit = { x: 1, y: 1 };
+    corridor.icons = [];
+    corridor.words = [{ id: 99, text: "ねこ", x: 6, y: 1 }];
+    corridor.tick(2.5);
+    expect(corridor.words[0].lastSeen).toBeUndefined();
   });
   it("壁で視線が切れるとワードは自機を見つけられない", () => {
     const game = new TagRogue();
