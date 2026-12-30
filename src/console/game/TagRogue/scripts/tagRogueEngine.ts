@@ -316,20 +316,21 @@ export class TagRogue {
     if (
       this.status !== "playing" ||
       potIds.length !== POT_SIZE ||
-      !picked.length
+      !picked.length ||
+      this.craftPenalty > 0
     )
       return;
     const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
     const used = recipe ? picked.map((p) => p.cardId) : [...potIds];
+    const potCharCount = this.cards
+      .filter((card) => potIds.includes(card.id))
+      .reduce((sum, card) => sum + [...card.text].length, 0);
     const materials = this.cards
       .filter((c) => used.includes(c.id))
       .reduce((n, c) => n + [...normalize(c.text)].length, 0);
     this.cards = this.cards.filter((c) => !used.includes(c.id));
     if (!recipe) {
-      const totalChars = this.cards
-        .filter((card) => potIds.includes(card.id))
-        .reduce((sum, card) => sum + [...card.text].length, 0);
-      this.craftPenalty = totalChars * 3;
+      this.craftPenalty = potCharCount * 3;
       this.message = `調合に失敗した（${this.craftPenalty}秒）`;
       this.log("調合に失敗した");
       return;
@@ -396,7 +397,6 @@ export class TagRogue {
       this.spawnWait = 0;
       this.spawnWord(NATURAL[rand(NATURAL.length)]);
     }
-    if (this.craftPenalty > 0) return;
     if ((this.moveWait += seconds) < 0.6 * SLOW * WORD_MOVE_INTERVAL_MULTIPLIER) return;
     this.moveWait = 0;
     this.chase();
