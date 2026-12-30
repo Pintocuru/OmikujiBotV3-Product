@@ -129,6 +129,30 @@ describe("TagRogue", () => {
       expect(game.heroMoveInterval / HERO_INTERVAL).toBeCloseTo(1 / ratio);
     }
   });
+  it("所持札100枚ちょうどは動けて、101枚で完全停止する", () => {
+    const game = openRoom();
+    game.words = [];
+    game.cards = Array.from({ length: 100 }, (_, id) => ({ id, text: "あ" }));
+    expect(game.overloaded).toBe(false);
+    game.move(1, 0);
+    expect(game.hero.x).toBe(2);
+    game.cards.push({ id: 100, text: "あ" });
+    expect(game.overloaded).toBe(true);
+    game.move(1, 0);
+    expect(game.hero.x).toBe(2);
+    game.tick(0.1);
+    expect(game.logs.some((line) => line.includes("重すぎて動けない"))).toBe(true);
+    // 停止中でも調合でき、100枚以下に戻れば動ける
+    game.cards[0] = { id: 0, text: "はん" };
+    game.craft([0, 1], [
+      { cardId: 0, char: "は" },
+      { cardId: 0, char: "ん" },
+    ]);
+    expect(game.cards.length).toBeLessThanOrEqual(100);
+    expect(game.overloaded).toBe(false);
+    game.move(1, 0);
+    expect(game.hero.x).toBe(3);
+  });
   it("AIの微妙判定は通常回復量の25%を回復する", () => {
     const game = new TagRogue();
     game.gauge = 50;

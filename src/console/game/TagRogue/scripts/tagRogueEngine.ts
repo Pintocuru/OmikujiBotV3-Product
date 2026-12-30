@@ -25,6 +25,10 @@ export const CARD_SPEED_REDUCTION_PER_CARD = 0.02;
 export const MIN_CARD_SPEED_RATIO = 0.6;
 /** この枚数以上を「重い」と表示する */
 export const HEAVY_CARD_COUNT = 10;
+/** 所持札に上限はないが、この枚数までは動ける。超えると完全停止する */
+export const MAX_MOVABLE_CARDS = 100;
+/** 停止中であることをログで繰り返す間隔 (秒)。ログは3行で流れて消えるため */
+export const OVERLOAD_LOG_INTERVAL = 5;
 /** ワードの移動間隔倍率。2 = 現状から50%遅くする */
 export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
 /** ワードの接触判定半径 (グリッド単位) */
@@ -174,6 +178,7 @@ export class TagRogue {
   spawnedChat = 0;
   private moveWait = 0;
   private exitLogWait = 0;
+  private overloadLogWait = 0;
 
   constructor(
     public mode: Mode = "capture",
@@ -210,6 +215,11 @@ export class TagRogue {
     if (this.followers.length >= this.goal) return;
     for (const name of this.unrescuedNames)
       this.log(`${name}がまだ救出されていない！`);
+  }
+
+  /** 所持札が100枚を超えて全く動けない状態か。調合して100枚以下に戻れば動ける */
+  get overloaded() {
+    return this.cards.length > MAX_MOVABLE_CARDS;
   }
 
   /** 所持カード数に応じたプレイヤーの移動間隔 */
@@ -288,7 +298,8 @@ export class TagRogue {
   }
 
   move(dx: number, dy: number) {
-    if (this.status !== "playing" || (!dx && !dy)) return;
+    // 100枚超は完全停止。持ち物を開いて調合することは止めない (詰み回避)
+    if (this.status !== "playing" || (!dx && !dy) || this.overloaded) return;
     const next = { x: this.hero.x + dx, y: this.hero.y + dy };
     if (!this.isFloor(next)) return;
     this.trail = [{ ...this.hero }, ...this.trail].slice(0, 10);
@@ -530,6 +541,14 @@ export class TagRogue {
       this.logUnrescued();
       this.exitLogWait = EXIT_LOG_INTERVAL;
     }
+    // 100枚超で停止している間は、そのことをログで知らせ続ける
+    if (this.overloaded) {
+      this.overloadLogWait -= seconds;
+      if (this.overloadLogWait <= 0) {
+        this.log("重すぎて動けない！調合して札を減らそう");
+        this.overloadLogWait = OVERLOAD_LOG_INTERVAL;
+      }
+    } else this.overloadLogWait = 0;
     // 既製品とチャットワードを半々に保つ。チャットが先行したら既製品を早めに補い、
     // コメントが無くても6秒ごとに既製品が降る
     this.spawnWait += seconds;

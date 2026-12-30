@@ -10,7 +10,7 @@
       :value="game.gauge"
       :max="MAX_GAUGE"
     />
-    <span>札 {{ game.cards.length }}</span>
+    <span>札 {{ game.cards.length }}<span v-if="game.overloaded" class="font-bold text-red-400">　重すぎて動けない！</span></span>
   </div>
   <div
     v-if="game.heldItems.length"
