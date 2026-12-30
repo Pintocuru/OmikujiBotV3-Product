@@ -80,6 +80,15 @@
       {{ countdown }}
     </p>
 
+    <WordAlchemyAiSettings
+      v-if="aiSettingsOpen"
+      :settings="aiSettings.settings.value"
+      :busy="aiSettings.busy.value"
+      :error="aiSettings.error.value"
+      @close="aiSettingsOpen = false"
+      @save="aiSettings.save"
+    />
+
     <div
       v-if="phase === 'idle' || game.status !== 'playing'"
       class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/70"
@@ -93,6 +102,7 @@
               : "ゲームオーバー"
         }}
       </p>
+      <button class="btn btn-sm" @click="aiSettingsOpen = true">AI設定</button>
       <button class="btn btn-warning" @click="start('capture')">
         攻略で開始
       </button>
@@ -122,6 +132,8 @@ import {
   MAX_FRAME_SECONDS,
 } from "../OshikuraChain/scripts/oshikuraChainConstants";
 import TagRogueBag from "./components/TagRogueBag.vue";
+import WordAlchemyAiSettings from "../WordAlchemy/components/WordAlchemyAiSettings.vue";
+import { useAiSettings } from "../WordAlchemy/composables/useAiSettings";
 import { createFieldDrawer } from "./render/drawField";
 import {
   HEAVY_CARD_COUNT,
@@ -135,6 +147,8 @@ const game = ref(new TagRogue());
 const phase = ref<"idle" | "countdown" | "playing">("idle");
 const countdown = ref(0);
 const bag = ref(false);
+const aiSettingsOpen = ref(false);
+const aiSettings = useAiSettings();
 const canvas = ref<HTMLCanvasElement>();
 const speakers = new Map<string, Speaker>();
 const audio = new OshikuraChainAudio();
@@ -243,6 +257,7 @@ const onKeyUp = (e: KeyboardEvent) => {
 const onBlur = () => held.splice(0);
 
 onMounted(() => {
+  void aiSettings.load();
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
   window.addEventListener("blur", onBlur);
