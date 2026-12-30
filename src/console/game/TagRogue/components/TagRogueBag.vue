@@ -246,7 +246,7 @@ const rotations = ref<Record<number, number>>({});
 /** ドラッグでずらした札の位置 (コンテナに対する%) */
 const positions = ref<Record<number, { left: number; top: number }>>({});
 
-/** 札は入れ物の左右に、重なりながら散らばる (id で位置が決まる。ずらしたらその位置) */
+/** 札の初期配置はランダム。初回描画時に確定し、再描画で位置が変わらないよう保持する */
 const placeOf = (card: Card) => {
   const id = card.id;
   if (sorted.value) {
@@ -257,10 +257,19 @@ const placeOf = (card: Card) => {
       rotate: "0deg",
     };
   }
+  if (!positions.value[id]) {
+    positions.value = {
+      ...positions.value,
+      [id]: { left: 4 + Math.random() * 84, top: 8 + Math.random() * 82 },
+    };
+  }
+  if (rotations.value[id] === undefined) {
+    rotations.value = { ...rotations.value, [id]: Math.random() * 360 - 180 };
+  }
   return {
-    left: `${positions.value[id]?.left ?? (id % 2 ? 72 : 4) + ((id * 7) % 16)}%`,
-    top: `${positions.value[id]?.top ?? 12 + ((id * 29) % 74)}%`,
-    rotate: `${rotations.value[id] ?? ((id * 37) % 61) - 30}deg`,
+    left: `${positions.value[id].left}%`,
+    top: `${positions.value[id].top}%`,
+    rotate: `${rotations.value[id]}deg`,
   };
 };
 
@@ -274,7 +283,8 @@ const rotateCard = (id: number, down: PointerEvent) => {
   const angleOf = (e: PointerEvent) =>
     (Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180) / Math.PI;
   const startAngle = angleOf(down);
-  const startRotation = rotations.value[id] ?? ((id * 37) % 61) - 30;
+  const startRotation = rotations.value[id] ?? Math.random() * 360 - 180;
+  rotations.value = { ...rotations.value, [id]: startRotation };
   const move = (e: PointerEvent) =>
     (rotations.value = {
       ...rotations.value,
