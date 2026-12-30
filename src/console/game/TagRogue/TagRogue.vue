@@ -43,6 +43,11 @@
       class="pointer-events-none absolute inset-0 border-[10px] border-red-600/40"
     />
 
+    <div v-if="game.hintRemaining > 0" class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg">
+      <p class="font-bold">ヒント {{ Math.ceil(game.hintRemaining) }}秒</p>
+      <p v-for="recipe in game.hintSuggestions" :key="recipe.word">{{ recipe.word }}（{{ recipe.reading }}）</p>
+    </div>
+
     <TagRogueBag
       v-if="bag && phase === 'playing'"
       :cards="game.cards"
