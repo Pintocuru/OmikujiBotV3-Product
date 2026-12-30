@@ -80,7 +80,8 @@ export const createFieldDrawer = () => {
         CELL_PX / 2,
         CELL_PX / 2 + 6,
         CELL_PX - 6,
-      );      const waiting = game.icons[0];
+      );
+      const waiting = game.icons[0];
       if (waiting) {
         ctx.save();
         ctx.translate(CELL_PX * 0.68, CELL_PX * 0.12);
