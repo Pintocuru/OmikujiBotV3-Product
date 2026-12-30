@@ -45,7 +45,7 @@ describe("TagRogue", () => {
   it("ことばは道をたどって追ってくる", () => {
     const game = openRoom();
     game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
-    game.tick(1.3);
+    game.tick(2.5, true);
     expect(game.words[0].x).toBe(4);
   });
   it("使った札だけが消える", () => {
@@ -64,6 +64,36 @@ describe("TagRogue", () => {
     );
     expect(game.made).toEqual(["パン"]);
     expect(game.cards.map((c) => c.id)).toEqual([2, 3]);
+  });
+  it("弾いて武器が壊れると、待ち札がすべてインベントリへ流れる", () => {
+    const game = new TagRogue();
+    game.weapon = { name: "剣", durability: 1 };
+    game.queue = [
+      { id: 1, text: "ねこ" },
+      { id: 2, text: "いぬ" },
+      { id: 3, text: "そら" },
+    ];
+    game.answer(false);
+    expect(game.weapon).toBeNull();
+    expect(game.queue).toHaveLength(0);
+    expect(game.cards.map((card) => card.text)).toEqual(["いぬ", "そら"]);
+  });
+  it("耐久モードは制限時間でクリアする", () => {
+    const game = new TagRogue("endurance");
+    game.tick(600);
+    expect(game.status).toBe("clear");
+  });
+  it("ゲージが0になるとゲームオーバーになる", () => {
+    const game = new TagRogue();
+    game.gauge = 0.1;
+    game.tick(1);
+    expect(game.status).toBe("over");
+  });
+  it("持ち物を開いていてもワードが移動する", () => {
+    const game = openRoom();
+    game.words = [{ id: 99, text: "ねこ", x: 5, y: 1 }];
+    game.tick(2.5, true);
+    expect(game.words[0].x).toBe(4);
   });
   it("並び順は問わず、漢字の札は出ない", () => {
     expect(findRecipe("んは", [])?.word).toBe("パン");
