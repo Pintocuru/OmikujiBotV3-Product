@@ -85,6 +85,31 @@ describe("TagRogue", () => {
     game.hero = { x: 10, y: 10 };
     expect(game.customerHint(customer)).toBeNull();
   });
+  it("客のいるマスには進めず、隣接したときだけ注文ヒントを表示する", () => {
+    const game = openRoom();
+    const customer = {
+      id: 1,
+      userId: "a",
+      userName: "a",
+      profileImage: "",
+      genre: "",
+      order: {
+        word: "パン",
+        reading: "ぱん",
+        genre: "洋風",
+        region: "欧州",
+        description: "小麦粉を焼いた料理",
+      },
+      x: 2,
+      y: 1,
+    };
+    game.customers = [customer];
+    expect(game.customerHint(customer)).toContain("欧州");
+    game.move(1, 0);
+    expect(game.hero).toEqual({ x: 1, y: 1 });
+    game.hero = { x: 4, y: 1 };
+    expect(game.customerHint(customer)).toBeNull();
+  });
   it("食材が上限に達すると埋没する", () => {
     const game = openRoom();
     game.cards = Array.from({ length: BURIED_CARD_COUNT - 1 }, (_, id) => ({ id, text: "あ" }));
