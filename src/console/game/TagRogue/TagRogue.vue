@@ -51,6 +51,8 @@
     <TagRogueBag
       v-if="bag && phase === 'playing'"
       :cards="game.cards"
+      :craft-disabled="game.craftPenalty > 0"
+      :craft-penalty="game.craftPenalty"
       @close="bag = false"
       @craft="craft"
     />
