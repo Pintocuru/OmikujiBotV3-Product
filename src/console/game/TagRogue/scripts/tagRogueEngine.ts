@@ -359,6 +359,65 @@ export class TagRogue {
     return true;
   }
 
+  /**
+   * 所持カードの文字だけで作れる料理を返す。
+   * 調合には最低2枚のカードが必要なため、カード枚数も確認する。
+   */
+  private craftableRecipes(): Recipe[] {
+    if (this.cards.length < POT_MIN) return [];
+
+    const available = new Map<string, number>();
+    for (const card of this.cards) {
+      for (const char of normalize(card.text)) {
+        available.set(char, (available.get(char) ?? 0) + 1);
+      }
+    }
+
+    return RECIPES.filter((recipe) => {
+      if (this.made.includes(recipeKey(recipe))) return false;
+      const required = new Map<string, number>();
+      for (const char of normalize(recipe.reading)) {
+        required.set(char, (required.get(char) ?? 0) + 1);
+      }
+      for (const [char, count] of required) {
+        if ((available.get(char) ?? 0) < count) return false;
+      }
+      return true;
+    });
+  }
+
+  /** 食材を新たに拾ったとき、注文未定の客に作れる料理を割り当てる */
+  private refreshCustomerOrders() {
+    const pending = new Set(
+      this.customers
+        .map((customer) => customer.order)
+        .filter((recipe): recipe is Recipe => recipe !== null)
+        .map((recipe) => recipeKey(recipe)),
+    );
+
+    for (const customer of this.customers) {
+      if (customer.leaveIn !== undefined || customer.order) continue;
+      const rest = this.craftableRecipes().filter(
+        (recipe) => !pending.has(recipeKey(recipe)),
+      );
+      if (!rest.length) continue;
+
+      const genres = [...new Set(rest.map((recipe) => recipe.genre))];
+      const genre = genres[rand(genres.length)] ?? "";
+      const liked = rest.filter((recipe) => recipe.genre === genre);
+      const easy = liked.filter(
+        (recipe) => [...recipe.reading].length <= 3 + this.floor,
+      );
+      const pool = easy.length ? easy : liked;
+      const order = pool[rand(pool.length)] ?? null;
+      if (!order) continue;
+
+      customer.genre = genre;
+      customer.order = order;
+      pending.add(recipeKey(order));
+    }
+  }
+
   private addCustomer() {
     const cell = this.freeCell();
     if (!cell || !this.speakers.length) return;
