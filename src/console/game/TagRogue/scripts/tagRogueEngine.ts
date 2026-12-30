@@ -5,7 +5,7 @@ import {
   WORD_MAX_PER_COMMENT,
 } from "../../OshikuraChain/scripts/oshikuraChainConstants";
 import { createCave, SIZE } from "./cave";
-import recipeData from "./recipes.json";
+import recipeData from "../data/recipes.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
 export const SLOW = 2;
