@@ -36,6 +36,10 @@ export const MAX_MOVABLE_CARDS = 100;
 export const OVERLOAD_LOG_INTERVAL = 5;
 /** ワードの移動間隔倍率。2 = 現状から50%遅くする */
 export const WORD_MOVE_INTERVAL_MULTIPLIER = 2;
+/** ワードが自機を見つけられる距離 (マンハッタン距離、仮数値)。壁で視線が切れると見つからない */
+export const WORD_SIGHT_RANGE = 6;
+/** この距離以内は壁越しでも気づく (仮数値) */
+export const WORD_NEAR_RANGE = 2;
 /** ワードの接触判定半径 (グリッド単位) */
 export const WORD_CONTACT_RANGE = 0.75;
 /** 連れ1人あたりの接触範囲の広がり (グリッド単位) */
@@ -54,7 +58,14 @@ export type Speaker = {
   userName: string;
   profileImage: string;
 };
-export type Word = Pos & { id: number; text: string };
+export type Word = Pos & {
+  id: number;
+  text: string;
+  /** 最後に自機を見た位置。見失ったらまずここへ向かう */
+  lastSeen?: Pos;
+  /** 見失った後の徘徊先 */
+  wanderTarget?: Pos;
+};
 export type Icon = Pos & Speaker & { id: number };
 export type Card = { id: number; text: string };
 export type RecipeKind = "weapon" | "recovery" | "hint";
@@ -361,26 +372,100 @@ export class TagRogue {
     }
   }
 
-  /** 洞窟の道をたどって、ことばが主人公へ1歩近づく */
+  /** 壁で視線が切れていないか (直線上のマスがすべて床か) */
+  private hasLineOfSight(from: Pos, to: Pos) {
+    let { x, y } = from;
+    const dx = Math.abs(to.x - x);
+    const dy = Math.abs(to.y - y);
+    const stepX = x < to.x ? 1 : -1;
+    const stepY = y < to.y ? 1 : -1;
+    let error = dx - dy;
+    while (x !== to.x || y !== to.y) {
+      const twice = error * 2;
+      if (twice > -dy) {
+        error -= dy;
+        x += stepX;
+      }
+      if (twice < dx) {
+        error += dx;
+        y += stepY;
+      }
+      if ((x !== to.x || y !== to.y) && !this.isFloor({ x, y })) return false;
+    }
+    return true;
+  }
+
+  /** ワードが自機を見つけているか。近距離は壁越しでも気づく */
+  private canSeeHero(word: Word) {
+    const dist = distance(word, this.hero);
+    return (
+      dist <= WORD_NEAR_RANGE ||
+      (dist <= WORD_SIGHT_RANGE && this.hasLineOfSight(word, this.hero))
+    );
+  }
+
+  private floorCellsCache: { map: boolean[][]; cells: Pos[] } | null = null;
+
+  /** 徘徊先をランダムな床マスから選ぶ */
+  private pickWanderTarget(): Pos | undefined {
+    if (this.floorCellsCache?.map !== this.map) {
+      const cells: Pos[] = [];
+      this.map.forEach((row, y) =>
+        row.forEach((open, x) => open && cells.push({ x, y })),
+      );
+      this.floorCellsCache = { map: this.map, cells };
+    }
+    const { cells } = this.floorCellsCache;
+    return cells.length ? cells[rand(cells.length)] : undefined;
+  }
+
+  /**
+   * ことばが1歩動く。自機が見えれば追跡し、見失ったら最後に見た位置へ向かい、
+   * そこでも見つからなければ徘徊する (隠れればすぐには見つからない)。
+   * ただし所持札100枚超で動けなくなっている間は、視界に関係なく押し寄せる。
+   */
   private chase() {
-    const steps = new Map<string, number>([
-      [`${this.hero.x},${this.hero.y}`, 0],
-    ]);
     const around = ({ x, y }: Pos) => [
       { x: x + 1, y },
       { x: x - 1, y },
       { x, y: y + 1 },
       { x, y: y - 1 },
     ];
-    const open = [this.hero];
-    for (const cell of open)
-      for (const n of around(cell)) {
-        const key = `${n.x},${n.y}`;
-        if (!this.isFloor(n) || steps.has(key)) continue;
-        steps.set(key, steps.get(`${cell.x},${cell.y}`)! + 1);
-        open.push(n);
-      }
+    // 目的地ごとの距離マップ (BFS)。同じ目的地のワードで使い回す
+    const maps = new Map<string, Map<string, number>>();
+    const distanceMap = (target: Pos) => {
+      const key = `${target.x},${target.y}`;
+      let steps = maps.get(key);
+      if (steps) return steps;
+      steps = new Map([[key, 0]]);
+      const open = [target];
+      for (const cell of open)
+        for (const n of around(cell)) {
+          const nKey = `${n.x},${n.y}`;
+          if (!this.isFloor(n) || steps.has(nKey)) continue;
+          steps.set(nKey, steps.get(`${cell.x},${cell.y}`)! + 1);
+          open.push(n);
+        }
+      maps.set(key, steps);
+      return steps;
+    };
     for (const word of this.words) {
+      let target: Pos | undefined;
+      if (this.overloaded || this.canSeeHero(word)) {
+        word.lastSeen = { ...this.hero };
+        word.wanderTarget = undefined;
+        target = this.hero;
+      } else if (word.lastSeen && !same(word, word.lastSeen)) {
+        target = word.lastSeen;
+      } else {
+        // 最後に見た位置でも見つからなかった。徘徊・探索に移る
+        word.lastSeen = undefined;
+        if (!word.wanderTarget || same(word, word.wanderTarget))
+          word.wanderTarget = this.pickWanderTarget();
+        target = word.wanderTarget;
+      }
+      if (!target || same(word, target)) continue;
+      const steps = distanceMap(target);
       const here = steps.get(`${word.x},${word.y}`);
       if (here === undefined) continue;
       const next = around(word).find(

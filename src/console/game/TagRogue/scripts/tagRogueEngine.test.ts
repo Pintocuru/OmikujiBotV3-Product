@@ -106,6 +106,82 @@ describe("TagRogue", () => {
     game.tick(2.5);
     expect(game.words[0].x).toBe(4);
   });
+  it("壁で視線が切れるとワードは自機を見つけられない", () => {
+    const game = new TagRogue();
+    // L字の通路: 自機 (1,1)、ワード (6,5)。距離9で視線も通らない
+    game.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from(
+        { length: SIZE },
+        (_, x) => (y === 1 && x >= 1 && x <= 6) || (x === 6 && y >= 1 && y <= 5),
+      ),
+    );
+    game.hero = { x: 1, y: 1 };
+    game.exit = { x: 1, y: 1 };
+    game.icons = [];
+    game.words = [{ id: 99, text: "ねこ", x: 6, y: 5 }];
+    game.tick(2.5);
+    // 追跡ではなく徘徊なので、最後に見た位置は記録されない
+    expect(game.words[0].lastSeen).toBeUndefined();
+  });
+  it("見失ったら最後に見た位置へ向かい、そこでも見つからなければ徘徊する", () => {
+    const game = new TagRogue();
+    // 横通路 y=1 (x1〜6) と、自機の隠れ場所 (1,2)(1,3)
+    game.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from(
+        { length: SIZE },
+        (_, x) => (y === 1 && x >= 1 && x <= 6) || (x === 1 && y >= 2 && y <= 3),
+      ),
+    );
+    game.hero = { x: 1, y: 1 };
+    game.exit = { x: 6, y: 1 };
+    game.icons = [];
+    game.words = [{ id: 99, text: "ねこ", x: 4, y: 1 }];
+    game.tick(2.5);
+    expect(game.words[0].x).toBe(3);
+    expect(game.words[0].lastSeen).toEqual({ x: 1, y: 1 });
+    // 自機が壁の向こうへ隠れる。ワードは最後に見た位置 (1,1) へ向かう
+    game.hero = { x: 1, y: 3 };
+    game.tick(2.5);
+    expect(game.words[0]).toMatchObject({ x: 2, y: 1 });
+    game.tick(2.5);
+    expect(game.words[0]).toMatchObject({ x: 1, y: 1 });
+  });
+  it("最後に見た位置でも見つからなければ、忘れて徘徊に移る", () => {
+    const game = new TagRogue();
+    game.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from(
+        { length: SIZE },
+        (_, x) => (y === 1 && x >= 1 && x <= 6) || (x === 6 && y >= 2 && y <= 4),
+      ),
+    );
+    game.hero = { x: 6, y: 4 };
+    game.exit = { x: 6, y: 4 };
+    game.icons = [];
+    game.words = [
+      { id: 99, text: "ねこ", x: 2, y: 1, lastSeen: { x: 2, y: 1 } },
+    ];
+    game.tick(2.5);
+    expect(game.words[0].lastSeen).toBeUndefined();
+    expect(game.words[0].wanderTarget).toBeDefined();
+  });
+  it("100枚超で動けない間は、視界に関係なくワードが押し寄せる", () => {
+    const game = new TagRogue();
+    game.map = Array.from({ length: SIZE }, (_, y) =>
+      Array.from(
+        { length: SIZE },
+        (_, x) => (y === 1 && x >= 1 && x <= 6) || (x === 6 && y >= 1 && y <= 5),
+      ),
+    );
+    game.hero = { x: 1, y: 1 };
+    game.exit = { x: 1, y: 1 };
+    game.icons = [];
+    game.cards = Array.from({ length: 101 }, (_, id) => ({ id, text: "あ" }));
+    game.words = [{ id: 99, text: "ねこ", x: 6, y: 5 }];
+    game.tick(2.5);
+    // 壁の向こう・視界外でも、自機へ向かって通路を進んでくる
+    expect(game.words[0]).toMatchObject({ x: 6, y: 4 });
+    expect(game.words[0].lastSeen).toEqual({ x: 1, y: 1 });
+  });
   it("並び順は問わず、漢字の札は出ない", () => {
     expect(findRecipe("んは", [])?.word).toBe("パン");
     expect(
