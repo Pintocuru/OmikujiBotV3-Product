@@ -5,7 +5,9 @@ import {
   WORD_MAX_PER_COMMENT,
 } from "../../OshikuraChain/scripts/oshikuraChainConstants";
 import { createCave, SIZE } from "./cave";
-import recipeData from "../data/recipes.json";
+import weaponData from "../data/weapon.json";
+import recoveryData from "../data/recovery.json";
+import hintData from "../data/hint.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
 export const SLOW = 2;
@@ -64,15 +66,18 @@ export type SoundEvent =
   | "bonusStable";
 
 /**
- * 語彙データ (recipes.json)。武器350語・回復239語・補助(ヒント)109語。
- * reading の重複は除去済み。補助 (hint) は所持カードから作れる候補を表示する。
+ * 語彙データ (data/weapon.json・recovery.json・hint.json)。
+ * 武器350語・回復239語・補助(ヒント)109語。reading の重複は除去済み。
+ * JSON形式なのは、生成AIに1カテゴリだけ渡して言葉を増やさせるため。
+ * 補助 (hint) は所持カードから作れる候補を表示する。
  */
-export const RECIPES: Recipe[] = recipeData.items.flatMap((item) =>
-  item.words.map((w) => ({
-    word: w.word,
-    reading: w.reading,
-    kind: item.id as RecipeKind,
-  })),
+export const RECIPES: Recipe[] = [weaponData, recoveryData, hintData].flatMap(
+  (item) =>
+    item.words.map((w) => ({
+      word: w.word,
+      reading: w.reading,
+      kind: item.id as RecipeKind,
+    })),
 );
 
 /** 回復量は読みの文字数で決まる (仮数値。試遊で調整) */
