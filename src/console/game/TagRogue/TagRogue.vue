@@ -100,12 +100,25 @@
         <p>作成レシピ：{{ game.made.length ? game.made.join("、") : "なし" }}</p>
         <p>レシピ図鑑：{{ discoveredRecipes.length }}種</p>
       </div>
+      <button class="btn btn-sm" @click="codexOpen = true">レシピ図鑑（{{ discoveredRecipes.length }}）</button>
       <button class="btn btn-sm" @click="aiSettingsOpen = true">AI設定</button>
       <button class="btn btn-warning" @click="start('capture')">
         攻略で開始
       </button>
       <button class="btn" @click="start('endurance')">耐久で開始</button>
     </div>
+    <div v-if="codexOpen" class="absolute inset-0 z-40 flex flex-col gap-3 overflow-y-auto bg-black/95 p-5 text-white">
+      <div class="flex items-center gap-3">
+        <h2 class="text-lg font-bold">レシピ図鑑（{{ discoveredRecipes.length }}）</h2>
+        <button class="btn btn-sm ml-auto" @click="codexOpen = false">閉じる</button>
+      </div>
+      <p v-if="!discoveredRecipes.length">まだレシピを発見していません。</p>
+      <div v-for="recipe in discoveredRecipes" :key="recipeKey(recipe)" class="flex justify-between border-b border-white/20 py-1 text-sm">
+        <span>{{ recipe.word }}（{{ recipe.reading }}）</span>
+        <span>{{ recipe.kind === "weapon" ? "武器" : recipe.kind === "recovery" ? "回復" : "補助" }}</span>
+      </div>
+    </div>
+
     <WordAlchemyAiSettings
       v-if="aiSettingsOpen"
       :settings="aiSettings.settings.value"
