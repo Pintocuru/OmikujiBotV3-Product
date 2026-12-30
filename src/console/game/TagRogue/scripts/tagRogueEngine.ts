@@ -305,11 +305,11 @@ export class TagRogue {
    * 客から離れている間はヒントを表示しない。
    */
   customerHint(customer: Customer): string | null {
-    if (
-      customer.leaveIn !== undefined ||
-      !customer.order ||
-      distance(customer, this.hero) > CUSTOMER_CONTACT_RANGE
-    ) return null;
+    if (customer.leaveIn !== undefined || !customer.order) return null;
+    if (distance(customer, this.hero) > CUSTOMER_CONTACT_RANGE) {
+      customer.hintStartedAt = undefined;
+      return null;
+    }
 
     const order = customer.order;
     customer.hintStartedAt ??= this.elapsed;
@@ -448,6 +448,8 @@ export class TagRogue {
   /** 客は適当に歩く */
   private wanderCustomers() {
     for (const customer of this.customers) {
+      // 会話中は客が動かない。プレイヤーが離れたら customerHint が状態を解除する。
+      if (customer.hintStartedAt !== undefined) continue;
       const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]]
         .map(([x, y]) => ({ x: customer.x + x, y: customer.y + y }))
         .filter(
