@@ -126,6 +126,8 @@ export type Customer = Pos & Speaker & {
   genre: string;
   /** 食べたそうな料理 (ヒント。ほかの料理を出してもよい) */
   order: Recipe | null;
+  /** 注文が出されたゲーム内時刻。4段階ヒントの進行に使う */
+  orderedAt: number;
   /** 満足して消えるまでの秒数。undefined なら料理を待っている */
   leaveIn?: number;
 };
@@ -296,6 +298,25 @@ export class TagRogue {
     return this.potLevel + (this.hasUtensil("bento") ? BENTO_CAPACITY : 0);
   }
 
+  /**
+   * 客の注文ヒント。料理名を先に見せず、時間経過で4段階に開示する。
+   * 客から離れている間はヒントを表示しない。
+   */
+  customerHint(customer: Customer): string | null {
+    if (
+      customer.leaveIn !== undefined ||
+      !customer.order ||
+      distance(customer, this.hero) > SERVE_RANGE
+    ) return null;
+
+    const order = customer.order;
+    const age = Math.max(0, this.elapsed - customer.orderedAt);
+    if (age >= 20) return `「${order.word}」が食べたい！`;
+    if (age >= 12) return `「${[...order.reading][0]}」から始まる${[...order.reading].length}文字の料理`;
+    if (age >= 5) return order.description || `${order.genre}の料理。詳しい説明はまだ登録されていない`;
+    return `${order.region}の${order.genre}料理`;
+  }
+
   /** 料理を出せる距離にいる、いちばん近い客 */
   get nearCustomer(): Customer | null {
     return (
@@ -353,7 +374,14 @@ export class TagRogue {
     const easy = liked.filter((r) => [...r.reading].length <= 3 + this.floor);
     const pool = easy.length ? easy : liked;
     const order = pool[rand(pool.length)] ?? null;
-    this.customers.push({ ...speaker, ...cell, id: this.nextId++, genre, order });
+    this.customers.push({
+      ...speaker,
+      ...cell,
+      id: this.nextId++,
+      genre,
+      order,
+      orderedAt: this.elapsed,
+    });
     this.log(
       order
         ? `${speaker.userName}が現れた。${order.word}が食べたそうだ`
