@@ -2,9 +2,7 @@
 // レシピ図鑑の読み込み・保存 (配信者単位)
 import { onMounted, ref } from 'vue'
 import { gameConfigApi } from '@/manager/services/gameConfigApi'
-import type { Recipe } from '../scripts/tagRogueEngine'
-
-export const recipeKey = (recipe: Recipe) => recipe.kind + ':' + [...recipe.reading].sort().join('')
+import { RECIPES, recipeKey, type Recipe } from '../scripts/tagRogueEngine'
 
 export function useTagRogueCodex() {
   const discoveredRecipes = ref<Recipe[]>([])
@@ -23,7 +21,7 @@ export function useTagRogueCodex() {
     if (next.length === discoveredRecipes.value.length) return
     discoveredRecipes.value = next
     try {
-      await gameConfigApi.saveConfig('tagRogueCodex', { dataVersion: 1, recipes: next })
+      await gameConfigApi.saveConfig('tagRogueCodex', { dataVersion: 2, recipes: next })
     } catch (error) {
       console.error('[TagRogue] レシピ図鑑の保存に失敗しました:', error)
     }
@@ -35,14 +33,14 @@ export function useTagRogueCodex() {
       .then(async (raw) => {
         const recipes = raw?.recipes
         if (Array.isArray(recipes)) {
-          discoveredRecipes.value = recipes.filter(
-            (value): value is Recipe =>
-              typeof value === 'object' &&
-              value !== null &&
-              typeof (value as Record<string, unknown>).word === 'string' &&
-              typeof (value as Record<string, unknown>).reading === 'string' &&
-              ['weapon', 'recovery', 'hint'].includes(String((value as Record<string, unknown>).kind))
+          // 保存分は読みだけを使い、辞書にある料理を引き直す (旧い武器・薬などは外れる)
+          const keys = new Set(
+            recipes.map((value) => {
+              const reading = (value as Partial<Recipe> | null)?.reading
+              return typeof reading === 'string' ? recipeKey({ word: '', reading }) : ''
+            })
           )
+          discoveredRecipes.value = RECIPES.filter((recipe) => keys.has(recipeKey(recipe)))
         }
         loaded = true
         if (pending.length) {

@@ -1,0 +1,20 @@
+{
+  "id": "asia",
+  "region": "アジア",
+  "words": [
+    {"word": "饅頭", "reading": "まんじゆう", "genre": "中華", "description": ""},
+    {"word": "ラーメン", "reading": "らめん", "genre": "中華", "description": ""},
+    {"word": "カレー", "reading": "かれ", "genre": "アジアン", "description": ""},
+    {"word": "餃子", "reading": "ぎようざ", "genre": "中華", "description": ""},
+    {"word": "シュウマイ", "reading": "しゆうまい", "genre": "中華", "description": ""},
+    {"word": "チャーハン", "reading": "ちやはん", "genre": "中華", "description": ""},
+    {"word": "焼肉", "reading": "やきにく", "genre": "アジアン", "description": ""},
+    {"word": "キムチ", "reading": "きむち", "genre": "アジアン", "description": ""},
+    {"word": "ウーロン茶", "reading": "うろんちや", "genre": "中華", "description": ""},
+    {"word": "ジャスミン茶", "reading": "じやすみんちや", "genre": "中華", "description": ""},
+    {"word": "柚子茶", "reading": "ゆずちや", "genre": "アジアン", "description": ""},
+    {"word": "生姜茶", "reading": "しようがちや", "genre": "アジアン", "description": ""},
+    {"word": "タピオカミルクティー", "reading": "たぴおかみるくてい", "genre": "アジアン", "description": ""},
+    {"word": "マッコリ", "reading": "まつこり", "genre": "アジアン", "description": ""}
+  ]
+}

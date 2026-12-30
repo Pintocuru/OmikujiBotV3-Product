@@ -1,18 +1,13 @@
 // products/src/console/game/TagRogue/composables/useTagRogueKeys.ts
-// WASD の移動と、押し売りへの返事 (Z / X)
+// WASD の移動
 import { onMounted, onUnmounted } from 'vue'
 import { isMoveKey } from '../../common/heroInput'
 
-export function useTagRogueKeys(active: () => boolean, hasQueue: () => boolean, answer: (accept: boolean) => void) {
+export function useTagRogueKeys(active: () => boolean) {
   const held: string[] = []
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (!active()) return
-    if (hasQueue() && (e.code === 'KeyZ' || e.code === 'KeyX')) {
-      e.preventDefault()
-      answer(e.code === 'KeyZ')
-      return
-    }
     if (!isMoveKey(e.code)) return
     e.preventDefault()
     if (!held.includes(e.code)) held.push(e.code)

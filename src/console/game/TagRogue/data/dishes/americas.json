@@ -1,0 +1,12 @@
+{
+  "id": "americas",
+  "region": "米州",
+  "words": [
+    {"word": "ポテトチップス", "reading": "ぽてとちつぷす", "genre": "スイーツ", "description": ""},
+    {"word": "ハンバーガー", "reading": "はんばが", "genre": "洋風", "description": ""},
+    {"word": "ドーナツ", "reading": "どなつ", "genre": "スイーツ", "description": ""},
+    {"word": "ポップコーン", "reading": "ぽつぷこん", "genre": "スイーツ", "description": ""},
+    {"word": "コーラ", "reading": "こら", "genre": "飲み物", "description": ""},
+    {"word": "テキーラ", "reading": "てきら", "genre": "飲み物", "description": ""}
+  ]
+}

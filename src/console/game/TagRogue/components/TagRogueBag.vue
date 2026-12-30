@@ -6,24 +6,6 @@
     class="absolute inset-0 z-10 bg-black/80 text-[#e8eef7]"
     @click.self="closeOnClick"
   >
-    <div
-      v-if="hintLimit > 0"
-      class="pointer-events-none absolute right-2 top-12 z-10 max-w-64 rounded bg-indigo-950/90 p-2 text-xs shadow-lg"
-    >
-      <p class="font-bold">
-        レシピ（クリックで自動調理）<template v-if="hintCharges > 0"> 残り{{ hintCharges }}回</template>
-      </p>
-      <button
-        v-for="recipe in hintSuggestions"
-        :key="recipe.word"
-        class="pointer-events-auto block w-full rounded px-1 text-left hover:bg-indigo-800 disabled:opacity-50"
-        :disabled="craftPenalty > 0 || crafting"
-        @click="emit('craftHint', recipe)"
-      >
-        {{ recipe.word }}（{{ recipe.reading }}）
-      </button>
-      <p v-if="hintSuggestions.length === 0">作れるものはまだない</p>
-    </div>
     <button
       class="btn btn-sm absolute right-2 top-2 z-20"
       @click="emit('close')"
@@ -52,7 +34,7 @@
         文字数が少ない順
       </button>
       <template v-if="utensils.includes('knife')">
-        <span class="rounded bg-black/60 px-1">包丁で下ごしらえ{{ knifeCooldown > 0 ? `（あと${Math.ceil(knifeCooldown)}秒）` : "" }}</span>
+        <span class="rounded bg-black/60 px-1">下ごしらえ{{ knifeCooldown > 0 ? `（あと${Math.ceil(knifeCooldown)}秒）` : "" }}</span>
         <button
           v-for="char in knifeChars"
           :key="char"
@@ -63,12 +45,12 @@
           {{ char }}
         </button>
       </template>
-      <span v-if="dishes.length" class="rounded bg-warning px-1 text-black">{{ dishes.length }}品を鍋に入れた</span>
+      <span v-if="dishes.length" class="rounded bg-warning px-1 text-black">{{ dishes.length }}品を予約した</span>
     </div>
 
     <template v-if="!mixing">
       <p class="pointer-events-none absolute inset-x-0 top-2 text-center">
-        食材を{{ POT_MIN }}〜{{ POT_MAX }}枚、鍋へドラッグ（同時{{ potLevel }}品まで）
+        食材を{{ POT_MIN }}〜{{ POT_MAX }}枚、鍋へドラッグ（同時{{ potLevel }}品まで）{{ freeSlots ? "" : "　料理を食べるか出すと作れます" }}
       </p>
       <div
         data-drop="pot"
@@ -83,7 +65,7 @@
           {{ card.text }}
         </span>
         <button
-          v-if="pot.length >= POT_MIN"
+          v-if="pot.length >= POT_MIN && freeSlots > dishes.length"
           class="btn btn-sm btn-warning"
           @click="mixing = true"
         >
@@ -111,7 +93,6 @@
 
     <div v-else class="flex h-full flex-col items-center justify-center gap-6">
       <p>文字を1つずつ下の枠へドラッグして、ことばを作る</p>
-      <p v-if="craftPenalty > 0" class="text-error">あと{{ Math.ceil(craftPenalty) }}秒、調理できません</p>
       <div class="flex max-w-[80%] flex-wrap justify-center gap-2">
         <span
           v-for="tile in restTiles"
@@ -139,15 +120,15 @@
       <div class="flex gap-2">
         <button
           class="btn btn-warning btn-sm"
-          :disabled="!picked.length || craftPenalty > 0 || crafting"
+          :disabled="!picked.length"
           @click="confirmDish(true)"
         >
-          {{ crafting ? "判定中…" : dishes.length ? "まとめて調理" : "確定" }}
+          {{ dishes.length ? "まとめて調理" : "確定" }}
         </button>
         <button
-          v-if="dishes.length + 1 < potLevel"
+          v-if="dishes.length + 1 < Math.min(potLevel, freeSlots)"
           class="btn btn-sm"
-          :disabled="!picked.length || craftPenalty > 0 || crafting"
+          :disabled="!picked.length"
           @click="confirmDish(false)"
         >
           この品を鍋に入れて次へ
@@ -168,23 +149,17 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from "vue";
-import { normalize, POT_MAX, POT_MIN, type Card, type Recipe, type UtensilId } from "../scripts/tagRogueEngine";
+import { normalize, POT_MAX, POT_MIN, type Card, type UtensilId } from "../scripts/tagRogueEngine";
 
 const props = defineProps<{
   cards: Card[];
-  craftPenalty: number;
-  crafting?: boolean;
-  hintLimit: number;
-  hintCharges: number;
-  hintSuggestions: Recipe[];
   utensils: UtensilId[];
   potLevel: number;
   knifeCooldown: number;
+  freeSlots: number;
 }>();
 const emit = defineEmits<{
   close: [];
-  craft: [pot: number[], picked: { cardId: number; char: string }[]];
-  craftHint: [recipe: Recipe];
   craftDishes: [dishes: { pot: number[]; picked: { cardId: number; char: string }[] }[]];
   cutLetter: [char: string];
 }>();

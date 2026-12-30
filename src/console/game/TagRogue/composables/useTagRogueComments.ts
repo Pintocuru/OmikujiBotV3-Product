@@ -1,5 +1,5 @@
 // products/src/console/game/TagRogue/composables/useTagRogueComments.ts
-// コメントの購読。発言者は次のゲームの救出対象に使う
+// コメントの購読。発言者は客の名前とアイコンに使う
 import { onMounted, onUnmounted } from 'vue'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 import { POST_SETTINGS } from '@/sdk/PostSettings'

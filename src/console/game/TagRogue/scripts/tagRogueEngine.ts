@@ -4,10 +4,13 @@ import {
   HERO_MOVE_INTERVAL_SECONDS,
   WORD_MAX_PER_COMMENT,
 } from "../../OshikuraChain/scripts/oshikuraChainConstants";
-import { createCave, SIZE } from "./cave";
-import weaponData from "../data/weapon.json";
-import recoveryData from "../data/recovery.json";
-import hintData from "../data/hint.json";
+import { createFridge, SIZE } from "./fridge";
+import roomData from "../data/rooms.json";
+import japanDishes from "../data/dishes/japan.json";
+import asiaDishes from "../data/dishes/asia.json";
+import europeDishes from "../data/dishes/europe.json";
+import americasDishes from "../data/dishes/americas.json";
+import worldDishes from "../data/dishes/world.json";
 import dailyData from "../data/daily.json";
 
 /** 全体の遅さ。2 = 速さ半分。試遊で調整する */
@@ -32,8 +35,8 @@ export const NO_RISK_CARD_COUNT = 50;
 export const HEAVY_CARD_COUNT = NO_RISK_CARD_COUNT + 1;
 /** 所持札に上限はないが、この枚数までは動ける。超えると完全停止する */
 export const MAX_MOVABLE_CARDS = 100;
-/** ヒントアイテム1個で増える、全部表示のヒントで自動作成できる回数 (初回含む、仮数値) */
-export const HINT_CHARGES_PER_ITEM = 3;
+/** 食材カードがこの枚数で埋まってゲームオーバー (仮数値) */
+export const BURIED_CARD_COUNT = 150;
 /** 停止中であることをログで繰り返す間隔 (秒)。ログは3行で流れて消えるため */
 export const OVERLOAD_LOG_INTERVAL = 5;
 /** ワードの移動間隔倍率。2 = 現状から50%遅くする */
@@ -51,31 +54,21 @@ export const WIDE_ROOM_FLOOR_COUNT = 12;
 export const WORD_NEAR_RANGE = 2;
 /** ワードの接触判定半径 (グリッド単位) */
 export const WORD_CONTACT_RANGE = 0.75;
-/** 連れ1人あたりの接触範囲の広がり (グリッド単位) */
-export const FOLLOWER_CONTACT_RANGE_PER = 0.25;
 /** 盤面に出るワードの上限。アイテムが多いと作りやすいので従来 (4+階数) の2倍 */
 export const wordLimit = (floor: number) => (4 + floor) * 2;
 /** 開始時・降りた直後に最初から置くワード数。出現上限の半分 (仮数値) */
 export const initialWordCount = (floor: number) =>
   Math.ceil(wordLimit(floor) / 2);
-/** 包丁のクールダウン (秒、仮数値) */
+/** 下ごしらえのクールダウン (秒、仮数値) */
 export const KNIFE_COOLDOWN_SECONDS = 60;
 /** 冷蔵庫があるときのノーリスク枚数 (仮数値) */
 export const FRIDGE_NO_RISK_CARD_COUNT = 75;
-/** 冷蔵庫があるときに動ける上限枚数 (仮数値) */
+/** 冷蔵庫があるときに動ける上限枚数 (仮数値)。埋没の上限は変えない (仮) */
 export const FRIDGE_MAX_MOVABLE_CARDS = 125;
-/** フライパンのボーナス倍率 (仮数値) */
+/** 料理効果の倍率 (仮数値) */
 export const FRYING_PAN_MULTIPLIER = 1.2;
-/** 味見スプーンの失敗ペナルティ倍率 (仮数値) */
-export const TASTING_SPOON_PENALTY_RATIO = 0.5;
-/** 弁当箱に入る料理の数 (仮数値) */
-export const BENTO_CAPACITY = 3;
 /** 保存容器がないとき、食材カードが腐るまでの秒数 (仮数値) */
 export const SPOIL_SECONDS = 300;
-/** 出口にこの距離まで近づくと、未救出をログで知らせる */
-export const EXIT_LOG_RANGE = 3;
-/** 未救出ログを繰り返す間隔 (秒)。ログは3行で流れて消えるため */
-export const EXIT_LOG_INTERVAL = 5;
 
 export type Mode = "endurance" | "capture";
 export type Pos = { x: number; y: number };
@@ -94,7 +87,7 @@ export type Word = Pos & {
 };
 export type Icon = Pos & Speaker & { id: number };
 export type Card = { id: number; text: string; acquiredAt?: number };
-/** 調理器具。ワードからは作らず、救出の報酬でもらう */
+/** 調理を助けるUI機能。客に出した累計数でもらう */
 export type UtensilId =
   | "knife"
   | "kanaFilter"
@@ -102,53 +95,62 @@ export type UtensilId =
   | "pot"
   | "fryingPan"
   | "fridge"
-  | "tastingSpoon"
   | "bento"
   | "storage"
   | "potLarge";
 export const UTENSIL_LABEL: Record<UtensilId, string> = {
-  knife: "包丁",
+  knife: "下ごしらえ",
   kanaFilter: "あかさたなフィルター",
-  sortButton: "ソートボタン",
-  pot: "鍋",
-  fryingPan: "フライパン",
+  sortButton: "ソート",
+  pot: "同時調理2品",
+  fryingPan: "料理効果1.2倍",
   fridge: "冷蔵庫",
-  tastingSpoon: "味見スプーン",
   bento: "弁当箱",
   storage: "保存容器",
-  potLarge: "大きな鍋",
+  potLarge: "同時調理3品",
 };
-/** 救出累計がこの人数に達したらもらえる器具 (仮数値) */
-export const UTENSIL_UNLOCKS: { id: UtensilId; rescued: number }[] = [
-  { id: "knife", rescued: 1 },
-  { id: "kanaFilter", rescued: 2 },
-  { id: "sortButton", rescued: 3 },
-  { id: "pot", rescued: 4 },
-  { id: "fryingPan", rescued: 6 },
-  { id: "fridge", rescued: 8 },
-  { id: "tastingSpoon", rescued: 10 },
-  { id: "bento", rescued: 12 },
-  { id: "storage", rescued: 15 },
-  { id: "potLarge", rescued: 20 },
-];
-export type RecipeKind = "weapon" | "recovery" | "hint";
-export type AiCraftResult =
-  | { judgement: "normal"; word: string; kind: RecipeKind }
-  | { judgement: "iffy" }
-  | { judgement: "bad" };
 export type Recipe = {
-  /** 完成品の表記 (漢字・カタカナ) */
+  /** 料理名 (漢字・カタカナ) */
   word: string;
   /** 調合に使う読み (ひらがな) */
   reading: string;
-  kind: RecipeKind;
+  genre: string;
+  region: string;
+  /** 1〜2文の説明。未投入は空文字 */
+  description: string;
 };
 
-export const RECIPE_KIND_LABEL: Record<RecipeKind, string> = {
-  weapon: "道具",
-  recovery: "料理",
-  hint: "レシピ",
+export type Customer = Pos & Speaker & {
+  id: number;
+  /** 好みのジャンル */
+  genre: string;
+  /** 食べたそうな料理 (ヒント。ほかの料理を出してもよい) */
+  order: Recipe | null;
+  /** 満足して消えるまでの秒数。undefined なら料理を待っている */
+  leaveIn?: number;
 };
+
+/** 次の階へ進むのに料理を出す客の人数 (仮数値) */
+export const CUSTOMERS_PER_FLOOR = 3;
+/** 同時に現れる客の上限 (仮数値) */
+export const MAX_CUSTOMERS = 2;
+/** 最初の客と、次の客が現れるまでの秒数 (仮数値) */
+export const FIRST_CUSTOMER_SECONDS = 3;
+export const CUSTOMER_INTERVAL_SECONDS = 15;
+/** 満足してから消えるまでの秒数 (仮数値) */
+export const CUSTOMER_LEAVE_SECONDS = 3;
+/** 料理を出せる距離 (仮数値) */
+export const SERVE_RANGE = 2;
+/** 弁当箱で増える料理の持ち数 */
+export const BENTO_CAPACITY = 3;
+/** 客に出した累計がこの数に達したらもらえる機能 (仮数値) */
+export const UTENSIL_UNLOCKS: { id: UtensilId; served: number }[] = (
+  [
+    ["knife", 1], ["kanaFilter", 2], ["sortButton", 3], ["pot", 4], ["fryingPan", 6],
+    ["fridge", 8], ["bento", 12], ["storage", 15], ["potLarge", 20],
+  ] as const
+).map(([id, served]) => ({ id, served }));
+
 export type SoundEvent =
   | "land"
   | "remove"
@@ -159,20 +161,10 @@ export type SoundEvent =
   | "timeAttackClear"
   | "bonusStable";
 
-/**
- * 語彙データ (data/weapon.json・recovery.json・hint.json)。
- * 武器350語・回復239語・補助(ヒント)109語。reading の重複は除去済み。
- * JSON形式なのは、生成AIに1カテゴリだけ渡して言葉を増やさせるため。
- * 補助 (hint) は所持カードから作れる候補を表示する。
- */
-export const RECIPES: Recipe[] = [weaponData, recoveryData, hintData].flatMap(
-  (item) =>
-    item.words.map((w) => ({
-      word: w.word,
-      reading: w.reading,
-      kind: item.id as RecipeKind,
-    })),
-);
+/** 料理の辞書。判定はこのライブラリだけで行う */
+export const RECIPES: Recipe[] = [
+  japanDishes, asiaDishes, europeDishes, americasDishes, worldDishes,
+].flatMap((data) => data.words.map((w) => ({ ...w, region: data.region })));
 
 /** 回復量は読みの文字数で決まる (仮数値。試遊で調整) */
 export const healAmount = (recipe: Recipe) =>
@@ -189,16 +181,17 @@ export const PRESET_WORDS: string[] = [
   ]),
 ];
 
-/** 武器の耐久値倍率。使った文字数が多いほど段階的に上がる (仮数値) */
-export const durabilityMultiplier = (usedChars: number) =>
-  usedChars >= 6 ? 1.8
-  : usedChars === 5 ? 1.65
-  : usedChars === 4 ? 1.5
-  : usedChars === 3 ? 1.35
-  : usedChars === 2 ? 1.2
-  : 1;
 const SMALL = "ぁぃぅぇぉっゃゅょゎ";
 const BIG = "あいうえおつやゆよわ";
+
+export type Room = (typeof roomData.rooms)[number];
+/** 部屋の食材が出る割合 (仮数値)。残りは既製品全体から */
+export const ROOM_WORD_RATIO = 0.6;
+/** 階ごとの部屋。冷蔵室→チルド室→冷凍室→野菜室の繰り返しで、底 (10階) は野菜室 (仮) */
+export const roomOf = (floor: number): Room => {
+  const { rooms } = roomData;
+  return floor === LAST_FLOOR ? rooms[rooms.length - 1] : rooms[(floor - 1) % rooms.length];
+};
 
 export const normalize = (text: string) =>
   [...text.normalize("NFD").replace(/[\u3099\u309aー]/g, "")]
@@ -213,10 +206,13 @@ export const pickWords = (comment: string) =>
 
 const sorted = (text: string) => [...normalize(text)].sort().join("");
 
-/** 並べた文字がレシピと合うか (順番・濁点・小書きは区別しない) */
+/** 同じレシピかを見分けるキー。並び順・濁点・小書きの違いは同じレシピ */
+export const recipeKey = (recipe: Pick<Recipe, "reading">) => sorted(recipe.reading);
+
+/** 並べた文字がレシピと合うか。作成済みは除く (同じ料理は1ゲームに1回) */
 export const findRecipe = (text: string, made: readonly string[]) =>
   RECIPES.find(
-    (r) => !made.includes(r.word) && sorted(r.reading) === sorted(text),
+    (r) => recipeKey(r) === sorted(text) && !made.includes(recipeKey(r)),
   ) ?? null;
 
 const rand = (n: number) => Math.floor(Math.random() * n);
@@ -229,40 +225,37 @@ export class TagRogue {
   gauge = MAX_GAUGE;
   status: "playing" | "clear" | "over" = "playing";
   map: boolean[][] = [];
-  hero: Pos = { x: 20, y: 20 };
-  exit: Pos = { x: 20, y: 20 };
+  hero: Pos = { x: 15, y: 15 };
   words: Word[] = [];
-  icons: Icon[] = [];
-  followers: Icon[] = [];
-  rescuedTotal = 0;
-  trail: Pos[] = [];
   cards: Card[] = [];
-  /** 武器があるときに「もらって」と迫ってくる札 */
-  queue: Card[] = [];
-  weapon: { name: string; durability: number } | null = null;
+  /** ゲームオーバーの原因 */
+  overReason: "hunger" | "buried" | null = null;
+  /** 胃袋の大きさ (空腹ゲージの最大値)。食べるたびに読みの文字数ぶん増える */
+  maxGauge = MAX_GAUGE;
+  /** 作成済みレシピのキー */
   made: string[] = [];
   madeRecipes: Recipe[] = [];
   events: SoundEvent[] = [];
   message = "WASDで移動。食材に触れると取れる";
   /** 直近3件のプレイログ */
-  logs: string[] = ["洞窟に入った"];
-  /** 調合失敗後、再調合できるまでの残り秒数 */
-  craftPenalty = 0;
-  /** 全部表示のヒントで自動作成できる残り回数。秒数制だと時間内に大量に作ろうとするため回数制 */
-  hintCharges = 0;
-  /** 救出報酬でもらった調理器具 */
+  logs: string[] = ["冷蔵室に入った"];
   utensils: UtensilId[] = [];
-  /** 包丁が使えるまでの残り秒数 */
+  /** まだ使っていない料理 */
+  dishes: Recipe[] = [];
+  customers: Customer[] = [];
+  /** 客に出した料理の数 (= スコア) */
+  served = 0;
+  floorServed = 0;
+  eaten = 0;
+  private customerWait = FIRST_CUSTOMER_SECONDS;
+  /** 下ごしらえが使えるまでの残り秒数 */
   knifeCooldown = 0;
-  /** 弁当箱に入っている料理 (即時回復せず持ち越す) */
-  bento: { name: string; heal: number }[] = [];
   private nextId = 1;
   private spawnWait = 0;
   /** 出現した既製品ワードとチャットワードの累計 (半々に保つため) */
   spawnedPreset = 0;
   spawnedChat = 0;
   private moveWait = 0;
-  private exitLogWait = 0;
   private overloadLogWait = 0;
 
   constructor(
@@ -274,10 +267,6 @@ export class TagRogue {
     })),
   ) {
     this.setup();
-  }
-
-  get goal() {
-    return Math.min(this.floor, 10);
   }
 
   hasUtensil(id: UtensilId) {
@@ -302,51 +291,121 @@ export class TagRogue {
     return this.cards.length > this.noRiskCardCount;
   }
 
-  /** 左欄に出す所持アイテム。即時回復は消費されるので含めない */
-  get heldItems(): { name: string; detail: string }[] {
-    const items: { name: string; detail: string }[] = [];
-    if (this.weapon)
-      items.push({ name: this.weapon.name, detail: `耐久 ${this.weapon.durability}` });
-    for (const id of this.utensils)
-      items.push({
-        name: UTENSIL_LABEL[id],
-        detail:
-          id === "knife" && this.knifeCooldown > 0
-            ? `あと${Math.ceil(this.knifeCooldown)}秒`
-            : id === "pot" || id === "potLarge"
-              ? `同時${this.potLevel}品`
-              : "救出報酬",
-      });
-    if (this.bento.length)
-      items.push({
-        name: "弁当",
-        detail: this.bento.map((b) => b.name).join("、"),
-      });
-    if (this.hintCharges > 0)
-      items.push({ name: "レシピ", detail: `残り ${this.hintCharges}回` });
-    return items;
+  /** 持てる料理の数 */
+  get dishCapacity() {
+    return this.potLevel + (this.hasUtensil("bento") ? BENTO_CAPACITY : 0);
   }
 
-  /** 弁当を1つ食べる */
-  eatBento(): boolean {
-    const meal = this.bento.shift();
-    if (!meal || this.status !== "playing") return false;
-    this.gauge = Math.min(MAX_GAUGE, this.gauge + meal.heal);
-    this.log(`${meal.name}を食べた（ゲージ＋${meal.heal}）`);
+  /** 料理を出せる距離にいる、いちばん近い客 */
+  get nearCustomer(): Customer | null {
+    return (
+      this.customers
+        .filter((c) => c.leaveIn === undefined && distance(c, this.hero) <= SERVE_RANGE)
+        .sort((a, b) => distance(a, this.hero) - distance(b, this.hero))[0] ?? null
+    );
+  }
+
+  /** 持っている料理を食べる */
+  eatDish(index: number): boolean {
+    const dish = this.dishes[index];
+    if (!dish || this.status !== "playing") return false;
+    this.dishes.splice(index, 1);
+    this.eat(dish);
+    this.eaten++;
     this.events.push("heatUp");
     return true;
   }
 
-  /** まだ連れていない救出対象の名前 */
-  get unrescuedNames(): string[] {
-    return this.icons.map((icon) => icon.userName);
+  /** 持っている料理を近くの客に出す */
+  serve(index: number): boolean {
+    const dish = this.dishes[index];
+    const customer = this.nearCustomer;
+    if (!dish || !customer || this.status !== "playing") return false;
+    this.dishes.splice(index, 1);
+    customer.leaveIn = CUSTOMER_LEAVE_SECONDS;
+    customer.order = null;
+    this.served++;
+    this.floorServed++;
+    this.events.push("bonusStable");
+    this.log(`${customer.userName}は${dish.word}に満足した`);
+    const unlock = UTENSIL_UNLOCKS.find((u) => u.served === this.served);
+    if (unlock) {
+      this.utensils.push(unlock.id);
+      this.log(`${customer.userName}から「${UTENSIL_LABEL[unlock.id]}」を教わった！`);
+    }
+    if (this.floorServed >= CUSTOMERS_PER_FLOOR) this.descend();
+    return true;
   }
 
-  /** 出口付近で、未救出がいることをログで知らせる */
-  private logUnrescued() {
-    if (this.followers.length >= this.goal) return;
-    for (const name of this.unrescuedNames)
-      this.log(`${name}がまだ救出されていない！`);
+  private addCustomer() {
+    const cell = this.freeCell();
+    if (!cell || !this.speakers.length) return;
+    const speaker = this.speakers[rand(this.speakers.length)];
+    const rest = RECIPES.filter(
+      (r) =>
+        !this.made.includes(recipeKey(r)) &&
+        !this.customers.some((c) => c.order === r),
+    );
+    const genres = [...new Set(rest.map((r) => r.genre))];
+    const genre = genres[rand(genres.length)] ?? "";
+    const liked = rest.filter((r) => r.genre === genre);
+    // 浅い階は短い読みの料理を選ぶ (仮)
+    const easy = liked.filter((r) => [...r.reading].length <= 3 + this.floor);
+    const pool = easy.length ? easy : liked;
+    const order = pool[rand(pool.length)] ?? null;
+    this.customers.push({ ...speaker, ...cell, id: this.nextId++, genre, order });
+    this.log(
+      order
+        ? `${speaker.userName}が現れた。${order.word}が食べたそうだ`
+        : `${speaker.userName}が現れた`,
+    );
+  }
+
+  /** 客は適当に歩く */
+  private wanderCustomers() {
+    for (const customer of this.customers) {
+      const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+        .map(([x, y]) => ({ x: customer.x + x, y: customer.y + y }))
+        .filter((p) => this.isFloor(p));
+      if (steps.length && Math.random() < 0.5)
+        Object.assign(customer, steps[rand(steps.length)]);
+    }
+  }
+
+  private tickCustomers(seconds: number) {
+    for (const customer of this.customers)
+      if (customer.leaveIn !== undefined) customer.leaveIn -= seconds;
+    this.customers = this.customers.filter(
+      (c) => c.leaveIn === undefined || c.leaveIn > 0,
+    );
+    if (this.customers.length >= MAX_CUSTOMERS) return;
+    if ((this.customerWait -= seconds) > 0) return;
+    this.customerWait = CUSTOMER_INTERVAL_SECONDS;
+    this.addCustomer();
+  }
+
+  private descend() {
+    if (this.mode === "capture" && this.floor >= LAST_FLOOR) {
+      this.status = "clear";
+      this.events.push("timeAttackClear");
+      return;
+    }
+    this.floor++;
+    this.floorServed = 0;
+    this.events.push("heatUp");
+    this.setup();
+    this.log(`${this.floor}階 ${roomOf(this.floor).label}に進んだ`);
+  }
+
+  /** 左欄に出すもらったUI機能 */
+  get heldItems(): { name: string; detail: string }[] {
+    return this.utensils.map((id) => ({
+      name: UTENSIL_LABEL[id],
+      detail:
+        id === "knife" && this.knifeCooldown > 0
+          ? `あと${Math.ceil(this.knifeCooldown)}秒`
+          : "使える",
+    }));
   }
 
   /** 所持札が100枚を超えて全く動けない状態か。調合して100枚以下に戻れば動ける */
@@ -388,35 +447,23 @@ export class TagRogue {
     this.map.forEach((row, y) =>
       row.forEach((open, x) => {
         const p = { x, y };
-        if (!open || distance(p, this.hero) < 3 || same(p, this.exit)) return;
-        if (![...this.words, ...this.icons].some((b) => same(b, p)))
-          free.push(p);
+        if (!open || distance(p, this.hero) < 3) return;
+        if (!this.words.some((b) => same(b, p))) free.push(p);
       }),
     );
     return free.length ? free[rand(free.length)] : null;
   }
 
   private setup() {
-    this.map = createCave();
-    this.hero = { x: 20, y: 20 };
-    this.exit = { ...this.hero };
+    this.map = createFridge();
+    this.hero = { x: 15, y: 15 };
     this.words = [];
-    this.queue = [];
-    this.icons = [];
-    this.followers = [];
-    this.trail = [];
-    this.exit = this.freeCell()!;
-    for (let i = 0; i < this.goal; i++)
-      this.addIcon(this.speakers[i % this.speakers.length]);
+    this.customers = [];
+    this.customerWait = FIRST_CUSTOMER_SECONDS;
     // 開始時・降りた直後はワードがいないので、既製品ワードを最初から置く。
     // spawnedPreset に数えるので、その後の補充で半々の比率に戻っていく
     for (let i = 0; i < initialWordCount(this.floor); i++)
       this.spawnPreset();
-  }
-
-  private addIcon(speaker: Speaker) {
-    const cell = this.freeCell();
-    if (cell) this.icons.push({ ...speaker, ...cell, id: this.nextId++ });
   }
 
   spawnWord(text: string, preset = false) {
@@ -435,13 +482,13 @@ export class TagRogue {
 
   /** 既製品ワードを1つ降らせる */
   private spawnPreset() {
-    return this.spawnWord(PRESET_WORDS[rand(PRESET_WORDS.length)], true);
+    const pool = Math.random() < ROOM_WORD_RATIO ? roomOf(this.floor).words : PRESET_WORDS;
+    return this.spawnWord(pool[rand(pool.length)], true);
   }
 
-  /** コメント1件: アイコン1個と、ことば */
-  comment(speaker: Speaker, text: string) {
+  /** コメント1件: ことばが食材になる */
+  comment(text: string) {
     if (this.status !== "playing") return;
-    if (this.icons.length < 20) this.addIcon(speaker);
     pickWords(text).forEach((w) => this.spawnWord(w));
   }
 
@@ -450,61 +497,28 @@ export class TagRogue {
     if (this.status !== "playing" || (!dx && !dy) || this.overloaded) return;
     const next = { x: this.hero.x + dx, y: this.hero.y + dy };
     if (!this.isFloor(next)) return;
-    this.trail = [{ ...this.hero }, ...this.trail].slice(0, 10);
     this.hero = next;
-    for (const icon of this.icons.filter((i) => same(i, next))) {
-      this.icons = this.icons.filter((i) => i !== icon);
-      this.followers.push(icon);
-      this.rescuedTotal++;
-      this.events.push("bonusStable");
-      this.log(`${icon.userName}を救出した！`);
-      this.grantRescueReward(icon.userName);
-    }
-    this.followers.forEach((f, i) =>
-      Object.assign(f, this.trail[i] ?? this.hero),
-    );
     this.contact();
-    if (same(this.hero, this.exit)) {
-      if (this.followers.length >= this.goal) this.descend();
-      else {
-        this.logUnrescued();
-        this.exitLogWait = EXIT_LOG_INTERVAL;
-      }
-    }
   }
 
-  /** 救出報酬: 器具をもらう。器具を全部もらった後は、5人ごとにレシピ回数が増える */
-  private grantRescueReward(userName: string) {
-    const unlock = UTENSIL_UNLOCKS.find((u) => u.rescued === this.rescuedTotal);
-    if (unlock && !this.hasUtensil(unlock.id)) {
-      this.utensils.push(unlock.id);
-      this.log(`${userName}から${UTENSIL_LABEL[unlock.id]}をもらった！`);
-      return;
-    }
-    if (this.rescuedTotal > 20 && this.rescuedTotal % 5 === 0) {
-      this.hintCharges += HINT_CHARGES_PER_ITEM;
-      this.log(`${userName}からレシピを教えてもらった（残り${this.hintCharges}回）`);
-    }
-  }
-
-  /** 連れている人数に応じて広がる接触範囲 */
-  get contactRange() {
-    return WORD_CONTACT_RANGE + this.followers.length * FOLLOWER_CONTACT_RANGE_PER;
-  }
-
-  /** 触れたことばを取る。連れがいると、範囲が広がる */
+  /** 触れた食材は自動でカードになる。捨てられない */
   private contact() {
-    const range = this.contactRange;
     for (const word of this.words.filter(
-      (w) => distance(w, this.hero) <= range,
+      (w) => distance(w, this.hero) <= WORD_CONTACT_RANGE,
     )) {
+      if (this.status !== "playing") return;
       this.words = this.words.filter((w) => w !== word);
-      const card = { id: word.id, text: word.text, acquiredAt: this.elapsed };
-      if (this.weapon) this.queue.push(card);
-      else this.cards.push(card);
+      this.cards.push({ id: word.id, text: word.text, acquiredAt: this.elapsed });
       this.events.push("collect");
       this.log(`食材「${word.text}」を手に入れた！`);
+      if (this.cards.length >= BURIED_CARD_COUNT) this.gameOver("buried");
     }
+  }
+
+  private gameOver(reason: "hunger" | "buried") {
+    this.status = "over";
+    this.overReason = reason;
+    this.events.push("gameOver");
   }
 
   /** 壁で視線が切れていないか (直線上のマスがすべて床か) */
@@ -624,126 +638,45 @@ export class TagRogue {
     }
   }
 
-  /** 押し売りへの返事。弾くと札は消え、耐久値が減る */
-  answer(accept: boolean) {
-    const card = this.queue.shift();
-    if (!card) return;
-    if (accept || !this.weapon) {
-      this.cards.push(card);
-      this.log(`食材「${card.text}」を受け取った`);
-      return;
-    }
-    this.events.push("wordBlast");
-    if (--this.weapon.durability > 0) return;
-    this.message = `${this.weapon.name}が壊れた`;
-    this.weapon = null;
-    this.cards.push(...this.queue.splice(0));
-  }
-
-  private descend() {
-    if (this.mode === "capture" && this.floor >= LAST_FLOOR) {
-      this.status = "clear";
-      this.events.push("timeAttackClear");
-      return;
-    }
-    this.floor++;
-    this.events.push("heatUp");
-    this.setup();
-    this.log(`${this.floor}階に進んだ`);
-  }
-
-  /** 調合を確定する。1文字でも使った札は消える。レシピにないときは、入れた札がすべて消える */
+  /** 調合を確定する。1文字でも使った札は消える。辞書にないときは全部戻る */
   craft(
     potIds: readonly number[],
     picked: readonly { cardId: number; char: string }[],
-    aiResult: AiCraftResult | null = null,
-  ) {
+  ): Recipe | null {
     if (
       this.status !== "playing" ||
       potIds.length < POT_MIN ||
       potIds.length > POT_MAX ||
       !picked.length ||
-      this.craftPenalty > 0
-    ) return;
-    const selected = picked.map((p) => p.char).join("");
-    const knownRecipe = findRecipe(selected, this.made);
-    // AIが作成済みの名前を返したら、失敗扱いにせず素材をそのまま戻す
-    if (
-      !knownRecipe &&
-      aiResult?.judgement === "normal" &&
-      this.made.includes(aiResult.word)
-    ) {
-      this.message = `${aiResult.word}は、もう作った`;
-      this.log(`${aiResult.word}は、もう作った`);
-      return;
-    }
-    if (!knownRecipe && aiResult?.judgement === "bad") {
-      this.message = "調理に失敗した";
-      this.log("調理に失敗した");
-      return;
-    }
-    if (!knownRecipe && aiResult?.judgement === "iffy") {
-      const used = picked.map((p) => p.cardId);
-      this.cards = this.cards.filter((card) => !used.includes(card.id));
-      const recovery = Math.round(
-        (10 + [...selected].length * 5) * 0.25 *
-          (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
-      );
-      this.gauge = Math.min(MAX_GAUGE, this.gauge + recovery);
-      this.message = `微妙な料理（ゲージ＋${recovery}）`;
-      this.log("微妙な料理。少し回復した");
-      this.events.push("heatUp");
-      return;
-    }
-    const recipe: Recipe | null = knownRecipe ?? (
-      aiResult?.judgement === "normal" && !this.made.includes(aiResult.word)
-        ? { word: aiResult.word, reading: selected, kind: aiResult.kind }
-        : null
-    );
-    const used = recipe ? picked.map((p) => p.cardId) : [...potIds];
-    const potCharCount = this.cards
-      .filter((card) => potIds.includes(card.id))
-      .reduce((sum, card) => sum + [...card.text].length, 0);
-    this.cards = this.cards.filter((card) => !used.includes(card.id));
+      this.dishes.length >= this.dishCapacity
+    ) return null;
+    const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
     if (!recipe) {
-      this.craftPenalty = Math.ceil(
-        potCharCount * 3 * (this.hasUtensil("tastingSpoon") ? TASTING_SPOON_PENALTY_RATIO : 1),
-      );
-      this.message = `調理に失敗した（${this.craftPenalty}秒）`;
-      this.log("調理に失敗した");
-      return;
+      this.message = "料理にならなかった（食材は戻った）";
+      this.log(this.message);
+      return null;
     }
-    this.made.push(recipe.word);
+    const used = picked.map((p) => p.cardId);
+    this.cards = this.cards.filter((card) => !used.includes(card.id));
+    this.made.push(recipeKey(recipe));
     this.madeRecipes.push(recipe);
-    this.message = `${recipe.word}（${RECIPE_KIND_LABEL[recipe.kind]}）ができた`;
+    this.message = `${recipe.word}ができた`;
     this.log(`${recipe.word}を調理した`);
     this.events.push("heatUp");
-    if (recipe.kind === "recovery") {
-      const heal = Math.round(
-        healAmount(recipe) * (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
-      );
-      if (this.hasUtensil("bento") && this.bento.length < BENTO_CAPACITY) {
-        this.bento.push({ name: recipe.word, heal });
-        this.log(`${recipe.word}を弁当箱に入れた`);
-      } else this.gauge = Math.min(MAX_GAUGE, this.gauge + heal);
-    }
-    if (recipe.kind === "hint") {
-      this.hintCharges += HINT_CHARGES_PER_ITEM;
-      this.log(
-        `レシピで作れるものが全部見える（残り${this.hintCharges}回）`,
-      );
-    }
-    if (recipe.kind === "weapon") {
-      const length = normalize(recipe.reading).length;
-      this.weapon = {
-        name: recipe.word,
-        durability: Math.round(
-          length * durabilityMultiplier(picked.length) *
-            (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
-        ),
-      };
-    }
+    this.dishes.push(recipe);
+    return recipe;
   }
+
+  /** 料理を食べる: 空腹が回復し、胃袋が大きくなる */
+  private eat(recipe: Recipe) {
+    const heal = Math.round(
+      healAmount(recipe) * (this.hasUtensil("fryingPan") ? FRYING_PAN_MULTIPLIER : 1),
+    );
+    this.maxGauge += [...recipe.reading].length;
+    this.gauge = Math.min(this.maxGauge, this.gauge + heal);
+    this.log(`${recipe.word}を食べた（回復＋${heal}）`);
+  }
+
   /**
    * 包丁の下ごしらえ。全カードから選んだ文字を切り集め、
    * 個数に応じて「ああ」「あああ」のような素材にする。元のカードからはその文字が消える。
@@ -779,140 +712,25 @@ export class TagRogue {
     return true;
   }
 
-  /** 鍋で複数品をまとめて調理する。失敗したら残りは作らない (素材は残る) */
+  /** まとめて調理する。失敗したら残りは作らない (素材は残る) */
   craftDishes(
     dishes: readonly {
       pot: readonly number[];
       picked: readonly { cardId: number; char: string }[];
-      aiResult?: AiCraftResult | null;
     }[],
   ): number {
-    let madeCount = 0;
+    let count = 0;
     for (const dish of dishes.slice(0, this.potLevel)) {
-      if (this.craftPenalty > 0) break;
-      const before = this.made.length;
-      this.craft(dish.pot, dish.picked, dish.aiResult ?? null);
-      if (this.made.length > before) madeCount++;
-      else if (this.craftPenalty > 0) break;
+      if (!this.craft(dish.pot, dish.picked)) break;
+      count++;
     }
-    return madeCount;
-  }
-
-  private hintCache: { key: string; recipes: Recipe[] } | null = null;
-
-  /**
-   * ヒントの表示上限。
-   * 回数が残っている間は全部。普段は攻略モード1〜4階と耐久モードで1件だけ見え、
-   * 攻略モード5階からは消える。
-   */
-  get hintLimit(): number {
-    if (this.hintCharges > 0) return Number.POSITIVE_INFINITY;
-    return this.mode === "endurance" || this.floor < 5 ? 1 : 0;
-  }
-
-  /**
-   * レシピの読みを、手持ち札2〜5枚でまかなう組み合わせを探す。
-   * 見つかれば入れ物に入れる札と、使う文字を返す (自動作成とヒント候補の判定に使う)。
-   */
-  private coverFor(recipe: Recipe) {
-    if (this.cards.length < POT_MIN) return null;
-    const remaining = [...normalize(recipe.reading)];
-    const chosen: Card[] = [];
-    const picked: { cardId: number; char: string }[] = [];
-    while (remaining.length && chosen.length < POT_MAX) {
-      // 残りの文字を一番多くまかなえる札を選ぶ (同点なら短い札)
-      let best: Card | null = null;
-      let bestChars: string[] = [];
-      for (const card of this.cards) {
-        if (chosen.includes(card)) continue;
-        const pool = [...remaining];
-        const chars: string[] = [];
-        for (const char of card.text) {
-          const index = pool.indexOf(normalize(char));
-          if (index < 0) continue;
-          pool.splice(index, 1);
-          chars.push(char);
-        }
-        if (
-          chars.length > bestChars.length ||
-          (chars.length === bestChars.length &&
-            best &&
-            card.text.length < best.text.length)
-        ) {
-          best = card;
-          bestChars = chars;
-        }
-      }
-      if (!best || !bestChars.length) return null;
-      chosen.push(best);
-      for (const char of bestChars) {
-        remaining.splice(remaining.indexOf(normalize(char)), 1);
-        picked.push({ cardId: best.id, char });
-      }
-    }
-    if (remaining.length) return null;
-    // 調合は2枚以上。1枚でまかなえたら、使わない札を1枚添える (消費されない)
-    const pot = chosen.map((card) => card.id);
-    if (pot.length < POT_MIN) {
-      const filler = this.cards.find((card) => !pot.includes(card.id));
-      if (!filler) return null;
-      pot.push(filler.id);
-    }
-    return { pot, picked };
-  }
-
-  /**
-   * ヒント候補。常にゲージを増やす回復アイテムのみ表示する
-   * (序盤はワードを倒すメリットがなく、アイテムは抱えるほど有利なため)。
-   * クリックで自動作成できるよう、2〜5枚でまかなえるものだけを出す。
-   */
-  get hintSuggestions(): Recipe[] {
-    const limit = this.hintLimit;
-    if (limit <= 0) return [];
-    const key = [
-      limit,
-      this.made.join(","),
-      this.cards.map((card) => `${card.id}:${card.text}`).join(","),
-    ].join("|");
-    if (this.hintCache?.key === key) return this.hintCache.recipes;
-    const available = [...normalize(this.cards.map((card) => card.text).join(""))];
-    const recipes = RECIPES.filter((recipe) => {
-      if (recipe.kind !== "recovery" || this.made.includes(recipe.word))
-        return false;
-      const pool = [...available];
-      for (const char of normalize(recipe.reading)) {
-        const index = pool.indexOf(char);
-        if (index < 0) return false;
-        pool.splice(index, 1);
-      }
-      return !!this.coverFor(recipe);
-    }).slice(0, limit);
-    this.hintCache = { key, recipes };
-    return recipes;
-  }
-
-  /**
-   * ヒントをクリックして自動作成する。素材は通常どおり消費し、ボーナス計算も通常どおり。
-   * ヒントが見えていないとき (攻略5階以降でアイテムなし等) は作れない。
-   */
-  craftHint(recipe: Recipe): boolean {
-    if (this.craftPenalty > 0) return false;
-    if (!this.hintSuggestions.some((r) => r.word === recipe.word)) return false;
-    const cover = this.coverFor(recipe);
-    if (!cover) return false;
-    // 全部表示の回数は、自動作成を実行したときに1回消費する (見るだけでは減らない)
-    const useCharge = this.hintCharges > 0;
-    this.craft(cover.pot, cover.picked);
-    const made = this.made.includes(recipe.word);
-    if (made && useCharge) this.hintCharges--;
-    return made;
+    return count;
   }
 
   /** 持ち物を開いていても、ことばは動き続ける */
   tick(seconds: number) {
     if (this.status !== "playing") return;
     this.elapsed += seconds;
-    this.craftPenalty = Math.max(0, this.craftPenalty - seconds);
     this.knifeCooldown = Math.max(0, this.knifeCooldown - seconds);
     // 保存容器がないと、古い食材は腐って消える
     if (!this.hasUtensil("storage")) {
@@ -928,24 +746,12 @@ export class TagRogue {
       0,
       this.gauge - (seconds * (0.4 + this.riskCardCount * 0.1)) / SLOW,
     );
-    if (this.gauge <= 0) {
-      this.status = "over";
-      return void this.events.push("gameOver");
-    }
+    if (this.gauge <= 0) return this.gameOver("hunger");
     if (this.mode === "endurance" && this.elapsed >= TIME_LIMIT) {
       this.status = "clear";
       return void this.events.push("timeAttackClear");
     }
-    // 出口に近づいたら未救出をログで知らせ、近くにいる間は繰り返す
-    this.exitLogWait -= seconds;
-    if (
-      distance(this.hero, this.exit) <= EXIT_LOG_RANGE &&
-      this.followers.length < this.goal &&
-      this.exitLogWait <= 0
-    ) {
-      this.logUnrescued();
-      this.exitLogWait = EXIT_LOG_INTERVAL;
-    }
+    this.tickCustomers(seconds);
     // 100枚超で停止している間は、そのことをログで知らせ続ける
     if (this.overloaded) {
       this.overloadLogWait -= seconds;
@@ -965,6 +771,7 @@ export class TagRogue {
     if ((this.moveWait += seconds) < 0.6 * SLOW * WORD_MOVE_INTERVAL_MULTIPLIER) return;
     this.moveWait = 0;
     this.chase();
+    this.wanderCustomers();
     this.contact();
   }
 }

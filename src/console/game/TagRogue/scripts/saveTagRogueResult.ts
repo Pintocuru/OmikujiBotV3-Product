@@ -7,8 +7,10 @@ import type { TagRogue } from './tagRogueEngine'
 export const saveTagRogueResult = async (game: TagRogue) => {
   const result = {
     floor: game.floor,
-    rescued: game.rescuedTotal,
-    recipes: [...game.made],
+    served: game.served,
+    eaten: game.eaten,
+    recipes: game.madeRecipes.map((r) => r.word),
+    reason: game.overReason,
     elapsed: Math.floor(game.elapsed),
     cleared: game.status === 'clear',
   }
@@ -19,13 +21,13 @@ export const saveTagRogueResult = async (game: TagRogue) => {
         id: 'tagrogue-' + nanoid(12),
         userId: 'tagrogue',
         userName: 'TagRogue',
-        score: result.floor,
+        score: result.served,
         item: JSON.stringify(result),
         flag: result.cleared,
         createdAt: Date.now(),
       },
       undefined,
-      { label: 'TagRogue', scoreLabel: '到達階層', itemLabel: 'プレイ結果', flagLabel: 'クリア' }
+      { label: 'TagRogue', scoreLabel: '料理を出した数', itemLabel: 'プレイ結果', flagLabel: 'クリア' }
     )
   } catch (error) {
     console.error('[TagRogue] リザルト保存に失敗しました:', error)
