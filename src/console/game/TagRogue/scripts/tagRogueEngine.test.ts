@@ -42,6 +42,23 @@ describe("TagRogue", () => {
     expect(game.madeRecipes.map((r) => r.word)).toEqual(["パン"]);
     expect(game.cards.map((c) => c.id)).toEqual([2]);
   });
+  it("鍋に入れていない札や存在しない文字は調合に使えない", () => {
+    const game = new TagRogue();
+    game.cards = [
+      { id: 1, text: "はん" },
+      { id: 2, text: "ねこ" },
+      { id: 3, text: "ぱん" },
+    ];
+    expect(game.craft([1, 2], [
+      { cardId: 3, char: "ぱ" },
+      { cardId: 3, char: "ん" },
+    ])).toBeNull();
+    expect(game.craft([1, 2], [
+      { cardId: 1, char: "ぱ" },
+      { cardId: 1, char: "ん" },
+    ])).toBeNull();
+    expect(game.cards).toHaveLength(3);
+  });
   it("辞書にない組み合わせは全部戻り、同じ料理は1回だけ", () => {
     const game = new TagRogue();
     game.cards = [
@@ -75,6 +92,9 @@ describe("TagRogue", () => {
       y: 1,
     };
     game.customers = [customer];
+    // 表示関数を呼んだだけでは会話状態を開始しない
+    expect(game.customerHint(customer)).toBeNull();
+    game.tick(0.1);
     expect(game.customerHint(customer)).toContain("ジョージア");
     game.tick(5);
     expect(game.customerHint(customer)).toContain("鶏肉");
@@ -83,6 +103,7 @@ describe("TagRogue", () => {
     game.tick(8);
     expect(game.customerHint(customer)).toContain("シュクメルリ");
     game.hero = { x: 10, y: 10 };
+    game.tick(0.1);
     expect(game.customerHint(customer)).toBeNull();
   });
   it("客のいるマスには進めず、隣接したときだけ注文ヒントを表示する", () => {
@@ -104,10 +125,13 @@ describe("TagRogue", () => {
       y: 1,
     };
     game.customers = [customer];
+    expect(game.customerHint(customer)).toBeNull();
+    game.tick(0.1);
     expect(game.customerHint(customer)).toContain("欧州");
     game.move(1, 0);
     expect(game.hero).toEqual({ x: 1, y: 1 });
     game.hero = { x: 4, y: 1 };
+    game.tick(0.1);
     expect(game.customerHint(customer)).toBeNull();
   });
   it("食材が上限に達すると埋没する", () => {
