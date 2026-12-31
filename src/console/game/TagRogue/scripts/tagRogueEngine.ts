@@ -602,8 +602,11 @@ export class TagRogue {
     if (this.status !== "playing" || (!dx && !dy) || this.overloaded) return;
     const next = { x: this.hero.x + dx, y: this.hero.y + dy };
     if (!this.isFloor(next)) return;
-    // 客のいるマスには進めない。隣接した時点で接触扱いにする。
-    if (this.customers.some((customer) => customer.leaveIn === undefined && same(customer, next))) return;
+    // 客のいるマスへ進むときは位置を入れ替え、狭い通路でも通過できるようにする。
+    const blockingCustomer = this.customers.find(
+      (customer) => customer.leaveIn === undefined && same(customer, next),
+    );
+    if (blockingCustomer) Object.assign(blockingCustomer, this.hero);
     this.hero = next;
     this.updateCustomerConversations();
     this.contact();
