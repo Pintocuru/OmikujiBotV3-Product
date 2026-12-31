@@ -305,19 +305,31 @@ export class TagRogue {
    * 客から離れている間はヒントを表示しない。
    */
   customerHint(customer: Customer): string | null {
-    if (customer.leaveIn !== undefined || !customer.order) return null;
-    if (distance(customer, this.hero) > CUSTOMER_CONTACT_RANGE) {
-      customer.hintStartedAt = undefined;
-      return null;
-    }
+    if (
+      customer.leaveIn !== undefined ||
+      !customer.order ||
+      customer.hintStartedAt === undefined
+    ) return null;
 
     const order = customer.order;
-    customer.hintStartedAt ??= this.elapsed;
     const age = Math.max(0, this.elapsed - customer.hintStartedAt);
     if (age >= 20) return `「${order.word}」が食べたい！`;
     if (age >= 12) return `「${[...order.reading][0]}」から始まる${[...order.reading].length}文字の料理`;
     if (age >= 5) return order.description || `${order.genre}の料理。詳しい説明はまだ登録されていない`;
     return `${order.region}の${order.genre}料理`;
+  }
+
+  /** 接近状態をゲーム更新側で同期する。描画・表示から状態を変更しない。 */
+  private updateCustomerConversations() {
+    for (const customer of this.customers) {
+      if (customer.leaveIn !== undefined || !customer.order) {
+        customer.hintStartedAt = undefined;
+      } else if (distance(customer, this.hero) <= CUSTOMER_CONTACT_RANGE) {
+        customer.hintStartedAt ??= this.elapsed;
+      } else {
+        customer.hintStartedAt = undefined;
+      }
+    }
   }
 
   /** 料理を出せる距離にいる、いちばん近い客 */
@@ -593,6 +605,7 @@ export class TagRogue {
     // 客のいるマスには進めない。隣接した時点で接触扱いにする。
     if (this.customers.some((customer) => customer.leaveIn === undefined && same(customer, next))) return;
     this.hero = next;
+    this.updateCustomerConversations();
     this.contact();
   }
 
@@ -743,9 +756,48 @@ export class TagRogue {
       this.status !== "playing" ||
       potIds.length < POT_MIN ||
       potIds.length > POT_MAX ||
-      !picked.length ||
-      this.dishes.length >= this.dishCapacity
+      new Set(potIds).size !== potIds.length ||
+      !picked.length
     ) return null;
+
+    if (this.dishes.length >= this.dishCapacity) {
+      this.message = "料理を持てる数がいっぱいです";
+      this.log(this.message);
+      return null;
+    }
+
+    const potCards = potIds.map((id) => this.cards.find((card) => card.id === id));
+    if (potCards.some((card) => !card)) {
+      this.message = "鍋に入れた食材が見つかりません";
+      this.log(this.message);
+      return null;
+    }
+
+    const available = new Map<string, number>();
+    for (const card of potCards) {
+      for (const char of card!.text) {
+        const key = normalize(char);
+        available.set(key, (available.get(key) ?? 0) + 1);
+      }
+    }
+    const usedTiles = new Set<string>();
+    const validPicks = picked.every((item) => {
+      const card = potCards.find((candidate) => candidate?.id === item.cardId);
+      const key = normalize(item.char);
+      const tileKey = `${item.cardId}:${item.char}`;
+      if (!card || usedTiles.has(tileKey) || ![...card.text].some((char) => char === item.char)) return false;
+      usedTiles.add(tileKey);
+      const count = available.get(key) ?? 0;
+      if (count <= 0) return false;
+      available.set(key, count - 1);
+      return true;
+    });
+    if (!validPicks) {
+      this.message = "選んだ文字と食材が一致しません";
+      this.log(this.message);
+      return null;
+    }
+
     const recipe = findRecipe(picked.map((p) => p.char).join(""), this.made);
     if (!recipe) {
       this.message = "料理にならなかった（食材は戻った）";
@@ -835,7 +887,8 @@ export class TagRogue {
       );
       if (spoiled.length) {
         this.cards = this.cards.filter((card) => !spoiled.includes(card));
-        this.log(`食材「${spoiled[0].text}」が腐ってしまった`);
+        const names = spoiled.map((card) => `「${card.text}」`).join("、");
+        this.log(`食材${names}が腐ってしまった`);
       }
     }
     this.gauge = Math.max(
@@ -848,6 +901,7 @@ export class TagRogue {
       return void this.events.push("timeAttackClear");
     }
     this.tickCustomers(seconds);
+    this.updateCustomerConversations();
     // 100枚超で停止している間は、そのことをログで知らせ続ける
     if (this.overloaded) {
       this.overloadLogWait -= seconds;
