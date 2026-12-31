@@ -54,7 +54,7 @@ describe("TagRogue", () => {
       { cardId: 3, char: "ん" },
     ])).toBeNull();
     expect(game.craft([1, 2], [
-      { cardId: 1, char: "ぱ" },
+      { cardId: 1, char: "こ" },
       { cardId: 1, char: "ん" },
     ])).toBeNull();
     expect(game.cards).toHaveLength(3);
