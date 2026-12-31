@@ -149,7 +149,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import { normalize, POT_MAX, POT_MIN, type Card, type UtensilId } from "../scripts/tagRogueEngine";
 
 const props = defineProps<{
@@ -252,7 +252,25 @@ const restTiles = computed(() =>
 const rotations = ref<Record<number, number>>({});
 /** ドラッグでずらした札の位置 (コンテナに対する%) */
 const positions = ref<Record<number, { left: number; top: number }>>({});
-/** 札の初期配置はランダム。初回描画時に確定し、再描画で位置が変わらないよう保持する */
+/** 札の初期配置は描画前に確定し、描画関数内では状態を変更しない */
+watch(
+  () => props.cards.map((card) => card.id),
+  (ids) => {
+    const nextPositions = { ...positions.value };
+    const nextRotations = { ...rotations.value };
+    for (const id of ids) {
+      if (!nextPositions[id]) {
+        nextPositions[id] = { left: 4 + Math.random() * 72, top: 8 + Math.random() * 70 };
+      }
+      if (nextRotations[id] === undefined) {
+        nextRotations[id] = Math.random() * 360 - 180;
+      }
+    }
+    positions.value = nextPositions;
+    rotations.value = nextRotations;
+  },
+  { immediate: true },
+);
 const placeOf = (card: Card) => {
   const id = card.id;
   if (sorted.value) {
@@ -264,15 +282,6 @@ const placeOf = (card: Card) => {
       top: `${12 + Math.floor(index / 6) * rowStep}%`,
       rotate: "0deg",
     };
-  }
-  if (!positions.value[id]) {
-    positions.value = {
-      ...positions.value,
-      [id]: { left: 4 + Math.random() * 72, top: 8 + Math.random() * 70 },
-    };
-  }
-  if (rotations.value[id] === undefined) {
-    rotations.value = { ...rotations.value, [id]: Math.random() * 360 - 180 };
   }
   return {
     left: `${positions.value[id].left}%`,
@@ -334,6 +343,7 @@ const grab = (
   down: PointerEvent,
   drop: () => void,
   miss?: (e: PointerEvent) => void,
+  suppressTileClick = false,
 ) => {
   let moved = false;
   const move = (e: PointerEvent) => {
@@ -345,7 +355,7 @@ const grab = (
   };
   const up = (e: PointerEvent) => {
     stop();
-    if (moved) {
+    if (moved && suppressTileClick) {
       suppressNextTileClick = true;
       setTimeout(() => (suppressNextTileClick = false), 0);
     }
@@ -368,7 +378,7 @@ const grab = (
 };
 const grabTile = (tile: Tile, down: PointerEvent) => {
   draggingTileKey.value = tile.key;
-  grab(tile.char, down, () => picked.value.push(tile));
+  grab(tile.char, down, () => picked.value.push(tile), undefined, true);
 };
 /**
  * 札をつかむ。縁 (8px以内) を持ったら回転、それ以外はドラッグ。
