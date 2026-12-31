@@ -35,14 +35,20 @@
       </button>
       <template v-if="utensils.includes('knife')">
         <span class="rounded bg-black/60 px-1">下ごしらえ{{ knifeCooldown > 0 ? `（あと${Math.ceil(knifeCooldown)}秒）` : "" }}</span>
-        <button
-          v-for="char in knifeChars"
-          :key="char"
-          class="btn btn-xs"
-          :disabled="knifeCooldown > 0"
-          @click="emit('cutLetter', char)"
+        <select
+          v-model="selectedKnifeChar"
+          class="select select-xs"
+          :disabled="knifeCooldown > 0 || !knifeChars.length"
+          aria-label="下ごしらえする文字"
         >
-          {{ char }}
+          <option v-for="char in knifeChars" :key="char" :value="char">{{ char }}</option>
+        </select>
+        <button
+          class="btn btn-xs"
+          :disabled="knifeCooldown > 0 || !selectedKnifeChar"
+          @click="emit('cutLetter', selectedKnifeChar)"
+        >
+          切り集める
         </button>
       </template>
       <span v-if="dishes.length" class="rounded bg-warning px-1 text-black">{{ dishes.length }}品を予約した</span>
@@ -206,6 +212,14 @@ const filterRow = ref<string | null>(null);
 const sorted = ref(false);
 const knifeChars = computed(() =>
   [...new Set(props.cards.flatMap((c) => [...normalize(c.text)]))].sort(),
+);
+const selectedKnifeChar = ref("");
+watch(
+  knifeChars,
+  (chars) => {
+    if (!chars.includes(selectedKnifeChar.value)) selectedKnifeChar.value = chars[0] ?? "";
+  },
+  { immediate: true },
 );
 const potCards = computed(() =>
   props.cards.filter((c) => pot.value.includes(c.id)),
