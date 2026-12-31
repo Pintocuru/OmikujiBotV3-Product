@@ -773,20 +773,22 @@ export class TagRogue {
       return null;
     }
 
-    const available = new Map<string, number>();
+    const availableByCard = new Map<number, Map<string, number>>();
     for (const card of potCards) {
-      for (const char of card!.text) {
+      if (!card) continue;
+      const counts = new Map<string, number>();
+      for (const char of card.text) {
         const key = normalize(char);
-        available.set(key, (available.get(key) ?? 0) + 1);
+        counts.set(key, (counts.get(key) ?? 0) + 1);
       }
+      availableByCard.set(card.id, counts);
     }
     const validPicks = picked.every((item) => {
-      const card = potCards.find((candidate) => candidate?.id === item.cardId);
+      const counts = availableByCard.get(item.cardId);
       const key = normalize(item.char);
-      if (!card || ![...card.text].some((char) => char === item.char)) return false;
-      const count = available.get(key) ?? 0;
-      if (count <= 0) return false;
-      available.set(key, count - 1);
+      const count = counts?.get(key) ?? 0;
+      if (!counts || count <= 0) return false;
+      counts.set(key, count - 1);
       return true;
     });
     if (!validPicks) {
