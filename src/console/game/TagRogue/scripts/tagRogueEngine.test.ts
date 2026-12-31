@@ -42,6 +42,23 @@ describe("TagRogue", () => {
     expect(game.madeRecipes.map((r) => r.word)).toEqual(["パン"]);
     expect(game.cards.map((c) => c.id)).toEqual([2]);
   });
+  it("料理の所持上限に達した調合は理由を表示して拒否する", () => {
+    const game = new TagRogue();
+    game.cards = [{ id: 1, text: "はん" }, { id: 2, text: "ねこ" }];
+    game.dishes = Array.from({ length: game.dishCapacity }, () => ({
+      word: "パン",
+      reading: "ぱん",
+      genre: "洋風",
+      region: "欧州",
+      description: "",
+    }));
+    expect(game.craft([1, 2], [
+      { cardId: 1, char: "は" },
+      { cardId: 1, char: "ん" },
+    ])).toBeNull();
+    expect(game.message).toContain("いっぱい");
+    expect(game.cards).toHaveLength(2);
+  });
   it("鍋に入れていない札や存在しない文字は調合に使えない", () => {
     const game = new TagRogue();
     game.cards = [
