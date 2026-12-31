@@ -13,7 +13,7 @@
     <TagRogueTray v-if="phase === 'playing'" :game="game" />
 
     <div
-      v-if="phase === 'playing'"
+      v-if="phase === 'playing' && game.status === 'playing'"
       class="absolute bottom-3 left-3 z-20 grid grid-cols-3 gap-1 sm:hidden"
       @contextmenu.prevent
     >
@@ -135,7 +135,7 @@
   }
 
   const holdDirection = (code: string) => {
-    if (phase.value === 'playing' && !bag.value && !held.includes(code)) held.push(code)
+    if (phase.value === 'playing' && game.value.status === 'playing' && !bag.value && !held.includes(code)) held.push(code)
   }
   const releaseDirection = (code: string) => {
     const index = held.indexOf(code)
