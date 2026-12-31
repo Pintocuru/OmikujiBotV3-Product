@@ -106,7 +106,7 @@ describe("TagRogue", () => {
     game.tick(0.1);
     expect(game.customerHint(customer)).toBeNull();
   });
-  it("客のいるマスには進めず、隣接したときだけ注文ヒントを表示する", () => {
+  it("客と位置を入れ替えて狭い通路を通過できる", () => {
     const game = openRoom();
     const customer = {
       id: 1,
@@ -129,7 +129,8 @@ describe("TagRogue", () => {
     game.tick(0.1);
     expect(game.customerHint(customer)).toContain("欧州");
     game.move(1, 0);
-    expect(game.hero).toEqual({ x: 1, y: 1 });
+    expect(game.hero).toEqual({ x: 2, y: 1 });
+    expect(customer).toMatchObject({ x: 1, y: 1 });
     game.hero = { x: 4, y: 1 };
     game.tick(0.1);
     expect(game.customerHint(customer)).toBeNull();
