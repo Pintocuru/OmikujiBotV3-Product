@@ -6,50 +6,67 @@ import { RECIPES, recipeKey, type Recipe } from '../scripts/tagRogueEngine'
 
 export function useTagRogueCodex() {
   const discoveredRecipes = ref<Recipe[]>([])
-  // 読み込みが終わる前・失敗した後に保存すると、既存の図鑑を今回の分だけで上書きしてしまう
   let loaded = false
+  let loading = false
   let pending: Recipe[] = []
 
-  const saveDiscoveredRecipes = async (made: readonly Recipe[]) => {
-    if (!loaded) {
-      pending = [...pending, ...made]
-      return
-    }
+  const persist = async (made: readonly Recipe[]) => {
     const recipes = new Map(discoveredRecipes.value.map((recipe) => [recipeKey(recipe), recipe]))
     made.forEach((recipe) => recipes.set(recipeKey(recipe), recipe))
     const next = [...recipes.values()]
-    if (next.length === discoveredRecipes.value.length) return
-    discoveredRecipes.value = next
+    if (JSON.stringify(next) === JSON.stringify(discoveredRecipes.value)) return
+
     try {
       await gameConfigApi.saveConfig('tagRogueCodex', { dataVersion: 2, recipes: next })
+      discoveredRecipes.value = next
     } catch (error) {
+      // 保存に失敗した分は保持し、次回の保存要求時に再試行する
+      pending = [...pending, ...made]
       console.error('[TagRogue] レシピ図鑑の保存に失敗しました:', error)
     }
   }
 
+  const load = async () => {
+    if (loaded || loading) return
+    loading = true
+    try {
+      const raw = await gameConfigApi.loadConfig('tagRogueCodex')
+      const recipes = raw?.recipes
+      if (Array.isArray(recipes)) {
+        // 保存分は読みだけを使い、辞書にある料理を引き直す (旧い武器・薬などは外れる)
+        const keys = new Set(
+          recipes.map((value) => {
+            const reading = (value as Partial<Recipe> | null)?.reading
+            return typeof reading === 'string' ? recipeKey({ reading }) : ''
+          })
+        )
+        discoveredRecipes.value = RECIPES.filter((recipe) => keys.has(recipeKey(recipe)))
+      }
+      loaded = true
+      if (pending.length) {
+        const queued = pending
+        pending = []
+        await persist(queued)
+      }
+    } catch (error) {
+      console.error('[TagRogue] レシピ図鑑の読み込みに失敗しました:', error)
+    } finally {
+      loading = false
+    }
+  }
+
+  const saveDiscoveredRecipes = async (made: readonly Recipe[]) => {
+    if (!loaded) {
+      pending = [...pending, ...made]
+      // 初回ロード失敗後も、次の保存要求で再読込を試みる
+      await load()
+      return
+    }
+    await persist(made)
+  }
+
   onMounted(() => {
-    void gameConfigApi
-      .loadConfig('tagRogueCodex')
-      .then(async (raw) => {
-        const recipes = raw?.recipes
-        if (Array.isArray(recipes)) {
-          // 保存分は読みだけを使い、辞書にある料理を引き直す (旧い武器・薬などは外れる)
-          const keys = new Set(
-            recipes.map((value) => {
-              const reading = (value as Partial<Recipe> | null)?.reading
-              return typeof reading === 'string' ? recipeKey({ reading }) : ''
-            })
-          )
-          discoveredRecipes.value = RECIPES.filter((recipe) => keys.has(recipeKey(recipe)))
-        }
-        loaded = true
-        if (pending.length) {
-          const queued = pending
-          pending = []
-          await saveDiscoveredRecipes(queued)
-        }
-      })
-      .catch((error) => console.error('[TagRogue] レシピ図鑑の読み込みに失敗しました:', error))
+    void load()
   })
 
   return { discoveredRecipes, saveDiscoveredRecipes }
