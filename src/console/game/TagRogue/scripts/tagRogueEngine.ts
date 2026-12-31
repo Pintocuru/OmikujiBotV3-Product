@@ -778,14 +778,13 @@ export class TagRogue {
       if (!card) continue;
       const counts = new Map<string, number>();
       for (const char of card.text) {
-        const key = normalize(char);
-        counts.set(key, (counts.get(key) ?? 0) + 1);
+        counts.set(char, (counts.get(char) ?? 0) + 1);
       }
       availableByCard.set(card.id, counts);
     }
     const validPicks = picked.every((item) => {
       const counts = availableByCard.get(item.cardId);
-      const key = normalize(item.char);
+      const key = item.char;
       const count = counts?.get(key) ?? 0;
       if (!counts || count <= 0) return false;
       counts.set(key, count - 1);
