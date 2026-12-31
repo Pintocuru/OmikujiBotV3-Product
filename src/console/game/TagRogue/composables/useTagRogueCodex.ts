@@ -62,7 +62,9 @@ export function useTagRogueCodex() {
       await load()
       return
     }
-    await persist(made)
+    const queued = pending
+    pending = []
+    await persist([...queued, ...made])
   }
 
   onMounted(() => {
