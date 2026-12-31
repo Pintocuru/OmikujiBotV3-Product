@@ -12,6 +12,19 @@
     <TagRogueHud :game="game" />
     <TagRogueTray v-if="phase === 'playing'" :game="game" />
 
+    <div
+      v-if="phase === 'playing'"
+      class="absolute bottom-3 left-3 z-20 grid grid-cols-3 gap-1 sm:hidden"
+      @contextmenu.prevent
+    >
+      <span />
+      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyW')" @pointerup="releaseDirection('KeyW')" @pointerleave="releaseDirection('KeyW')" @pointercancel="releaseDirection('KeyW')">↑</button>
+      <span />
+      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyA')" @pointerup="releaseDirection('KeyA')" @pointerleave="releaseDirection('KeyA')" @pointercancel="releaseDirection('KeyA')">←</button>
+      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyS')" @pointerup="releaseDirection('KeyS')" @pointerleave="releaseDirection('KeyS')" @pointercancel="releaseDirection('KeyS')">↓</button>
+      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyD')" @pointerup="releaseDirection('KeyD')" @pointerleave="releaseDirection('KeyD')" @pointercancel="releaseDirection('KeyD')">→</button>
+    </div>
+
     <TagRogueBag
       v-if="phase === 'playing'"
       v-show="bag"
@@ -119,6 +132,14 @@
     if (phase.value !== 'playing') return
     bag.value = true
     held.length = 0
+  }
+
+  const holdDirection = (code: string) => {
+    if (phase.value === 'playing' && !bag.value && !held.includes(code)) held.push(code)
+  }
+  const releaseDirection = (code: string) => {
+    const index = held.indexOf(code)
+    if (index >= 0) held.splice(index, 1)
   }
   const craftDishes = (dishes: { pot: number[]; picked: { cardId: number; char: string }[] }[]) => {
     game.value.craftDishes(dishes)
