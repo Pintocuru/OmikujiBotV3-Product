@@ -780,13 +780,10 @@ export class TagRogue {
         available.set(key, (available.get(key) ?? 0) + 1);
       }
     }
-    const usedTiles = new Set<string>();
     const validPicks = picked.every((item) => {
       const card = potCards.find((candidate) => candidate?.id === item.cardId);
       const key = normalize(item.char);
-      const tileKey = `${item.cardId}:${item.char}`;
-      if (!card || usedTiles.has(tileKey) || ![...card.text].some((char) => char === item.char)) return false;
-      usedTiles.add(tileKey);
+      if (!card || ![...card.text].some((char) => char === item.char)) return false;
       const count = available.get(key) ?? 0;
       if (count <= 0) return false;
       available.set(key, count - 1);
