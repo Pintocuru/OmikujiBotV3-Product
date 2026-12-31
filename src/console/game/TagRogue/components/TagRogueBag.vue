@@ -297,10 +297,11 @@ const placeOf = (card: Card) => {
       rotate: "0deg",
     };
   }
+  const position = positions.value[id] ?? { left: 4, top: 8 };
   return {
-    left: `${positions.value[id].left}%`,
-    top: `${positions.value[id].top}%`,
-    rotate: `${rotations.value[id]}deg`,
+    left: `${position.left}%`,
+    top: `${position.top}%`,
+    rotate: `${rotations.value[id] ?? 0}deg`,
   };
 };
 
