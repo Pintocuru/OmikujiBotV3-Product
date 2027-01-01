@@ -7,6 +7,7 @@ import { createOmikenHistory } from '@/common/OmikenHistory'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { createMockUserPool, type MockUserPool } from '@/common/MockUser'
 import { pickAutoWord } from '../scripts/autoWords'
+import { pickCustomWord, type CustomWordSet } from '../scripts/customWords'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments, unsubscribeOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { MAX_GAME_LOGS_PER_APPEND } from '@/types/api'
@@ -83,7 +84,7 @@ const isTyping = (target: EventTarget | null) =>
 export function useOshikuraChain() {
   // コンソールの言語は初期値の判定にだけ使う。ゲームの文言と言葉はゲーム内言語に従う
   const { locale: consoleLocale } = useI18n()
-  const { selection, t } = useGameI18n()
+  const { locale: gameLocale, selection, t } = useGameI18n()
   setGameLanguage(resolveInitialGameLanguage(null, consoleLocale.value))
   const configStore = useOshikuraChainConfig()
 
@@ -153,18 +154,22 @@ export function useOshikuraChain() {
    */
   const makeAutoSpawn = (atSeconds: number): SpawnRequest[] => {
     const user = autoPool!.pick('regular')
+    const custom = activeConfig.value?.language === 'custom' ? activeConfig.value.customWords : null
+    const pickWord = () =>
+      custom ? pickCustomWord(custom, 'normal', rng) : pickAutoWord(atSeconds, selection.value, rng)
     const base: SpawnRequest = {
       atSeconds,
       userId: user.userId,
       userName: user.userName,
       profileImage: getAvatarUrl(user.userName),
       isFirst: false,
-      comment: pickAutoWord(atSeconds, selection.value, rng),
+      comment: pickWord(),
+      singleWord: !!custom,
     }
     const count = autoWordCountAt(activeConfig.value?.difficulty ?? 2, atSeconds)
     const extras = Array.from({ length: count - 1 }, () => ({
       ...base,
-      comment: pickAutoWord(atSeconds, selection.value, rng),
+      comment: pickWord(),
       wordsOnly: true,
     }))
     return [base, ...extras]
@@ -188,7 +193,8 @@ export function useOshikuraChain() {
       pendingSpawns,
       rng,
       undefined,
-      selection.value
+      selection.value,
+      gameLocale.value
     )
     pendingSpawns = result.pending
     if (result.events.some((e) => e.type === 'bossRushStart')) {
@@ -250,6 +256,10 @@ export function useOshikuraChain() {
 
   const start = async () => {
     if (starting || phase.value === 'running' || phase.value === 'countdown') return
+    if (configStore.draft.language === 'custom' && !configStore.draft.customWords) {
+      configStore.loadError.value = 'カスタムの語録集がないため開始できません。読み込んでください'
+      return
+    }
     starting = true
     const token = ++startToken
     const config = await configStore.commit().finally(() => (starting = false))
@@ -329,6 +339,12 @@ export function useOshikuraChain() {
     setGameLanguage(language)
     configStore.setLanguage(language)
     await configStore.commit()
+  }
+
+  /** 語録集を保存して、カスタムに切り替える */
+  const useCustomWords = async (customWords: CustomWordSet) => {
+    configStore.setCustomWords(customWords)
+    await setLanguage('custom')
   }
 
   const toMenu = () => {
@@ -529,6 +545,7 @@ export function useOshikuraChain() {
     toMenu,
     toggleMenu,
     setLanguage,
+    useCustomWords,
     record,
     connectComments,
   }

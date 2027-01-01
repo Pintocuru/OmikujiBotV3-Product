@@ -52,6 +52,7 @@
         @gameMode="configStore.setGameMode"
         @commentSource="configStore.setCommentSource"
         @language="setLanguage"
+        @customWords="useCustomWords"
       />
 
       <!-- リザルト -->
@@ -102,6 +103,7 @@
     toMenu,
     toggleMenu,
     setLanguage,
+    useCustomWords,
     record,
     connectComments,
   } = useOshikuraChain()

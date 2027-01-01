@@ -39,6 +39,7 @@ import { bossProfileOf, bossWaveLifeSeconds, bossWaveWordCount, nextBossAttackAt
 import { pickBossWord } from './bossWords'
 import { pickWordCell, type Cell } from './wordPlacement'
 import { splitWords } from './wordSplit'
+import { pickCustomWord } from './customWords'
 import type { Rng } from '../../common/rng'
 
 export type GridSize = { cols: number; rows: number }
@@ -199,6 +200,8 @@ export type SpawnRequest = {
   giftPrice?: number
   /** ことばだけを降らせる (アイコン・初見・ギフト・倍率の処理をしない)。オートモードの追加ワード用 */
   wordsOnly?: boolean
+  /** 本文を分割せず 1 札にする (カスタムワード。記号は落とす) */
+  singleWord?: boolean
 }
 
 /**
@@ -546,7 +549,10 @@ const bossAttackStep = (
       userId: BOSS_USER_ID,
       userName: '',
       profileImage: '',
-      text: pickBossWord(config.difficulty, locale, rng),
+      text:
+        config.language === 'custom' && config.customWords
+          ? pickCustomWord(config.customWords, 'boss', rng)
+          : pickBossWord(config.difficulty, locale, rng),
       col: cell.col,
       row: cell.row,
       prevCol: cell.col,
@@ -588,7 +594,8 @@ const dropWords = (
   events: OshikuraChainEvent[],
   locale: string
 ): void => {
-  const texts = splitWords(request.comment ?? '', locale).slice(0, WORD_MAX_PER_COMMENT)
+  const pieces = splitWords(request.comment ?? '', locale)
+  const texts = request.singleWord ? [pieces.join('')].filter(Boolean) : pieces.slice(0, WORD_MAX_PER_COMMENT)
   if (!texts.length) return
   const isProtected = s.elapsed < s.wordProtectUntil
   for (const text of texts) {
@@ -1083,7 +1090,9 @@ export const advance = (
   spawns: readonly SpawnRequest[] = [],
   rng: Rng = Math.random,
   maxSteps: number = MAX_STEPS_PER_ADVANCE,
-  locale: string = 'ja'
+  locale: string = 'ja',
+  /** ことば分割の locale (locale が random / custom のときは UI の言語を渡す) */
+  splitLocale: string = locale
 ): AdvanceResult => {
   if (state.over) return { state, pending: [], reachedStepLimit: false, events: [] }
   // 1 刻みも進まないなら、複製せずにそのまま返す (毎フレーム呼んでも軽い)
@@ -1098,7 +1107,7 @@ export const advance = (
   while (!s.over && s.elapsed + STEP_SECONDS <= untilSeconds + 1e-9 && steps < maxSteps) {
     const stepEnd = s.elapsed + STEP_SECONDS
     while (next < queue.length && queue[next].atSeconds <= stepEnd + 1e-9)
-      spawnOne(s, config, queue[next++], rng, events, locale)
+      spawnOne(s, config, queue[next++], rng, events, splitLocale)
     stepOnce(s, config, input, events, rng, locale)
     steps++
   }

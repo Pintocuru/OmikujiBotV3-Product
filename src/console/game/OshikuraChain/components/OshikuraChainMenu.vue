@@ -60,7 +60,13 @@
     </div>
 
     <OshikuraChainMenuHowTo v-if="showHowTo" @close="showHowTo = false" @secret="showLanguage = true" />
-    <OshikuraChainLanguageDialog v-if="showLanguage" @close="showLanguage = false" @select="selectLanguage" />
+    <OshikuraChainLanguageDialog
+      v-if="showLanguage"
+      @close="showLanguage = false"
+      @select="selectLanguage"
+      :customWords="draft.customWords"
+      @customWords="selectCustomWords"
+    />
   </div>
 </template>
 
@@ -77,6 +83,7 @@
   import type { CommentSource, DifficultyLevel, GameMode, OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
   import { AUTO_COMMENT_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
   import type { GameLanguageSelection } from '../scripts/gameLanguage'
+  import type { CustomWordSet } from '../scripts/customWords'
 
   const props = defineProps<{
     draft: OshikuraChainConfig
@@ -93,6 +100,7 @@
     gameMode: [value: GameMode]
     commentSource: [value: CommentSource]
     language: [value: GameLanguageSelection]
+    customWords: [value: CustomWordSet]
   }>()
 
   const showHowTo = ref(false)
@@ -100,6 +108,10 @@
   const selectLanguage = (language: GameLanguageSelection) => {
     showLanguage.value = false
     emit('language', language)
+  }
+  const selectCustomWords = (customWords: CustomWordSet) => {
+    showLanguage.value = false
+    emit('customWords', customWords)
   }
   const { t } = useGameI18n()
 

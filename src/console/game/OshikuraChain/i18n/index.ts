@@ -6,6 +6,7 @@ import { createI18n } from 'vue-i18n'
 import {
   normalizeGameLanguage,
   normalizeGameLanguageSelection,
+  CUSTOM_LANGUAGE,
   RANDOM_LANGUAGE,
   type GameLanguage,
   type GameLanguageSelection,
@@ -75,8 +76,8 @@ export const gameLanguageSelection: Ref<GameLanguageSelection> = ref('ja')
 
 export const setGameLanguage = (selection: GameLanguageSelection) => {
   gameLanguageSelection.value = selection
-  // 超ランダムでは UI 文言は直前の言語のままにする
-  if (selection !== RANDOM_LANGUAGE) {
+  // 超ランダム・カスタムでは UI 文言は直前の言語のままにする
+  if (selection !== RANDOM_LANGUAGE && selection !== CUSTOM_LANGUAGE) {
     gameLocale.value = selection
     i18n.global.locale.value = selection
   }

@@ -2,7 +2,8 @@
 // おしくらチェインの配信スタイル (難易度) 設定 (サーバーに保存する。ゲーム内の調整値は段階から導出する)
 import { z } from 'zod'
 import { TIME_ATTACK_TARGET_SECONDS } from './oshikuraChainConstants'
-import { GAME_LANGUAGE_SELECTIONS, type GameLanguageSelection } from './gameLanguage'
+import { CUSTOM_LANGUAGE, GAME_LANGUAGE_SELECTIONS, type GameLanguageSelection } from './gameLanguage'
+import { CUSTOM_BOSS_WORDS_MAX, CUSTOM_WORDS_MAX, type CustomWordSet } from './customWords'
 
 export const DIFFICULTY_LEVELS = [1, 2, 3] as const
 export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
@@ -76,6 +77,12 @@ export const COMMON_CONFIG = {
 
 const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3)])
 
+const CustomWordSetSchema = z.object({
+  name: z.string().nullable(),
+  words: z.array(z.string().min(1)).min(1).max(CUSTOM_WORDS_MAX),
+  bossWords: z.array(z.string().min(1)).min(1).max(CUSTOM_BOSS_WORDS_MAX).nullable(),
+})
+
 export const OshikuraChainConfigSchema = z.object({
   difficulty: DifficultySchema.default(2),
   // 初見コメントによる倍率リセットは常時 ON (設定項目なし。保存済みの旧項目は読み捨てる)
@@ -83,6 +90,7 @@ export const OshikuraChainConfigSchema = z.object({
   commentSource: z.enum(COMMENT_SOURCES).default('live'),
   // ゲーム内言語 (裏メニューで切り替える)。未保存 (null) のときはコンソールの言語に従う
   language: z.enum(GAME_LANGUAGE_SELECTIONS).nullable().optional(),
+  customWords: CustomWordSetSchema.nullable().optional(),
 })
 
 export type OshikuraChainConfig = {
@@ -91,6 +99,8 @@ export type OshikuraChainConfig = {
   commentSource: CommentSource
   /** ゲーム内言語。null のときはコンソールの言語に従う */
   language: GameLanguageSelection | null
+  /** 読み込んだ語録集 (language が custom のときに使う) */
+  customWords: CustomWordSet | null
   /** タイムアタックの目標 (獲得秒数の合計) */
   targetSeconds: number
   initialSeconds: number
@@ -106,7 +116,8 @@ export const createConfigForDifficulty = (
   difficulty: DifficultyLevel,
   gameMode: GameMode = 'endurance',
   commentSource: CommentSource = 'live',
-  language: GameLanguageSelection | null = null
+  language: GameLanguageSelection | null = null,
+  customWords: CustomWordSet | null = null
 ): OshikuraChainConfig => {
   const profile = DIFFICULTY_PROFILES[difficulty]
   return {
@@ -120,6 +131,7 @@ export const createConfigForDifficulty = (
     gameMode,
     commentSource,
     language,
+    customWords,
     targetSeconds: TIME_ATTACK_TARGET_SECONDS,
   }
 }
@@ -175,10 +187,17 @@ export const parseConfig = (raw: unknown): { config: OshikuraChainConfig; error:
     const path = issue.path.join('.')
     return { config: createDefaultConfig(), error: path ? `${path}: ${issue.message}` : issue.message }
   }
-  const { difficulty, gameMode, commentSource, language } = result.data
+  const { difficulty, gameMode, commentSource, language, customWords = null } = result.data
+  const missingWords = language === CUSTOM_LANGUAGE && !customWords
   return {
-    config: createConfigForDifficulty(difficulty, gameMode, commentSource, language ?? null),
-    error: null,
+    config: createConfigForDifficulty(
+      difficulty,
+      gameMode,
+      commentSource,
+      missingWords ? null : (language ?? null),
+      customWords
+    ),
+    error: missingWords ? 'カスタムの語録集がありません。読み込み直してください' : null,
   }
 }
 
@@ -194,6 +213,7 @@ export const sanitizeConfig = (draft: Partial<OshikuraChainConfig>): OshikuraCha
     COMMENT_SOURCES.includes(draft.commentSource as CommentSource) ? (draft.commentSource as CommentSource) : 'live',
     GAME_LANGUAGE_SELECTIONS.includes(draft.language as GameLanguageSelection)
       ? (draft.language as GameLanguageSelection)
-      : null
+      : null,
+    draft.customWords ?? null
   )
 }

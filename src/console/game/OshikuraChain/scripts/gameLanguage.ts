@@ -106,10 +106,13 @@ export const normalizeGameLanguage = (value: unknown): GameLanguage | null => {
 /** 超ランダム: UI 文言は直前の言語のまま、落ちてくる言葉だけ全言語からランダムに選ぶ */
 export const RANDOM_LANGUAGE = 'random' as const
 
-/** 裏メニューで選べるもの (言語 + 超ランダム) */
-export const GAME_LANGUAGE_SELECTIONS = [...GAME_LANGUAGES, RANDOM_LANGUAGE] as const
+/** カスタム: UI 文言は直前の言語のまま、言葉は読み込んだ語録集から選ぶ */
+export const CUSTOM_LANGUAGE = 'custom' as const
+
+/** 裏メニューで選べるもの (言語 + 超ランダム + カスタム) */
+export const GAME_LANGUAGE_SELECTIONS = [...GAME_LANGUAGES, RANDOM_LANGUAGE, CUSTOM_LANGUAGE] as const
 export type GameLanguageSelection = (typeof GAME_LANGUAGE_SELECTIONS)[number]
 
 /** 任意の値を言語選択に寄せる。対応外は null */
 export const normalizeGameLanguageSelection = (value: unknown): GameLanguageSelection | null =>
-  value === RANDOM_LANGUAGE ? RANDOM_LANGUAGE : normalizeGameLanguage(value)
+  value === RANDOM_LANGUAGE || value === CUSTOM_LANGUAGE ? value : normalizeGameLanguage(value)

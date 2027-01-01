@@ -123,6 +123,20 @@ LiveConsole の `game` カテゴリのブラウザゲーム。別ウィンドウ
 - ウィンドウが非表示の間は、コメントも入らない。
 - 記録: 架空ユーザーは貢献度ランキングに混ぜない。**配信者の記録だけ**残す。
 
+### カスタムワード（語録集 JSON）
+
+言語ダイアログの「Custom」（✏️）で語録集を読み込む（ファイル選択または貼り付け）。例と生成 AI 用ガイドもここに出す。固定の文言は日本語のみ。
+
+```json
+{ "name": "○○配信 語録集", "words": ["草", "それは無理"], "bossWords": ["名言きた"] }
+```
+
+- 配列だけ（`["草"]`）は `words` として扱う。`name` と `bossWords` は省略できる。未知のキーは無視する。
+- 空白を除き、7 文字以上は 6 文字に切る。記号・絵文字だけの語と重複は除く。上限は `words` 200 語、`bossWords` 100 語、256KB。
+- カスタム選択中のオートワードは、全 `words` から一様に選ぶ（段階解放なし）。分割せず 1 語 1 札にする（通常ワードの記号は落ちる）。
+- ボスラッシュは `bossWords`（省略時は `words`）を使う。配信モードの実コメントと超ランダムには影響しない。
+- 保存するのは 1 セット。読み込み直すと置き換わる。UI 文言は直前の言語のまま。
+
 ## ギフト効果（ワード保護・倍率冷却）
 
 - ギフト（`giftPrice` が 1 円以上）のコメントでも、アイコンとことばは通常どおり出る。そのうえで、次が発動する。
@@ -160,14 +174,15 @@ LiveConsole の `game` カテゴリのブラウザゲーム。別ウィンドウ
 - 変更した値は **スタートしたときに** 範囲に収めて、`server/game-configs/oshikuraChain.json` に保存する（API: `load-game-config` / `save-game-config`）。形は `scripts/oshikuraChainConfig.ts` のスキーマが決め、サーバーは中身を知らない。保存に失敗してもゲームは始められる。
 - 読み込んだ値の形が違うときは、初期値で始めて理由を表示する（黙って直さない）。
 
-保存されるのは、次の 4 項目のみ。残り（`initialSeconds` / `iconSeconds` / `wordSeconds` / `multiplierRisePerMinute` / `maxSeconds` / `maxIcons` / `multiplierMax` / `targetSeconds`）は、配信スタイル・モードから導出され、保存しない。
+保存されるのは、次の 5 項目のみ。残り（`initialSeconds` / `iconSeconds` / `wordSeconds` / `multiplierRisePerMinute` / `maxSeconds` / `maxIcons` / `multiplierMax` / `targetSeconds`）は、配信スタイル・モードから導出され、保存しない。
 
 | 項目            | 内容                                                             |
 | --------------- | ---------------------------------------------------------------- |
 | `difficulty`    | 配信スタイル（1〜3。既定は 2「人気」）                           |
 | `gameMode`      | ゲームモード（`endurance` 耐久 / `timeAttack`。既定は耐久）      |
 | `commentSource` | コメントの源（`live` 配信 / `auto` オート。既定は `live`）       |
-| `language`      | ゲーム内言語（超ランダムを含む。未保存はコンソールの言語に従う） |
+| `language`      | ゲーム内言語（超ランダム・`custom` を含む。未保存はコンソールの言語に従う） |
+| `customWords`   | 読み込んだ語録集（未読み込みは null）                            |
 
 旧キー `resetCoefficientOnFirst` と、削除した初見リセットの設定項目 `resetMultiplierOnFirst` は、読み込み時に読み捨てる。旧 5 段階の保存値 4・5 は、エラーにせず 3 に丸めて読む。
 
@@ -250,6 +265,7 @@ OshikuraChain/
    ├─ oshikuraChainRecord.ts            記録の組み立て・表示用の整形
    ├─ wordSplit.ts                 コメント本文 → ことばの札 (言葉の切れ目で分ける)
    ├─ autoComment.ts               コメントオートモード (一定間隔の到着時刻を作る)
+   ├─ customWords.ts                カスタムワードの解析・選択
    ├─ autoWords/                   オートモード専用ワード (言語ごとの段階プールと選択)
    └─ lowTimeWarning.ts ほか          残り時間の警告など
 ```
