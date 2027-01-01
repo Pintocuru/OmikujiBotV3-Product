@@ -18,11 +18,43 @@
       @contextmenu.prevent
     >
       <span />
-      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyW')" @pointerup="releaseDirection('KeyW')" @pointerleave="releaseDirection('KeyW')" @pointercancel="releaseDirection('KeyW')">↑</button>
+      <button
+        class="btn btn-sm size-12 touch-none"
+        @pointerdown.prevent="holdDirection('KeyW')"
+        @pointerup="releaseDirection('KeyW')"
+        @pointerleave="releaseDirection('KeyW')"
+        @pointercancel="releaseDirection('KeyW')"
+      >
+        ↑
+      </button>
       <span />
-      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyA')" @pointerup="releaseDirection('KeyA')" @pointerleave="releaseDirection('KeyA')" @pointercancel="releaseDirection('KeyA')">←</button>
-      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyS')" @pointerup="releaseDirection('KeyS')" @pointerleave="releaseDirection('KeyS')" @pointercancel="releaseDirection('KeyS')">↓</button>
-      <button class="btn btn-sm size-12 touch-none" @pointerdown.prevent="holdDirection('KeyD')" @pointerup="releaseDirection('KeyD')" @pointerleave="releaseDirection('KeyD')" @pointercancel="releaseDirection('KeyD')">→</button>
+      <button
+        class="btn btn-sm size-12 touch-none"
+        @pointerdown.prevent="holdDirection('KeyA')"
+        @pointerup="releaseDirection('KeyA')"
+        @pointerleave="releaseDirection('KeyA')"
+        @pointercancel="releaseDirection('KeyA')"
+      >
+        ←
+      </button>
+      <button
+        class="btn btn-sm size-12 touch-none"
+        @pointerdown.prevent="holdDirection('KeyS')"
+        @pointerup="releaseDirection('KeyS')"
+        @pointerleave="releaseDirection('KeyS')"
+        @pointercancel="releaseDirection('KeyS')"
+      >
+        ↓
+      </button>
+      <button
+        class="btn btn-sm size-12 touch-none"
+        @pointerdown.prevent="holdDirection('KeyD')"
+        @pointerup="releaseDirection('KeyD')"
+        @pointerleave="releaseDirection('KeyD')"
+        @pointercancel="releaseDirection('KeyD')"
+      >
+        →
+      </button>
     </div>
 
     <TagRogueBag
@@ -135,7 +167,8 @@
   }
 
   const holdDirection = (code: string) => {
-    if (phase.value === 'playing' && game.value.status === 'playing' && !bag.value && !held.includes(code)) held.push(code)
+    if (phase.value === 'playing' && game.value.status === 'playing' && !bag.value && !held.includes(code))
+      held.push(code)
   }
   const releaseDirection = (code: string) => {
     const index = held.indexOf(code)

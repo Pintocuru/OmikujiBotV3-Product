@@ -91,10 +91,7 @@
   /** 公開中で、編集中の内容も公開内容と一致している */
   const isLive = computed(() => Boolean(props.publish.published.value) && !unsent.value)
   const toggleDisabled = computed(
-    () =>
-      !props.publish.ready.value ||
-      props.publish.busy.value ||
-      (!isLive.value && !props.problem?.question.trim())
+    () => !props.publish.ready.value || props.publish.busy.value || (!isLive.value && !props.problem?.question.trim())
   )
   const togglePublish = () => {
     if (isLive.value) void props.publish.unpublish()

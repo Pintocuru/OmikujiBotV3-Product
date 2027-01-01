@@ -11,7 +11,10 @@
       :value="game.gauge"
       :max="game.maxGauge"
     />
-    <span>食材 {{ game.cards.length }}/{{ BURIED_CARD_COUNT }}<span v-if="game.overloaded" class="font-bold text-red-400">　重すぎて動けない！</span></span>
+    <span
+      >食材 {{ game.cards.length }}/{{ BURIED_CARD_COUNT
+      }}<span v-if="game.overloaded" class="font-bold text-red-400">　重すぎて動けない！</span></span
+    >
   </div>
   <div
     v-if="game.heldItems.length"
@@ -40,7 +43,6 @@
     {{ countdown }}
   </p>
   <div v-if="heavy" class="pointer-events-none absolute inset-0 border-10 border-red-600/40" />
-
 </template>
 
 <script setup lang="ts">
