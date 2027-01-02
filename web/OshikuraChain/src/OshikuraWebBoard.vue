@@ -6,8 +6,8 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { DEFAULT_GRID } from '@/console/game/OshikuraChain/scripts/oshikuraChainEngine'
-import { OshikuraChainStage, type OshikuraChainStageSource } from '@/console/game/OshikuraChain/render/OshikuraChainStage'
+import { DEFAULT_GRID } from '@product/console/game/OshikuraChain/scripts/oshikuraChainEngine'
+import { OshikuraChainStage, type OshikuraChainStageSource } from '@product/console/game/OshikuraChain/render/OshikuraChainStage'
 
 const props = defineProps<{ source: OshikuraChainStageSource }>()
 const canvasRef = ref<HTMLCanvasElement | null>(null)
