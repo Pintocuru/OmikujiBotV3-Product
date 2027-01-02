@@ -7,7 +7,8 @@ import {
   type SpawnRequest,
 } from '../../../src/console/game/OshikuraChain/scripts/oshikuraChainEngine'
 import { createConfigForDifficulty, type DifficultyLevel, type OshikuraChainConfig } from '../../../src/console/game/OshikuraChain/scripts/oshikuraChainConfig'
-import { autoWordCountAt, AUTO_COMMENT_INTERVAL_SECONDS } from '../../../src/console/game/OshikuraChain/scripts/autoComment'
+import { autoWordCountAt } from '@product/console/game/OshikuraChain/scripts/autoComment'
+import { AUTO_COMMENT_INTERVAL_SECONDS } from '@product/console/game/OshikuraChain/scripts/oshikuraChainConstants'
 import { pickAutoWord } from '../../../src/console/game/OshikuraChain/scripts/autoWords'
 import { resolveInput, isMoveKey } from '../../../src/console/game/common/heroInput'
 import type { OshikuraChainStageSource } from '../../../src/console/game/OshikuraChain/render/OshikuraChainStage'
