@@ -1,68 +1,21 @@
-:root {
-  color-scheme: dark;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #111827;
-  color: #f9fafb;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#app {
-  width: 100%;
-  min-width: 320px;
-  min-height: 100%;
-  margin: 0;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-.app-shell {
-  display: grid;
-  min-height: 100vh;
-  min-height: 100dvh;
-  place-items: center;
-  padding: 24px;
-}
-
-.welcome-panel {
-  width: min(100%, 560px);
-  padding: clamp(28px, 6vw, 56px);
-  border: 1px solid #374151;
-  border-radius: 20px;
-  background: #1f2937;
-  text-align: center;
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  color: #9ca3af;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 3.5rem);
-  line-height: 1.1;
-}
-
-.status {
-  margin: 24px 0 8px;
-  font-weight: 600;
-}
-
-.description {
-  margin: 0;
-  color: #9ca3af;
-  font-size: 0.9rem;
-}
+:root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #111827; color: #f9fafb; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; }
+button, select { font: inherit; } button { cursor: pointer; }
+.app-shell { width: min(100%, 980px); min-height: 100vh; margin: 0 auto; padding: 20px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.eyebrow { margin: 0 0 4px; color: #9ca3af; font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+.menu-panel, .result-panel { width: min(100%, 460px); margin: 10vh auto 0; padding: 28px; border: 1px solid #374151; border-radius: 18px; background: #1f2937; }
+.menu-panel h2, .result-panel h2 { margin-top: 0; } .menu-panel p { color: #9ca3af; }
+.menu-panel label { display: block; margin: 24px 0 8px; font-size: .9rem; }
+.menu-panel select { width: 100%; padding: 12px; border: 1px solid #4b5563; border-radius: 8px; background: #111827; color: inherit; }
+.primary-button, .secondary-button { border: 0; border-radius: 9px; padding: 12px 18px; font-weight: 700; }
+.primary-button { width: 100%; margin-top: 20px; background: #2563eb; color: white; } .secondary-button { background: #374151; color: white; }
+.game-panel { padding: 12px; border: 1px solid #374151; border-radius: 16px; background: #1f2937; }
+.game-status { display: flex; justify-content: space-around; gap: 8px; padding: 8px 0 14px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.board-wrap { width: 100%; aspect-ratio: 11 / 7; overflow: hidden; background: #0b1220; }
+.game-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.controls-hint { margin: 12px 0 2px; color: #9ca3af; text-align: center; font-size: .85rem; } .result-panel { margin: 20px auto; }
+@media (max-width: 600px) { .app-shell { padding: 12px; } .game-panel { padding: 6px; } .game-status { font-size: .78rem; } }
