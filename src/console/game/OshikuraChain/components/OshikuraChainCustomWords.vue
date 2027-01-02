@@ -41,6 +41,7 @@
     </div>
 
     <p v-if="error" role="alert" class="alert alert-error py-2 text-xs"><TriangleAlert :size="16" />{{ error }}</p>
+    <p v-if="notice" role="status" class="text-success text-xs">{{ notice }}</p>
 
     <label class="btn btn-outline btn-sm">
       <FolderOpen :size="16" />JSON ファイルを選ぶ
@@ -82,6 +83,7 @@
 
   const pasted = ref('')
   const error = ref('')
+  const notice = ref('')
   const loaded = shallowRef<Extract<CustomWordsResult, { ok: true }> | null>(null)
   /** 読み込んだ直後のもの。なければ保存済み */
   const target = computed(() => loaded.value?.set ?? props.customWords)
@@ -89,6 +91,7 @@
   const load = (text: string) => {
     const result = parseCustomWords(text)
     error.value = result.ok ? '' : result.error
+    notice.value = ''
     loaded.value = result.ok ? result : null
   }
 
@@ -98,7 +101,9 @@
     try {
       await navigator.clipboard.writeText(JSON.stringify(props.customWords, null, 2))
       error.value = ''
+      notice.value = 'JSON をコピーしました'
     } catch {
+      notice.value = ''
       error.value = 'クリップボードにコピーできませんでした'
     }
   }
@@ -109,6 +114,7 @@
     pasted.value = JSON.stringify(props.customWords, null, 2)
     loaded.value = null
     error.value = ''
+    notice.value = ''
   }
 
   const readFile = async (event: Event) => {
