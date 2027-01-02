@@ -17,12 +17,31 @@
         <p v-if="loaded.removed">取り除いた語: {{ loaded.removed }}</p>
         <p class="text-warning">まだ使っていません。下のボタンで確定します。</p>
       </template>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          :disabled="!customWords"
+          @click="copyRegistered"
+        >
+          <Copy :size="16" />JSON をコピー
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          :disabled="!customWords"
+          @click="editRegistered"
+        >
+          <Pencil :size="16" />JSON を編集
+        </button>
+      </div>
       <button type="button" class="btn btn-primary btn-sm mt-2 w-full" @click="emit('use', target)">
         <Check :size="16" />この語録集を使う
       </button>
     </div>
 
     <p v-if="error" role="alert" class="alert alert-error py-2 text-xs"><TriangleAlert :size="16" />{{ error }}</p>
+    <p v-if="notice" role="status" class="text-success text-xs">{{ notice }}</p>
 
     <label class="btn btn-outline btn-sm">
       <FolderOpen :size="16" />JSON ファイルを選ぶ
@@ -48,7 +67,7 @@
 
 <script setup lang="ts">
   import { computed, ref, shallowRef } from 'vue'
-  import { ArrowLeft, Check, Download, FolderOpen, TriangleAlert } from '@lucide/vue'
+  import { ArrowLeft, Check, Copy, Download, FolderOpen, Pencil, TriangleAlert } from '@lucide/vue'
   import {
     CUSTOM_FILE_MAX_BYTES,
     CUSTOM_FILE_TOO_LARGE,
@@ -64,6 +83,7 @@
 
   const pasted = ref('')
   const error = ref('')
+  const notice = ref('')
   const loaded = shallowRef<Extract<CustomWordsResult, { ok: true }> | null>(null)
   /** 読み込んだ直後のもの。なければ保存済み */
   const target = computed(() => loaded.value?.set ?? props.customWords)
@@ -71,7 +91,30 @@
   const load = (text: string) => {
     const result = parseCustomWords(text)
     error.value = result.ok ? '' : result.error
+    notice.value = ''
     loaded.value = result.ok ? result : null
+  }
+
+  /** 登録済みの語録集を JSON としてクリップボードへコピーする */
+  const copyRegistered = async () => {
+    if (!props.customWords) return
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(props.customWords, null, 2))
+      error.value = ''
+      notice.value = 'JSON をコピーしました'
+    } catch {
+      notice.value = ''
+      error.value = 'クリップボードにコピーできませんでした'
+    }
+  }
+
+  /** 登録済みの語録集を JSON テキストエリアへ展開する (適用までは保存内容を変更しない) */
+  const editRegistered = () => {
+    if (!props.customWords) return
+    pasted.value = JSON.stringify(props.customWords, null, 2)
+    loaded.value = null
+    error.value = ''
+    notice.value = ''
   }
 
   const readFile = async (event: Event) => {
