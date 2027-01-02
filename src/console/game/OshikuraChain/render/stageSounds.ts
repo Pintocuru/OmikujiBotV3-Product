@@ -19,6 +19,7 @@ export type SoundKey =
   | 'bonusStable'
   | 'dangerDrop'
   | 'bossRush'
+  | 'cutin'
 
 /** volume を書いたときだけ、定義の標準音量の代わりに使う */
 export const SOUND_SOURCES: Record<SoundKey, { sound: SoundFileKey; volume?: number }> = {
@@ -50,6 +51,8 @@ export const SOUND_SOURCES: Record<SoundKey, { sound: SoundFileKey; volume?: num
   dangerDrop: { sound: 'cancel' },
   /** ボスラッシュ発動 (素材は暫定) */
   bossRush: { sound: 'fanfare' },
+  /** 連鎖カットイン (得点の音階に重なるので、控えめ) */
+  cutin: { sound: 'twinkle', volume: 0.4 },
 }
 
 /** 鳴らすファイル(sounds/ からの相対パス)と、音量 */
@@ -65,6 +68,7 @@ export const soundFileOf = (key: SoundKey): { file: string; volume: number } => 
  */
 export const SOUND_MIN_INTERVAL_SECONDS: Partial<Record<SoundKey, number>> = {
   dangerDrop: 0.5,
+  cutin: 0.1,
 }
 
 /** 同じ音を同時に鳴らせる数 (コメントが一気に届いたとき、音が重なって割れないようにする) */

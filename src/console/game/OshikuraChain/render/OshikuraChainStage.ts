@@ -3,6 +3,7 @@
 // 進行 (oshikuraChainEngine) からは呼ばれない。受け取るのは source (読み取り専用の窓口) だけ
 import { Actor, Canvas, Color, DisplayMode, Engine, EmitterType, ParticleEmitter, vec, type Scene } from 'excalibur'
 import { getImagePath } from '@/common/AppEnv'
+import { cutinOf, type Cutin } from '../scripts/cutin'
 import { CELL_PX, HERO_MOVE_INTERVAL_SECONDS } from '../scripts/oshikuraChainConstants'
 import type { OshikuraChainConfig } from '../scripts/oshikuraChainConfig'
 import {
@@ -117,7 +118,9 @@ export class OshikuraChainStage implements EffectHost {
     grid: GridSize,
     private readonly source: OshikuraChainStageSource,
     /** 演出の文言を取り出す関数 (i18n)。渡さなければ、キーをそのまま出す */
-    private readonly translate: (key: string, params?: Record<string, string | number>) => string = (key) => key
+    private readonly translate: (key: string, params?: Record<string, string | number>) => string = (key) => key,
+    /** 連鎖カットインの表示先 (null は消す)。盤面より大きいので、canvas の外 (Vue) で描く */
+    private readonly showCutin: (cutin: Cutin | null) => void = () => {}
   ) {
     this.grid = grid
     this.audio = new OshikuraChainAudio()
@@ -185,6 +188,12 @@ export class OshikuraChainStage implements EffectHost {
     this.ghosts.length = 0
     this.popups.length = 0
     this.audio.dispose()
+  }
+
+  /** カットインを効果音つきで出す (デバッグ用のボタンからも呼ぶ) */
+  playCutin(cutin: Cutin): void {
+    this.play('cutin')
+    this.showCutin(cutin)
   }
 
   // ---- EffectHost (演出の実体) ----
@@ -318,6 +327,7 @@ export class OshikuraChainStage implements EffectHost {
       this.clearWords()
       this.clearGhosts()
       this.clearPopups()
+      this.showCutin(null)
       this.heroX = NaN
     }
 
@@ -336,6 +346,8 @@ export class OshikuraChainStage implements EffectHost {
     const clock = this.source.getClock() + this.overSeconds
 
     this.applyEvents(events, state, clock)
+    const cutin = cutinOf(events, this.grid.cols)
+    if (cutin) this.playCutin(cutin)
     this.syncParticipantIcons(state, clock)
     this.syncHero(state, dt)
     this.syncWords(state, clock)

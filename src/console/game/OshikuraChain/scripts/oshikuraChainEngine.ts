@@ -307,6 +307,11 @@ export type OshikuraChainEvent =
       chainTotal: number
       col: number
       row: number
+      /** この得点を生んだ押し出しの向き */
+      pushDx: number
+      pushDy: number
+      /** 押し出したときの主人公の列 (縦押しのカットインの向きを決める) */
+      heroCol: number
       /** 連鎖のウェーブに合わせて、演出を遅らせる秒 */
       delaySeconds: number
     }
@@ -747,6 +752,7 @@ const awardScore = (
   config: OshikuraChainConfig,
   body: Body,
   delaySeconds: number,
+  push: { dx: number; dy: number },
   events: OshikuraChainEvent[]
 ): void => {
   s.chain++
@@ -781,6 +787,10 @@ const awardScore = (
     chainTotal: s.chainTotal,
     col: body.col,
     row: body.row,
+    pushDx: push.dx,
+    pushDy: push.dy,
+    // 縦押しでは列が変わらないので、移動前の列でよい
+    heroCol: s.hero.col,
     delaySeconds,
   })
 }
@@ -884,7 +894,7 @@ const pushChain = (
         s.removedCount++
         events.push(deathEvent(n, f, 'removed', { dx, dy, delaySeconds }))
       }
-      awardScore(s, config, n, delaySeconds, events)
+      awardScore(s, config, n, delaySeconds, { dx, dy }, events)
       continue
     }
     n.prevCol = n.col
