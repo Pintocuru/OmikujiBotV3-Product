@@ -2,6 +2,10 @@
 export const uiMapMessages = {
   mapText: {
     uiLayout: {
+      babaCard: {
+        label: 'ババ抜き敗北王決定戦',
+        description: 'コメントした人が自動で参加し、ババ抜きの敗北数を競うオートゲーム',
+      },
       eternalDoor: {
         label: 'エターナルドアダッシュ',
         description: 'リアクションでレーンを移動しながら、ドアを突破していくゲーム',
@@ -32,6 +36,10 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
+      babaCard: {
+        label: 'ババ抜き敗北王決定戦',
+        description: 'コメントした人が自動で参加し、ババ抜きの敗北数を競うオートゲーム',
+      },
       quizChoice: {
         label: 'クイズ(問題と選択肢)',
         description: '問題文と最大4つの選択肢を表示し、指定した選択肢を強調します',

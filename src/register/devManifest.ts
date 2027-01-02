@@ -16,6 +16,7 @@ import { lifeHourglassLayout } from '@product/layout/2026-Q4/lifeHourglass.layou
 import { liverBingoLayout } from '@product/layout/2026-Q4/liverBingo.layout'
 import { eternalDoorLayout } from '@product/layout/2026-Q4/eternalDoor.layout'
 import { sesupinSpikiLayout } from '@product/layout/2026-Q4/sesupinSpiki.layout'
+import { babaCardLayout } from '@product/layout/2026-Q4/babaCard.layout'
 import { quizChoiceUi } from '@product/ui/user/QuizChoice/definition'
 import { deadAirUi } from '@product/ui/game/DeadAir/definition'
 import { eternalDoorRuntime } from '@product/ui/game/EternalDoor/definition'
@@ -112,6 +113,7 @@ export const devManifest = defineManifest({
     withLayoutCategory(cookieCounterProductLayout, 'common'),
     withLayoutCategory(userBoardProductLayout, 'common'),
     withLayoutCategory(userCommentProductLayout, 'common'),
+    withLayoutCategory(babaCardLayout, '2026-Q4'),
     sesupinTestLayout,
   ],
   games: [...(coreManifest.games ?? []), ...privateGames],

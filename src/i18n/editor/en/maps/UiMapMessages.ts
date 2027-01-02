@@ -2,6 +2,10 @@
 export const uiMapMessages = {
   mapText: {
     uiLayout: {
+      babaCard: {
+        label: 'Old Maid Loser King',
+        description: 'An automatic Old Maid game: commenters join and losses are ranked',
+      },
       eternalDoor: {
         label: 'Eternal Door',
         description: 'A door-dash game: move between lanes with reactions and break through the doors',
@@ -32,6 +36,10 @@ export const uiMapMessages = {
       },
     },
     uiKind: {
+      babaCard: {
+        label: 'Old Maid Loser King',
+        description: 'An automatic Old Maid game: commenters join and losses are ranked',
+      },
       quizChoice: {
         label: 'Quiz choices',
         description: 'Shows a question with up to four choices and highlights the chosen one',

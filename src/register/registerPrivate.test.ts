@@ -23,6 +23,7 @@ describe('registerAllPrivate(Product の全部入り登録)', () => {
   it('Product の UI・ゲームスクリプト・コンソール画面がそろっている', () => {
     expect(getRegisteredUiKinds()).toEqual(
       expect.arrayContaining([
+        'babaCard',
         'cookieCounter',
         'deadAir',
         'eternalDoor',
